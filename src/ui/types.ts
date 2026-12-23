@@ -2,12 +2,32 @@ export type MasteryLevel = "unmastered" | "learning" | "consolidating" | "master
 
 export const MASTERY_META: Record<
   MasteryLevel,
-  { label: string; color: string; bg: string }
+  { label: string; color: string; bg: string; dot: string }
 > = {
-  unmastered: { label: "未掌握", color: "#dc2626", bg: "rgba(220, 38, 38, 0.12)" },
-  learning: { label: "初步理解", color: "#d97706", bg: "rgba(217, 119, 6, 0.14)" },
-  consolidating: { label: "需巩固", color: "#2563eb", bg: "rgba(37, 99, 235, 0.13)" },
-  mastered: { label: "已掌握", color: "#059669", bg: "rgba(5, 150, 105, 0.13)" },
+  unmastered: {
+    label: "未掌握",
+    color: "var(--ms-m-unmastered-fg)",
+    bg: "var(--ms-m-unmastered-bg)",
+    dot: "var(--ms-m-unmastered-dot)",
+  },
+  learning: {
+    label: "初步理解",
+    color: "var(--ms-m-learning-fg)",
+    bg: "var(--ms-m-learning-bg)",
+    dot: "var(--ms-m-learning-dot)",
+  },
+  consolidating: {
+    label: "需巩固",
+    color: "var(--ms-m-consolidating-fg)",
+    bg: "var(--ms-m-consolidating-bg)",
+    dot: "var(--ms-m-consolidating-dot)",
+  },
+  mastered: {
+    label: "已掌握",
+    color: "var(--ms-m-mastered-fg)",
+    bg: "var(--ms-m-mastered-bg)",
+    dot: "var(--ms-m-mastered-dot)",
+  },
 };
 
 export const MASTERY_ORDER: MasteryLevel[] = [

@@ -43,6 +43,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
   );
 
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [previewSubIds, setPreviewSubIds] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
   const [exportInfo, setExportInfo] = useState<{ htmlPath: string; mdPath: string } | null>(null);
   const [masteryBanner, setMasteryBanner] = useState<string | null>(null);
@@ -50,6 +51,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
   useEffect(() => {
     setExportInfo(null);
     setMasteryBanner(null);
+    setPreviewSubIds({});
     if (!activeSet) {
       setAnswers({});
       return;
@@ -237,7 +239,9 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
           <div className="card">
             <div className="row-between">
               <div>
-                <div style={{ fontWeight: 700 }}>{activeSet.title}</div>
+                <div style={{ fontWeight: 700 }}>
+                  <RichContent text={activeSet.title} inline />
+                </div>
                 <div className="muted" style={{ fontSize: 11.5 }}>
                   {activeSet.subject} · {activeSet.targetTopic || "综合巩固"} · 共{" "}
                   {activeSet.questions.length} 题
@@ -357,46 +361,61 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
                   )}
 
                   {(q.type === "subjective" || q.type === "code") && (
-                    <>
-                      <textarea
-                        className={`textarea ${q.type === "code" ? "code-input" : ""}`}
-                        placeholder={
-                          q.type === "code"
-                            ? "在此粘贴或编写你的代码…"
-                            : "在此写下你的解题步骤（支持 Markdown / LaTeX）；也可以直接把草稿照片发到左侧对话区让 Agent 批改"
-                        }
-                        value={val}
-                        onChange={(e) => updateAnswer(q, e.target.value, false)}
-                        onBlur={() => updateAnswer(q, answers[q.id] ?? "", true)}
-                      />
-                    </>
+                    <div className="form-grid">
+                      {q.type === "subjective" && (
+                        <div className="row-between">
+                          <span className="muted" style={{ fontSize: 11 }}>
+                            支持 Markdown / LaTeX 公式
+                          </span>
+                          <button
+                            type="button"
+                            className="btn btn-sm"
+                            onClick={() =>
+                              setPreviewSubIds((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
+                            }
+                          >
+                            {previewSubIds[q.id] ? "继续编辑" : "预览公式"}
+                          </button>
+                        </div>
+                      )}
+                      {q.type === "subjective" && previewSubIds[q.id] ? (
+                        <div className="section-box">
+                          <RichContent text={val || "（尚未输入作答内容）"} />
+                        </div>
+                      ) : (
+                        <textarea
+                          className={`textarea ${q.type === "code" ? "code-input" : ""}`}
+                          placeholder={
+                            q.type === "code"
+                              ? "在此粘贴或编写你的代码…"
+                              : "在此写下你的解题步骤（支持 Markdown / LaTeX）；也可以直接把草稿照片发到左侧对话区让 Agent 批改"
+                          }
+                          value={val}
+                          onChange={(e) => updateAnswer(q, e.target.value, false)}
+                          onBlur={() => updateAnswer(q, answers[q.id] ?? "", true)}
+                        />
+                      )}
+                    </div>
                   )}
                 </div>
 
                 {graded && (
-                  <div className="detail-section">
+                  <div className="detail-block" style={{ marginTop: 10 }}>
                     {q.correctAnswer && (
-                      <div style={{ fontSize: 12 }}>
-                        <strong>参考答案：</strong>
-                        {q.correctAnswer}
+                      <div className="section-box section-box-correct" style={{ fontSize: 12.5 }}>
+                        <div className="section-label">参考答案</div>
+                        <RichContent text={q.correctAnswer} inline />
                       </div>
                     )}
                     {q.aiFeedbackMd && (
-                      <div
-                        style={{
-                          padding: "7px 9px",
-                          borderRadius: 7,
-                          background: "var(--ms-accent-soft)",
-                          fontSize: 12,
-                        }}
-                      >
-                        <strong>Agent 批改点评：</strong>
+                      <div className="section-box section-box-takeaway" style={{ fontSize: 12.5 }}>
+                        <div className="section-label">Agent 批改点评</div>
                         <RichContent text={q.aiFeedbackMd} />
                       </div>
                     )}
                     {q.explanationMd && (
-                      <div className="muted" style={{ fontSize: 12 }}>
-                        <strong>解析：</strong>
+                      <div className="section-box" style={{ fontSize: 12.5 }}>
+                        <div className="section-label">解析</div>
                         <RichContent text={q.explanationMd} />
                       </div>
                     )}

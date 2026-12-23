@@ -11,15 +11,15 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __require = /* @__PURE__ */ ((x2) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x2, {
-  get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
+  get: (a4, b) => (typeof require !== "undefined" ? require : a4)[b]
 }) : x2)(function(x2) {
   if (typeof require !== "undefined") return require.apply(this, arguments);
   throw Error('Dynamic require of "' + x2 + '" is not supported');
 });
-var __esm = (fn, res, err) => function __init() {
+var __esm = (fn2, res, err) => function __init() {
   if (err) throw err[0];
   try {
-    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+    return fn2 && (res = (0, fn2[__getOwnPropNames(fn2)[0]])(fn2 = 0)), res;
   } catch (e) {
     throw err = [e], e;
   }
@@ -110,7 +110,7 @@ var require_code = __commonJS({
     };
     exports._Code = _Code;
     exports.nil = new _Code("");
-    function _(strs, ...args) {
+    function _2(strs, ...args) {
       const code = [strs[0]];
       let i = 0;
       while (i < args.length) {
@@ -119,7 +119,7 @@ var require_code = __commonJS({
       }
       return new _Code(code);
     }
-    exports._ = _;
+    exports._ = _2;
     var plus = new _Code("+");
     function str(strs, ...args) {
       const expr = [safeStringify(strs[0])];
@@ -156,22 +156,22 @@ var require_code = __commonJS({
         i++;
       }
     }
-    function mergeExprItems(a, b) {
+    function mergeExprItems(a4, b) {
       if (b === '""')
-        return a;
-      if (a === '""')
+        return a4;
+      if (a4 === '""')
         return b;
-      if (typeof a == "string") {
-        if (b instanceof Name || a[a.length - 1] !== '"')
+      if (typeof a4 == "string") {
+        if (b instanceof Name || a4[a4.length - 1] !== '"')
           return;
         if (typeof b != "string")
-          return `${a.slice(0, -1)}${b}"`;
+          return `${a4.slice(0, -1)}${b}"`;
         if (b[0] === '"')
-          return a.slice(0, -1) + b.slice(1);
+          return a4.slice(0, -1) + b.slice(1);
         return;
       }
-      if (typeof b == "string" && b[0] === '"' && !(a instanceof Name))
-        return `"${a}${b.slice(1)}`;
+      if (typeof b == "string" && b[0] === '"' && !(a4 instanceof Name))
+        return `"${a4}${b.slice(1)}`;
       return;
     }
     function strConcat(c1, c2) {
@@ -190,7 +190,7 @@ var require_code = __commonJS({
     }
     exports.safeStringify = safeStringify;
     function getProperty(key) {
-      return typeof key == "string" && exports.IDENTIFIER.test(key) ? new _Code(`.${key}`) : _`[${key}]`;
+      return typeof key == "string" && exports.IDENTIFIER.test(key) ? new _Code(`.${key}`) : _2`[${key}]`;
     }
     exports.getProperty = getProperty;
     function getEsmExportName(key) {
@@ -425,10 +425,10 @@ var require_codegen = __commonJS({
         this.name = name;
         this.rhs = rhs;
       }
-      render({ es5, _n }) {
+      render({ es5, _n: _n2 }) {
         const varKind = es5 ? scope_1.varKinds.var : this.varKind;
         const rhs = this.rhs === void 0 ? "" : ` = ${this.rhs}`;
-        return `${varKind} ${this.name}${rhs};` + _n;
+        return `${varKind} ${this.name}${rhs};` + _n2;
       }
       optimizeNames(names3, constants2) {
         if (!names3[this.name.str])
@@ -448,8 +448,8 @@ var require_codegen = __commonJS({
         this.rhs = rhs;
         this.sideEffects = sideEffects;
       }
-      render({ _n }) {
-        return `${this.lhs} = ${this.rhs};` + _n;
+      render({ _n: _n2 }) {
+        return `${this.lhs} = ${this.rhs};` + _n2;
       }
       optimizeNames(names3, constants2) {
         if (this.lhs instanceof code_1.Name && !names3[this.lhs.str] && !this.sideEffects)
@@ -467,8 +467,8 @@ var require_codegen = __commonJS({
         super(lhs, rhs, sideEffects);
         this.op = op;
       }
-      render({ _n }) {
-        return `${this.lhs} ${this.op}= ${this.rhs};` + _n;
+      render({ _n: _n2 }) {
+        return `${this.lhs} ${this.op}= ${this.rhs};` + _n2;
       }
     };
     var Label = class extends Node2 {
@@ -477,8 +477,8 @@ var require_codegen = __commonJS({
         this.label = label;
         this.names = {};
       }
-      render({ _n }) {
-        return `${this.label}:` + _n;
+      render({ _n: _n2 }) {
+        return `${this.label}:` + _n2;
       }
     };
     var Break = class extends Node2 {
@@ -487,9 +487,9 @@ var require_codegen = __commonJS({
         this.label = label;
         this.names = {};
       }
-      render({ _n }) {
+      render({ _n: _n2 }) {
         const label = this.label ? ` ${this.label}` : "";
-        return `break${label};` + _n;
+        return `break${label};` + _n2;
       }
     };
     var Throw = class extends Node2 {
@@ -497,8 +497,8 @@ var require_codegen = __commonJS({
         super();
         this.error = error62;
       }
-      render({ _n }) {
-        return `throw ${this.error};` + _n;
+      render({ _n: _n2 }) {
+        return `throw ${this.error};` + _n2;
       }
       get names() {
         return this.error.names;
@@ -509,8 +509,8 @@ var require_codegen = __commonJS({
         super();
         this.code = code;
       }
-      render({ _n }) {
-        return `${this.code};` + _n;
+      render({ _n: _n2 }) {
+        return `${this.code};` + _n2;
       }
       optimizeNodes() {
         return `${this.code}` ? this : void 0;
@@ -1059,10 +1059,10 @@ var require_codegen = __commonJS({
     }
     exports.and = and;
     var orCode = mappend(exports.operators.OR);
-    function or(...args) {
+    function or2(...args) {
       return args.reduce(orCode);
     }
-    exports.or = or;
+    exports.or = or2;
     function mappend(op) {
       return (x2, y2) => x2 === code_1.nil ? y2 : y2 === code_1.nil ? x2 : (0, code_1._)`${par(x2)} ${op} ${par(y2)}`;
     }
@@ -1087,17 +1087,17 @@ var require_util = __commonJS({
       return hash2;
     }
     exports.toHash = toHash;
-    function alwaysValidSchema(it, schema) {
+    function alwaysValidSchema(it2, schema) {
       if (typeof schema == "boolean")
         return schema;
       if (Object.keys(schema).length === 0)
         return true;
-      checkUnknownRules(it, schema);
-      return !schemaHasRules(schema, it.self.RULES.all);
+      checkUnknownRules(it2, schema);
+      return !schemaHasRules(schema, it2.self.RULES.all);
     }
     exports.alwaysValidSchema = alwaysValidSchema;
-    function checkUnknownRules(it, schema = it.schema) {
-      const { opts, self: self2 } = it;
+    function checkUnknownRules(it2, schema = it2.schema) {
+      const { opts, self: self2 } = it2;
       if (!opts.strictSchema)
         return;
       if (typeof schema === "boolean")
@@ -1105,7 +1105,7 @@ var require_util = __commonJS({
       const rules = self2.RULES.keywords;
       for (const key in schema) {
         if (!rules[key])
-          checkStrictMode(it, `unknown keyword: "${key}"`);
+          checkStrictMode(it2, `unknown keyword: "${key}"`);
       }
     }
     exports.checkUnknownRules = checkUnknownRules;
@@ -1193,17 +1193,17 @@ var require_util = __commonJS({
         resultToName: (gen, items) => gen.var("items", items)
       })
     };
-    function evaluatedPropsToName(gen, ps) {
-      if (ps === true)
+    function evaluatedPropsToName(gen, ps2) {
+      if (ps2 === true)
         return gen.var("props", true);
       const props = gen.var("props", (0, codegen_1._)`{}`);
-      if (ps !== void 0)
-        setEvaluated(gen, props, ps);
+      if (ps2 !== void 0)
+        setEvaluated(gen, props, ps2);
       return props;
     }
     exports.evaluatedPropsToName = evaluatedPropsToName;
-    function setEvaluated(gen, props, ps) {
-      Object.keys(ps).forEach((p) => gen.assign((0, codegen_1._)`${props}${(0, codegen_1.getProperty)(p)}`, true));
+    function setEvaluated(gen, props, ps2) {
+      Object.keys(ps2).forEach((p) => gen.assign((0, codegen_1._)`${props}${(0, codegen_1.getProperty)(p)}`, true));
     }
     exports.setEvaluated = setEvaluated;
     var snippets = {};
@@ -1227,13 +1227,13 @@ var require_util = __commonJS({
       return jsPropertySyntax ? (0, codegen_1.getProperty)(dataProp).toString() : "/" + escapeJsonPointer(dataProp);
     }
     exports.getErrorPath = getErrorPath;
-    function checkStrictMode(it, msg, mode = it.opts.strictSchema) {
+    function checkStrictMode(it2, msg, mode = it2.opts.strictSchema) {
       if (!mode)
         return;
       msg = `strict mode: ${msg}`;
       if (mode === true)
         throw new Error(msg);
-      it.self.logger.warn(msg);
+      it2.self.logger.warn(msg);
     }
     exports.checkStrictMode = checkStrictMode;
   }
@@ -1294,23 +1294,23 @@ var require_errors = __commonJS({
       message: ({ keyword, schemaType }) => schemaType ? (0, codegen_1.str)`"${keyword}" keyword must be ${schemaType} ($data)` : (0, codegen_1.str)`"${keyword}" keyword is invalid ($data)`
     };
     function reportError(cxt, error62 = exports.keywordError, errorPaths, overrideAllErrors) {
-      const { it } = cxt;
-      const { gen, compositeRule, allErrors } = it;
+      const { it: it2 } = cxt;
+      const { gen, compositeRule, allErrors } = it2;
       const errObj = errorObjectCode(cxt, error62, errorPaths);
       if (overrideAllErrors !== null && overrideAllErrors !== void 0 ? overrideAllErrors : compositeRule || allErrors) {
         addError(gen, errObj);
       } else {
-        returnErrors(it, (0, codegen_1._)`[${errObj}]`);
+        returnErrors(it2, (0, codegen_1._)`[${errObj}]`);
       }
     }
     exports.reportError = reportError;
     function reportExtraError(cxt, error62 = exports.keywordError, errorPaths) {
-      const { it } = cxt;
-      const { gen, compositeRule, allErrors } = it;
+      const { it: it2 } = cxt;
+      const { gen, compositeRule, allErrors } = it2;
       const errObj = errorObjectCode(cxt, error62, errorPaths);
       addError(gen, errObj);
       if (!(compositeRule || allErrors)) {
-        returnErrors(it, names_1.default.vErrors);
+        returnErrors(it2, names_1.default.vErrors);
       }
     }
     exports.reportExtraError = reportExtraError;
@@ -1319,15 +1319,15 @@ var require_errors = __commonJS({
       gen.if((0, codegen_1._)`${names_1.default.vErrors} !== null`, () => gen.if(errsCount, () => gen.assign((0, codegen_1._)`${names_1.default.vErrors}.length`, errsCount), () => gen.assign(names_1.default.vErrors, null)));
     }
     exports.resetErrorsCount = resetErrorsCount;
-    function extendErrors({ gen, keyword, schemaValue, data, errsCount, it }) {
+    function extendErrors({ gen, keyword, schemaValue, data, errsCount, it: it2 }) {
       if (errsCount === void 0)
         throw new Error("ajv implementation error");
       const err = gen.name("err");
       gen.forRange("i", errsCount, names_1.default.errors, (i) => {
         gen.const(err, (0, codegen_1._)`${names_1.default.vErrors}[${i}]`);
-        gen.if((0, codegen_1._)`${err}.instancePath === undefined`, () => gen.assign((0, codegen_1._)`${err}.instancePath`, (0, codegen_1.strConcat)(names_1.default.instancePath, it.errorPath)));
-        gen.assign((0, codegen_1._)`${err}.schemaPath`, (0, codegen_1.str)`${it.errSchemaPath}/${keyword}`);
-        if (it.opts.verbose) {
+        gen.if((0, codegen_1._)`${err}.instancePath === undefined`, () => gen.assign((0, codegen_1._)`${err}.instancePath`, (0, codegen_1.strConcat)(names_1.default.instancePath, it2.errorPath)));
+        gen.assign((0, codegen_1._)`${err}.schemaPath`, (0, codegen_1.str)`${it2.errSchemaPath}/${keyword}`);
+        if (it2.opts.verbose) {
           gen.assign((0, codegen_1._)`${err}.schema`, schemaValue);
           gen.assign((0, codegen_1._)`${err}.data`, data);
         }
@@ -1339,10 +1339,10 @@ var require_errors = __commonJS({
       gen.if((0, codegen_1._)`${names_1.default.vErrors} === null`, () => gen.assign(names_1.default.vErrors, (0, codegen_1._)`[${err}]`), (0, codegen_1._)`${names_1.default.vErrors}.push(${err})`);
       gen.code((0, codegen_1._)`${names_1.default.errors}++`);
     }
-    function returnErrors(it, errs) {
-      const { gen, validateName, schemaEnv } = it;
+    function returnErrors(it2, errs) {
+      const { gen, validateName, schemaEnv } = it2;
       if (schemaEnv.$async) {
-        gen.throw((0, codegen_1._)`new ${it.ValidationError}(${errs})`);
+        gen.throw((0, codegen_1._)`new ${it2.ValidationError}(${errs})`);
       } else {
         gen.assign((0, codegen_1._)`${validateName}.errors`, errs);
         gen.return(false);
@@ -1365,9 +1365,9 @@ var require_errors = __commonJS({
       return errorObject(cxt, error62, errorPaths);
     }
     function errorObject(cxt, error62, errorPaths = {}) {
-      const { gen, it } = cxt;
+      const { gen, it: it2 } = cxt;
       const keyValues = [
-        errorInstancePath(it, errorPaths),
+        errorInstancePath(it2, errorPaths),
         errorSchemaPath(cxt, errorPaths)
       ];
       extraErrorProps(cxt, error62, keyValues);
@@ -1385,8 +1385,8 @@ var require_errors = __commonJS({
       return [E.schemaPath, schPath];
     }
     function extraErrorProps(cxt, { params, message }, keyValues) {
-      const { keyword, data, schemaValue, it } = cxt;
-      const { opts, propertyName, topSchemaRef, schemaPath } = it;
+      const { keyword, data, schemaValue, it: it2 } = cxt;
+      const { opts, propertyName, topSchemaRef, schemaPath } = it2;
       keyValues.push([E.keyword, keyword], [E.params, typeof params == "function" ? params(cxt) : params || (0, codegen_1._)`{}`]);
       if (opts.messages) {
         keyValues.push([E.message, typeof message == "function" ? message(cxt) : message]);
@@ -1412,10 +1412,10 @@ var require_boolSchema = __commonJS({
     var boolError = {
       message: "boolean schema is false"
     };
-    function topBoolOrEmptySchema(it) {
-      const { gen, schema, validateName } = it;
+    function topBoolOrEmptySchema(it2) {
+      const { gen, schema, validateName } = it2;
       if (schema === false) {
-        falseSchemaError(it, false);
+        falseSchemaError(it2, false);
       } else if (typeof schema == "object" && schema.$async === true) {
         gen.return(names_1.default.data);
       } else {
@@ -1424,18 +1424,18 @@ var require_boolSchema = __commonJS({
       }
     }
     exports.topBoolOrEmptySchema = topBoolOrEmptySchema;
-    function boolOrEmptySchema(it, valid) {
-      const { gen, schema } = it;
+    function boolOrEmptySchema(it2, valid) {
+      const { gen, schema } = it2;
       if (schema === false) {
         gen.var(valid, false);
-        falseSchemaError(it);
+        falseSchemaError(it2);
       } else {
         gen.var(valid, true);
       }
     }
     exports.boolOrEmptySchema = boolOrEmptySchema;
-    function falseSchemaError(it, overrideAllErrors) {
-      const { gen, data } = it;
+    function falseSchemaError(it2, overrideAllErrors) {
+      const { gen, data } = it2;
       const cxt = {
         gen,
         keyword: "false schema",
@@ -1444,7 +1444,7 @@ var require_boolSchema = __commonJS({
         schemaCode: false,
         schemaValue: false,
         params: {},
-        it
+        it: it2
       };
       (0, errors_1.reportError)(cxt, boolError, void 0, overrideAllErrors);
     }
@@ -1544,17 +1544,17 @@ var require_dataType = __commonJS({
       throw new Error("type must be JSONType or JSONType[]: " + types.join(","));
     }
     exports.getJSONTypes = getJSONTypes;
-    function coerceAndCheckDataType(it, types) {
-      const { gen, data, opts } = it;
+    function coerceAndCheckDataType(it2, types) {
+      const { gen, data, opts } = it2;
       const coerceTo = coerceToTypes(types, opts.coerceTypes);
-      const checkTypes = types.length > 0 && !(coerceTo.length === 0 && types.length === 1 && (0, applicability_1.schemaHasRulesForType)(it, types[0]));
+      const checkTypes = types.length > 0 && !(coerceTo.length === 0 && types.length === 1 && (0, applicability_1.schemaHasRulesForType)(it2, types[0]));
       if (checkTypes) {
         const wrongType = checkDataTypes(types, data, opts.strictNumbers, DataType.Wrong);
         gen.if(wrongType, () => {
           if (coerceTo.length)
-            coerceData(it, types, coerceTo);
+            coerceData(it2, types, coerceTo);
           else
-            reportTypeError(it);
+            reportTypeError(it2);
         });
       }
       return checkTypes;
@@ -1564,8 +1564,8 @@ var require_dataType = __commonJS({
     function coerceToTypes(types, coerceTypes) {
       return coerceTypes ? types.filter((t) => COERCIBLE.has(t) || coerceTypes === "array" && t === "array") : [];
     }
-    function coerceData(it, types, coerceTo) {
-      const { gen, data, opts } = it;
+    function coerceData(it2, types, coerceTo) {
+      const { gen, data, opts } = it2;
       const dataType = gen.let("dataType", (0, codegen_1._)`typeof ${data}`);
       const coerced = gen.let("coerced", (0, codegen_1._)`undefined`);
       if (opts.coerceTypes === "array") {
@@ -1578,11 +1578,11 @@ var require_dataType = __commonJS({
         }
       }
       gen.else();
-      reportTypeError(it);
+      reportTypeError(it2);
       gen.endIf();
       gen.if((0, codegen_1._)`${coerced} !== undefined`, () => {
         gen.assign(data, coerced);
-        assignParentData(it, coerced);
+        assignParentData(it2, coerced);
       });
       function coerceSpecificType(t) {
         switch (t) {
@@ -1666,14 +1666,14 @@ var require_dataType = __commonJS({
       message: ({ schema }) => `must be ${schema}`,
       params: ({ schema, schemaValue }) => typeof schema == "string" ? (0, codegen_1._)`{type: ${schema}}` : (0, codegen_1._)`{type: ${schemaValue}}`
     };
-    function reportTypeError(it) {
-      const cxt = getTypeErrorContext(it);
+    function reportTypeError(it2) {
+      const cxt = getTypeErrorContext(it2);
       (0, errors_1.reportError)(cxt, typeError);
     }
     exports.reportTypeError = reportTypeError;
-    function getTypeErrorContext(it) {
-      const { gen, data, schema } = it;
-      const schemaCode = (0, util_1.schemaRefOrVal)(it, schema, "type");
+    function getTypeErrorContext(it2) {
+      const { gen, data, schema } = it2;
+      const schemaCode = (0, util_1.schemaRefOrVal)(it2, schema, "type");
       return {
         gen,
         keyword: "type",
@@ -1683,7 +1683,7 @@ var require_dataType = __commonJS({
         schemaValue: schemaCode,
         parentSchema: schema,
         params: {},
-        it
+        it: it2
       };
     }
   }
@@ -1697,24 +1697,24 @@ var require_defaults = __commonJS({
     exports.assignDefaults = void 0;
     var codegen_1 = require_codegen();
     var util_1 = require_util();
-    function assignDefaults(it, ty) {
-      const { properties, items } = it.schema;
+    function assignDefaults(it2, ty) {
+      const { properties, items } = it2.schema;
       if (ty === "object" && properties) {
         for (const key in properties) {
-          assignDefault(it, key, properties[key].default);
+          assignDefault(it2, key, properties[key].default);
         }
       } else if (ty === "array" && Array.isArray(items)) {
-        items.forEach((sch, i) => assignDefault(it, i, sch.default));
+        items.forEach((sch, i) => assignDefault(it2, i, sch.default));
       }
     }
     exports.assignDefaults = assignDefaults;
-    function assignDefault(it, prop, defaultValue) {
-      const { gen, compositeRule, data, opts } = it;
+    function assignDefault(it2, prop, defaultValue) {
+      const { gen, compositeRule, data, opts } = it2;
       if (defaultValue === void 0)
         return;
       const childData = (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(prop)}`;
       if (compositeRule) {
-        (0, util_1.checkStrictMode)(it, `default is ignored for: ${childData}`);
+        (0, util_1.checkStrictMode)(it2, `default is ignored for: ${childData}`);
         return;
       }
       let condition = (0, codegen_1._)`${childData} === undefined`;
@@ -1737,8 +1737,8 @@ var require_code2 = __commonJS({
     var names_1 = require_names();
     var util_2 = require_util();
     function checkReportMissingProp(cxt, prop) {
-      const { gen, data, it } = cxt;
-      gen.if(noPropertyInData(gen, data, prop, it.opts.ownProperties), () => {
+      const { gen, data, it: it2 } = cxt;
+      gen.if(noPropertyInData(gen, data, prop, it2.opts.ownProperties), () => {
         cxt.setParams({ missingProperty: (0, codegen_1._)`${prop}` }, true);
         cxt.error();
       });
@@ -1779,19 +1779,19 @@ var require_code2 = __commonJS({
       return schemaMap ? Object.keys(schemaMap).filter((p) => p !== "__proto__") : [];
     }
     exports.allSchemaProperties = allSchemaProperties;
-    function schemaProperties(it, schemaMap) {
-      return allSchemaProperties(schemaMap).filter((p) => !(0, util_1.alwaysValidSchema)(it, schemaMap[p]));
+    function schemaProperties(it2, schemaMap) {
+      return allSchemaProperties(schemaMap).filter((p) => !(0, util_1.alwaysValidSchema)(it2, schemaMap[p]));
     }
     exports.schemaProperties = schemaProperties;
-    function callValidateCode({ schemaCode, data, it: { gen, topSchemaRef, schemaPath, errorPath }, it }, func, context, passSchema) {
+    function callValidateCode({ schemaCode, data, it: { gen, topSchemaRef, schemaPath, errorPath }, it: it2 }, func, context, passSchema) {
       const dataAndSchema = passSchema ? (0, codegen_1._)`${schemaCode}, ${data}, ${topSchemaRef}${schemaPath}` : data;
       const valCxt = [
         [names_1.default.instancePath, (0, codegen_1.strConcat)(names_1.default.instancePath, errorPath)],
-        [names_1.default.parentData, it.parentData],
-        [names_1.default.parentDataProperty, it.parentDataProperty],
+        [names_1.default.parentData, it2.parentData],
+        [names_1.default.parentDataProperty, it2.parentDataProperty],
         [names_1.default.rootData, names_1.default.rootData]
       ];
-      if (it.opts.dynamicRef)
+      if (it2.opts.dynamicRef)
         valCxt.push([names_1.default.dynamicAnchors, names_1.default.dynamicAnchors]);
       const args = (0, codegen_1._)`${dataAndSchema}, ${gen.object(...valCxt)}`;
       return context !== codegen_1.nil ? (0, codegen_1._)`${func}.call(${context}, ${args})` : (0, codegen_1._)`${func}(${args})`;
@@ -1810,9 +1810,9 @@ var require_code2 = __commonJS({
     }
     exports.usePattern = usePattern;
     function validateArray(cxt) {
-      const { gen, data, keyword, it } = cxt;
+      const { gen, data, keyword, it: it2 } = cxt;
       const valid = gen.name("valid");
-      if (it.allErrors) {
+      if (it2.allErrors) {
         const validArr = gen.let("valid", true);
         validateItems(() => gen.assign(validArr, false));
         return validArr;
@@ -1834,11 +1834,11 @@ var require_code2 = __commonJS({
     }
     exports.validateArray = validateArray;
     function validateUnion(cxt) {
-      const { gen, schema, keyword, it } = cxt;
+      const { gen, schema, keyword, it: it2 } = cxt;
       if (!Array.isArray(schema))
         throw new Error("ajv implementation error");
-      const alwaysValid = schema.some((sch) => (0, util_1.alwaysValidSchema)(it, sch));
-      if (alwaysValid && !it.opts.unevaluated)
+      const alwaysValid = schema.some((sch) => (0, util_1.alwaysValidSchema)(it2, sch));
+      if (alwaysValid && !it2.opts.unevaluated)
         return;
       const valid = gen.let("valid", false);
       const schValid = gen.name("_valid");
@@ -1870,16 +1870,16 @@ var require_keyword = __commonJS({
     var code_1 = require_code2();
     var errors_1 = require_errors();
     function macroKeywordCode(cxt, def) {
-      const { gen, keyword, schema, parentSchema, it } = cxt;
-      const macroSchema = def.macro.call(it.self, schema, parentSchema, it);
+      const { gen, keyword, schema, parentSchema, it: it2 } = cxt;
+      const macroSchema = def.macro.call(it2.self, schema, parentSchema, it2);
       const schemaRef = useKeyword(gen, keyword, macroSchema);
-      if (it.opts.validateSchema !== false)
-        it.self.validateSchema(macroSchema, true);
+      if (it2.opts.validateSchema !== false)
+        it2.self.validateSchema(macroSchema, true);
       const valid = gen.name("valid");
       cxt.subschema({
         schema: macroSchema,
         schemaPath: codegen_1.nil,
-        errSchemaPath: `${it.errSchemaPath}/${keyword}`,
+        errSchemaPath: `${it2.errSchemaPath}/${keyword}`,
         topSchemaRef: schemaRef,
         compositeRule: true
       }, valid);
@@ -1888,9 +1888,9 @@ var require_keyword = __commonJS({
     exports.macroKeywordCode = macroKeywordCode;
     function funcKeywordCode(cxt, def) {
       var _a3;
-      const { gen, keyword, schema, parentSchema, $data, it } = cxt;
-      checkAsyncKeyword(it, def);
-      const validate2 = !$data && def.compile ? def.compile.call(it.self, schema, parentSchema, it) : def.validate;
+      const { gen, keyword, schema, parentSchema, $data, it: it2 } = cxt;
+      checkAsyncKeyword(it2, def);
+      const validate2 = !$data && def.compile ? def.compile.call(it2.self, schema, parentSchema, it2) : def.validate;
       const validateRef = useKeyword(gen, keyword, validate2);
       const valid = gen.let("valid");
       cxt.block$data(valid, validateKeyword);
@@ -1910,7 +1910,7 @@ var require_keyword = __commonJS({
       }
       function validateAsync3() {
         const ruleErrs = gen.let("ruleErrs", null);
-        gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid, false).if((0, codegen_1._)`${e} instanceof ${it.ValidationError}`, () => gen.assign(ruleErrs, (0, codegen_1._)`${e}.errors`), () => gen.throw(e)));
+        gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid, false).if((0, codegen_1._)`${e} instanceof ${it2.ValidationError}`, () => gen.assign(ruleErrs, (0, codegen_1._)`${e}.errors`), () => gen.throw(e)));
         return ruleErrs;
       }
       function validateSync() {
@@ -1920,7 +1920,7 @@ var require_keyword = __commonJS({
         return validateErrs;
       }
       function assignValid(_await = def.async ? (0, codegen_1._)`await ` : codegen_1.nil) {
-        const passCxt = it.opts.passContext ? names_1.default.this : names_1.default.self;
+        const passCxt = it2.opts.passContext ? names_1.default.this : names_1.default.self;
         const passSchema = !("compile" in def && !$data || def.schema === false);
         gen.assign(valid, (0, codegen_1._)`${_await}${(0, code_1.callValidateCode)(cxt, validateRef, passCxt, passSchema)}`, def.modifying);
       }
@@ -1931,8 +1931,8 @@ var require_keyword = __commonJS({
     }
     exports.funcKeywordCode = funcKeywordCode;
     function modifyData(cxt) {
-      const { gen, data, it } = cxt;
-      gen.if(it.parentData, () => gen.assign(data, (0, codegen_1._)`${it.parentData}[${it.parentDataProperty}]`));
+      const { gen, data, it: it2 } = cxt;
+      gen.if(it2.parentData, () => gen.assign(data, (0, codegen_1._)`${it2.parentData}[${it2.parentDataProperty}]`));
     }
     function addErrs(cxt, errs) {
       const { gen } = cxt;
@@ -1951,7 +1951,7 @@ var require_keyword = __commonJS({
       return gen.scopeValue("keyword", typeof result == "function" ? { ref: result } : { ref: result, code: (0, codegen_1.stringify)(result) });
     }
     function validSchemaType(schema, schemaType, allowUndefined = false) {
-      return !schemaType.length || schemaType.some((st) => st === "array" ? Array.isArray(schema) : st === "object" ? schema && typeof schema == "object" && !Array.isArray(schema) : typeof schema == st || allowUndefined && typeof schema == "undefined");
+      return !schemaType.length || schemaType.some((st2) => st2 === "array" ? Array.isArray(schema) : st2 === "object" ? schema && typeof schema == "object" && !Array.isArray(schema) : typeof schema == st2 || allowUndefined && typeof schema == "undefined");
     }
     exports.validSchemaType = validSchemaType;
     function validateKeywordUsage({ schema, opts, self: self2, errSchemaPath }, def, keyword) {
@@ -1985,20 +1985,20 @@ var require_subschema = __commonJS({
     exports.extendSubschemaMode = exports.extendSubschemaData = exports.getSubschema = void 0;
     var codegen_1 = require_codegen();
     var util_1 = require_util();
-    function getSubschema(it, { keyword, schemaProp, schema, schemaPath, errSchemaPath, topSchemaRef }) {
+    function getSubschema(it2, { keyword, schemaProp, schema, schemaPath, errSchemaPath, topSchemaRef }) {
       if (keyword !== void 0 && schema !== void 0) {
         throw new Error('both "keyword" and "schema" passed, only one allowed');
       }
       if (keyword !== void 0) {
-        const sch = it.schema[keyword];
+        const sch = it2.schema[keyword];
         return schemaProp === void 0 ? {
           schema: sch,
-          schemaPath: (0, codegen_1._)`${it.schemaPath}${(0, codegen_1.getProperty)(keyword)}`,
-          errSchemaPath: `${it.errSchemaPath}/${keyword}`
+          schemaPath: (0, codegen_1._)`${it2.schemaPath}${(0, codegen_1.getProperty)(keyword)}`,
+          errSchemaPath: `${it2.errSchemaPath}/${keyword}`
         } : {
           schema: sch[schemaProp],
-          schemaPath: (0, codegen_1._)`${it.schemaPath}${(0, codegen_1.getProperty)(keyword)}${(0, codegen_1.getProperty)(schemaProp)}`,
-          errSchemaPath: `${it.errSchemaPath}/${keyword}/${(0, util_1.escapeFragment)(schemaProp)}`
+          schemaPath: (0, codegen_1._)`${it2.schemaPath}${(0, codegen_1.getProperty)(keyword)}${(0, codegen_1.getProperty)(schemaProp)}`,
+          errSchemaPath: `${it2.errSchemaPath}/${keyword}/${(0, util_1.escapeFragment)(schemaProp)}`
         };
       }
       if (schema !== void 0) {
@@ -2015,14 +2015,14 @@ var require_subschema = __commonJS({
       throw new Error('either "keyword" or "schema" must be passed');
     }
     exports.getSubschema = getSubschema;
-    function extendSubschemaData(subschema, it, { dataProp, dataPropType: dpType, data, dataTypes, propertyName }) {
+    function extendSubschemaData(subschema, it2, { dataProp, dataPropType: dpType, data, dataTypes, propertyName }) {
       if (data !== void 0 && dataProp !== void 0) {
         throw new Error('both "data" and "dataProp" passed, only one allowed');
       }
-      const { gen } = it;
+      const { gen } = it2;
       if (dataProp !== void 0) {
-        const { errorPath, dataPathArr, opts } = it;
-        const nextData = gen.let("data", (0, codegen_1._)`${it.data}${(0, codegen_1.getProperty)(dataProp)}`, true);
+        const { errorPath, dataPathArr, opts } = it2;
+        const nextData = gen.let("data", (0, codegen_1._)`${it2.data}${(0, codegen_1.getProperty)(dataProp)}`, true);
         dataContextProps(nextData);
         subschema.errorPath = (0, codegen_1.str)`${errorPath}${(0, util_1.getErrorPath)(dataProp, dpType, opts.jsPropertySyntax)}`;
         subschema.parentDataProperty = (0, codegen_1._)`${dataProp}`;
@@ -2038,11 +2038,11 @@ var require_subschema = __commonJS({
         subschema.dataTypes = dataTypes;
       function dataContextProps(_nextData) {
         subschema.data = _nextData;
-        subschema.dataLevel = it.dataLevel + 1;
+        subschema.dataLevel = it2.dataLevel + 1;
         subschema.dataTypes = [];
-        it.definedProperties = /* @__PURE__ */ new Set();
-        subschema.parentData = it.data;
-        subschema.dataNames = [...it.dataNames, _nextData];
+        it2.definedProperties = /* @__PURE__ */ new Set();
+        subschema.parentData = it2.data;
+        subschema.dataNames = [...it2.dataNames, _nextData];
       }
     }
     exports.extendSubschemaData = extendSubschemaData;
@@ -2064,33 +2064,33 @@ var require_subschema = __commonJS({
 var require_fast_deep_equal = __commonJS({
   "node_modules/fast-deep-equal/index.js"(exports, module) {
     "use strict";
-    module.exports = function equal(a, b) {
-      if (a === b) return true;
-      if (a && b && typeof a == "object" && typeof b == "object") {
-        if (a.constructor !== b.constructor) return false;
+    module.exports = function equal(a4, b) {
+      if (a4 === b) return true;
+      if (a4 && b && typeof a4 == "object" && typeof b == "object") {
+        if (a4.constructor !== b.constructor) return false;
         var length, i, keys2;
-        if (Array.isArray(a)) {
-          length = a.length;
+        if (Array.isArray(a4)) {
+          length = a4.length;
           if (length != b.length) return false;
           for (i = length; i-- !== 0; )
-            if (!equal(a[i], b[i])) return false;
+            if (!equal(a4[i], b[i])) return false;
           return true;
         }
-        if (a.constructor === RegExp) return a.source === b.source && a.flags === b.flags;
-        if (a.valueOf !== Object.prototype.valueOf) return a.valueOf() === b.valueOf();
-        if (a.toString !== Object.prototype.toString) return a.toString() === b.toString();
-        keys2 = Object.keys(a);
+        if (a4.constructor === RegExp) return a4.source === b.source && a4.flags === b.flags;
+        if (a4.valueOf !== Object.prototype.valueOf) return a4.valueOf() === b.valueOf();
+        if (a4.toString !== Object.prototype.toString) return a4.toString() === b.toString();
+        keys2 = Object.keys(a4);
         length = keys2.length;
         if (length !== Object.keys(b).length) return false;
         for (i = length; i-- !== 0; )
           if (!Object.prototype.hasOwnProperty.call(b, keys2[i])) return false;
         for (i = length; i-- !== 0; ) {
           var key = keys2[i];
-          if (!equal(a[key], b[key])) return false;
+          if (!equal(a4[key], b[key])) return false;
         }
         return true;
       }
-      return a !== a && b !== b;
+      return a4 !== a4 && b !== b;
     };
   }
 });
@@ -2287,7 +2287,7 @@ var require_resolve = __commonJS({
       const pathPrefix = getFullPath(uriResolver, schId, false);
       const localRefs = {};
       const schemaRefs = /* @__PURE__ */ new Set();
-      traverse(schema, { allKeys: true }, (sch, jsonPtr, _, parentJsonPtr) => {
+      traverse(schema, { allKeys: true }, (sch, jsonPtr, _2, parentJsonPtr) => {
         if (parentJsonPtr === void 0)
           return;
         const fullPath = pathPrefix + jsonPtr;
@@ -2357,15 +2357,15 @@ var require_validate = __commonJS({
     var resolve_1 = require_resolve();
     var util_1 = require_util();
     var errors_1 = require_errors();
-    function validateFunctionCode(it) {
-      if (isSchemaObj(it)) {
-        checkKeywords(it);
-        if (schemaCxtHasRules(it)) {
-          topSchemaObjCode(it);
+    function validateFunctionCode(it2) {
+      if (isSchemaObj(it2)) {
+        checkKeywords(it2);
+        if (schemaCxtHasRules(it2)) {
+          topSchemaObjCode(it2);
           return;
         }
       }
-      validateFunction(it, () => (0, boolSchema_1.topBoolOrEmptySchema)(it));
+      validateFunction(it2, () => (0, boolSchema_1.topBoolOrEmptySchema)(it2));
     }
     exports.validateFunctionCode = validateFunctionCode;
     function validateFunction({ gen, validateName, schema, schemaEnv, opts }, body) {
@@ -2399,40 +2399,40 @@ var require_validate = __commonJS({
           gen.var(names_1.default.dynamicAnchors, (0, codegen_1._)`{}`);
       });
     }
-    function topSchemaObjCode(it) {
-      const { schema, opts, gen } = it;
-      validateFunction(it, () => {
+    function topSchemaObjCode(it2) {
+      const { schema, opts, gen } = it2;
+      validateFunction(it2, () => {
         if (opts.$comment && schema.$comment)
-          commentKeyword(it);
-        checkNoDefault(it);
+          commentKeyword(it2);
+        checkNoDefault(it2);
         gen.let(names_1.default.vErrors, null);
         gen.let(names_1.default.errors, 0);
         if (opts.unevaluated)
-          resetEvaluated(it);
-        typeAndKeywords(it);
-        returnResults(it);
+          resetEvaluated(it2);
+        typeAndKeywords(it2);
+        returnResults(it2);
       });
       return;
     }
-    function resetEvaluated(it) {
-      const { gen, validateName } = it;
-      it.evaluated = gen.const("evaluated", (0, codegen_1._)`${validateName}.evaluated`);
-      gen.if((0, codegen_1._)`${it.evaluated}.dynamicProps`, () => gen.assign((0, codegen_1._)`${it.evaluated}.props`, (0, codegen_1._)`undefined`));
-      gen.if((0, codegen_1._)`${it.evaluated}.dynamicItems`, () => gen.assign((0, codegen_1._)`${it.evaluated}.items`, (0, codegen_1._)`undefined`));
+    function resetEvaluated(it2) {
+      const { gen, validateName } = it2;
+      it2.evaluated = gen.const("evaluated", (0, codegen_1._)`${validateName}.evaluated`);
+      gen.if((0, codegen_1._)`${it2.evaluated}.dynamicProps`, () => gen.assign((0, codegen_1._)`${it2.evaluated}.props`, (0, codegen_1._)`undefined`));
+      gen.if((0, codegen_1._)`${it2.evaluated}.dynamicItems`, () => gen.assign((0, codegen_1._)`${it2.evaluated}.items`, (0, codegen_1._)`undefined`));
     }
     function funcSourceUrl(schema, opts) {
       const schId = typeof schema == "object" && schema[opts.schemaId];
       return schId && (opts.code.source || opts.code.process) ? (0, codegen_1._)`/*# sourceURL=${schId} */` : codegen_1.nil;
     }
-    function subschemaCode(it, valid) {
-      if (isSchemaObj(it)) {
-        checkKeywords(it);
-        if (schemaCxtHasRules(it)) {
-          subSchemaObjCode(it, valid);
+    function subschemaCode(it2, valid) {
+      if (isSchemaObj(it2)) {
+        checkKeywords(it2);
+        if (schemaCxtHasRules(it2)) {
+          subSchemaObjCode(it2, valid);
           return;
         }
       }
-      (0, boolSchema_1.boolOrEmptySchema)(it, valid);
+      (0, boolSchema_1.boolOrEmptySchema)(it2, valid);
     }
     function schemaCxtHasRules({ schema, self: self2 }) {
       if (typeof schema == "boolean")
@@ -2442,49 +2442,49 @@ var require_validate = __commonJS({
           return true;
       return false;
     }
-    function isSchemaObj(it) {
-      return typeof it.schema != "boolean";
+    function isSchemaObj(it2) {
+      return typeof it2.schema != "boolean";
     }
-    function subSchemaObjCode(it, valid) {
-      const { schema, gen, opts } = it;
+    function subSchemaObjCode(it2, valid) {
+      const { schema, gen, opts } = it2;
       if (opts.$comment && schema.$comment)
-        commentKeyword(it);
-      updateContext(it);
-      checkAsyncSchema(it);
+        commentKeyword(it2);
+      updateContext(it2);
+      checkAsyncSchema(it2);
       const errsCount = gen.const("_errs", names_1.default.errors);
-      typeAndKeywords(it, errsCount);
+      typeAndKeywords(it2, errsCount);
       gen.var(valid, (0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
     }
-    function checkKeywords(it) {
-      (0, util_1.checkUnknownRules)(it);
-      checkRefsAndKeywords(it);
+    function checkKeywords(it2) {
+      (0, util_1.checkUnknownRules)(it2);
+      checkRefsAndKeywords(it2);
     }
-    function typeAndKeywords(it, errsCount) {
-      if (it.opts.jtd)
-        return schemaKeywords(it, [], false, errsCount);
-      const types = (0, dataType_1.getSchemaTypes)(it.schema);
-      const checkedTypes = (0, dataType_1.coerceAndCheckDataType)(it, types);
-      schemaKeywords(it, types, !checkedTypes, errsCount);
+    function typeAndKeywords(it2, errsCount) {
+      if (it2.opts.jtd)
+        return schemaKeywords(it2, [], false, errsCount);
+      const types = (0, dataType_1.getSchemaTypes)(it2.schema);
+      const checkedTypes = (0, dataType_1.coerceAndCheckDataType)(it2, types);
+      schemaKeywords(it2, types, !checkedTypes, errsCount);
     }
-    function checkRefsAndKeywords(it) {
-      const { schema, errSchemaPath, opts, self: self2 } = it;
+    function checkRefsAndKeywords(it2) {
+      const { schema, errSchemaPath, opts, self: self2 } = it2;
       if (schema.$ref && opts.ignoreKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self2.RULES)) {
         self2.logger.warn(`$ref: keywords ignored in schema at path "${errSchemaPath}"`);
       }
     }
-    function checkNoDefault(it) {
-      const { schema, opts } = it;
+    function checkNoDefault(it2) {
+      const { schema, opts } = it2;
       if (schema.default !== void 0 && opts.useDefaults && opts.strictSchema) {
-        (0, util_1.checkStrictMode)(it, "default is ignored in the schema root");
+        (0, util_1.checkStrictMode)(it2, "default is ignored in the schema root");
       }
     }
-    function updateContext(it) {
-      const schId = it.schema[it.opts.schemaId];
+    function updateContext(it2) {
+      const schId = it2.schema[it2.opts.schemaId];
       if (schId)
-        it.baseId = (0, resolve_1.resolveUrl)(it.opts.uriResolver, it.baseId, schId);
+        it2.baseId = (0, resolve_1.resolveUrl)(it2.opts.uriResolver, it2.baseId, schId);
     }
-    function checkAsyncSchema(it) {
-      if (it.schema.$async && !it.schemaEnv.$async)
+    function checkAsyncSchema(it2) {
+      if (it2.schema.$async && !it2.schemaEnv.$async)
         throw new Error("async schema in sync schema");
     }
     function commentKeyword({ gen, schemaEnv, schema, errSchemaPath, opts }) {
@@ -2497,14 +2497,14 @@ var require_validate = __commonJS({
         gen.code((0, codegen_1._)`${names_1.default.self}.opts.$comment(${msg}, ${schemaPath}, ${rootName}.schema)`);
       }
     }
-    function returnResults(it) {
-      const { gen, schemaEnv, validateName, ValidationError, opts } = it;
+    function returnResults(it2) {
+      const { gen, schemaEnv, validateName, ValidationError, opts } = it2;
       if (schemaEnv.$async) {
         gen.if((0, codegen_1._)`${names_1.default.errors} === 0`, () => gen.return(names_1.default.data), () => gen.throw((0, codegen_1._)`new ${ValidationError}(${names_1.default.vErrors})`));
       } else {
         gen.assign((0, codegen_1._)`${validateName}.errors`, names_1.default.vErrors);
         if (opts.unevaluated)
-          assignEvaluated(it);
+          assignEvaluated(it2);
         gen.return((0, codegen_1._)`${names_1.default.errors} === 0`);
       }
     }
@@ -2514,15 +2514,15 @@ var require_validate = __commonJS({
       if (items instanceof codegen_1.Name)
         gen.assign((0, codegen_1._)`${evaluated}.items`, items);
     }
-    function schemaKeywords(it, types, typeErrors, errsCount) {
-      const { gen, schema, data, allErrors, opts, self: self2 } = it;
+    function schemaKeywords(it2, types, typeErrors, errsCount) {
+      const { gen, schema, data, allErrors, opts, self: self2 } = it2;
       const { RULES } = self2;
       if (schema.$ref && (opts.ignoreKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema, RULES))) {
-        gen.block(() => keywordCode(it, "$ref", RULES.all.$ref.definition));
+        gen.block(() => keywordCode(it2, "$ref", RULES.all.$ref.definition));
         return;
       }
       if (!opts.jtd)
-        checkStrictTypes(it, types);
+        checkStrictTypes(it2, types);
       gen.block(() => {
         for (const group of RULES.rules)
           groupKeywords(group);
@@ -2533,66 +2533,66 @@ var require_validate = __commonJS({
           return;
         if (group.type) {
           gen.if((0, dataType_2.checkDataType)(group.type, data, opts.strictNumbers));
-          iterateKeywords(it, group);
+          iterateKeywords(it2, group);
           if (types.length === 1 && types[0] === group.type && typeErrors) {
             gen.else();
-            (0, dataType_2.reportTypeError)(it);
+            (0, dataType_2.reportTypeError)(it2);
           }
           gen.endIf();
         } else {
-          iterateKeywords(it, group);
+          iterateKeywords(it2, group);
         }
         if (!allErrors)
           gen.if((0, codegen_1._)`${names_1.default.errors} === ${errsCount || 0}`);
       }
     }
-    function iterateKeywords(it, group) {
-      const { gen, schema, opts: { useDefaults } } = it;
+    function iterateKeywords(it2, group) {
+      const { gen, schema, opts: { useDefaults } } = it2;
       if (useDefaults)
-        (0, defaults_1.assignDefaults)(it, group.type);
+        (0, defaults_1.assignDefaults)(it2, group.type);
       gen.block(() => {
         for (const rule of group.rules) {
           if ((0, applicability_1.shouldUseRule)(schema, rule)) {
-            keywordCode(it, rule.keyword, rule.definition, group.type);
+            keywordCode(it2, rule.keyword, rule.definition, group.type);
           }
         }
       });
     }
-    function checkStrictTypes(it, types) {
-      if (it.schemaEnv.meta || !it.opts.strictTypes)
+    function checkStrictTypes(it2, types) {
+      if (it2.schemaEnv.meta || !it2.opts.strictTypes)
         return;
-      checkContextTypes(it, types);
-      if (!it.opts.allowUnionTypes)
-        checkMultipleTypes(it, types);
-      checkKeywordTypes(it, it.dataTypes);
+      checkContextTypes(it2, types);
+      if (!it2.opts.allowUnionTypes)
+        checkMultipleTypes(it2, types);
+      checkKeywordTypes(it2, it2.dataTypes);
     }
-    function checkContextTypes(it, types) {
+    function checkContextTypes(it2, types) {
       if (!types.length)
         return;
-      if (!it.dataTypes.length) {
-        it.dataTypes = types;
+      if (!it2.dataTypes.length) {
+        it2.dataTypes = types;
         return;
       }
       types.forEach((t) => {
-        if (!includesType(it.dataTypes, t)) {
-          strictTypesError(it, `type "${t}" not allowed by context "${it.dataTypes.join(",")}"`);
+        if (!includesType(it2.dataTypes, t)) {
+          strictTypesError(it2, `type "${t}" not allowed by context "${it2.dataTypes.join(",")}"`);
         }
       });
-      narrowSchemaTypes(it, types);
+      narrowSchemaTypes(it2, types);
     }
-    function checkMultipleTypes(it, ts) {
+    function checkMultipleTypes(it2, ts) {
       if (ts.length > 1 && !(ts.length === 2 && ts.includes("null"))) {
-        strictTypesError(it, "use allowUnionTypes to allow union type keyword");
+        strictTypesError(it2, "use allowUnionTypes to allow union type keyword");
       }
     }
-    function checkKeywordTypes(it, ts) {
-      const rules = it.self.RULES.all;
+    function checkKeywordTypes(it2, ts) {
+      const rules = it2.self.RULES.all;
       for (const keyword in rules) {
         const rule = rules[keyword];
-        if (typeof rule == "object" && (0, applicability_1.shouldUseRule)(it.schema, rule)) {
+        if (typeof rule == "object" && (0, applicability_1.shouldUseRule)(it2.schema, rule)) {
           const { type } = rule.definition;
           if (type.length && !type.some((t) => hasApplicableType(ts, t))) {
-            strictTypesError(it, `missing type "${type.join(",")}" for keyword "${keyword}"`);
+            strictTypesError(it2, `missing type "${type.join(",")}" for keyword "${keyword}"`);
           }
         }
       }
@@ -2603,38 +2603,38 @@ var require_validate = __commonJS({
     function includesType(ts, t) {
       return ts.includes(t) || t === "integer" && ts.includes("number");
     }
-    function narrowSchemaTypes(it, withTypes) {
+    function narrowSchemaTypes(it2, withTypes) {
       const ts = [];
-      for (const t of it.dataTypes) {
+      for (const t of it2.dataTypes) {
         if (includesType(withTypes, t))
           ts.push(t);
         else if (withTypes.includes("integer") && t === "number")
           ts.push("integer");
       }
-      it.dataTypes = ts;
+      it2.dataTypes = ts;
     }
-    function strictTypesError(it, msg) {
-      const schemaPath = it.schemaEnv.baseId + it.errSchemaPath;
+    function strictTypesError(it2, msg) {
+      const schemaPath = it2.schemaEnv.baseId + it2.errSchemaPath;
       msg += ` at "${schemaPath}" (strictTypes)`;
-      (0, util_1.checkStrictMode)(it, msg, it.opts.strictTypes);
+      (0, util_1.checkStrictMode)(it2, msg, it2.opts.strictTypes);
     }
     var KeywordCxt = class {
-      constructor(it, def, keyword) {
-        (0, keyword_1.validateKeywordUsage)(it, def, keyword);
-        this.gen = it.gen;
-        this.allErrors = it.allErrors;
+      constructor(it2, def, keyword) {
+        (0, keyword_1.validateKeywordUsage)(it2, def, keyword);
+        this.gen = it2.gen;
+        this.allErrors = it2.allErrors;
         this.keyword = keyword;
-        this.data = it.data;
-        this.schema = it.schema[keyword];
-        this.$data = def.$data && it.opts.$data && this.schema && this.schema.$data;
-        this.schemaValue = (0, util_1.schemaRefOrVal)(it, this.schema, keyword, this.$data);
+        this.data = it2.data;
+        this.schema = it2.schema[keyword];
+        this.$data = def.$data && it2.opts.$data && this.schema && this.schema.$data;
+        this.schemaValue = (0, util_1.schemaRefOrVal)(it2, this.schema, keyword, this.$data);
         this.schemaType = def.schemaType;
-        this.parentSchema = it.schema;
+        this.parentSchema = it2.schema;
         this.params = {};
-        this.it = it;
+        this.it = it2;
         this.def = def;
         if (this.$data) {
-          this.schemaCode = it.gen.const("vSchema", getData(this.$data, it));
+          this.schemaCode = it2.gen.const("vSchema", getData(this.$data, it2));
         } else {
           this.schemaCode = this.schemaValue;
           if (!(0, keyword_1.validSchemaType)(this.schema, def.schemaType, def.allowUndefined)) {
@@ -2642,7 +2642,7 @@ var require_validate = __commonJS({
           }
         }
         if ("code" in def ? def.trackErrors : def.errors !== false) {
-          this.errsCount = it.gen.const("_errs", names_1.default.errors);
+          this.errsCount = it2.gen.const("_errs", names_1.default.errors);
         }
       }
       result(condition, successAction, failAction) {
@@ -2742,14 +2742,14 @@ var require_validate = __commonJS({
         gen.else();
       }
       invalid$data() {
-        const { gen, schemaCode, schemaType, def, it } = this;
+        const { gen, schemaCode, schemaType, def, it: it2 } = this;
         return (0, codegen_1.or)(wrong$DataType(), invalid$DataSchema());
         function wrong$DataType() {
           if (schemaType.length) {
             if (!(schemaCode instanceof codegen_1.Name))
               throw new Error("ajv implementation error");
-            const st = Array.isArray(schemaType) ? schemaType : [schemaType];
-            return (0, codegen_1._)`${(0, dataType_2.checkDataTypes)(st, schemaCode, it.opts.strictNumbers, dataType_2.DataType.Wrong)}`;
+            const st2 = Array.isArray(schemaType) ? schemaType : [schemaType];
+            return (0, codegen_1._)`${(0, dataType_2.checkDataTypes)(st2, schemaCode, it2.opts.strictNumbers, dataType_2.DataType.Wrong)}`;
           }
           return codegen_1.nil;
         }
@@ -2770,27 +2770,27 @@ var require_validate = __commonJS({
         return nextContext;
       }
       mergeEvaluated(schemaCxt, toName2) {
-        const { it, gen } = this;
-        if (!it.opts.unevaluated)
+        const { it: it2, gen } = this;
+        if (!it2.opts.unevaluated)
           return;
-        if (it.props !== true && schemaCxt.props !== void 0) {
-          it.props = util_1.mergeEvaluated.props(gen, schemaCxt.props, it.props, toName2);
+        if (it2.props !== true && schemaCxt.props !== void 0) {
+          it2.props = util_1.mergeEvaluated.props(gen, schemaCxt.props, it2.props, toName2);
         }
-        if (it.items !== true && schemaCxt.items !== void 0) {
-          it.items = util_1.mergeEvaluated.items(gen, schemaCxt.items, it.items, toName2);
+        if (it2.items !== true && schemaCxt.items !== void 0) {
+          it2.items = util_1.mergeEvaluated.items(gen, schemaCxt.items, it2.items, toName2);
         }
       }
       mergeValidEvaluated(schemaCxt, valid) {
-        const { it, gen } = this;
-        if (it.opts.unevaluated && (it.props !== true || it.items !== true)) {
+        const { it: it2, gen } = this;
+        if (it2.opts.unevaluated && (it2.props !== true || it2.items !== true)) {
           gen.if(valid, () => this.mergeEvaluated(schemaCxt, codegen_1.Name));
           return true;
         }
       }
     };
     exports.KeywordCxt = KeywordCxt;
-    function keywordCode(it, keyword, def, ruleType) {
-      const cxt = new KeywordCxt(it, def, keyword);
+    function keywordCode(it2, keyword, def, ruleType) {
+      const cxt = new KeywordCxt(it2, def, keyword);
       if ("code" in def) {
         def.code(cxt, ruleType);
       } else if (cxt.$data && def.validate) {
@@ -4390,14 +4390,14 @@ var require_core = __commonJS({
     };
     var MAX_EXPRESSION = 200;
     function requiredOptions(o) {
-      var _a3, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0;
+      var _a3, _b, _c, _d, _e2, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t2, _u, _v, _w, _x, _y, _z, _0;
       const s = o.strict;
       const _optz = (_a3 = o.code) === null || _a3 === void 0 ? void 0 : _a3.optimize;
       const optimize = _optz === true || _optz === void 0 ? 1 : _optz || 0;
       const regExp = (_c = (_b = o.code) === null || _b === void 0 ? void 0 : _b.regExp) !== null && _c !== void 0 ? _c : defaultRegExp;
       const uriResolver = (_d = o.uriResolver) !== null && _d !== void 0 ? _d : uri_1.default;
       return {
-        strictSchema: (_f = (_e = o.strictSchema) !== null && _e !== void 0 ? _e : s) !== null && _f !== void 0 ? _f : true,
+        strictSchema: (_f = (_e2 = o.strictSchema) !== null && _e2 !== void 0 ? _e2 : s) !== null && _f !== void 0 ? _f : true,
         strictNumbers: (_h = (_g = o.strictNumbers) !== null && _g !== void 0 ? _g : s) !== null && _h !== void 0 ? _h : true,
         strictTypes: (_k = (_j = o.strictTypes) !== null && _j !== void 0 ? _j : s) !== null && _k !== void 0 ? _k : "log",
         strictTuples: (_m = (_l = o.strictTuples) !== null && _l !== void 0 ? _l : s) !== null && _m !== void 0 ? _m : "log",
@@ -4406,7 +4406,7 @@ var require_core = __commonJS({
         loopRequired: (_q = o.loopRequired) !== null && _q !== void 0 ? _q : MAX_EXPRESSION,
         loopEnum: (_r = o.loopEnum) !== null && _r !== void 0 ? _r : MAX_EXPRESSION,
         meta: (_s = o.meta) !== null && _s !== void 0 ? _s : true,
-        messages: (_t = o.messages) !== null && _t !== void 0 ? _t : true,
+        messages: (_t2 = o.messages) !== null && _t2 !== void 0 ? _t2 : true,
         inlineRefs: (_u = o.inlineRefs) !== null && _u !== void 0 ? _u : true,
         schemaId: (_v = o.schemaId) !== null && _v !== void 0 ? _v : "$id",
         addUsedSchema: (_w = o.addUsedSchema) !== null && _w !== void 0 ? _w : true,
@@ -4951,14 +4951,14 @@ var require_ref = __commonJS({
       keyword: "$ref",
       schemaType: "string",
       code(cxt) {
-        const { gen, schema: $ref, it } = cxt;
-        const { baseId, schemaEnv: env, validateName, opts, self: self2 } = it;
+        const { gen, schema: $ref, it: it2 } = cxt;
+        const { baseId, schemaEnv: env, validateName, opts, self: self2 } = it2;
         const { root } = env;
         if (($ref === "#" || $ref === "#/") && baseId === root.baseId)
           return callRootRef();
         const schOrEnv = compile_1.resolveRef.call(self2, root, baseId, $ref);
         if (schOrEnv === void 0)
-          throw new ref_error_1.default(it.opts.uriResolver, baseId, $ref);
+          throw new ref_error_1.default(it2.opts.uriResolver, baseId, $ref);
         if (schOrEnv instanceof compile_1.SchemaEnv)
           return callValidate(schOrEnv);
         return inlineRefSchema(schOrEnv);
@@ -4993,8 +4993,8 @@ var require_ref = __commonJS({
     }
     exports.getValidate = getValidate;
     function callRef(cxt, v, sch, $async) {
-      const { gen, it } = cxt;
-      const { allErrors, schemaEnv: env, opts } = it;
+      const { gen, it: it2 } = cxt;
+      const { allErrors, schemaEnv: env, opts } = it2;
       const passCxt = opts.passContext ? names_1.default.this : codegen_1.nil;
       if ($async)
         callAsyncRef();
@@ -5010,7 +5010,7 @@ var require_ref = __commonJS({
           if (!allErrors)
             gen.assign(valid, true);
         }, (e) => {
-          gen.if((0, codegen_1._)`!(${e} instanceof ${it.ValidationError})`, () => gen.throw(e));
+          gen.if((0, codegen_1._)`!(${e} instanceof ${it2.ValidationError})`, () => gen.throw(e));
           addErrorsFrom(e);
           if (!allErrors)
             gen.assign(valid, false);
@@ -5027,27 +5027,27 @@ var require_ref = __commonJS({
       }
       function addEvaluatedFrom(source) {
         var _a3;
-        if (!it.opts.unevaluated)
+        if (!it2.opts.unevaluated)
           return;
         const schEvaluated = (_a3 = sch === null || sch === void 0 ? void 0 : sch.validate) === null || _a3 === void 0 ? void 0 : _a3.evaluated;
-        if (it.props !== true) {
+        if (it2.props !== true) {
           if (schEvaluated && !schEvaluated.dynamicProps) {
             if (schEvaluated.props !== void 0) {
-              it.props = util_1.mergeEvaluated.props(gen, schEvaluated.props, it.props);
+              it2.props = util_1.mergeEvaluated.props(gen, schEvaluated.props, it2.props);
             }
           } else {
             const props = gen.var("props", (0, codegen_1._)`${source}.evaluated.props`);
-            it.props = util_1.mergeEvaluated.props(gen, props, it.props, codegen_1.Name);
+            it2.props = util_1.mergeEvaluated.props(gen, props, it2.props, codegen_1.Name);
           }
         }
-        if (it.items !== true) {
+        if (it2.items !== true) {
           if (schEvaluated && !schEvaluated.dynamicItems) {
             if (schEvaluated.items !== void 0) {
-              it.items = util_1.mergeEvaluated.items(gen, schEvaluated.items, it.items);
+              it2.items = util_1.mergeEvaluated.items(gen, schEvaluated.items, it2.items);
             }
           } else {
             const items = gen.var("items", (0, codegen_1._)`${source}.evaluated.items`);
-            it.items = util_1.mergeEvaluated.items(gen, items, it.items, codegen_1.Name);
+            it2.items = util_1.mergeEvaluated.items(gen, items, it2.items, codegen_1.Name);
           }
         }
       }
@@ -5127,8 +5127,8 @@ var require_multipleOf = __commonJS({
       $data: true,
       error: error62,
       code(cxt) {
-        const { gen, data, schemaCode, it } = cxt;
-        const prec = it.opts.multipleOfPrecision;
+        const { gen, data, schemaCode, it: it2 } = cxt;
+        const prec = it2.opts.multipleOfPrecision;
         const res = gen.let("res");
         const invalid = prec ? (0, codegen_1._)`Math.abs(Math.round(${res}) - ${res}) > 1e-${prec}` : (0, codegen_1._)`${res} !== parseInt(${res})`;
         cxt.fail$data((0, codegen_1._)`(${schemaCode} === 0 || (${res} = ${data}/${schemaCode}, ${invalid}))`);
@@ -5186,9 +5186,9 @@ var require_limitLength = __commonJS({
       $data: true,
       error: error62,
       code(cxt) {
-        const { keyword, data, schemaCode, it } = cxt;
+        const { keyword, data, schemaCode, it: it2 } = cxt;
         const op = keyword === "maxLength" ? codegen_1.operators.GT : codegen_1.operators.LT;
-        const len = it.opts.unicode === false ? (0, codegen_1._)`${data}.length` : (0, codegen_1._)`${(0, util_1.useFunc)(cxt.gen, ucs2length_1.default)}(${data})`;
+        const len = it2.opts.unicode === false ? (0, codegen_1._)`${data}.length` : (0, codegen_1._)`${(0, util_1.useFunc)(cxt.gen, ucs2length_1.default)}(${data})`;
         cxt.fail$data((0, codegen_1._)`${len} ${op} ${schemaCode}`);
       }
     };
@@ -5215,10 +5215,10 @@ var require_pattern = __commonJS({
       $data: true,
       error: error62,
       code(cxt) {
-        const { gen, data, $data, schema, schemaCode, it } = cxt;
-        const u = it.opts.unicodeRegExp ? "u" : "";
+        const { gen, data, $data, schema, schemaCode, it: it2 } = cxt;
+        const u = it2.opts.unicodeRegExp ? "u" : "";
         if ($data) {
-          const { regExp } = it.opts.code;
+          const { regExp } = it2.opts.code;
           const regExpCode = regExp.code === "new RegExp" ? (0, codegen_1._)`new RegExp` : (0, util_1.useFunc)(gen, regExp);
           const valid = gen.let("valid");
           gen.try(() => gen.assign(valid, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test(${data})`), () => gen.assign(valid, false));
@@ -5281,12 +5281,12 @@ var require_required = __commonJS({
       $data: true,
       error: error62,
       code(cxt) {
-        const { gen, schema, schemaCode, data, $data, it } = cxt;
-        const { opts } = it;
+        const { gen, schema, schemaCode, data, $data, it: it2 } = cxt;
+        const { opts } = it2;
         if (!$data && schema.length === 0)
           return;
         const useLoop = schema.length >= opts.loopRequired;
-        if (it.allErrors)
+        if (it2.allErrors)
           allErrorsMode();
         else
           exitOnErrorMode();
@@ -5295,9 +5295,9 @@ var require_required = __commonJS({
           const { definedProperties } = cxt.it;
           for (const requiredKey of schema) {
             if ((props === null || props === void 0 ? void 0 : props[requiredKey]) === void 0 && !definedProperties.has(requiredKey)) {
-              const schemaPath = it.schemaEnv.baseId + it.errSchemaPath;
+              const schemaPath = it2.schemaEnv.baseId + it2.errSchemaPath;
               const msg = `required property "${requiredKey}" is not defined at "${schemaPath}" (strictRequired)`;
-              (0, util_1.checkStrictMode)(it, msg, it.opts.strictRequired);
+              (0, util_1.checkStrictMode)(it2, msg, it2.opts.strictRequired);
             }
           }
         }
@@ -5394,8 +5394,8 @@ var require_uniqueItems = __commonJS({
     var util_1 = require_util();
     var equal_1 = require_equal();
     var error62 = {
-      message: ({ params: { i, j: j2 } }) => (0, codegen_1.str)`must NOT have duplicate items (items ## ${j2} and ${i} are identical)`,
-      params: ({ params: { i, j: j2 } }) => (0, codegen_1._)`{i: ${i}, j: ${j2}}`
+      message: ({ params: { i, j: j3 } }) => (0, codegen_1.str)`must NOT have duplicate items (items ## ${j3} and ${i} are identical)`,
+      params: ({ params: { i, j: j3 } }) => (0, codegen_1._)`{i: ${i}, j: ${j3}}`
     };
     var def = {
       keyword: "uniqueItems",
@@ -5404,7 +5404,7 @@ var require_uniqueItems = __commonJS({
       $data: true,
       error: error62,
       code(cxt) {
-        const { gen, data, $data, schema, parentSchema, schemaCode, it } = cxt;
+        const { gen, data, $data, schema, parentSchema, schemaCode, it: it2 } = cxt;
         if (!$data && !schema)
           return;
         const valid = gen.let("valid");
@@ -5413,17 +5413,17 @@ var require_uniqueItems = __commonJS({
         cxt.ok(valid);
         function validateUniqueItems() {
           const i = gen.let("i", (0, codegen_1._)`${data}.length`);
-          const j2 = gen.let("j");
-          cxt.setParams({ i, j: j2 });
+          const j3 = gen.let("j");
+          cxt.setParams({ i, j: j3 });
           gen.assign(valid, true);
-          gen.if((0, codegen_1._)`${i} > 1`, () => (canOptimize() ? loopN : loopN2)(i, j2));
+          gen.if((0, codegen_1._)`${i} > 1`, () => (canOptimize() ? loopN : loopN2)(i, j3));
         }
         function canOptimize() {
           return itemTypes.length > 0 && !itemTypes.some((t) => t === "object" || t === "array");
         }
-        function loopN(i, j2) {
+        function loopN(i, j3) {
           const item = gen.name("item");
-          const wrongType = (0, dataType_1.checkDataTypes)(itemTypes, item, it.opts.strictNumbers, dataType_1.DataType.Wrong);
+          const wrongType = (0, dataType_1.checkDataTypes)(itemTypes, item, it2.opts.strictNumbers, dataType_1.DataType.Wrong);
           const indices = gen.const("indices", (0, codegen_1._)`{}`);
           gen.for((0, codegen_1._)`;${i}--;`, () => {
             gen.let(item, (0, codegen_1._)`${data}[${i}]`);
@@ -5431,16 +5431,16 @@ var require_uniqueItems = __commonJS({
             if (itemTypes.length > 1)
               gen.if((0, codegen_1._)`typeof ${item} == "string"`, (0, codegen_1._)`${item} += "_"`);
             gen.if((0, codegen_1._)`typeof ${indices}[${item}] == "number"`, () => {
-              gen.assign(j2, (0, codegen_1._)`${indices}[${item}]`);
+              gen.assign(j3, (0, codegen_1._)`${indices}[${item}]`);
               cxt.error();
               gen.assign(valid, false).break();
             }).code((0, codegen_1._)`${indices}[${item}] = ${i}`);
           });
         }
-        function loopN2(i, j2) {
+        function loopN2(i, j3) {
           const eql = (0, util_1.useFunc)(gen, equal_1.default);
           const outer = gen.name("outer");
-          gen.label(outer).for((0, codegen_1._)`;${i}--;`, () => gen.for((0, codegen_1._)`${j2} = ${i}; ${j2}--;`, () => gen.if((0, codegen_1._)`${eql}(${data}[${i}], ${data}[${j2}])`, () => {
+          gen.label(outer).for((0, codegen_1._)`;${i}--;`, () => gen.for((0, codegen_1._)`${j3} = ${i}; ${j3}--;`, () => gen.if((0, codegen_1._)`${eql}(${data}[${i}], ${data}[${j3}])`, () => {
             cxt.error();
             gen.assign(valid, false).break(outer);
           })));
@@ -5498,10 +5498,10 @@ var require_enum = __commonJS({
       $data: true,
       error: error62,
       code(cxt) {
-        const { gen, data, $data, schema, schemaCode, it } = cxt;
+        const { gen, data, $data, schema, schemaCode, it: it2 } = cxt;
         if (!$data && schema.length === 0)
           throw new Error("enum must have non-empty array");
-        const useLoop = schema.length >= it.opts.loopEnum;
+        const useLoop = schema.length >= it2.opts.loopEnum;
         let eql;
         const getEql = () => eql !== null && eql !== void 0 ? eql : eql = (0, util_1.useFunc)(gen, equal_1.default);
         let valid;
@@ -5586,23 +5586,23 @@ var require_additionalItems = __commonJS({
       before: "uniqueItems",
       error: error62,
       code(cxt) {
-        const { parentSchema, it } = cxt;
+        const { parentSchema, it: it2 } = cxt;
         const { items } = parentSchema;
         if (!Array.isArray(items)) {
-          (0, util_1.checkStrictMode)(it, '"additionalItems" is ignored when "items" is not an array of schemas');
+          (0, util_1.checkStrictMode)(it2, '"additionalItems" is ignored when "items" is not an array of schemas');
           return;
         }
         validateAdditionalItems(cxt, items);
       }
     };
     function validateAdditionalItems(cxt, items) {
-      const { gen, schema, data, keyword, it } = cxt;
-      it.items = true;
+      const { gen, schema, data, keyword, it: it2 } = cxt;
+      it2.items = true;
       const len = gen.const("len", (0, codegen_1._)`${data}.length`);
       if (schema === false) {
         cxt.setParams({ len: items.length });
         cxt.pass((0, codegen_1._)`${len} <= ${items.length}`);
-      } else if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it, schema)) {
+      } else if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it2, schema)) {
         const valid = gen.var("valid", (0, codegen_1._)`${len} <= ${items.length}`);
         gen.if((0, codegen_1.not)(valid), () => validateItems(valid));
         cxt.ok(valid);
@@ -5610,7 +5610,7 @@ var require_additionalItems = __commonJS({
       function validateItems(valid) {
         gen.forRange("i", items.length, len, (i) => {
           cxt.subschema({ keyword, dataProp: i, dataPropType: util_1.Type.Num }, valid);
-          if (!it.allErrors)
+          if (!it2.allErrors)
             gen.if((0, codegen_1.not)(valid), () => gen.break());
         });
       }
@@ -5635,25 +5635,25 @@ var require_items = __commonJS({
       schemaType: ["object", "array", "boolean"],
       before: "uniqueItems",
       code(cxt) {
-        const { schema, it } = cxt;
+        const { schema, it: it2 } = cxt;
         if (Array.isArray(schema))
           return validateTuple(cxt, "additionalItems", schema);
-        it.items = true;
-        if ((0, util_1.alwaysValidSchema)(it, schema))
+        it2.items = true;
+        if ((0, util_1.alwaysValidSchema)(it2, schema))
           return;
         cxt.ok((0, code_1.validateArray)(cxt));
       }
     };
     function validateTuple(cxt, extraItems, schArr = cxt.schema) {
-      const { gen, parentSchema, data, keyword, it } = cxt;
+      const { gen, parentSchema, data, keyword, it: it2 } = cxt;
       checkStrictTuple(parentSchema);
-      if (it.opts.unevaluated && schArr.length && it.items !== true) {
-        it.items = util_1.mergeEvaluated.items(gen, schArr.length, it.items);
+      if (it2.opts.unevaluated && schArr.length && it2.items !== true) {
+        it2.items = util_1.mergeEvaluated.items(gen, schArr.length, it2.items);
       }
       const valid = gen.name("valid");
       const len = gen.const("len", (0, codegen_1._)`${data}.length`);
       schArr.forEach((sch, i) => {
-        if ((0, util_1.alwaysValidSchema)(it, sch))
+        if ((0, util_1.alwaysValidSchema)(it2, sch))
           return;
         gen.if((0, codegen_1._)`${len} > ${i}`, () => cxt.subschema({
           keyword,
@@ -5663,12 +5663,12 @@ var require_items = __commonJS({
         cxt.ok(valid);
       });
       function checkStrictTuple(sch) {
-        const { opts, errSchemaPath } = it;
+        const { opts, errSchemaPath } = it2;
         const l = schArr.length;
         const fullTuple = l === sch.minItems && (l === sch.maxItems || sch[extraItems] === false);
         if (opts.strictTuples && !fullTuple) {
           const msg = `"${keyword}" is ${l}-tuple, but minItems or maxItems/${extraItems} are not specified or different at path "${errSchemaPath}"`;
-          (0, util_1.checkStrictMode)(it, msg, opts.strictTuples);
+          (0, util_1.checkStrictMode)(it2, msg, opts.strictTuples);
         }
       }
     }
@@ -5714,10 +5714,10 @@ var require_items2020 = __commonJS({
       before: "uniqueItems",
       error: error62,
       code(cxt) {
-        const { schema, parentSchema, it } = cxt;
+        const { schema, parentSchema, it: it2 } = cxt;
         const { prefixItems } = parentSchema;
-        it.items = true;
-        if ((0, util_1.alwaysValidSchema)(it, schema))
+        it2.items = true;
+        if ((0, util_1.alwaysValidSchema)(it2, schema))
           return;
         if (prefixItems)
           (0, additionalItems_1.validateAdditionalItems)(cxt, prefixItems);
@@ -5748,11 +5748,11 @@ var require_contains = __commonJS({
       trackErrors: true,
       error: error62,
       code(cxt) {
-        const { gen, schema, parentSchema, data, it } = cxt;
+        const { gen, schema, parentSchema, data, it: it2 } = cxt;
         let min;
         let max;
         const { minContains, maxContains } = parentSchema;
-        if (it.opts.next) {
+        if (it2.opts.next) {
           min = minContains === void 0 ? 1 : minContains;
           max = maxContains;
         } else {
@@ -5761,22 +5761,22 @@ var require_contains = __commonJS({
         const len = gen.const("len", (0, codegen_1._)`${data}.length`);
         cxt.setParams({ min, max });
         if (max === void 0 && min === 0) {
-          (0, util_1.checkStrictMode)(it, `"minContains" == 0 without "maxContains": "contains" keyword ignored`);
+          (0, util_1.checkStrictMode)(it2, `"minContains" == 0 without "maxContains": "contains" keyword ignored`);
           return;
         }
         if (max !== void 0 && min > max) {
-          (0, util_1.checkStrictMode)(it, `"minContains" > "maxContains" is always invalid`);
+          (0, util_1.checkStrictMode)(it2, `"minContains" > "maxContains" is always invalid`);
           cxt.fail();
           return;
         }
-        if ((0, util_1.alwaysValidSchema)(it, schema)) {
+        if ((0, util_1.alwaysValidSchema)(it2, schema)) {
           let cond = (0, codegen_1._)`${len} >= ${min}`;
           if (max !== void 0)
             cond = (0, codegen_1._)`${cond} && ${len} <= ${max}`;
           cxt.pass(cond);
           return;
         }
-        it.items = true;
+        it2.items = true;
         const valid = gen.name("valid");
         if (max === void 0 && min === 1) {
           validateItems(valid, () => gen.if(valid, () => gen.break()));
@@ -5866,7 +5866,7 @@ var require_dependencies = __commonJS({
       return [propertyDeps, schemaDeps];
     }
     function validatePropertyDeps(cxt, propertyDeps = cxt.schema) {
-      const { gen, data, it } = cxt;
+      const { gen, data, it: it2 } = cxt;
       if (Object.keys(propertyDeps).length === 0)
         return;
       const missing = gen.let("missing");
@@ -5874,13 +5874,13 @@ var require_dependencies = __commonJS({
         const deps = propertyDeps[prop];
         if (deps.length === 0)
           continue;
-        const hasProperty = (0, code_1.propertyInData)(gen, data, prop, it.opts.ownProperties);
+        const hasProperty = (0, code_1.propertyInData)(gen, data, prop, it2.opts.ownProperties);
         cxt.setParams({
           property: prop,
           depsCount: deps.length,
           deps: deps.join(", ")
         });
-        if (it.allErrors) {
+        if (it2.allErrors) {
           gen.if(hasProperty, () => {
             for (const depProp of deps) {
               (0, code_1.checkReportMissingProp)(cxt, depProp);
@@ -5895,13 +5895,13 @@ var require_dependencies = __commonJS({
     }
     exports.validatePropertyDeps = validatePropertyDeps;
     function validateSchemaDeps(cxt, schemaDeps = cxt.schema) {
-      const { gen, data, keyword, it } = cxt;
+      const { gen, data, keyword, it: it2 } = cxt;
       const valid = gen.name("valid");
       for (const prop in schemaDeps) {
-        if ((0, util_1.alwaysValidSchema)(it, schemaDeps[prop]))
+        if ((0, util_1.alwaysValidSchema)(it2, schemaDeps[prop]))
           continue;
         gen.if(
-          (0, code_1.propertyInData)(gen, data, prop, it.opts.ownProperties),
+          (0, code_1.propertyInData)(gen, data, prop, it2.opts.ownProperties),
           () => {
             const schCxt = cxt.subschema({ keyword, schemaProp: prop }, valid);
             cxt.mergeValidEvaluated(schCxt, valid);
@@ -5934,8 +5934,8 @@ var require_propertyNames = __commonJS({
       schemaType: ["object", "boolean"],
       error: error62,
       code(cxt) {
-        const { gen, schema, data, it } = cxt;
-        if ((0, util_1.alwaysValidSchema)(it, schema))
+        const { gen, schema, data, it: it2 } = cxt;
+        if ((0, util_1.alwaysValidSchema)(it2, schema))
           return;
         const valid = gen.name("valid");
         gen.forIn("key", data, (key) => {
@@ -5949,7 +5949,7 @@ var require_propertyNames = __commonJS({
           }, valid);
           gen.if((0, codegen_1.not)(valid), () => {
             cxt.error(true);
-            if (!it.allErrors)
+            if (!it2.allErrors)
               gen.break();
           });
         });
@@ -5981,12 +5981,12 @@ var require_additionalProperties = __commonJS({
       trackErrors: true,
       error: error62,
       code(cxt) {
-        const { gen, schema, parentSchema, data, errsCount, it } = cxt;
+        const { gen, schema, parentSchema, data, errsCount, it: it2 } = cxt;
         if (!errsCount)
           throw new Error("ajv implementation error");
-        const { allErrors, opts } = it;
-        it.props = true;
-        if (opts.removeAdditional !== "all" && (0, util_1.alwaysValidSchema)(it, schema))
+        const { allErrors, opts } = it2;
+        it2.props = true;
+        if (opts.removeAdditional !== "all" && (0, util_1.alwaysValidSchema)(it2, schema))
           return;
         const props = (0, code_1.allSchemaProperties)(parentSchema.properties);
         const patProps = (0, code_1.allSchemaProperties)(parentSchema.patternProperties);
@@ -6003,7 +6003,7 @@ var require_additionalProperties = __commonJS({
         function isAdditional(key) {
           let definedProp;
           if (props.length > 8) {
-            const propsSchema = (0, util_1.schemaRefOrVal)(it, parentSchema.properties, "properties");
+            const propsSchema = (0, util_1.schemaRefOrVal)(it2, parentSchema.properties, "properties");
             definedProp = (0, code_1.isOwnProperty)(gen, propsSchema, key);
           } else if (props.length) {
             definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)`${key} === ${p}`));
@@ -6030,7 +6030,7 @@ var require_additionalProperties = __commonJS({
               gen.break();
             return;
           }
-          if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it, schema)) {
+          if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it2, schema)) {
             const valid = gen.name("valid");
             if (opts.removeAdditional === "failing") {
               applyAdditionalSchema(key, valid, false);
@@ -6080,18 +6080,18 @@ var require_properties = __commonJS({
       type: "object",
       schemaType: "object",
       code(cxt) {
-        const { gen, schema, parentSchema, data, it } = cxt;
-        if (it.opts.removeAdditional === "all" && parentSchema.additionalProperties === void 0) {
-          additionalProperties_1.default.code(new validate_1.KeywordCxt(it, additionalProperties_1.default, "additionalProperties"));
+        const { gen, schema, parentSchema, data, it: it2 } = cxt;
+        if (it2.opts.removeAdditional === "all" && parentSchema.additionalProperties === void 0) {
+          additionalProperties_1.default.code(new validate_1.KeywordCxt(it2, additionalProperties_1.default, "additionalProperties"));
         }
         const allProps = (0, code_1.allSchemaProperties)(schema);
         for (const prop of allProps) {
-          it.definedProperties.add(prop);
+          it2.definedProperties.add(prop);
         }
-        if (it.opts.unevaluated && allProps.length && it.props !== true) {
-          it.props = util_1.mergeEvaluated.props(gen, (0, util_1.toHash)(allProps), it.props);
+        if (it2.opts.unevaluated && allProps.length && it2.props !== true) {
+          it2.props = util_1.mergeEvaluated.props(gen, (0, util_1.toHash)(allProps), it2.props);
         }
-        const properties = allProps.filter((p) => !(0, util_1.alwaysValidSchema)(it, schema[p]));
+        const properties = allProps.filter((p) => !(0, util_1.alwaysValidSchema)(it2, schema[p]));
         if (properties.length === 0)
           return;
         const valid = gen.name("valid");
@@ -6099,9 +6099,9 @@ var require_properties = __commonJS({
           if (hasDefault(prop)) {
             applyPropertySchema(prop);
           } else {
-            gen.if((0, code_1.propertyInData)(gen, data, prop, it.opts.ownProperties));
+            gen.if((0, code_1.propertyInData)(gen, data, prop, it2.opts.ownProperties));
             applyPropertySchema(prop);
-            if (!it.allErrors)
+            if (!it2.allErrors)
               gen.else().var(valid, true);
             gen.endIf();
           }
@@ -6109,7 +6109,7 @@ var require_properties = __commonJS({
           cxt.ok(valid);
         }
         function hasDefault(prop) {
-          return it.opts.useDefaults && !it.compositeRule && schema[prop].default !== void 0;
+          return it2.opts.useDefaults && !it2.compositeRule && schema[prop].default !== void 0;
         }
         function applyPropertySchema(prop) {
           cxt.subschema({
@@ -6138,25 +6138,25 @@ var require_patternProperties = __commonJS({
       type: "object",
       schemaType: "object",
       code(cxt) {
-        const { gen, schema, data, parentSchema, it } = cxt;
-        const { opts } = it;
+        const { gen, schema, data, parentSchema, it: it2 } = cxt;
+        const { opts } = it2;
         const patterns = (0, code_1.allSchemaProperties)(schema);
-        const alwaysValidPatterns = patterns.filter((p) => (0, util_1.alwaysValidSchema)(it, schema[p]));
-        if (patterns.length === 0 || alwaysValidPatterns.length === patterns.length && (!it.opts.unevaluated || it.props === true)) {
+        const alwaysValidPatterns = patterns.filter((p) => (0, util_1.alwaysValidSchema)(it2, schema[p]));
+        if (patterns.length === 0 || alwaysValidPatterns.length === patterns.length && (!it2.opts.unevaluated || it2.props === true)) {
           return;
         }
         const checkProperties = opts.strictSchema && !opts.allowMatchingProperties && parentSchema.properties;
         const valid = gen.name("valid");
-        if (it.props !== true && !(it.props instanceof codegen_1.Name)) {
-          it.props = (0, util_2.evaluatedPropsToName)(gen, it.props);
+        if (it2.props !== true && !(it2.props instanceof codegen_1.Name)) {
+          it2.props = (0, util_2.evaluatedPropsToName)(gen, it2.props);
         }
-        const { props } = it;
+        const { props } = it2;
         validatePatternProperties();
         function validatePatternProperties() {
           for (const pat of patterns) {
             if (checkProperties)
               checkMatchingProperties(pat);
-            if (it.allErrors) {
+            if (it2.allErrors) {
               validateProperties(pat);
             } else {
               gen.var(valid, true);
@@ -6168,7 +6168,7 @@ var require_patternProperties = __commonJS({
         function checkMatchingProperties(pat) {
           for (const prop in checkProperties) {
             if (new RegExp(pat).test(prop)) {
-              (0, util_1.checkStrictMode)(it, `property ${prop} matches pattern ${pat} (use allowMatchingProperties)`);
+              (0, util_1.checkStrictMode)(it2, `property ${prop} matches pattern ${pat} (use allowMatchingProperties)`);
             }
           }
         }
@@ -6184,9 +6184,9 @@ var require_patternProperties = __commonJS({
                   dataPropType: util_2.Type.Str
                 }, valid);
               }
-              if (it.opts.unevaluated && props !== true) {
+              if (it2.opts.unevaluated && props !== true) {
                 gen.assign((0, codegen_1._)`${props}[${key}]`, true);
-              } else if (!alwaysValid && !it.allErrors) {
+              } else if (!alwaysValid && !it2.allErrors) {
                 gen.if((0, codegen_1.not)(valid), () => gen.break());
               }
             });
@@ -6209,8 +6209,8 @@ var require_not = __commonJS({
       schemaType: ["object", "boolean"],
       trackErrors: true,
       code(cxt) {
-        const { gen, schema, it } = cxt;
-        if ((0, util_1.alwaysValidSchema)(it, schema)) {
+        const { gen, schema, it: it2 } = cxt;
+        if ((0, util_1.alwaysValidSchema)(it2, schema)) {
           cxt.fail();
           return;
         }
@@ -6263,10 +6263,10 @@ var require_oneOf = __commonJS({
       trackErrors: true,
       error: error62,
       code(cxt) {
-        const { gen, schema, parentSchema, it } = cxt;
+        const { gen, schema, parentSchema, it: it2 } = cxt;
         if (!Array.isArray(schema))
           throw new Error("ajv implementation error");
-        if (it.opts.discriminator && parentSchema.discriminator)
+        if (it2.opts.discriminator && parentSchema.discriminator)
           return;
         const schArr = schema;
         const valid = gen.let("valid", false);
@@ -6278,7 +6278,7 @@ var require_oneOf = __commonJS({
         function validateOneOf() {
           schArr.forEach((sch, i) => {
             let schCxt;
-            if ((0, util_1.alwaysValidSchema)(it, sch)) {
+            if ((0, util_1.alwaysValidSchema)(it2, sch)) {
               gen.var(schValid, true);
             } else {
               schCxt = cxt.subschema({
@@ -6314,12 +6314,12 @@ var require_allOf = __commonJS({
       keyword: "allOf",
       schemaType: "array",
       code(cxt) {
-        const { gen, schema, it } = cxt;
+        const { gen, schema, it: it2 } = cxt;
         if (!Array.isArray(schema))
           throw new Error("ajv implementation error");
         const valid = gen.name("valid");
         schema.forEach((sch, i) => {
-          if ((0, util_1.alwaysValidSchema)(it, sch))
+          if ((0, util_1.alwaysValidSchema)(it2, sch))
             return;
           const schCxt = cxt.subschema({ keyword: "allOf", schemaProp: i }, valid);
           cxt.ok(valid);
@@ -6348,12 +6348,12 @@ var require_if = __commonJS({
       trackErrors: true,
       error: error62,
       code(cxt) {
-        const { gen, parentSchema, it } = cxt;
+        const { gen, parentSchema, it: it2 } = cxt;
         if (parentSchema.then === void 0 && parentSchema.else === void 0) {
-          (0, util_1.checkStrictMode)(it, '"if" without "then" and "else" is ignored');
+          (0, util_1.checkStrictMode)(it2, '"if" without "then" and "else" is ignored');
         }
-        const hasThen = hasSchema(it, "then");
-        const hasElse = hasSchema(it, "else");
+        const hasThen = hasSchema(it2, "then");
+        const hasElse = hasSchema(it2, "else");
         if (!hasThen && !hasElse)
           return;
         const valid = gen.let("valid", true);
@@ -6392,9 +6392,9 @@ var require_if = __commonJS({
         }
       }
     };
-    function hasSchema(it, keyword) {
-      const schema = it.schema[keyword];
-      return schema !== void 0 && !(0, util_1.alwaysValidSchema)(it, schema);
+    function hasSchema(it2, keyword) {
+      const schema = it2.schema[keyword];
+      return schema !== void 0 && !(0, util_1.alwaysValidSchema)(it2, schema);
     }
     exports.default = def;
   }
@@ -6409,9 +6409,9 @@ var require_thenElse = __commonJS({
     var def = {
       keyword: ["then", "else"],
       schemaType: ["object", "boolean"],
-      code({ keyword, parentSchema, it }) {
+      code({ keyword, parentSchema, it: it2 }) {
         if (parentSchema.if === void 0)
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "if" is ignored`);
+          (0, util_1.checkStrictMode)(it2, `"${keyword}" without "if" is ignored`);
       }
     };
     exports.default = def;
@@ -6483,8 +6483,8 @@ var require_format = __commonJS({
       $data: true,
       error: error62,
       code(cxt, ruleType) {
-        const { gen, data, $data, schema, schemaCode, it } = cxt;
-        const { opts, errSchemaPath, schemaEnv, self: self2 } = it;
+        const { gen, data, $data, schema, schemaCode, it: it2 } = cxt;
+        const { opts, errSchemaPath, schemaEnv, self: self2 } = it2;
         if (!opts.validateFormats)
           return;
         if ($data)
@@ -6646,9 +6646,9 @@ var require_discriminator = __commonJS({
       schemaType: "object",
       error: error62,
       code(cxt) {
-        const { gen, data, schema, parentSchema, it } = cxt;
+        const { gen, data, schema, parentSchema, it: it2 } = cxt;
         const { oneOf } = parentSchema;
-        if (!it.opts.discriminator) {
+        if (!it2.opts.discriminator) {
           throw new Error("discriminator: requires discriminator option");
         }
         const tagName = schema.propertyName;
@@ -6686,13 +6686,13 @@ var require_discriminator = __commonJS({
           let tagRequired = true;
           for (let i = 0; i < oneOf.length; i++) {
             let sch = oneOf[i];
-            if ((sch === null || sch === void 0 ? void 0 : sch.$ref) && !(0, util_1.schemaHasRulesButRef)(sch, it.self.RULES)) {
+            if ((sch === null || sch === void 0 ? void 0 : sch.$ref) && !(0, util_1.schemaHasRulesButRef)(sch, it2.self.RULES)) {
               const ref = sch.$ref;
-              sch = compile_1.resolveRef.call(it.self, it.schemaEnv.root, it.baseId, ref);
+              sch = compile_1.resolveRef.call(it2.self, it2.schemaEnv.root, it2.baseId, ref);
               if (sch instanceof compile_1.SchemaEnv)
                 sch = sch.schema;
               if (sch === void 0)
-                throw new ref_error_1.default(it.opts.uriResolver, it.baseId, ref);
+                throw new ref_error_1.default(it2.opts.uriResolver, it2.baseId, ref);
             }
             const propSch = (_a3 = sch === null || sch === void 0 ? void 0 : sch.properties) === null || _a3 === void 0 ? void 0 : _a3[tagName];
             if (typeof propSch != "object") {
@@ -7059,7 +7059,7 @@ var require_formats = __commonJS({
         const matches = TIME.exec(str);
         if (!matches)
           return false;
-        const hr = +matches[1];
+        const hr2 = +matches[1];
         const min = +matches[2];
         const sec = +matches[3];
         const tz = matches[4];
@@ -7068,10 +7068,10 @@ var require_formats = __commonJS({
         const tzM = +(matches[7] || 0);
         if (tzH > 23 || tzM > 59 || strictTimeZone && !tz)
           return false;
-        if (hr <= 23 && min <= 59 && sec < 60)
+        if (hr2 <= 23 && min <= 59 && sec < 60)
           return true;
         const utcMin = min - tzM * tzSign;
-        const utcHr = hr - tzH * tzSign - (utcMin < 0 ? 1 : 0);
+        const utcHr = hr2 - tzH * tzSign - (utcMin < 0 ? 1 : 0);
         return (utcHr === 23 || utcHr === -1) && (utcMin === 59 || utcMin === -1) && sec < 61;
       };
     }
@@ -7088,11 +7088,11 @@ var require_formats = __commonJS({
       if (!(t1 && t2))
         return void 0;
       const a1 = TIME.exec(t1);
-      const a2 = TIME.exec(t2);
-      if (!(a1 && a2))
+      const a22 = TIME.exec(t2);
+      if (!(a1 && a22))
         return void 0;
       t1 = a1[1] + a1[2] + a1[3];
-      t2 = a2[1] + a2[2] + a2[3];
+      t2 = a22[1] + a22[2] + a22[3];
       if (t1 > t2)
         return 1;
       if (t1 < t2)
@@ -7187,11 +7187,11 @@ var require_limit = __commonJS({
       $data: true,
       error: error62,
       code(cxt) {
-        const { gen, data, schemaCode, keyword, it } = cxt;
-        const { opts, self: self2 } = it;
+        const { gen, data, schemaCode, keyword, it: it2 } = cxt;
+        const { opts, self: self2 } = it2;
         if (!opts.validateFormats)
           return;
-        const fCxt = new ajv_1.KeywordCxt(it, self2.RULES.all.format.definition, "format");
+        const fCxt = new ajv_1.KeywordCxt(it2, self2.RULES.all.format.definition, "format");
         if (fCxt.$data)
           validate$DataFormat();
         else
@@ -7796,7 +7796,7 @@ var require_sql_wasm = __commonJS({
           SQLITE_XFER: 1
         }, fa = "SQLITE_ABORT SQLITE_ABORT_ROLLBACK SQLITE_AUTH SQLITE_AUTH_USER SQLITE_BUSY SQLITE_BUSY_RECOVERY SQLITE_BUSY_SNAPSHOT SQLITE_BUSY_TIMEOUT SQLITE_CANTOPEN SQLITE_CANTOPEN_CONVPATH SQLITE_CANTOPEN_DIRTYWAL SQLITE_CANTOPEN_FULLPATH SQLITE_CANTOPEN_ISDIR SQLITE_CANTOPEN_NOTEMPDIR SQLITE_CANTOPEN_SYMLINK SQLITE_CONSTRAINT SQLITE_CONSTRAINT_CHECK SQLITE_CONSTRAINT_COMMITHOOK SQLITE_CONSTRAINT_DATATYPE SQLITE_CONSTRAINT_FOREIGNKEY SQLITE_CONSTRAINT_FUNCTION SQLITE_CONSTRAINT_NOTNULL SQLITE_CONSTRAINT_PINNED SQLITE_CONSTRAINT_PRIMARYKEY SQLITE_CONSTRAINT_ROWID SQLITE_CONSTRAINT_TRIGGER SQLITE_CONSTRAINT_UNIQUE SQLITE_CONSTRAINT_VTAB SQLITE_CORRUPT SQLITE_CORRUPT_INDEX SQLITE_CORRUPT_SEQUENCE SQLITE_CORRUPT_VTAB SQLITE_DONE SQLITE_EMPTY SQLITE_ERROR SQLITE_ERROR_KEY SQLITE_ERROR_MISSING_COLLSEQ SQLITE_ERROR_RESERVESIZE SQLITE_ERROR_RETRY SQLITE_ERROR_SNAPSHOT SQLITE_ERROR_UNABLE SQLITE_FORMAT SQLITE_FULL SQLITE_INTERNAL SQLITE_INTERRUPT SQLITE_IOERR SQLITE_IOERR_ACCESS SQLITE_IOERR_AUTH SQLITE_IOERR_BADKEY SQLITE_IOERR_BEGIN_ATOMIC SQLITE_IOERR_BLOCKED SQLITE_IOERR_CHECKRESERVEDLOCK SQLITE_IOERR_CLOSE SQLITE_IOERR_CODEC SQLITE_IOERR_COMMIT_ATOMIC SQLITE_IOERR_CONVPATH SQLITE_IOERR_CORRUPTFS SQLITE_IOERR_DATA SQLITE_IOERR_DELETE SQLITE_IOERR_DELETE_NOENT SQLITE_IOERR_DIR_CLOSE SQLITE_IOERR_DIR_FSYNC SQLITE_IOERR_FSTAT SQLITE_IOERR_FSYNC SQLITE_IOERR_GETTEMPPATH SQLITE_IOERR_IN_PAGE SQLITE_IOERR_LOCK SQLITE_IOERR_MMAP SQLITE_IOERR_NOMEM SQLITE_IOERR_RDLOCK SQLITE_IOERR_READ SQLITE_IOERR_ROLLBACK_ATOMIC SQLITE_IOERR_SEEK SQLITE_IOERR_SHMLOCK SQLITE_IOERR_SHMMAP SQLITE_IOERR_SHMOPEN SQLITE_IOERR_SHMSIZE SQLITE_IOERR_SHORT_READ SQLITE_IOERR_TRUNCATE SQLITE_IOERR_UNLOCK SQLITE_IOERR_VNODE SQLITE_IOERR_WRITE SQLITE_LOCKED SQLITE_LOCKED_SHAREDCACHE SQLITE_LOCKED_VTAB SQLITE_MISMATCH SQLITE_MISUSE SQLITE_NOLFS SQLITE_NOMEM SQLITE_NOTADB SQLITE_NOTFOUND SQLITE_NOTICE SQLITE_NOTICE_RBU SQLITE_NOTICE_RECOVER_ROLLBACK SQLITE_NOTICE_RECOVER_WAL SQLITE_PERM SQLITE_PROTOCOL SQLITE_RANGE SQLITE_READONLY SQLITE_READONLY_CANTINIT SQLITE_READONLY_CANTLOCK SQLITE_READONLY_DBMOVED SQLITE_READONLY_DIRECTORY SQLITE_READONLY_RECOVERY SQLITE_READONLY_ROLLBACK SQLITE_ROW SQLITE_SCHEMA SQLITE_TOOBIG SQLITE_WARNING SQLITE_WARNING_AUTOINDEX".split(" ");
         k.onRuntimeInitialized = function() {
-          function a(f, h) {
+          function a4(f, h) {
             ub(f, h instanceof Error ? h.message : String(h), -1);
           }
           function b(f, h) {
@@ -7828,14 +7828,14 @@ var require_sql_wasm = __commonJS({
               var u = y2(
                 h + 4 * r,
                 "i32"
-              ), w = rc(u);
-              if (w === 1 || w === 2) u = sc(u);
-              else if (w === 3) w = wb(u), u = tc(u), u = A(u, w, true);
-              else if (w === 4) {
-                w = u;
-                u = wb(w);
-                w = uc(w);
-                for (var x2 = new Uint8Array(u), G2 = 0; G2 < u; G2 += 1) x2[G2] = v[w + G2];
+              ), w2 = rc(u);
+              if (w2 === 1 || w2 === 2) u = sc(u);
+              else if (w2 === 3) w2 = wb(u), u = tc(u), u = A(u, w2, true);
+              else if (w2 === 4) {
+                w2 = u;
+                u = wb(w2);
+                w2 = uc(w2);
+                for (var x2 = new Uint8Array(u), G2 = 0; G2 < u; G2 += 1) x2[G2] = v[w2 + G2];
                 u = x2;
               } else u = null;
               p.push(u);
@@ -7855,14 +7855,14 @@ var require_sql_wasm = __commonJS({
             this.sb = this.nb;
             this.fb = this.Ab = null;
           }
-          function g(f) {
+          function g2(f) {
             this.filename = "dbfile_" + (4294967295 * Math.random() >>> 0);
             f != null && la(
               this.filename,
               f
             );
-            this.handleError(U(this.filename, q));
-            this.db = y2(q, "i32");
+            this.handleError(U(this.filename, q2));
+            this.db = y2(q2, "i32");
             z2 && vc(this.db);
             this.tb = {};
             this.ab = /* @__PURE__ */ new Map();
@@ -7875,7 +7875,7 @@ var require_sql_wasm = __commonJS({
           function t(f) {
             f.forEach(oa);
           }
-          var z2 = k.useOldExtensionFunctions !== false, q = pa(4), n = k.cwrap, F = {};
+          var z2 = k.useOldExtensionFunctions !== false, q2 = pa(4), n = k.cwrap, F = {};
           fa.forEach(function(f) {
             F[ea[f]] = f;
           });
@@ -8064,12 +8064,12 @@ var require_sql_wasm = __commonJS({
             this.fb !== null && (this.fb.hb(), this.fb = null);
             if (!this.db.db) throw this.ob(), Error("Database closed");
             var f = qa(), h = pa(4);
-            ra(q);
+            ra(q2);
             ra(h);
             try {
-              this.db.handleError(Ua(this.db.db, this.sb, -1, q, h));
+              this.db.handleError(Ua(this.db.db, this.sb, -1, q2, h));
               this.sb = y2(h, "i32");
-              var p = y2(q, "i32");
+              var p = y2(q2, "i32");
               if (p === 0) return this.ob(), { done: true };
               this.fb = new c2(p, this.db);
               this.db.tb[p] = this.fb;
@@ -8095,7 +8095,7 @@ var require_sql_wasm = __commonJS({
           typeof Symbol === "function" && typeof Symbol.iterator === "symbol" && (e.prototype[Symbol.iterator] = function() {
             return this;
           });
-          g.prototype.run = function(f, h) {
+          g2.prototype.run = function(f, h) {
             if (!this.db) throw "Database closed";
             if (h) {
               f = this.Bb(f, h);
@@ -8107,40 +8107,40 @@ var require_sql_wasm = __commonJS({
             } else {
               f = ka(f);
               try {
-                this.handleError(Ba(this.db, f, 0, 0, q));
+                this.handleError(Ba(this.db, f, 0, 0, q2));
               } finally {
                 ja(f);
               }
             }
             return this;
           };
-          g.prototype.exec = function(f, h, p) {
+          g2.prototype.exec = function(f, h, p) {
             if (!this.db) throw "Database closed";
-            var r = qa(), u = null, w = null, x2 = null;
+            var r = qa(), u = null, w2 = null, x2 = null;
             try {
-              x2 = w = ka(f);
+              x2 = w2 = ka(f);
               var G2 = pa(4);
               for (f = []; y2(x2, "i8") !== 0; ) {
-                ra(q);
+                ra(q2);
                 ra(G2);
-                this.handleError(Ua(this.db, x2, -1, q, G2));
-                var S = y2(q, "i32");
+                this.handleError(Ua(this.db, x2, -1, q2, G2));
+                var S = y2(q2, "i32");
                 x2 = y2(G2, "i32");
                 if (S !== 0) {
-                  var D2 = null;
+                  var D3 = null;
                   u = new c2(S, this);
-                  for (h != null && u.bind(h); u.step(); ) D2 === null && (D2 = { columns: u.yb(), values: [] }, f.push(D2)), D2.values.push(u.get(null, p));
+                  for (h != null && u.bind(h); u.step(); ) D3 === null && (D3 = { columns: u.yb(), values: [] }, f.push(D3)), D3.values.push(u.get(null, p));
                   u.hb();
                 }
               }
               return f;
-            } catch (K) {
-              throw u && u.hb(), K;
+            } catch (K2) {
+              throw u && u.hb(), K2;
             } finally {
-              w && ja(w), sa(r);
+              w2 && ja(w2), sa(r);
             }
           };
-          g.prototype.Yb = function(f, h, p, r, u) {
+          g2.prototype.Yb = function(f, h, p, r, u) {
             typeof h === "function" && (r = p, p = h, h = void 0);
             f = this.Bb(f, h);
             try {
@@ -8153,38 +8153,38 @@ var require_sql_wasm = __commonJS({
             }
             if (typeof r === "function") return r();
           };
-          g.prototype.Bb = function(f, h) {
+          g2.prototype.Bb = function(f, h) {
             f = ka(f);
             try {
-              ra(q), this.handleError(Ua(this.db, f, -1, q, 0));
+              ra(q2), this.handleError(Ua(this.db, f, -1, q2, 0));
             } finally {
               ja(f);
             }
-            f = y2(q, "i32");
+            f = y2(q2, "i32");
             if (f === 0) throw "Nothing to prepare";
             var p = new c2(f, this);
             h != null && p.bind(h);
             return this.tb[f] = p;
           };
-          g.prototype.fc = function(f) {
+          g2.prototype.fc = function(f) {
             return new e(f, this);
           };
-          g.prototype.$b = function() {
+          g2.prototype.$b = function() {
             if (!this.db) throw Error("Database closed");
             var f = this.filename + "_export";
             la(f, []);
             var h = 0, p = 0;
             try {
-              var r = B(f).node, u = null, w = r.Ta.write;
+              var r = B(f).node, u = null, w2 = r.Ta.write;
               r.Ta = Object.create(r.Ta);
-              r.Ta.write = function(S, D2, K, V, T) {
-                if (u === null) return w(S, D2, K, V, T);
-                r.Ya.set(D2.subarray(K, K + V), T);
-                r.Za = Math.max(r.Za, T + V);
-                return V;
+              r.Ta.write = function(S, D3, K2, V2, T) {
+                if (u === null) return w2(S, D3, K2, V2, T);
+                r.Ya.set(D3.subarray(K2, K2 + V2), T);
+                r.Za = Math.max(r.Za, T + V2);
+                return V2;
               };
-              var x2 = U(f, q);
-              h = y2(q, "i32");
+              var x2 = U(f, q2);
+              h = y2(q2, "i32");
               if (x2 !== 0) throw Error(ia(h));
               p = Aa(h, "main", this.db, "main");
               if (p === 0) throw Error(ia(h));
@@ -8210,12 +8210,12 @@ var require_sql_wasm = __commonJS({
               p !== 0 && ca(p), h !== 0 && ma(h), ta("/" + f);
             }
           };
-          g.prototype.close = function() {
+          g2.prototype.close = function() {
             this.db !== null && (Object.values(this.tb).forEach(function(f) {
               f.hb();
             }), this.ab.forEach(t), this.ab.clear(), this.ib && (oa(this.ib), this.ib = void 0), this.handleError(ma(this.db)), ta("/" + this.filename), this.db = null);
           };
-          g.prototype.handleError = function(f) {
+          g2.prototype.handleError = function(f) {
             if (f === 0) return null;
             var h = ia(this.db);
             var p = Ec(this.db);
@@ -8225,18 +8225,18 @@ var require_sql_wasm = __commonJS({
             f.errcode = p;
             throw f;
           };
-          g.prototype.dc = function() {
+          g2.prototype.dc = function() {
             return N(this.db);
           };
-          g.prototype.Xb = function(f, h) {
+          g2.prototype.Xb = function(f, h) {
             var p = m(f, h.length);
             this.ab.has(p) && (t(this.ab.get(p)), this.ab.delete(p));
-            var r = ua(function(u, w, x2) {
-              w = d(w, x2);
+            var r = ua(function(u, w2, x2) {
+              w2 = d(w2, x2);
               try {
-                var G2 = h.apply(null, w);
+                var G2 = h.apply(null, w2);
               } catch (S) {
-                a(u, S);
+                a4(u, S);
                 return;
               }
               b(u, G2);
@@ -8245,52 +8245,52 @@ var require_sql_wasm = __commonJS({
             this.handleError(Bb(this.db, f, h.length, 1, 0, r, 0, 0, 0));
             return this;
           };
-          g.prototype.Wb = function(f, h) {
-            function p(D2) {
-              x2.has(D2) || x2.set(D2, r());
-              return x2.get(D2);
+          g2.prototype.Wb = function(f, h) {
+            function p(D3) {
+              x2.has(D3) || x2.set(D3, r());
+              return x2.get(D3);
             }
             var r = h.init || function() {
               return null;
-            }, u = h.finalize || function(D2) {
-              return D2;
-            }, w = h.step;
-            if (!w) throw "An aggregate function must have a step function in " + f;
+            }, u = h.finalize || function(D3) {
+              return D3;
+            }, w2 = h.step;
+            if (!w2) throw "An aggregate function must have a step function in " + f;
             var x2 = /* @__PURE__ */ new Map();
-            h = m(f, w.length - 1);
+            h = m(f, w2.length - 1);
             this.ab.has(h) && (t(this.ab.get(h)), this.ab.delete(h));
-            var G2 = ua(function(D2, K, V) {
-              var T = Cb(D2, 1), Wa = p(T);
-              K = d(K, V);
-              Wa = [Wa].concat(K);
+            var G2 = ua(function(D3, K2, V2) {
+              var T = Cb(D3, 1), Wa = p(T);
+              K2 = d(K2, V2);
+              Wa = [Wa].concat(K2);
               try {
-                x2.set(T, w.apply(null, Wa));
+                x2.set(T, w2.apply(null, Wa));
               } catch (Pc) {
-                x2.delete(T), a(D2, Pc);
+                x2.delete(T), a4(D3, Pc);
               }
             }, "viii"), S = ua(
-              function(D2) {
-                var K = Cb(D2, 1);
+              function(D3) {
+                var K2 = Cb(D3, 1);
                 try {
-                  var V = u(p(K));
+                  var V2 = u(p(K2));
                 } catch (T) {
-                  x2.delete(K);
-                  a(D2, T);
+                  x2.delete(K2);
+                  a4(D3, T);
                   return;
                 }
-                b(D2, V);
-                x2.delete(K);
+                b(D3, V2);
+                x2.delete(K2);
               },
               "vi"
             );
             this.ab.set(h, [G2, S]);
-            this.handleError(Bb(this.db, f, w.length - 1, 1, 0, 0, G2, S, 0));
+            this.handleError(Bb(this.db, f, w2.length - 1, 1, 0, 0, G2, S, 0));
             return this;
           };
-          g.prototype.nc = function(f) {
+          g2.prototype.nc = function(f) {
             this.ib && (Db(this.db, 0, 0), oa(this.ib), this.ib = void 0);
             if (!f) return this;
-            this.ib = ua(function(h, p, r, u, w) {
+            this.ib = ua(function(h, p, r, u, w2) {
               switch (p) {
                 case 18:
                   h = "insert";
@@ -8306,8 +8306,8 @@ var require_sql_wasm = __commonJS({
               }
               r = A(r);
               u = A(u);
-              if (w > Number.MAX_SAFE_INTEGER) throw "rowId too big to fit inside a Number";
-              f(h, r, u, Number(w));
+              if (w2 > Number.MAX_SAFE_INTEGER) throw "rowId too big to fit inside a Number";
+              f(h, r, u, Number(w2));
             }, "viiiij");
             Db(
               this.db,
@@ -8329,22 +8329,22 @@ var require_sql_wasm = __commonJS({
           c2.prototype.free = c2.prototype.hb;
           e.prototype.next = e.prototype.next;
           e.prototype.getRemainingSQL = e.prototype.cc;
-          g.prototype.run = g.prototype.run;
-          g.prototype.exec = g.prototype.exec;
-          g.prototype.each = g.prototype.Yb;
-          g.prototype.prepare = g.prototype.Bb;
-          g.prototype.iterateStatements = g.prototype.fc;
-          g.prototype["export"] = g.prototype.$b;
-          g.prototype.close = g.prototype.close;
-          g.prototype.handleError = g.prototype.handleError;
-          g.prototype.getRowsModified = g.prototype.dc;
-          g.prototype.create_function = g.prototype.Xb;
-          g.prototype.create_aggregate = g.prototype.Wb;
-          g.prototype.updateHook = g.prototype.nc;
-          k.Database = g;
+          g2.prototype.run = g2.prototype.run;
+          g2.prototype.exec = g2.prototype.exec;
+          g2.prototype.each = g2.prototype.Yb;
+          g2.prototype.prepare = g2.prototype.Bb;
+          g2.prototype.iterateStatements = g2.prototype.fc;
+          g2.prototype["export"] = g2.prototype.$b;
+          g2.prototype.close = g2.prototype.close;
+          g2.prototype.handleError = g2.prototype.handleError;
+          g2.prototype.getRowsModified = g2.prototype.dc;
+          g2.prototype.create_function = g2.prototype.Xb;
+          g2.prototype.create_aggregate = g2.prototype.Wb;
+          g2.prototype.updateHook = g2.prototype.nc;
+          k.Database = g2;
           k.constants = Object.freeze(ea);
         };
-        var va = "./this.program", wa = (a, b) => {
+        var va = "./this.program", wa = (a4, b) => {
           throw b;
         }, xa = globalThis.document?.currentScript?.src;
         typeof __filename !== "undefined" ? xa = __filename : ba && (xa = self.location.href);
@@ -8352,19 +8352,19 @@ var require_sql_wasm = __commonJS({
         if (da) {
           var fs2 = __require("node:fs");
           ya = __dirname + "/";
-          Ca = (a) => {
-            a = Da(a) ? new URL(a) : a;
-            return fs2.readFileSync(a);
+          Ca = (a4) => {
+            a4 = Da(a4) ? new URL(a4) : a4;
+            return fs2.readFileSync(a4);
           };
-          za = async (a) => {
-            a = Da(a) ? new URL(a) : a;
-            return fs2.readFileSync(a, void 0);
+          za = async (a4) => {
+            a4 = Da(a4) ? new URL(a4) : a4;
+            return fs2.readFileSync(a4, void 0);
           };
           process.argv.length > 1 && (va = process.argv[1].replace(/\\/g, "/"));
           process.argv.slice(2);
           typeof module !== "undefined" && (module.exports = k);
-          wa = (a, b) => {
-            process.exitCode = a;
+          wa = (a4, b) => {
+            process.exitCode = a4;
             throw b;
           };
         } else if (aa || ba) {
@@ -8372,17 +8372,17 @@ var require_sql_wasm = __commonJS({
             ya = new URL(".", xa).href;
           } catch {
           }
-          ba && (Ca = (a) => {
+          ba && (Ca = (a4) => {
             var b = new XMLHttpRequest();
-            b.open("GET", a, false);
+            b.open("GET", a4, false);
             b.responseType = "arraybuffer";
             b.send(null);
             return new Uint8Array(b.response);
           });
-          za = async (a) => {
-            if (Da(a)) return new Promise((d, c2) => {
+          za = async (a4) => {
+            if (Da(a4)) return new Promise((d, c2) => {
               var e = new XMLHttpRequest();
-              e.open("GET", a, true);
+              e.open("GET", a4, true);
               e.responseType = "arraybuffer";
               e.onload = () => {
                 e.status == 200 || e.status == 0 && e.response ? d(e.response) : c2(e.status);
@@ -8390,105 +8390,105 @@ var require_sql_wasm = __commonJS({
               e.onerror = c2;
               e.send(null);
             });
-            var b = await fetch(a, { credentials: "same-origin" });
+            var b = await fetch(a4, { credentials: "same-origin" });
             if (b.ok) return b.arrayBuffer();
             throw Error(b.status + " : " + b.url);
           };
         }
-        var Ea = console.log.bind(console), C = console.error.bind(console), Fa, Ga = false, Ha, Da = (a) => a.startsWith("file://");
+        var Ea = console.log.bind(console), C = console.error.bind(console), Fa, Ga = false, Ha, Da = (a4) => a4.startsWith("file://");
         function Ia() {
           if (!v?.buffer?.resizable) {
-            var a = Ja.buffer;
-            v = new Int8Array(a);
-            Ka = new Int16Array(a);
-            E = new Uint8Array(a);
-            H = new Int32Array(a);
-            I = new Uint32Array(a);
-            La = new Float32Array(a);
-            Ma = new Float64Array(a);
-            J = new BigInt64Array(a);
+            var a4 = Ja.buffer;
+            v = new Int8Array(a4);
+            Ka = new Int16Array(a4);
+            E = new Uint8Array(a4);
+            H2 = new Int32Array(a4);
+            I = new Uint32Array(a4);
+            La = new Float32Array(a4);
+            Ma = new Float64Array(a4);
+            J2 = new BigInt64Array(a4);
           }
         }
         function Na() {
-          var a = k.preRun;
-          a && (typeof a === "function" && (a = [a]), Oa.push(...a));
-          for (a = Oa; a.length > 0; ) a.shift()(k);
+          var a4 = k.preRun;
+          a4 && (typeof a4 === "function" && (a4 = [a4]), Oa.push(...a4));
+          for (a4 = Oa; a4.length > 0; ) a4.shift()(k);
         }
         function Pa() {
-          var a = k.postRun;
-          a && (typeof a === "function" && (a = [a]), Qa.push(...a));
-          for (a = Qa; a.length > 0; ) a.shift()(k);
+          var a4 = k.postRun;
+          a4 && (typeof a4 === "function" && (a4 = [a4]), Qa.push(...a4));
+          for (a4 = Qa; a4.length > 0; ) a4.shift()(k);
         }
-        function Ra(a) {
-          k.onAbort?.(a);
-          a = `Aborted(${a})`;
-          C(a);
+        function Ra(a4) {
+          k.onAbort?.(a4);
+          a4 = `Aborted(${a4})`;
+          C(a4);
           Ga = true;
-          throw new WebAssembly.RuntimeError(a + ". Build with -sASSERTIONS for more info.");
+          throw new WebAssembly.RuntimeError(a4 + ". Build with -sASSERTIONS for more info.");
         }
         var Sa;
-        async function Ta(a) {
+        async function Ta(a4) {
           if (!Fa) try {
-            return await za(a);
+            return await za(a4);
           } catch {
           }
-          if (a == Sa && Fa) a = new Uint8Array(Fa);
-          else if (Ca) a = Ca(a);
+          if (a4 == Sa && Fa) a4 = new Uint8Array(Fa);
+          else if (Ca) a4 = Ca(a4);
           else throw "both async and sync fetching of the wasm failed";
-          return a;
+          return a4;
         }
-        async function Va(a, b) {
+        async function Va(a4, b) {
           try {
-            var d = await Ta(a);
+            var d = await Ta(a4);
             return await WebAssembly.instantiate(d, b);
           } catch (c2) {
             C(`failed to asynchronously prepare wasm: ${c2}`), Ra(c2);
           }
         }
-        async function Xa(a) {
+        async function Xa(a4) {
           var b = Sa;
           if (!Fa && !Da(b) && !da) try {
             var d = fetch(b, { credentials: "same-origin" });
-            return await WebAssembly.instantiateStreaming(d, a);
+            return await WebAssembly.instantiateStreaming(d, a4);
           } catch (c2) {
             C(`wasm streaming compile failed: ${c2}`), C("falling back to ArrayBuffer instantiation");
           }
-          return Va(b, a);
+          return Va(b, a4);
         }
         class Ya {
           name = "ExitStatus";
-          constructor(a) {
-            this.message = `Program terminated with exit(${a})`;
-            this.status = a;
+          constructor(a4) {
+            this.message = `Program terminated with exit(${a4})`;
+            this.status = a4;
           }
         }
-        var v, Qa = [], Oa = [], Za = true, E, $a = new TextDecoder(), ab = (a, b, d, c2) => {
+        var v, Qa = [], Oa = [], Za = true, E, $a = new TextDecoder(), ab = (a4, b, d, c2) => {
           d = b + d;
           if (c2) return d;
-          for (; a[b] && !(b >= d); ) ++b;
+          for (; a4[b] && !(b >= d); ) ++b;
           return b;
-        }, A = (a, b, d) => a ? $a.decode(E.subarray(a, ab(E, a, b, d))) : "", bb = (a, b) => {
-          for (var d = 0, c2 = a.length - 1; c2 >= 0; c2--) {
-            var e = a[c2];
-            e === "." ? a.splice(c2, 1) : e === ".." ? (a.splice(c2, 1), d++) : d && (a.splice(c2, 1), d--);
+        }, A = (a4, b, d) => a4 ? $a.decode(E.subarray(a4, ab(E, a4, b, d))) : "", bb = (a4, b) => {
+          for (var d = 0, c2 = a4.length - 1; c2 >= 0; c2--) {
+            var e = a4[c2];
+            e === "." ? a4.splice(c2, 1) : e === ".." ? (a4.splice(c2, 1), d++) : d && (a4.splice(c2, 1), d--);
           }
-          if (b) for (; d; d--) a.unshift("..");
-          return a;
-        }, cb = (a) => {
-          var b = a.charAt(0) === "/", d = a.slice(-1) === "/";
-          (a = bb(a.split("/").filter((c2) => !!c2), !b).join("/")) || b || (a = ".");
-          a && d && (a += "/");
-          return (b ? "/" : "") + a;
-        }, db = (a) => {
-          var b = /^(\/?|)([\s\S]*?)((?:\.{1,2}|[^\/]+?|)(\.[^.\/]*|))(?:[\/]*)$/.exec(a).slice(1);
-          a = b[0];
+          if (b) for (; d; d--) a4.unshift("..");
+          return a4;
+        }, cb = (a4) => {
+          var b = a4.charAt(0) === "/", d = a4.slice(-1) === "/";
+          (a4 = bb(a4.split("/").filter((c2) => !!c2), !b).join("/")) || b || (a4 = ".");
+          a4 && d && (a4 += "/");
+          return (b ? "/" : "") + a4;
+        }, db = (a4) => {
+          var b = /^(\/?|)([\s\S]*?)((?:\.{1,2}|[^\/]+?|)(\.[^.\/]*|))(?:[\/]*)$/.exec(a4).slice(1);
+          a4 = b[0];
           b = b[1];
-          if (!a && !b) return ".";
+          if (!a4 && !b) return ".";
           b &&= b.slice(0, -1);
-          return a + b;
-        }, eb = (a) => a && a.match(/([^\/]+|\/)\/*$/)[1], fb = (...a) => {
-          for (var b = "", d = false, c2 = a.length - 1; c2 >= -1 && !d; c2--) {
-            d = c2 >= 0 ? a[c2] : "/";
+          return a4 + b;
+        }, eb = (a4) => a4 && a4.match(/([^\/]+|\/)\/*$/)[1], fb = (...a4) => {
+          for (var b = "", d = false, c2 = a4.length - 1; c2 >= -1 && !d; c2--) {
+            d = c2 >= 0 ? a4[c2] : "/";
             if (typeof d !== "string") throw new TypeError("Arguments to path.resolve must be strings");
             if (!d) return "";
             b = d + "/" + b;
@@ -8496,18 +8496,18 @@ var require_sql_wasm = __commonJS({
           }
           b = bb(b.split("/").filter((e) => !!e), !d).join("/");
           return (d ? "/" : "") + b || ".";
-        }, l = (a) => {
-          for (var b = 0, d = 0; d < a.length; ++d) {
-            var c2 = a.codePointAt(d);
+        }, l = (a4) => {
+          for (var b = 0, d = 0; d < a4.length; ++d) {
+            var c2 = a4.codePointAt(d);
             c2 <= 127 ? b++ : c2 <= 2047 ? b += 2 : c2 <= 65535 ? b += 3 : (b += 4, d++);
           }
           return b;
-        }, L2 = (a, b, d, c2) => {
+        }, L2 = (a4, b, d, c2) => {
           if (!(c2 > 0)) return 0;
           var e = d;
           c2 = d + c2 - 1;
-          for (var g = 0; g < a.length; ++g) {
-            var m = a.codePointAt(g);
+          for (var g2 = 0; g2 < a4.length; ++g2) {
+            var m = a4.codePointAt(g2);
             if (m <= 127) {
               if (d >= c2) break;
               b[d++] = m;
@@ -8526,184 +8526,184 @@ var require_sql_wasm = __commonJS({
               b[d++] = 128 | m >> 12 & 63;
               b[d++] = 128 | m >> 6 & 63;
               b[d++] = 128 | m & 63;
-              g++;
+              g2++;
             }
           }
           b[d] = 0;
           return d - e;
-        }, gb = (a) => {
-          var b = Array(l(a) + 1);
-          a = L2(a, b, 0, b.length);
-          b.length = a;
+        }, gb = (a4) => {
+          var b = Array(l(a4) + 1);
+          a4 = L2(a4, b, 0, b.length);
+          b.length = a4;
           return b;
-        }, hb = (a, b) => {
+        }, hb = (a4, b) => {
           var d = 0;
-          a && (d |= 365);
+          a4 && (d |= 365);
           b && (d |= 146);
           return d;
         }, M = { cb: null, gb() {
           return M.createNode(null, "/", 16895, 0);
-        }, createNode(a, b, d, c2) {
-          if ((d & 61440) === 24576 || (d & 61440) === 4096) throw new O(63);
+        }, createNode(a4, b, d, c2) {
+          if ((d & 61440) === 24576 || (d & 61440) === 4096) throw new O2(63);
           M.cb || (M.cb = { dir: { node: { $a: M.Ua.$a, eb: M.Ua.eb, lookup: M.Ua.lookup, pb: M.Ua.pb, rename: M.Ua.rename, unlink: M.Ua.unlink, rmdir: M.Ua.rmdir, readdir: M.Ua.readdir, symlink: M.Ua.symlink }, stream: { bb: M.Ta.bb } }, file: { node: { $a: M.Ua.$a, eb: M.Ua.eb }, stream: { bb: M.Ta.bb, read: M.Ta.read, write: M.Ta.write, qb: M.Ta.qb, rb: M.Ta.rb } }, link: {
             node: { $a: M.Ua.$a, eb: M.Ua.eb, readlink: M.Ua.readlink },
             stream: {}
           }, Gb: { node: { $a: M.Ua.$a, eb: M.Ua.eb }, stream: ib } });
-          d = jb(a, b, d, c2);
+          d = jb(a4, b, d, c2);
           P(d.mode) ? (d.Ua = M.cb.dir.node, d.Ta = M.cb.dir.stream, d.Ya = {}) : (d.mode & 61440) === 32768 ? (d.Ua = M.cb.file.node, d.Ta = M.cb.file.stream, d.Za = 0, d.Ya = M.Zb ?? (M.Zb = new Uint8Array(0))) : (d.mode & 61440) === 40960 ? (d.Ua = M.cb.link.node, d.Ta = M.cb.link.stream) : (d.mode & 61440) === 8192 && (d.Ua = M.cb.Gb.node, d.Ta = M.cb.Gb.stream);
           d.atime = d.mtime = d.ctime = Date.now();
-          a && (a.Ya[b] = d, a.atime = a.mtime = a.ctime = d.atime);
+          a4 && (a4.Ya[b] = d, a4.atime = a4.mtime = a4.ctime = d.atime);
           return d;
-        }, Ua: { $a(a) {
+        }, Ua: { $a(a4) {
           var b = {};
-          b.dev = (a.mode & 61440) === 8192 ? a.id : 1;
-          b.ino = a.id;
-          b.mode = a.mode;
+          b.dev = (a4.mode & 61440) === 8192 ? a4.id : 1;
+          b.ino = a4.id;
+          b.mode = a4.mode;
           b.nlink = 1;
           b.uid = 0;
           b.gid = 0;
-          b.rdev = a.rdev;
-          P(a.mode) ? b.size = 4096 : (a.mode & 61440) === 32768 ? b.size = a.Za : (a.mode & 61440) === 40960 ? b.size = a.link.length : b.size = 0;
-          b.atime = new Date(a.atime);
-          b.mtime = new Date(a.mtime);
-          b.ctime = new Date(a.ctime);
+          b.rdev = a4.rdev;
+          P(a4.mode) ? b.size = 4096 : (a4.mode & 61440) === 32768 ? b.size = a4.Za : (a4.mode & 61440) === 40960 ? b.size = a4.link.length : b.size = 0;
+          b.atime = new Date(a4.atime);
+          b.mtime = new Date(a4.mtime);
+          b.ctime = new Date(a4.ctime);
           b.blksize = 4096;
           b.blocks = Math.ceil(b.size / b.blksize);
           return b;
-        }, eb(a, b) {
-          for (var d of ["mode", "atime", "mtime", "ctime"]) b[d] != null && (a[d] = b[d]);
-          b.size !== void 0 && (b = b.size, a.Za != b && (d = a.Ya, a.Ya = new Uint8Array(b), a.Ya.set(d.subarray(0, Math.min(
+        }, eb(a4, b) {
+          for (var d of ["mode", "atime", "mtime", "ctime"]) b[d] != null && (a4[d] = b[d]);
+          b.size !== void 0 && (b = b.size, a4.Za != b && (d = a4.Ya, a4.Ya = new Uint8Array(b), a4.Ya.set(d.subarray(0, Math.min(
             b,
-            a.Za
-          ))), a.Za = b));
+            a4.Za
+          ))), a4.Za = b));
         }, lookup() {
-          M.wb || (M.wb = new O(44), M.wb.stack = "<generic error, no stack>");
+          M.wb || (M.wb = new O2(44), M.wb.stack = "<generic error, no stack>");
           throw M.wb;
-        }, pb(a, b, d, c2) {
-          return M.createNode(a, b, d, c2);
-        }, rename(a, b, d) {
+        }, pb(a4, b, d, c2) {
+          return M.createNode(a4, b, d, c2);
+        }, rename(a4, b, d) {
           try {
             var c2 = kb(b, d);
-          } catch (g) {
+          } catch (g2) {
           }
-          if (c2 && P(a.mode)) for (var e in c2.Ya) throw new O(55);
-          delete a.parent.Ya[a.name];
-          b.Ya[d] = a;
-          a.name = d;
-          b.ctime = b.mtime = a.parent.ctime = a.parent.mtime = Date.now();
-        }, unlink(a, b) {
-          delete a.Ya[b];
-          a.ctime = a.mtime = Date.now();
-        }, rmdir(a, b) {
-          var d = kb(a, b), c2;
-          for (c2 in d.Ya) throw new O(55);
-          delete a.Ya[b];
-          a.ctime = a.mtime = Date.now();
-        }, readdir(a) {
+          if (c2 && P(a4.mode)) for (var e in c2.Ya) throw new O2(55);
+          delete a4.parent.Ya[a4.name];
+          b.Ya[d] = a4;
+          a4.name = d;
+          b.ctime = b.mtime = a4.parent.ctime = a4.parent.mtime = Date.now();
+        }, unlink(a4, b) {
+          delete a4.Ya[b];
+          a4.ctime = a4.mtime = Date.now();
+        }, rmdir(a4, b) {
+          var d = kb(a4, b), c2;
+          for (c2 in d.Ya) throw new O2(55);
+          delete a4.Ya[b];
+          a4.ctime = a4.mtime = Date.now();
+        }, readdir(a4) {
           return [
             ".",
             "..",
-            ...Object.keys(a.Ya)
+            ...Object.keys(a4.Ya)
           ];
-        }, symlink(a, b, d) {
-          a = M.createNode(a, b, 41471, 0);
-          a.link = d;
-          return a;
-        }, readlink(a) {
-          if ((a.mode & 61440) !== 40960) throw new O(28);
-          return a.link;
-        } }, Ta: { read(a, b, d, c2, e) {
-          if (e >= a.node.Za) return 0;
-          c2 = Math.min(a.node.Za - e, c2);
-          b.set(a.node.Ya.subarray(e, e + c2), d);
+        }, symlink(a4, b, d) {
+          a4 = M.createNode(a4, b, 41471, 0);
+          a4.link = d;
+          return a4;
+        }, readlink(a4) {
+          if ((a4.mode & 61440) !== 40960) throw new O2(28);
+          return a4.link;
+        } }, Ta: { read(a4, b, d, c2, e) {
+          if (e >= a4.node.Za) return 0;
+          c2 = Math.min(a4.node.Za - e, c2);
+          b.set(a4.node.Ya.subarray(e, e + c2), d);
           return c2;
-        }, write(a, b, d, c2, e, g) {
-          b.buffer === v.buffer && (g = false);
+        }, write(a4, b, d, c2, e, g2) {
+          b.buffer === v.buffer && (g2 = false);
           if (!c2) return 0;
-          a = a.node;
-          a.mtime = a.ctime = Date.now();
-          if (g) a.Ya = b.subarray(d, d + c2), a.Za = c2;
-          else if (a.Za || e) {
-            g = e + c2;
-            var m = a.Ya.length;
-            m >= g || (g = Math.max(g, m * (m < 1048576 ? 2 : 1.125) >>> 0), m && (g = Math.max(g, 256)), m = a.Ya.subarray(0, a.Za), a.Ya = new Uint8Array(g), a.Ya.set(m));
-            a.Ya.set(b.subarray(d, d + c2), e);
-            a.Za = Math.max(a.Za, e + c2);
-          } else a.Ya = b.slice(d, d + c2), a.Za = c2;
+          a4 = a4.node;
+          a4.mtime = a4.ctime = Date.now();
+          if (g2) a4.Ya = b.subarray(d, d + c2), a4.Za = c2;
+          else if (a4.Za || e) {
+            g2 = e + c2;
+            var m = a4.Ya.length;
+            m >= g2 || (g2 = Math.max(g2, m * (m < 1048576 ? 2 : 1.125) >>> 0), m && (g2 = Math.max(g2, 256)), m = a4.Ya.subarray(0, a4.Za), a4.Ya = new Uint8Array(g2), a4.Ya.set(m));
+            a4.Ya.set(b.subarray(d, d + c2), e);
+            a4.Za = Math.max(a4.Za, e + c2);
+          } else a4.Ya = b.slice(d, d + c2), a4.Za = c2;
           return c2;
-        }, bb(a, b, d) {
-          d === 1 ? b += a.position : d === 2 && (a.node.mode & 61440) === 32768 && (b += a.node.Za);
-          if (b < 0) throw new O(28);
+        }, bb(a4, b, d) {
+          d === 1 ? b += a4.position : d === 2 && (a4.node.mode & 61440) === 32768 && (b += a4.node.Za);
+          if (b < 0) throw new O2(28);
           return b;
-        }, qb(a, b, d, c2, e) {
-          if ((a.node.mode & 61440) !== 32768) throw new O(43);
-          a = a.node.Ya;
-          if (e & 2 || a.buffer !== v.buffer) {
+        }, qb(a4, b, d, c2, e) {
+          if ((a4.node.mode & 61440) !== 32768) throw new O2(43);
+          a4 = a4.node.Ya;
+          if (e & 2 || a4.buffer !== v.buffer) {
             e = true;
             c2 = Math.ceil(b / 65536) * 65536;
-            var g = lb(65536, c2);
-            g && E.fill(0, g, g + c2);
-            c2 = g;
-            if (!c2) throw new O(48);
-            if (a) {
-              if (d > 0 || d + b < a.length) a = a.subarray ? a.subarray(d, d + b) : a.slice(d, d + b);
-              v.set(a, c2);
+            var g2 = lb(65536, c2);
+            g2 && E.fill(0, g2, g2 + c2);
+            c2 = g2;
+            if (!c2) throw new O2(48);
+            if (a4) {
+              if (d > 0 || d + b < a4.length) a4 = a4.subarray ? a4.subarray(d, d + b) : a4.slice(d, d + b);
+              v.set(a4, c2);
             }
-          } else e = false, c2 = a.byteOffset;
+          } else e = false, c2 = a4.byteOffset;
           return { lc: c2, Ob: e };
-        }, rb(a, b, d, c2) {
-          M.Ta.write(a, b, 0, c2, d, false);
+        }, rb(a4, b, d, c2) {
+          M.Ta.write(a4, b, 0, c2, d, false);
           return 0;
-        } } }, mb = [], nb = (a) => {
-          var b = ab(a, 0);
-          return $a.decode(a.buffer ? a.subarray(0, b) : new Uint8Array(a.slice(0, b)));
+        } } }, mb = [], nb = (a4) => {
+          var b = ab(a4, 0);
+          return $a.decode(a4.buffer ? a4.subarray(0, b) : new Uint8Array(a4.slice(0, b)));
         }, ob = [];
-        function pb(a, b) {
-          ob[a] = { input: [], output: [], mb: b };
-          qb(a, rb);
+        function pb(a4, b) {
+          ob[a4] = { input: [], output: [], mb: b };
+          qb(a4, rb);
         }
-        var rb = { open(a) {
-          var b = ob[a.node.rdev];
-          if (!b) throw new O(43);
-          a.tty = b;
-          a.seekable = false;
-        }, close(a) {
-          a.tty.mb.fsync(a.tty);
-        }, fsync(a) {
-          a.tty.mb.fsync(a.tty);
-        }, read(a, b, d, c2) {
-          if (!a.tty || !a.tty.mb.Lb) throw new O(60);
-          for (var e = 0, g = 0; g < c2; g++) {
+        var rb = { open(a4) {
+          var b = ob[a4.node.rdev];
+          if (!b) throw new O2(43);
+          a4.tty = b;
+          a4.seekable = false;
+        }, close(a4) {
+          a4.tty.mb.fsync(a4.tty);
+        }, fsync(a4) {
+          a4.tty.mb.fsync(a4.tty);
+        }, read(a4, b, d, c2) {
+          if (!a4.tty || !a4.tty.mb.Lb) throw new O2(60);
+          for (var e = 0, g2 = 0; g2 < c2; g2++) {
             try {
-              var m = a.tty.mb.Lb(a.tty);
+              var m = a4.tty.mb.Lb(a4.tty);
             } catch (t) {
-              throw new O(29);
+              throw new O2(29);
             }
-            if (m === void 0 && !e) throw new O(6);
+            if (m === void 0 && !e) throw new O2(6);
             if (m === null || m === void 0) break;
             e++;
-            b[d + g] = m;
+            b[d + g2] = m;
             if (m === 10) break;
           }
-          e && (a.node.atime = Date.now());
+          e && (a4.node.atime = Date.now());
           return e;
-        }, write(a, b, d, c2) {
-          if (!a.tty || !a.tty.mb.Cb) throw new O(60);
+        }, write(a4, b, d, c2) {
+          if (!a4.tty || !a4.tty.mb.Cb) throw new O2(60);
           try {
-            for (var e = 0; e < c2; e++) a.tty.mb.Cb(
-              a.tty,
+            for (var e = 0; e < c2; e++) a4.tty.mb.Cb(
+              a4.tty,
               b[d + e]
             );
-          } catch (g) {
-            throw new O(29);
+          } catch (g2) {
+            throw new O2(29);
           }
-          c2 && (a.node.mtime = a.node.ctime = Date.now());
+          c2 && (a4.node.mtime = a4.node.ctime = Date.now());
           return e;
         } }, sb = {
           Lb() {
             a: {
               if (!mb.length) {
-                var a = null;
+                var a4 = null;
                 if (da) {
                   var b = Buffer.alloc(256), d = 0;
                   try {
@@ -8712,23 +8712,23 @@ var require_sql_wasm = __commonJS({
                     if (c2.toString().includes("EOF")) d = 0;
                     else throw c2;
                   }
-                  d > 0 && (a = b.toString("utf-8", 0, d));
-                } else globalThis.window?.prompt && (a = window.prompt("Input: "), a !== null && (a += "\n"));
-                if (!a) {
-                  a = null;
+                  d > 0 && (a4 = b.toString("utf-8", 0, d));
+                } else globalThis.window?.prompt && (a4 = window.prompt("Input: "), a4 !== null && (a4 += "\n"));
+                if (!a4) {
+                  a4 = null;
                   break a;
                 }
-                mb = gb(a);
+                mb = gb(a4);
               }
-              a = mb.shift();
+              a4 = mb.shift();
             }
-            return a;
+            return a4;
           },
-          Cb(a, b) {
-            b === null || b === 10 ? (Ea(nb(a.output)), a.output = []) : b != 0 && a.output.push(b);
+          Cb(a4, b) {
+            b === null || b === 10 ? (Ea(nb(a4.output)), a4.output = []) : b != 0 && a4.output.push(b);
           },
-          fsync(a) {
-            a.output?.length > 0 && (Ea(nb(a.output)), a.output = []);
+          fsync(a4) {
+            a4.output?.length > 0 && (Ea(nb(a4.output)), a4.output = []);
           },
           vc() {
             return { rc: 25856, tc: 5, qc: 191, sc: 35387, oc: [3, 28, 127, 21, 4, 0, 1, 0, 17, 19, 26, 0, 18, 15, 23, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
@@ -8739,20 +8739,20 @@ var require_sql_wasm = __commonJS({
           xc() {
             return [24, 80];
           }
-        }, tb = { Cb(a, b) {
-          b === null || b === 10 ? (C(nb(a.output)), a.output = []) : b != 0 && a.output.push(b);
-        }, fsync(a) {
-          a.output?.length > 0 && (C(nb(a.output)), a.output = []);
+        }, tb = { Cb(a4, b) {
+          b === null || b === 10 ? (C(nb(a4.output)), a4.output = []) : b != 0 && a4.output.push(b);
+        }, fsync(a4) {
+          a4.output?.length > 0 && (C(nb(a4.output)), a4.output = []);
         } }, xb = () => {
           if (da) {
-            var a = __require("node:crypto");
-            return (b) => (a.randomFillSync(b), 0);
+            var a4 = __require("node:crypto");
+            return (b) => (a4.randomFillSync(b), 0);
           }
           return (b) => (crypto.getRandomValues(b), 0);
-        }, Eb = (a) => (Eb = xb())(a), Fb = null, Gb = {}, Hb = [], Ib = 1, Q = [], Jb = false, Kb = true, Lb = {}, O = class {
+        }, Eb = (a4) => (Eb = xb())(a4), Fb = null, Gb = {}, Hb = [], Ib = 1, Q2 = [], Jb = false, Kb = true, Lb = {}, O2 = class {
           name = "ErrnoError";
-          constructor(a) {
-            this.Wa = a;
+          constructor(a4) {
+            this.Wa = a4;
           }
         }, Mb = class {
           shared = {};
@@ -8760,14 +8760,14 @@ var require_sql_wasm = __commonJS({
           get flags() {
             return this.shared.flags;
           }
-          set flags(a) {
-            this.shared.flags = a;
+          set flags(a4) {
+            this.shared.flags = a4;
           }
           get position() {
             return this.shared.position;
           }
-          set position(a) {
-            this.shared.position = a;
+          set position(a4) {
+            this.shared.position = a4;
           }
         }, Nb = class {
           Ua = {};
@@ -8775,10 +8775,10 @@ var require_sql_wasm = __commonJS({
           kb = null;
           listeners = null;
           Db = 0;
-          constructor(a, b, d, c2) {
-            a ||= this;
-            this.parent = a;
-            this.gb = a.gb;
+          constructor(a4, b, d, c2) {
+            a4 ||= this;
+            this.parent = a4;
+            this.gb = a4.gb;
             this.id = Ib++;
             this.name = b;
             this.mode = d;
@@ -8788,566 +8788,566 @@ var require_sql_wasm = __commonJS({
           get read() {
             return (this.mode & 365) === 365;
           }
-          set read(a) {
-            a ? this.mode |= 365 : this.mode &= -366;
+          set read(a4) {
+            a4 ? this.mode |= 365 : this.mode &= -366;
           }
           get write() {
             return (this.mode & 146) === 146;
           }
-          set write(a) {
-            a ? this.mode |= 146 : this.mode &= -147;
+          set write(a4) {
+            a4 ? this.mode |= 146 : this.mode &= -147;
           }
           kc() {
             if (this.listeners) {
-              var a;
-              for (b of this.listeners) b.exclusive ? (a ||= []).push(b) : b.Vb(32);
-              if (a) {
-                var b = (this.Db || 0) % a.length;
+              var a4;
+              for (b of this.listeners) b.exclusive ? (a4 ||= []).push(b) : b.Vb(32);
+              if (a4) {
+                var b = (this.Db || 0) % a4.length;
                 this.Db = b + 1;
-                a[b].Vb(32);
+                a4[b].Vb(32);
               }
             }
           }
         };
-        function B(a, b = {}) {
-          if (!a) throw new O(44);
+        function B(a4, b = {}) {
+          if (!a4) throw new O2(44);
           b.xb ?? (b.xb = true);
-          a.charAt(0) === "/" || (a = "//" + a);
+          a4.charAt(0) === "/" || (a4 = "//" + a4);
           var d = 0;
           a: for (; d < 40; d++) {
-            a = a.split("/").filter((t) => !!t);
-            for (var c2 = Fb, e = "/", g = 0; g < a.length; g++) {
-              var m = g === a.length - 1;
+            a4 = a4.split("/").filter((t) => !!t);
+            for (var c2 = Fb, e = "/", g2 = 0; g2 < a4.length; g2++) {
+              var m = g2 === a4.length - 1;
               if (m && b.parent) break;
-              if (a[g] !== ".") if (a[g] === "..") if (e = db(e), c2 === c2.parent) {
-                a = e + "/" + a.slice(g + 1).join("/");
+              if (a4[g2] !== ".") if (a4[g2] === "..") if (e = db(e), c2 === c2.parent) {
+                a4 = e + "/" + a4.slice(g2 + 1).join("/");
                 d--;
                 continue a;
               } else c2 = c2.parent;
               else {
-                e = cb(e + "/" + a[g]);
+                e = cb(e + "/" + a4[g2]);
                 try {
-                  c2 = kb(c2, a[g]);
+                  c2 = kb(c2, a4[g2]);
                 } catch (t) {
                   if (t?.Wa === 44 && m && b.jc) return { path: e };
                   throw t;
                 }
                 !c2.kb || m && !b.xb || (c2 = c2.kb.root);
                 if ((c2.mode & 61440) === 40960 && (!m || b.jb)) {
-                  if (!c2.Ua.readlink) throw new O(52);
+                  if (!c2.Ua.readlink) throw new O2(52);
                   c2 = c2.Ua.readlink(c2);
                   c2.charAt(0) === "/" || (c2 = db(e) + "/" + c2);
-                  a = c2 + "/" + a.slice(g + 1).join("/");
+                  a4 = c2 + "/" + a4.slice(g2 + 1).join("/");
                   continue a;
                 }
               }
             }
             return { path: e, node: c2 };
           }
-          throw new O(32);
+          throw new O2(32);
         }
-        function Ob(a) {
+        function Ob(a4) {
           for (var b; ; ) {
-            if (a === a.parent) return a = a.gb.Nb, b ? a[a.length - 1] !== "/" ? `${a}/${b}` : a + b : a;
-            b = b ? `${a.name}/${b}` : a.name;
-            a = a.parent;
+            if (a4 === a4.parent) return a4 = a4.gb.Nb, b ? a4[a4.length - 1] !== "/" ? `${a4}/${b}` : a4 + b : a4;
+            b = b ? `${a4.name}/${b}` : a4.name;
+            a4 = a4.parent;
           }
         }
-        function Pb(a, b) {
+        function Pb(a4, b) {
           for (var d = 0, c2 = 0; c2 < b.length; c2++) d = (d << 5) - d + b.charCodeAt(c2) | 0;
-          return (a + d >>> 0) % Q.length;
+          return (a4 + d >>> 0) % Q2.length;
         }
-        function Qb(a) {
-          var b = Pb(a.parent.id, a.name);
-          if (Q[b] === a) Q[b] = a.lb;
-          else for (b = Q[b]; b; ) {
-            if (b.lb === a) {
-              b.lb = a.lb;
+        function Qb(a4) {
+          var b = Pb(a4.parent.id, a4.name);
+          if (Q2[b] === a4) Q2[b] = a4.lb;
+          else for (b = Q2[b]; b; ) {
+            if (b.lb === a4) {
+              b.lb = a4.lb;
               break;
             }
             b = b.lb;
           }
         }
-        function kb(a, b) {
-          var d = P(a.mode) ? (d = Rb(a, "x")) ? d : a.Ua.lookup ? 0 : 2 : 54;
-          if (d) throw new O(d);
-          for (d = Q[Pb(a.id, b)]; d; d = d.lb) {
+        function kb(a4, b) {
+          var d = P(a4.mode) ? (d = Rb(a4, "x")) ? d : a4.Ua.lookup ? 0 : 2 : 54;
+          if (d) throw new O2(d);
+          for (d = Q2[Pb(a4.id, b)]; d; d = d.lb) {
             var c2 = d.name;
-            if (d.parent.id === a.id && c2 === b) return d;
+            if (d.parent.id === a4.id && c2 === b) return d;
           }
-          return a.Ua.lookup(a, b);
+          return a4.Ua.lookup(a4, b);
         }
-        function jb(a, b, d, c2) {
-          a = new Nb(a, b, d, c2);
-          b = Pb(a.parent.id, a.name);
-          a.lb = Q[b];
-          return Q[b] = a;
+        function jb(a4, b, d, c2) {
+          a4 = new Nb(a4, b, d, c2);
+          b = Pb(a4.parent.id, a4.name);
+          a4.lb = Q2[b];
+          return Q2[b] = a4;
         }
-        function P(a) {
-          return (a & 61440) === 16384;
+        function P(a4) {
+          return (a4 & 61440) === 16384;
         }
-        function Rb(a, b) {
-          return Kb ? 0 : b.includes("r") && !(a.mode & 292) || b.includes("w") && !(a.mode & 146) || b.includes("x") && !(a.mode & 73) ? 2 : 0;
+        function Rb(a4, b) {
+          return Kb ? 0 : b.includes("r") && !(a4.mode & 292) || b.includes("w") && !(a4.mode & 146) || b.includes("x") && !(a4.mode & 73) ? 2 : 0;
         }
-        function Sb(a, b) {
-          if (!P(a.mode)) return 54;
+        function Sb(a4, b) {
+          if (!P(a4.mode)) return 54;
           try {
-            return kb(a, b), 20;
+            return kb(a4, b), 20;
           } catch (d) {
           }
-          return Rb(a, "wx");
+          return Rb(a4, "wx");
         }
-        function Tb(a, b, d) {
+        function Tb(a4, b, d) {
           try {
-            var c2 = kb(a, b);
+            var c2 = kb(a4, b);
           } catch (e) {
             return e.Wa;
           }
-          if (a = Rb(a, "wx")) return a;
+          if (a4 = Rb(a4, "wx")) return a4;
           if (d) {
             if (!P(c2.mode)) return 54;
             if (c2 === c2.parent || Ob(c2) === "/") return 10;
           } else if (P(c2.mode)) return 31;
           return 0;
         }
-        function Ub(a) {
-          if (!a) throw new O(63);
-          return a;
+        function Ub(a4) {
+          if (!a4) throw new O2(63);
+          return a4;
         }
-        function R(a) {
-          a = Hb[a];
-          if (!a) throw new O(8);
-          return a;
+        function R(a4) {
+          a4 = Hb[a4];
+          if (!a4) throw new O2(8);
+          return a4;
         }
-        function Vb(a, b = -1) {
-          a = Object.assign(new Mb(), a);
+        function Vb(a4, b = -1) {
+          a4 = Object.assign(new Mb(), a4);
           if (b == -1) a: {
             for (b = 0; b <= 4096; b++) if (!Hb[b]) break a;
-            throw new O(33);
+            throw new O2(33);
           }
-          a.fd = b;
-          return Hb[b] = a;
+          a4.fd = b;
+          return Hb[b] = a4;
         }
-        function Wb(a, b = -1) {
-          a = Vb(a, b);
-          a.Ta?.uc?.(a);
-          return a;
+        function Wb(a4, b = -1) {
+          a4 = Vb(a4, b);
+          a4.Ta?.uc?.(a4);
+          return a4;
         }
-        function Xb(a, b, d) {
-          var c2 = a?.Ta.eb;
-          a = c2 ? a : b;
+        function Xb(a4, b, d) {
+          var c2 = a4?.Ta.eb;
+          a4 = c2 ? a4 : b;
           c2 ??= b.Ua.eb;
           Ub(c2);
           try {
-            c2(a, d);
+            c2(a4, d);
           } catch (e) {
-            if (e instanceof RangeError) throw new O(22);
+            if (e instanceof RangeError) throw new O2(22);
             throw e;
           }
         }
-        var ib = { open(a) {
-          a.Ta = Gb[a.node.rdev].Ta;
-          a.Ta.open?.(a);
+        var ib = { open(a4) {
+          a4.Ta = Gb[a4.node.rdev].Ta;
+          a4.Ta.open?.(a4);
         }, bb() {
-          throw new O(70);
+          throw new O2(70);
         } };
-        function qb(a, b) {
-          Gb[a] = { Ta: b };
+        function qb(a4, b) {
+          Gb[a4] = { Ta: b };
         }
-        function Yb(a, b) {
+        function Yb(a4, b) {
           var d = b === "/";
-          if (d && Fb) throw new O(10);
+          if (d && Fb) throw new O2(10);
           if (!d && b) {
             var c2 = B(b, { xb: false });
             b = c2.path;
             c2 = c2.node;
-            if (c2.kb) throw new O(10);
-            if (!P(c2.mode)) throw new O(54);
+            if (c2.kb) throw new O2(10);
+            if (!P(c2.mode)) throw new O2(54);
           }
-          b = { type: a, yc: {}, Nb: b, hc: [] };
-          a = a.gb(b);
-          a.gb = b;
-          b.root = a;
-          d ? Fb = a : c2 && (c2.kb = b, c2.gb && c2.gb.hc.push(b));
+          b = { type: a4, yc: {}, Nb: b, hc: [] };
+          a4 = a4.gb(b);
+          a4.gb = b;
+          b.root = a4;
+          d ? Fb = a4 : c2 && (c2.kb = b, c2.gb && c2.gb.hc.push(b));
         }
-        function Zb(a, b, d) {
-          var c2 = B(a, { parent: true }).node;
-          a = eb(a);
-          if (!a) throw new O(28);
-          if (a === "." || a === "..") throw new O(20);
-          var e = Sb(c2, a);
-          if (e) throw new O(e);
-          if (!c2.Ua.pb) throw new O(63);
-          return c2.Ua.pb(c2, a, b, d);
+        function Zb(a4, b, d) {
+          var c2 = B(a4, { parent: true }).node;
+          a4 = eb(a4);
+          if (!a4) throw new O2(28);
+          if (a4 === "." || a4 === "..") throw new O2(20);
+          var e = Sb(c2, a4);
+          if (e) throw new O2(e);
+          if (!c2.Ua.pb) throw new O2(63);
+          return c2.Ua.pb(c2, a4, b, d);
         }
-        function $b(a, b = 438) {
-          return Zb(a, b & 4095 | 32768, 0);
+        function $b(a4, b = 438) {
+          return Zb(a4, b & 4095 | 32768, 0);
         }
-        function W(a, b = 511) {
-          return Zb(a, b & 1023 | 16384, 0);
+        function W(a4, b = 511) {
+          return Zb(a4, b & 1023 | 16384, 0);
         }
-        function ac(a, b, d) {
+        function ac(a4, b, d) {
           typeof d === "undefined" && (d = b, b = 438);
-          Zb(a, b | 8192, d);
+          Zb(a4, b | 8192, d);
         }
-        function bc(a, b) {
-          if (!fb(a)) throw new O(44);
+        function bc(a4, b) {
+          if (!fb(a4)) throw new O2(44);
           var d = B(b, { parent: true }).node;
-          if (!d) throw new O(44);
+          if (!d) throw new O2(44);
           b = eb(b);
           var c2 = Sb(d, b);
-          if (c2) throw new O(c2);
-          if (!d.Ua.symlink) throw new O(63);
-          d.Ua.symlink(d, b, a);
+          if (c2) throw new O2(c2);
+          if (!d.Ua.symlink) throw new O2(63);
+          d.Ua.symlink(d, b, a4);
         }
-        function cc(a) {
-          var b = B(a, { parent: true }).node;
-          a = eb(a);
-          var d = kb(b, a), c2 = Tb(b, a, true);
-          if (c2) throw new O(c2);
-          if (!b.Ua.rmdir) throw new O(63);
-          if (d.kb) throw new O(10);
-          b.Ua.rmdir(b, a);
+        function cc(a4) {
+          var b = B(a4, { parent: true }).node;
+          a4 = eb(a4);
+          var d = kb(b, a4), c2 = Tb(b, a4, true);
+          if (c2) throw new O2(c2);
+          if (!b.Ua.rmdir) throw new O2(63);
+          if (d.kb) throw new O2(10);
+          b.Ua.rmdir(b, a4);
           Qb(d);
         }
-        function ta(a) {
-          var b = B(a, { parent: true }).node;
-          if (!b) throw new O(44);
-          a = eb(a);
-          var d = kb(b, a), c2 = Tb(b, a, false);
-          if (c2) throw new O(c2);
-          if (!b.Ua.unlink) throw new O(63);
-          if (d.kb) throw new O(10);
-          b.Ua.unlink(b, a);
+        function ta(a4) {
+          var b = B(a4, { parent: true }).node;
+          if (!b) throw new O2(44);
+          a4 = eb(a4);
+          var d = kb(b, a4), c2 = Tb(b, a4, false);
+          if (c2) throw new O2(c2);
+          if (!b.Ua.unlink) throw new O2(63);
+          if (d.kb) throw new O2(10);
+          b.Ua.unlink(b, a4);
           Qb(d);
         }
-        function dc(a, b = false) {
-          a = B(a, { jb: !b }).node;
-          return Ub(a.Ua.$a)(a);
+        function dc(a4, b = false) {
+          a4 = B(a4, { jb: !b }).node;
+          return Ub(a4.Ua.$a)(a4);
         }
-        function ec(a, b, d) {
-          Xb(a, b, { mode: d & 4095 | b.mode & -4096, ctime: Date.now(), Hb: false });
+        function ec(a4, b, d) {
+          Xb(a4, b, { mode: d & 4095 | b.mode & -4096, ctime: Date.now(), Hb: false });
         }
-        function fc(a, b) {
-          a = typeof a === "string" ? B(a, { jb: true }).node : a;
-          ec(null, a, b);
+        function fc(a4, b) {
+          a4 = typeof a4 === "string" ? B(a4, { jb: true }).node : a4;
+          ec(null, a4, b);
         }
-        function hc(a, b, d) {
-          if (P(b.mode)) throw new O(31);
-          if ((b.mode & 61440) !== 32768) throw new O(28);
+        function hc(a4, b, d) {
+          if (P(b.mode)) throw new O2(31);
+          if ((b.mode & 61440) !== 32768) throw new O2(28);
           var c2 = Rb(b, "w");
-          if (c2) throw new O(c2);
-          Xb(a, b, { size: d, timestamp: Date.now() });
+          if (c2) throw new O2(c2);
+          Xb(a4, b, { size: d, timestamp: Date.now() });
         }
-        function ic(a, b, d, c2 = false) {
-          a = B(a, { jb: !c2 });
-          Xb(null, a.node, { atime: b, mtime: d, Hb: c2 });
+        function ic(a4, b, d, c2 = false) {
+          a4 = B(a4, { jb: !c2 });
+          Xb(null, a4.node, { atime: b, mtime: d, Hb: c2 });
         }
-        function jc(a, b, d = 438) {
-          if (a === "") throw new O(44);
+        function jc(a4, b, d = 438) {
+          if (a4 === "") throw new O2(44);
           if (typeof b === "string") {
             var c2 = { r: 0, "r+": 2, w: 577, "w+": 578, a: 1089, "a+": 1090 }[b];
             if (typeof c2 === "undefined") throw Error(`Unknown file open mode: ${b}`);
             b = c2;
           }
           d = b & 64 ? d & 4095 | 32768 : 0;
-          if (typeof a === "object") c2 = a;
+          if (typeof a4 === "object") c2 = a4;
           else {
-            var e = a.endsWith("/");
-            a = B(a, { jb: !(b & 131072), jc: true });
-            c2 = a.node;
-            a = a.path;
+            var e = a4.endsWith("/");
+            a4 = B(a4, { jb: !(b & 131072), jc: true });
+            c2 = a4.node;
+            a4 = a4.path;
           }
-          var g = false;
+          var g2 = false;
           if (b & 64) if (c2) {
-            if (b & 128) throw new O(20);
+            if (b & 128) throw new O2(20);
           } else {
-            if (e) throw new O(31);
-            c2 = Zb(a, d | 511, 0);
-            g = true;
+            if (e) throw new O2(31);
+            c2 = Zb(a4, d | 511, 0);
+            g2 = true;
           }
-          if (!c2) throw new O(44);
+          if (!c2) throw new O2(44);
           (c2.mode & 61440) === 8192 && (b &= -513);
-          if (b & 65536 && !P(c2.mode)) throw new O(54);
-          if (!g && (c2 ? (c2.mode & 61440) === 40960 ? e = 32 : (e = ["r", "w", "rw"][b & 3], b & 512 && (e += "w"), e = P(c2.mode) && (e !== "r" || b & 576) ? 31 : Rb(c2, e)) : e = 44, e)) throw new O(e);
-          b & 512 && !g && (e = c2, e = typeof e === "string" ? B(e, { jb: true }).node : e, hc(null, e, 0));
+          if (b & 65536 && !P(c2.mode)) throw new O2(54);
+          if (!g2 && (c2 ? (c2.mode & 61440) === 40960 ? e = 32 : (e = ["r", "w", "rw"][b & 3], b & 512 && (e += "w"), e = P(c2.mode) && (e !== "r" || b & 576) ? 31 : Rb(c2, e)) : e = 44, e)) throw new O2(e);
+          b & 512 && !g2 && (e = c2, e = typeof e === "string" ? B(e, { jb: true }).node : e, hc(null, e, 0));
           b &= -131713;
           e = Vb({ node: c2, path: Ob(c2), flags: b, seekable: true, position: 0, Ta: c2.Ta, mc: [], error: false });
           e.Ta.open && e.Ta.open(e);
-          g && fc(c2, d & 511);
-          !k.logReadFiles || b & 1 || a in Lb || (Lb[a] = 1, C(`read file: ${a}`));
+          g2 && fc(c2, d & 511);
+          !k.logReadFiles || b & 1 || a4 in Lb || (Lb[a4] = 1, C(`read file: ${a4}`));
           return e;
         }
-        function kc(a) {
-          if (a.fd === null) throw new O(8);
-          a.zb && (a.zb = null);
-          a.node?.kc();
+        function kc(a4) {
+          if (a4.fd === null) throw new O2(8);
+          a4.zb && (a4.zb = null);
+          a4.node?.kc();
           try {
-            a.Ta.close && a.Ta.close(a);
+            a4.Ta.close && a4.Ta.close(a4);
           } catch (b) {
             throw b;
           } finally {
-            Hb[a.fd] = null;
+            Hb[a4.fd] = null;
           }
-          a.fd = null;
+          a4.fd = null;
         }
-        function lc(a, b, d) {
-          if (a.fd === null) throw new O(8);
-          if (!a.seekable || !a.Ta.bb) throw new O(70);
-          if (d != 0 && d != 1 && d != 2) throw new O(28);
-          a.position = a.Ta.bb(a, b, d);
-          a.mc = [];
+        function lc(a4, b, d) {
+          if (a4.fd === null) throw new O2(8);
+          if (!a4.seekable || !a4.Ta.bb) throw new O2(70);
+          if (d != 0 && d != 1 && d != 2) throw new O2(28);
+          a4.position = a4.Ta.bb(a4, b, d);
+          a4.mc = [];
         }
-        function mc(a, b, d, c2, e) {
-          if (c2 < 0 || e < 0) throw new O(28);
-          if (a.fd === null) throw new O(8);
-          if ((a.flags & 2097155) === 0) throw new O(8);
-          if (P(a.node.mode)) throw new O(31);
-          if (!a.Ta.write) throw new O(28);
-          a.seekable && a.flags & 1024 && lc(a, 0, 2);
-          var g = typeof e !== "undefined";
-          if (!g) e = a.position;
-          else if (!a.seekable) throw new O(70);
-          b = a.Ta.write(a, b, d, c2, e, void 0);
-          g || (a.position += b);
+        function mc(a4, b, d, c2, e) {
+          if (c2 < 0 || e < 0) throw new O2(28);
+          if (a4.fd === null) throw new O2(8);
+          if ((a4.flags & 2097155) === 0) throw new O2(8);
+          if (P(a4.node.mode)) throw new O2(31);
+          if (!a4.Ta.write) throw new O2(28);
+          a4.seekable && a4.flags & 1024 && lc(a4, 0, 2);
+          var g2 = typeof e !== "undefined";
+          if (!g2) e = a4.position;
+          else if (!a4.seekable) throw new O2(70);
+          b = a4.Ta.write(a4, b, d, c2, e, void 0);
+          g2 || (a4.position += b);
           return b;
         }
         function Qc() {
-          var a, b, d;
+          var a4, b, d;
           Jb = true;
-          a ??= k.stdin;
+          a4 ??= k.stdin;
           b ??= k.stdout;
           d ??= k.stderr;
-          a ? X("stdin", a) : bc("/dev/tty", "/dev/stdin");
+          a4 ? X("stdin", a4) : bc("/dev/tty", "/dev/stdin");
           b ? X("stdout", null, b) : bc("/dev/tty", "/dev/stdout");
           d ? X("stderr", null, d) : bc("/dev/tty1", "/dev/stderr");
           jc("/dev/stdin", 0);
           jc("/dev/stdout", 1);
           jc("/dev/stderr", 1);
         }
-        function la(a, b) {
-          var d = "/", c2 = a;
-          d && (d = typeof d === "string" ? d : Ob(d), c2 = a ? cb(d + "/" + a) : d);
-          a = hb(true, true);
-          c2 = $b(c2, a);
-          b && (typeof b === "string" && (b = gb(b)), b.subarray || (b = new Uint8Array(b)), fc(c2, a | 146), d = jc(c2, 577), mc(d, b, 0, b.length, 0), kc(d), fc(c2, a));
+        function la(a4, b) {
+          var d = "/", c2 = a4;
+          d && (d = typeof d === "string" ? d : Ob(d), c2 = a4 ? cb(d + "/" + a4) : d);
+          a4 = hb(true, true);
+          c2 = $b(c2, a4);
+          b && (typeof b === "string" && (b = gb(b)), b.subarray || (b = new Uint8Array(b)), fc(c2, a4 | 146), d = jc(c2, 577), mc(d, b, 0, b.length, 0), kc(d), fc(c2, a4));
         }
-        function X(a, b, d) {
-          a = cb("/dev/" + a);
+        function X(a4, b, d) {
+          a4 = cb("/dev/" + a4);
           var c2 = hb(!!b, !!d);
           X.Mb ?? (X.Mb = 64);
           var e = X.Mb++ << 8 | 0;
-          qb(e, { open(g) {
-            g.seekable = false;
+          qb(e, { open(g2) {
+            g2.seekable = false;
           }, close() {
             d?.buffer?.length && d(10);
-          }, read(g, m, t, z2) {
-            for (var q = 0, n = 0; n < z2; n++) {
+          }, read(g2, m, t, z2) {
+            for (var q2 = 0, n = 0; n < z2; n++) {
               try {
                 var F = b();
               } catch (U) {
-                throw new O(29);
+                throw new O2(29);
               }
-              if (F === void 0 && !q) throw new O(6);
+              if (F === void 0 && !q2) throw new O2(6);
               if (F === null || F === void 0) break;
-              q++;
+              q2++;
               m[t + n] = F;
             }
-            q && (g.node.atime = Date.now());
-            return q;
-          }, write(g, m, t, z2) {
-            for (var q = 0; q < z2; q++) try {
-              d(m[t + q]);
+            q2 && (g2.node.atime = Date.now());
+            return q2;
+          }, write(g2, m, t, z2) {
+            for (var q2 = 0; q2 < z2; q2++) try {
+              d(m[t + q2]);
             } catch (n) {
-              throw new O(29);
+              throw new O2(29);
             }
-            z2 && (g.node.mtime = g.node.ctime = Date.now());
-            return q;
+            z2 && (g2.node.mtime = g2.node.ctime = Date.now());
+            return q2;
           } });
-          ac(a, c2, e);
+          ac(a4, c2, e);
         }
-        var Y2 = {}, H, J, I;
-        function Rc(a, b, d = false) {
+        var Y3 = {}, H2, J2, I;
+        function Rc(a4, b, d = false) {
           if (b.charAt(0) === "/") return b;
-          a = a === -100 ? "/" : R(a).path;
+          a4 = a4 === -100 ? "/" : R(a4).path;
           if (b.length == 0) {
-            if (!d) throw new O(44);
-            return a;
+            if (!d) throw new O2(44);
+            return a4;
           }
-          return a + "/" + b;
+          return a4 + "/" + b;
         }
-        function Sc(a, b) {
-          I[a >> 2] = b.dev;
-          I[a + 4 >> 2] = b.mode;
-          I[a + 8 >> 2] = b.nlink;
-          I[a + 12 >> 2] = b.uid;
-          I[a + 16 >> 2] = b.gid;
-          I[a + 20 >> 2] = b.rdev;
-          J[a + 24 >> 3] = BigInt(b.size);
-          H[a + 32 >> 2] = 4096;
-          H[a + 36 >> 2] = b.blocks;
+        function Sc(a4, b) {
+          I[a4 >> 2] = b.dev;
+          I[a4 + 4 >> 2] = b.mode;
+          I[a4 + 8 >> 2] = b.nlink;
+          I[a4 + 12 >> 2] = b.uid;
+          I[a4 + 16 >> 2] = b.gid;
+          I[a4 + 20 >> 2] = b.rdev;
+          J2[a4 + 24 >> 3] = BigInt(b.size);
+          H2[a4 + 32 >> 2] = 4096;
+          H2[a4 + 36 >> 2] = b.blocks;
           var d = b.atime.getTime(), c2 = b.mtime.getTime(), e = b.ctime.getTime();
-          J[a + 40 >> 3] = BigInt(Math.floor(d / 1e3));
-          I[a + 48 >> 2] = d % 1e3 * 1e3 * 1e3;
-          J[a + 56 >> 3] = BigInt(Math.floor(c2 / 1e3));
-          I[a + 64 >> 2] = c2 % 1e3 * 1e3 * 1e3;
-          J[a + 72 >> 3] = BigInt(Math.floor(e / 1e3));
-          I[a + 80 >> 2] = e % 1e3 * 1e3 * 1e3;
-          J[a + 88 >> 3] = BigInt(b.ino);
+          J2[a4 + 40 >> 3] = BigInt(Math.floor(d / 1e3));
+          I[a4 + 48 >> 2] = d % 1e3 * 1e3 * 1e3;
+          J2[a4 + 56 >> 3] = BigInt(Math.floor(c2 / 1e3));
+          I[a4 + 64 >> 2] = c2 % 1e3 * 1e3 * 1e3;
+          J2[a4 + 72 >> 3] = BigInt(Math.floor(e / 1e3));
+          I[a4 + 80 >> 2] = e % 1e3 * 1e3 * 1e3;
+          J2[a4 + 88 >> 3] = BigInt(b.ino);
           return 0;
         }
         var Tc = void 0, Ka, Uc = () => {
-          var a = H[+Tc >> 2];
+          var a4 = H2[+Tc >> 2];
           Tc += 4;
-          return a;
-        }, Vc = 0, Wc = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335], Xc = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334], Yc = (a) => {
-          Ha = a;
-          Za || Vc > 0 || (k.onExit?.(a), Ga = true);
-          wa(a, new Ya(a));
+          return a4;
+        }, Vc = 0, Wc = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335], Xc = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334], Yc = (a4) => {
+          Ha = a4;
+          Za || Vc > 0 || (k.onExit?.(a4), Ga = true);
+          wa(a4, new Ya(a4));
         }, Zc = {}, $c = {}, bd = () => {
           if (!ad) {
-            var a = { USER: "web_user", LOGNAME: "web_user", PATH: "/", PWD: "/", HOME: "/home/web_user", LANG: (globalThis.navigator?.language ?? "C").replace("-", "_") + ".UTF-8", _: va }, b;
-            for (b in $c) $c[b] === void 0 ? delete a[b] : a[b] = $c[b];
+            var a4 = { USER: "web_user", LOGNAME: "web_user", PATH: "/", PWD: "/", HOME: "/home/web_user", LANG: (globalThis.navigator?.language ?? "C").replace("-", "_") + ".UTF-8", _: va }, b;
+            for (b in $c) $c[b] === void 0 ? delete a4[b] : a4[b] = $c[b];
             var d = [];
-            for (b in a) d.push(`${b}=${a[b]}`);
+            for (b in a4) d.push(`${b}=${a4[b]}`);
             ad = d;
           }
           return ad;
         }, ad, La, Ma;
-        function ra(a) {
+        function ra(a4) {
           var b = "i32";
           b.endsWith("*") && (b = "*");
           switch (b) {
             case "i1":
-              v[a] = 0;
+              v[a4] = 0;
               break;
             case "i8":
-              v[a] = 0;
+              v[a4] = 0;
               break;
             case "i16":
-              Ka[a >> 1] = 0;
+              Ka[a4 >> 1] = 0;
               break;
             case "i32":
-              H[a >> 2] = 0;
+              H2[a4 >> 2] = 0;
               break;
             case "i64":
-              J[a >> 3] = BigInt(0);
+              J2[a4 >> 3] = BigInt(0);
               break;
             case "float":
-              La[a >> 2] = 0;
+              La[a4 >> 2] = 0;
               break;
             case "double":
-              Ma[a >> 3] = 0;
+              Ma[a4 >> 3] = 0;
               break;
             case "*":
-              I[a >> 2] = 0;
+              I[a4 >> 2] = 0;
               break;
             default:
               Ra(`invalid type for setValue: ${b}`);
           }
         }
-        function y2(a, b = "i8") {
+        function y2(a4, b = "i8") {
           b.endsWith("*") && (b = "*");
           switch (b) {
             case "i1":
-              return v[a];
+              return v[a4];
             case "i8":
-              return v[a];
+              return v[a4];
             case "i16":
-              return Ka[a >> 1];
+              return Ka[a4 >> 1];
             case "i32":
-              return H[a >> 2];
+              return H2[a4 >> 2];
             case "i64":
-              return J[a >> 3];
+              return J2[a4 >> 3];
             case "float":
-              return La[a >> 2];
+              return La[a4 >> 2];
             case "double":
-              return Ma[a >> 3];
+              return Ma[a4 >> 3];
             case "*":
-              return I[a >> 2];
+              return I[a4 >> 2];
             default:
               Ra(`invalid type for getValue: ${b}`);
           }
         }
-        var cd = (a, b, d, c2) => {
-          var e = { string: (q) => {
+        var cd = (a4, b, d, c2) => {
+          var e = { string: (q2) => {
             var n = 0;
-            if (q !== null && q !== void 0 && q !== 0) {
-              n = l(q) + 1;
+            if (q2 !== null && q2 !== void 0 && q2 !== 0) {
+              n = l(q2) + 1;
               var F = pa(n);
-              L2(q, E, F, n);
+              L2(q2, E, F, n);
               n = F;
             }
             return n;
-          }, array: (q) => {
-            var n = pa(q.length);
-            v.set(q, n);
+          }, array: (q2) => {
+            var n = pa(q2.length);
+            v.set(q2, n);
             return n;
           } };
-          a = k["_" + a];
-          var g = [], m = 0;
+          a4 = k["_" + a4];
+          var g2 = [], m = 0;
           if (c2) for (var t = 0; t < c2.length; t++) {
             var z2 = e[d[t]];
-            z2 ? (m ||= qa(), g[t] = z2(c2[t])) : g[t] = c2[t];
+            z2 ? (m ||= qa(), g2[t] = z2(c2[t])) : g2[t] = c2[t];
           }
-          d = a(...g);
-          return d = (function(q) {
+          d = a4(...g2);
+          return d = (function(q2) {
             m && sa(m);
-            return b === "string" ? A(q) : b === "boolean" ? !!q : q;
+            return b === "string" ? A(q2) : b === "boolean" ? !!q2 : q2;
           })(d);
-        }, ka = (a) => {
-          var b = l(a) + 1, d = ha(b);
-          d && L2(a, E, d, b);
+        }, ka = (a4) => {
+          var b = l(a4) + 1, d = ha(b);
+          d && L2(a4, E, d, b);
           return d;
-        }, dd = [], ed, oa = (a) => {
-          ed.delete(Z.get(a));
-          Z.set(a, null);
-          dd.push(a);
-        }, fd = (a) => {
-          var b = a.length;
-          return [b % 128 | 128, b >> 7, ...a];
-        }, gd = { i: 127, p: 127, j: 126, f: 125, d: 124, e: 111 }, hd = (a) => fd(Array.from(a, (b) => gd[b])), ua = (a, b) => {
+        }, dd = [], ed, oa = (a4) => {
+          ed.delete(Z2.get(a4));
+          Z2.set(a4, null);
+          dd.push(a4);
+        }, fd = (a4) => {
+          var b = a4.length;
+          return [b % 128 | 128, b >> 7, ...a4];
+        }, gd = { i: 127, p: 127, j: 126, f: 125, d: 124, e: 111 }, hd = (a4) => fd(Array.from(a4, (b) => gd[b])), ua = (a4, b) => {
           if (!ed) {
             ed = /* @__PURE__ */ new WeakMap();
-            var d = Z.length;
+            var d = Z2.length;
             if (ed) for (var c2 = 0; c2 < 0 + d; c2++) {
-              var e = Z.get(c2);
+              var e = Z2.get(c2);
               e && ed.set(e, c2);
             }
           }
-          if (d = ed.get(a) || 0) return d;
-          d = dd.length ? dd.pop() : Z.grow(1);
+          if (d = ed.get(a4) || 0) return d;
+          d = dd.length ? dd.pop() : Z2.grow(1);
           try {
-            Z.set(d, a);
-          } catch (g) {
-            if (!(g instanceof TypeError)) throw g;
+            Z2.set(d, a4);
+          } catch (g2) {
+            if (!(g2 instanceof TypeError)) throw g2;
             b = Uint8Array.of(0, 97, 115, 109, 1, 0, 0, 0, 1, ...fd([1, 96, ...hd(b.slice(1)), ...hd(b[0] === "v" ? "" : b[0])]), 2, 7, 1, 1, 101, 1, 102, 0, 0, 7, 5, 1, 1, 102, 0, 0);
             b = new WebAssembly.Module(b);
             b = new WebAssembly.Instance(
               b,
-              { e: { f: a } }
+              { e: { f: a4 } }
             ).exports.f;
-            Z.set(d, b);
+            Z2.set(d, b);
           }
-          ed.set(a, d);
+          ed.set(a4, d);
           return d;
         };
-        Q.length = 4096;
+        Q2.length = 4096;
         Yb(M, "/");
         W("/tmp");
         W("/home");
         W("/home/web_user");
         (function() {
           W("/dev");
-          qb(259, { read: () => 0, write: (c2, e, g, m) => m, bb: () => 0 });
+          qb(259, { read: () => 0, write: (c2, e, g2, m) => m, bb: () => 0 });
           ac("/dev/null", 259);
           pb(1280, sb);
           pb(1536, tb);
           ac("/dev/tty", 1280);
           ac("/dev/tty1", 1536);
-          var a = new Uint8Array(1024), b = 0, d = () => {
-            b || (Eb(a), b = a.byteLength);
-            return a[--b];
+          var a4 = new Uint8Array(1024), b = 0, d = () => {
+            b || (Eb(a4), b = a4.byteLength);
+            return a4[--b];
           };
           X("random", d);
           X("urandom", d);
@@ -9356,10 +9356,10 @@ var require_sql_wasm = __commonJS({
         })();
         (function() {
           W("/proc");
-          var a = W("/proc/self");
+          var a4 = W("/proc/self");
           W("/proc/self/fd");
           Yb({ gb() {
-            var b = jb(a, "fd", 16895, 73);
+            var b = jb(a4, "fd", 16895, 73);
             b.Ta = { bb: M.Ta.bb };
             b.Ua = { lookup(d, c2) {
               d = +c2;
@@ -9380,71 +9380,71 @@ var require_sql_wasm = __commonJS({
         var jd = k.preInit;
         if (jd) for (typeof jd === "function" && (k.preInit = jd = [jd]); jd.length > 0; ) jd.shift()();
         k.stackSave = () => qa();
-        k.stackRestore = (a) => sa(a);
-        k.stackAlloc = (a) => pa(a);
-        k.cwrap = (a, b, d, c2) => {
-          var e = !d || d.every((g) => g === "number" || g === "boolean");
-          return b !== "string" && e && !c2 ? k["_" + a] : (...g) => cd(a, b, d, g);
+        k.stackRestore = (a4) => sa(a4);
+        k.stackAlloc = (a4) => pa(a4);
+        k.cwrap = (a4, b, d, c2) => {
+          var e = !d || d.every((g2) => g2 === "number" || g2 === "boolean");
+          return b !== "string" && e && !c2 ? k["_" + a4] : (...g2) => cd(a4, b, d, g2);
         };
         k.addFunction = ua;
         k.removeFunction = oa;
         k.UTF8ToString = A;
         k.lengthBytesUTF8 = l;
         k.stringToNewUTF8 = ka;
-        k.writeArrayToMemory = (a, b) => {
-          v.set(a, b);
+        k.writeArrayToMemory = (a4, b) => {
+          v.set(a4, b);
         };
-        var ha, ja, lb, kd, sa, pa, qa, Ja, Z, ld = {
-          a: (a, b, d, c2) => Ra(`Assertion failed: ${A(a)}, at: ` + [b ? A(b) : "unknown filename", d, c2 ? A(c2) : "unknown function"]),
-          i: function(a, b) {
+        var ha, ja, lb, kd, sa, pa, qa, Ja, Z2, ld = {
+          a: (a4, b, d, c2) => Ra(`Assertion failed: ${A(a4)}, at: ` + [b ? A(b) : "unknown filename", d, c2 ? A(c2) : "unknown function"]),
+          i: function(a4, b) {
             try {
-              return a = A(a), fc(a, b), 0;
+              return a4 = A(a4), fc(a4, b), 0;
             } catch (d) {
-              if (typeof Y2 === "undefined" || d.name !== "ErrnoError") throw d;
+              if (typeof Y3 === "undefined" || d.name !== "ErrnoError") throw d;
               return -d.Wa;
             }
           },
-          D: function(a, b, d) {
+          D: function(a4, b, d) {
             try {
               b = A(b);
-              b = Rc(a, b);
+              b = Rc(a4, b);
               if (d & -8) return -28;
               var c2 = B(b, { jb: true }).node;
               if (!c2) return -44;
-              a = "";
-              d & 4 && (a += "r");
-              d & 2 && (a += "w");
-              d & 1 && (a += "x");
-              return a && Rb(c2, a) ? -2 : 0;
+              a4 = "";
+              d & 4 && (a4 += "r");
+              d & 2 && (a4 += "w");
+              d & 1 && (a4 += "x");
+              return a4 && Rb(c2, a4) ? -2 : 0;
             } catch (e) {
-              if (typeof Y2 === "undefined" || e.name !== "ErrnoError") throw e;
+              if (typeof Y3 === "undefined" || e.name !== "ErrnoError") throw e;
               return -e.Wa;
             }
           },
-          j: function(a, b) {
+          j: function(a4, b) {
             try {
-              var d = R(a);
+              var d = R(a4);
               ec(d, d.node, b);
               return 0;
             } catch (c2) {
-              if (typeof Y2 === "undefined" || c2.name !== "ErrnoError") throw c2;
+              if (typeof Y3 === "undefined" || c2.name !== "ErrnoError") throw c2;
               return -c2.Wa;
             }
           },
-          h: function(a) {
+          h: function(a4) {
             try {
-              var b = R(a);
+              var b = R(a4);
               Xb(b, b.node, { timestamp: Date.now(), Hb: false });
               return 0;
             } catch (d) {
-              if (typeof Y2 === "undefined" || d.name !== "ErrnoError") throw d;
+              if (typeof Y3 === "undefined" || d.name !== "ErrnoError") throw d;
               return -d.Wa;
             }
           },
-          b: function(a, b, d) {
+          b: function(a4, b, d) {
             Tc = d;
             try {
-              var c2 = R(a);
+              var c2 = R(a4);
               switch (b) {
                 case 0:
                   var e = Uc();
@@ -9465,30 +9465,30 @@ var require_sql_wasm = __commonJS({
                   return 0;
               }
               return -28;
-            } catch (g) {
-              if (typeof Y2 === "undefined" || g.name !== "ErrnoError") throw g;
-              return -g.Wa;
+            } catch (g2) {
+              if (typeof Y3 === "undefined" || g2.name !== "ErrnoError") throw g2;
+              return -g2.Wa;
             }
           },
-          g: function(a, b) {
+          g: function(a4, b) {
             try {
-              var d = R(a), c2 = d.node, e = d.Ta.$a;
-              a = e ? d : c2;
+              var d = R(a4), c2 = d.node, e = d.Ta.$a;
+              a4 = e ? d : c2;
               e ??= c2.Ua.$a;
               Ub(e);
-              var g = e(a);
-              return Sc(b, g);
+              var g2 = e(a4);
+              return Sc(b, g2);
             } catch (m) {
-              if (typeof Y2 === "undefined" || m.name !== "ErrnoError") throw m;
+              if (typeof Y3 === "undefined" || m.name !== "ErrnoError") throw m;
               return -m.Wa;
             }
           },
-          J: function(a, b) {
+          J: function(a4, b) {
             b = b < -9007199254740992 || b > 9007199254740992 ? NaN : Number(b);
             try {
               if (isNaN(b)) return -22;
-              var d = R(a);
-              if (b < 0 || (d.flags & 2097155) === 0) throw new O(28);
+              var d = R(a4);
+              if (b < 0 || (d.flags & 2097155) === 0) throw new O2(28);
               hc(
                 d,
                 d.node,
@@ -9496,129 +9496,129 @@ var require_sql_wasm = __commonJS({
               );
               return 0;
             } catch (c2) {
-              if (typeof Y2 === "undefined" || c2.name !== "ErrnoError") throw c2;
+              if (typeof Y3 === "undefined" || c2.name !== "ErrnoError") throw c2;
               return -c2.Wa;
             }
           },
-          I: function(a, b) {
+          I: function(a4, b) {
             try {
               if (!b) return -28;
               var d = l("/") + 1;
               if (b < d) return -68;
-              L2("/", E, a, b);
+              L2("/", E, a4, b);
               return d;
             } catch (c2) {
-              if (typeof Y2 === "undefined" || c2.name !== "ErrnoError") throw c2;
+              if (typeof Y3 === "undefined" || c2.name !== "ErrnoError") throw c2;
               return -c2.Wa;
             }
           },
           F: () => 0,
-          M: function(a, b) {
+          M: function(a4, b) {
             try {
-              return a = A(a), Sc(b, dc(a, true));
+              return a4 = A(a4), Sc(b, dc(a4, true));
             } catch (d) {
-              if (typeof Y2 === "undefined" || d.name !== "ErrnoError") throw d;
+              if (typeof Y3 === "undefined" || d.name !== "ErrnoError") throw d;
               return -d.Wa;
             }
           },
-          C: function(a, b, d) {
+          C: function(a4, b, d) {
             try {
-              return b = A(b), b = Rc(a, b), W(b, d & -19), 0;
+              return b = A(b), b = Rc(a4, b), W(b, d & -19), 0;
             } catch (c2) {
-              if (typeof Y2 === "undefined" || c2.name !== "ErrnoError") throw c2;
+              if (typeof Y3 === "undefined" || c2.name !== "ErrnoError") throw c2;
               return -c2.Wa;
             }
           },
-          L: function(a, b, d, c2) {
+          L: function(a4, b, d, c2) {
             try {
               b = A(b);
               var e = c2 & 256;
-              b = Rc(a, b, c2 & 4096);
+              b = Rc(a4, b, c2 & 4096);
               return Sc(d, e ? dc(b, true) : dc(b));
-            } catch (g) {
-              if (typeof Y2 === "undefined" || g.name !== "ErrnoError") throw g;
-              return -g.Wa;
+            } catch (g2) {
+              if (typeof Y3 === "undefined" || g2.name !== "ErrnoError") throw g2;
+              return -g2.Wa;
             }
           },
-          x: function(a, b, d, c2) {
+          x: function(a4, b, d, c2) {
             Tc = c2;
             try {
               b = A(b);
-              b = Rc(a, b);
+              b = Rc(a4, b);
               var e = c2 ? Uc() : 0;
               d & 64 && (e &= -19);
               return jc(b, d, e).fd;
-            } catch (g) {
-              if (typeof Y2 === "undefined" || g.name !== "ErrnoError") throw g;
-              return -g.Wa;
+            } catch (g2) {
+              if (typeof Y3 === "undefined" || g2.name !== "ErrnoError") throw g2;
+              return -g2.Wa;
             }
           },
-          s: function(a, b, d, c2) {
+          s: function(a4, b, d, c2) {
             try {
               b = A(b);
-              b = Rc(a, b);
+              b = Rc(a4, b);
               if (c2 <= 0) return -28;
               var e = B(b).node;
-              if (!e) throw new O(44);
-              if (!e.Ua.readlink) throw new O(28);
-              var g = e.Ua.readlink(e);
-              var m = Math.min(c2, l(g)), t = v[d + m];
-              L2(g, E, d, c2 + 1);
+              if (!e) throw new O2(44);
+              if (!e.Ua.readlink) throw new O2(28);
+              var g2 = e.Ua.readlink(e);
+              var m = Math.min(c2, l(g2)), t = v[d + m];
+              L2(g2, E, d, c2 + 1);
               v[d + m] = t;
               return m;
             } catch (z2) {
-              if (typeof Y2 === "undefined" || z2.name !== "ErrnoError") throw z2;
+              if (typeof Y3 === "undefined" || z2.name !== "ErrnoError") throw z2;
               return -z2.Wa;
             }
           },
-          r: function(a) {
+          r: function(a4) {
             try {
-              return a = A(a), cc(a), 0;
+              return a4 = A(a4), cc(a4), 0;
             } catch (b) {
-              if (typeof Y2 === "undefined" || b.name !== "ErrnoError") throw b;
+              if (typeof Y3 === "undefined" || b.name !== "ErrnoError") throw b;
               return -b.Wa;
             }
           },
-          N: function(a, b) {
+          N: function(a4, b) {
             try {
-              return a = A(a), Sc(b, dc(a));
+              return a4 = A(a4), Sc(b, dc(a4));
             } catch (d) {
-              if (typeof Y2 === "undefined" || d.name !== "ErrnoError") throw d;
+              if (typeof Y3 === "undefined" || d.name !== "ErrnoError") throw d;
               return -d.Wa;
             }
           },
-          o: function(a, b, d) {
+          o: function(a4, b, d) {
             try {
               b = A(b);
-              b = Rc(a, b);
+              b = Rc(a4, b);
               if (d) if (d === 512) cc(b);
               else return -28;
               else ta(b);
               return 0;
             } catch (c2) {
-              if (typeof Y2 === "undefined" || c2.name !== "ErrnoError") throw c2;
+              if (typeof Y3 === "undefined" || c2.name !== "ErrnoError") throw c2;
               return -c2.Wa;
             }
           },
-          n: function(a, b, d, c2) {
+          n: function(a4, b, d, c2) {
             try {
               c2 &= 256;
               b = A(b);
-              b = Rc(a, b, true);
+              b = Rc(a4, b, true);
               var e = Date.now();
               if (d) {
                 let t2 = function(z2) {
-                  var q = H[z2 + 8 >> 2];
-                  return q == 1073741823 ? e : q == 1073741822 ? null : (I[z2 >> 2] + H[z2 + 4 >> 2] * 4294967296) * 1e3 + Math.floor(q / 1e6);
+                  var q2 = H2[z2 + 8 >> 2];
+                  return q2 == 1073741823 ? e : q2 == 1073741822 ? null : (I[z2 >> 2] + H2[z2 + 4 >> 2] * 4294967296) * 1e3 + Math.floor(q2 / 1e6);
                 };
                 var t = t2;
-                var g = t2(d);
+                var g2 = t2(d);
                 var m = t2(d + 16);
-              } else m = g = e;
-              (m ?? g) !== null && ic(b, g, m, c2);
+              } else m = g2 = e;
+              (m ?? g2) !== null && ic(b, g2, m, c2);
               return 0;
             } catch (t2) {
-              if (typeof Y2 === "undefined" || t2.name !== "ErrnoError") throw t2;
+              if (typeof Y3 === "undefined" || t2.name !== "ErrnoError") throw t2;
               return -t2.Wa;
             }
           },
@@ -9627,111 +9627,111 @@ var require_sql_wasm = __commonJS({
             Za = false;
             Vc = 0;
           },
-          A: function(a, b) {
-            a = a < -9007199254740992 || a > 9007199254740992 ? NaN : Number(a);
-            a = new Date(a * 1e3);
-            if (isNaN(a.getTime())) return 1;
-            H[b >> 2] = a.getSeconds();
-            H[b + 4 >> 2] = a.getMinutes();
-            H[b + 8 >> 2] = a.getHours();
-            H[b + 12 >> 2] = a.getDate();
-            H[b + 16 >> 2] = a.getMonth();
-            H[b + 20 >> 2] = a.getFullYear() - 1900;
-            H[b + 24 >> 2] = a.getDay();
-            var d = a.getFullYear();
-            H[b + 28 >> 2] = (d % 4 !== 0 || d % 100 === 0 && d % 400 !== 0 ? Xc : Wc)[a.getMonth()] + a.getDate() - 1 | 0;
-            H[b + 36 >> 2] = -(a.getTimezoneOffset() * 60);
-            d = new Date(a.getFullYear(), 6, 1).getTimezoneOffset();
-            var c2 = new Date(a.getFullYear(), 0, 1).getTimezoneOffset();
-            H[b + 32 >> 2] = (d != c2 && a.getTimezoneOffset() == Math.min(c2, d)) | 0;
+          A: function(a4, b) {
+            a4 = a4 < -9007199254740992 || a4 > 9007199254740992 ? NaN : Number(a4);
+            a4 = new Date(a4 * 1e3);
+            if (isNaN(a4.getTime())) return 1;
+            H2[b >> 2] = a4.getSeconds();
+            H2[b + 4 >> 2] = a4.getMinutes();
+            H2[b + 8 >> 2] = a4.getHours();
+            H2[b + 12 >> 2] = a4.getDate();
+            H2[b + 16 >> 2] = a4.getMonth();
+            H2[b + 20 >> 2] = a4.getFullYear() - 1900;
+            H2[b + 24 >> 2] = a4.getDay();
+            var d = a4.getFullYear();
+            H2[b + 28 >> 2] = (d % 4 !== 0 || d % 100 === 0 && d % 400 !== 0 ? Xc : Wc)[a4.getMonth()] + a4.getDate() - 1 | 0;
+            H2[b + 36 >> 2] = -(a4.getTimezoneOffset() * 60);
+            d = new Date(a4.getFullYear(), 6, 1).getTimezoneOffset();
+            var c2 = new Date(a4.getFullYear(), 0, 1).getTimezoneOffset();
+            H2[b + 32 >> 2] = (d != c2 && a4.getTimezoneOffset() == Math.min(c2, d)) | 0;
             return 0;
           },
-          y: function(a, b, d, c2, e, g, m) {
+          y: function(a4, b, d, c2, e, g2, m) {
             e = e < -9007199254740992 || e > 9007199254740992 ? NaN : Number(e);
             try {
               var t = R(c2);
-              if (b & 2 && !(d & 2) && (t.flags & 2097155) !== 2) throw new O(2);
-              if ((t.flags & 2097155) === 1) throw new O(2);
-              if (!t.Ta.qb) throw new O(43);
-              if (!a) throw new O(28);
-              var z2 = t.Ta.qb(t, a, e, b, d);
-              var q = z2.lc;
-              H[g >> 2] = z2.Ob;
-              I[m >> 2] = q;
+              if (b & 2 && !(d & 2) && (t.flags & 2097155) !== 2) throw new O2(2);
+              if ((t.flags & 2097155) === 1) throw new O2(2);
+              if (!t.Ta.qb) throw new O2(43);
+              if (!a4) throw new O2(28);
+              var z2 = t.Ta.qb(t, a4, e, b, d);
+              var q2 = z2.lc;
+              H2[g2 >> 2] = z2.Ob;
+              I[m >> 2] = q2;
               return 0;
             } catch (n) {
-              if (typeof Y2 === "undefined" || n.name !== "ErrnoError") throw n;
+              if (typeof Y3 === "undefined" || n.name !== "ErrnoError") throw n;
               return -n.Wa;
             }
           },
-          z: function(a, b, d, c2, e, g) {
-            g = g < -9007199254740992 || g > 9007199254740992 ? NaN : Number(g);
+          z: function(a4, b, d, c2, e, g2) {
+            g2 = g2 < -9007199254740992 || g2 > 9007199254740992 ? NaN : Number(g2);
             try {
               var m = R(e);
               if (d & 2) {
-                if ((m.node.mode & 61440) !== 32768) throw new O(43);
-                c2 & 2 || m.Ta.rb && m.Ta.rb(m, E.subarray(a, a + b), g, b, c2);
+                if ((m.node.mode & 61440) !== 32768) throw new O2(43);
+                c2 & 2 || m.Ta.rb && m.Ta.rb(m, E.subarray(a4, a4 + b), g2, b, c2);
               }
             } catch (t) {
-              if (typeof Y2 === "undefined" || t.name !== "ErrnoError") throw t;
+              if (typeof Y3 === "undefined" || t.name !== "ErrnoError") throw t;
               return -t.Wa;
             }
           },
-          k: (a, b) => {
-            Zc[a] && (clearTimeout(Zc[a].id), delete Zc[a]);
+          k: (a4, b) => {
+            Zc[a4] && (clearTimeout(Zc[a4].id), delete Zc[a4]);
             if (!b) return 0;
             var d = setTimeout(() => {
-              delete Zc[a];
-              var c2 = [a, performance.now()], e = kd;
+              delete Zc[a4];
+              var c2 = [a4, performance.now()], e = kd;
               if (!Ga) try {
                 e(...c2);
-              } catch (g) {
-                g instanceof Ya || g == "unwind" || wa(1, g);
+              } catch (g2) {
+                g2 instanceof Ya || g2 == "unwind" || wa(1, g2);
               } finally {
                 if (!(Za || Vc > 0)) try {
                   Ha = c2 = Ha, Yc(c2);
-                } catch (g) {
-                  g instanceof Ya || g == "unwind" || wa(
+                } catch (g2) {
+                  g2 instanceof Ya || g2 == "unwind" || wa(
                     1,
-                    g
+                    g2
                   );
                 }
               }
             }, b);
-            Zc[a] = { id: d, zc: b };
+            Zc[a4] = { id: d, zc: b };
             return 0;
           },
-          B: (a, b, d, c2) => {
-            var e = (/* @__PURE__ */ new Date()).getFullYear(), g = new Date(e, 0, 1).getTimezoneOffset();
+          B: (a4, b, d, c2) => {
+            var e = (/* @__PURE__ */ new Date()).getFullYear(), g2 = new Date(e, 0, 1).getTimezoneOffset();
             e = new Date(e, 6, 1).getTimezoneOffset();
-            I[a >> 2] = Math.max(g, e) * 60;
-            H[b >> 2] = Number(g != e);
+            I[a4 >> 2] = Math.max(g2, e) * 60;
+            H2[b >> 2] = Number(g2 != e);
             b = (m) => {
               var t = Math.abs(m);
               return `UTC${m >= 0 ? "-" : "+"}${String(Math.floor(t / 60)).padStart(2, "0")}${String(t % 60).padStart(2, "0")}`;
             };
-            a = b(g);
+            a4 = b(g2);
             b = b(e);
-            e < g ? (L2(a, E, d, 17), L2(b, E, c2, 17)) : (L2(a, E, c2, 17), L2(b, E, d, 17));
+            e < g2 ? (L2(a4, E, d, 17), L2(b, E, c2, 17)) : (L2(a4, E, c2, 17), L2(b, E, d, 17));
           },
           d: () => Date.now(),
           p: () => 2147483648,
           c: () => performance.now(),
-          l: (a) => {
+          l: (a4) => {
             var b = E.length;
-            a >>>= 0;
-            if (a > 2147483648) return false;
+            a4 >>>= 0;
+            if (a4 > 2147483648) return false;
             for (var d = 1; d <= 4; d *= 2) {
               var c2 = b * (1 + 0.2 / d);
-              c2 = Math.min(c2, a + 100663296);
+              c2 = Math.min(c2, a4 + 100663296);
               a: {
-                c2 = (Math.min(2147483648, Math.ceil(Math.max(a, c2) / 65536) * 65536) - Ja.buffer.byteLength + 65535) / 65536 | 0;
+                c2 = (Math.min(2147483648, Math.ceil(Math.max(a4, c2) / 65536) * 65536) - Ja.buffer.byteLength + 65535) / 65536 | 0;
                 try {
                   Ja.grow(c2);
                   Ia();
                   var e = 1;
                   break a;
-                } catch (g) {
+                } catch (g2) {
                 }
                 e = void 0;
               }
@@ -9739,70 +9739,70 @@ var require_sql_wasm = __commonJS({
             }
             return false;
           },
-          G: (a, b) => {
+          G: (a4, b) => {
             var d = 0, c2 = 0, e;
             for (e of bd()) {
-              var g = b + d;
-              I[a + c2 >> 2] = g;
-              d += L2(e, E, g, Infinity) + 1;
+              var g2 = b + d;
+              I[a4 + c2 >> 2] = g2;
+              d += L2(e, E, g2, Infinity) + 1;
               c2 += 4;
             }
             return 0;
           },
-          H: (a, b) => {
+          H: (a4, b) => {
             var d = bd();
-            I[a >> 2] = d.length;
-            a = 0;
-            for (var c2 of d) a += l(c2) + 1;
-            I[b >> 2] = a;
+            I[a4 >> 2] = d.length;
+            a4 = 0;
+            for (var c2 of d) a4 += l(c2) + 1;
+            I[b >> 2] = a4;
             return 0;
           },
-          e: function(a) {
+          e: function(a4) {
             try {
-              var b = R(a);
+              var b = R(a4);
               kc(b);
               return 0;
             } catch (d) {
-              if (typeof Y2 === "undefined" || d.name !== "ErrnoError") throw d;
+              if (typeof Y3 === "undefined" || d.name !== "ErrnoError") throw d;
               return d.Wa;
             }
           },
-          m: function(a, b) {
+          m: function(a4, b) {
             try {
-              var d = R(a);
+              var d = R(a4);
               v[b] = d.tty ? 2 : P(d.mode) ? 3 : (d.mode & 61440) === 40960 ? 7 : 4;
               Ka[b + 2 >> 1] = 0;
-              J[b + 8 >> 3] = BigInt(0);
-              J[b + 16 >> 3] = BigInt(0);
+              J2[b + 8 >> 3] = BigInt(0);
+              J2[b + 16 >> 3] = BigInt(0);
               return 0;
             } catch (c2) {
-              if (typeof Y2 === "undefined" || c2.name !== "ErrnoError") throw c2;
+              if (typeof Y3 === "undefined" || c2.name !== "ErrnoError") throw c2;
               return c2.Wa;
             }
           },
-          t: function(a, b, d, c2) {
+          t: function(a4, b, d, c2) {
             try {
               a: {
-                var e = R(a);
-                a = b;
-                for (var g, m = b = 0; m < d; m++) {
-                  var t = I[a >> 2], z2 = I[a + 4 >> 2];
-                  a += 8;
+                var e = R(a4);
+                a4 = b;
+                for (var g2, m = b = 0; m < d; m++) {
+                  var t = I[a4 >> 2], z2 = I[a4 + 4 >> 2];
+                  a4 += 8;
                   try {
-                    var q = e, n = t, F = z2, U = g, ma = v;
-                    if (F < 0 || U < 0) throw new O(28);
-                    if (q.fd === null) throw new O(8);
-                    if ((q.flags & 2097155) === 1) throw new O(8);
-                    if (P(q.node.mode)) throw new O(31);
-                    if (!q.Ta.read) throw new O(28);
+                    var q2 = e, n = t, F = z2, U = g2, ma = v;
+                    if (F < 0 || U < 0) throw new O2(28);
+                    if (q2.fd === null) throw new O2(8);
+                    if ((q2.flags & 2097155) === 1) throw new O2(8);
+                    if (P(q2.node.mode)) throw new O2(31);
+                    if (!q2.Ta.read) throw new O2(28);
                     var Aa = typeof U !== "undefined";
-                    if (!Aa) U = q.position;
-                    else if (!q.seekable) throw new O(70);
-                    var na = q.Ta.read(q, ma, n, F, U);
-                    Aa || (q.position += na);
+                    if (!Aa) U = q2.position;
+                    else if (!q2.seekable) throw new O2(70);
+                    var na = q2.Ta.read(q2, ma, n, F, U);
+                    Aa || (q2.position += na);
                     var ca = na;
                   } catch (N) {
-                    if (b > 0 && N instanceof O && (N.Wa == 6 || N.Wa == 6)) break;
+                    if (b > 0 && N instanceof O2 && (N.Wa == 6 || N.Wa == 6)) break;
                     throw N;
                   }
                   if (ca < 0) {
@@ -9811,76 +9811,76 @@ var require_sql_wasm = __commonJS({
                   }
                   b += ca;
                   if (ca < z2) break;
-                  typeof g !== "undefined" && (g += ca);
+                  typeof g2 !== "undefined" && (g2 += ca);
                 }
                 Ba = b;
               }
               I[c2 >> 2] = Ba;
               return 0;
             } catch (N) {
-              if (typeof Y2 === "undefined" || N.name !== "ErrnoError") throw N;
+              if (typeof Y3 === "undefined" || N.name !== "ErrnoError") throw N;
               return N.Wa;
             }
           },
-          E: function(a, b, d, c2) {
+          E: function(a4, b, d, c2) {
             b = b < -9007199254740992 || b > 9007199254740992 ? NaN : Number(b);
             try {
               if (isNaN(b)) return 22;
-              var e = R(a);
+              var e = R(a4);
               lc(e, b, d);
-              J[c2 >> 3] = BigInt(e.position);
+              J2[c2 >> 3] = BigInt(e.position);
               e.zb && !b && d === 0 && (e.zb = null);
               return 0;
-            } catch (g) {
-              if (typeof Y2 === "undefined" || g.name !== "ErrnoError") throw g;
-              return g.Wa;
+            } catch (g2) {
+              if (typeof Y3 === "undefined" || g2.name !== "ErrnoError") throw g2;
+              return g2.Wa;
             }
           },
-          K: function(a) {
+          K: function(a4) {
             try {
-              var b = R(a);
+              var b = R(a4);
               return b.Ta?.fsync?.(b);
             } catch (d) {
-              if (typeof Y2 === "undefined" || d.name !== "ErrnoError") throw d;
+              if (typeof Y3 === "undefined" || d.name !== "ErrnoError") throw d;
               return d.Wa;
             }
           },
-          q: function(a, b, d, c2) {
+          q: function(a4, b, d, c2) {
             try {
-              var e = R(a);
-              a = b;
-              if (d == 1) var g = mc(e, v, I[a >> 2], I[a + 4 >> 2]);
+              var e = R(a4);
+              a4 = b;
+              if (d == 1) var g2 = mc(e, v, I[a4 >> 2], I[a4 + 4 >> 2]);
               else {
-                for (var m = b = 0, t = a; m < d; m++, t += 8) b += I[t + 4 >> 2];
+                for (var m = b = 0, t = a4; m < d; m++, t += 8) b += I[t + 4 >> 2];
                 var z2 = new Uint8Array(b);
-                for (m = t = 0; m < d; m++, a += 8) {
-                  var q = I[a >> 2], n = I[a + 4 >> 2];
-                  z2.set(E.subarray(q, q + n), t);
+                for (m = t = 0; m < d; m++, a4 += 8) {
+                  var q2 = I[a4 >> 2], n = I[a4 + 4 >> 2];
+                  z2.set(E.subarray(q2, q2 + n), t);
                   t += n;
                 }
-                g = mc(e, z2, 0, b);
+                g2 = mc(e, z2, 0, b);
               }
-              I[c2 >> 2] = g;
+              I[c2 >> 2] = g2;
               return 0;
             } catch (F) {
-              if (typeof Y2 === "undefined" || F.name !== "ErrnoError") throw F;
+              if (typeof Y3 === "undefined" || F.name !== "ErrnoError") throw F;
               return F.Wa;
             }
           },
           u: Yc,
-          f: function(a) {
-            console.warn("sql.js: legacy function " + A(a) + "() is deprecated and will be disabled by default in the next major version. Initialize with useOldExtensionFunctions: false to use native SQLite functions. See https://github.com/sql-js/sql.js/pull/647");
+          f: function(a4) {
+            console.warn("sql.js: legacy function " + A(a4) + "() is deprecated and will be disabled by default in the next major version. Initialize with useOldExtensionFunctions: false to use native SQLite functions. See https://github.com/sql-js/sql.js/pull/647");
           }
         };
         async function md() {
           Na();
-          var a = k.setStatus;
-          a && (a("Running..."), await new Promise((b) => setTimeout(b, 1)), setTimeout(a, 1, ""));
+          var a4 = k.setStatus;
+          a4 && (a4("Running..."), await new Promise((b) => setTimeout(b, 1)), setTimeout(a4, 1, ""));
           Ga || (k.noFSInit || Jb || Qc(), nd.P(), Kb = false, k.onRuntimeInitialized?.(), Pa());
         }
         var nd;
         (async function() {
-          function a(c2) {
+          function a4(c2) {
             c2 = nd = c2.exports;
             k._sqlite3_memory_used = c2.R;
             k._sqlite3_free = c2.S;
@@ -9939,17 +9939,17 @@ var require_sql_wasm = __commonJS({
             pa = c2.Ra;
             qa = c2.Sa;
             Ja = c2.O;
-            Z = c2.Q;
+            Z2 = c2.Q;
             Ia();
             return nd;
           }
           var b = { a: ld }, d = k.instantiateWasm;
           if (d) return new Promise((c2) => {
-            d(b, (e) => c2(a(e)));
+            d(b, (e) => c2(a4(e)));
           });
           Sa ??= k.locateFile ? k.locateFile("sql-wasm.wasm", ya) : ya + "sql-wasm.wasm";
           return (function(c2) {
-            return a(c2.instance);
+            return a4(c2.instance);
           })(await Xa(b));
         })().then(() => md());
         return Module;
@@ -10043,8 +10043,8 @@ var require_common = __commonJS({
         return [].concat.apply([], chunks);
       }
     };
-    exports.setTyped = function(on) {
-      if (on) {
+    exports.setTyped = function(on2) {
+      if (on2) {
         exports.Buf8 = Uint8Array;
         exports.Buf16 = Uint16Array;
         exports.Buf32 = Int32Array;
@@ -10714,8 +10714,8 @@ var require_inflate = __commonJS({
     var ENOUGH_DISTS = 592;
     var MAX_WBITS = 15;
     var DEF_WBITS = MAX_WBITS;
-    function zswap32(q) {
-      return (q >>> 24 & 255) + (q >>> 8 & 65280) + ((q & 65280) << 8) + ((q & 255) << 24);
+    function zswap32(q2) {
+      return (q2 >>> 24 & 255) + (q2 >>> 8 & 65280) + ((q2 & 65280) << 8) + ((q2 & 255) << 24);
     }
     function InflateState() {
       this.mode = 0;
@@ -11994,9 +11994,9 @@ var require_trees = __commonJS({
     function d_code(dist) {
       return dist < 256 ? _dist_code[dist] : _dist_code[256 + (dist >>> 7)];
     }
-    function put_short(s, w) {
-      s.pending_buf[s.pending++] = w & 255;
-      s.pending_buf[s.pending++] = w >>> 8 & 255;
+    function put_short(s, w2) {
+      s.pending_buf[s.pending++] = w2 & 255;
+      s.pending_buf[s.pending++] = w2 >>> 8 & 255;
     }
     function send_bits(s, value, length) {
       if (s.bi_valid > Buf_size - length) {
@@ -12223,17 +12223,17 @@ var require_trees = __commonJS({
     }
     function pqdownheap(s, tree, k) {
       var v = s.heap[k];
-      var j2 = k << 1;
-      while (j2 <= s.heap_len) {
-        if (j2 < s.heap_len && smaller(tree, s.heap[j2 + 1], s.heap[j2], s.depth)) {
-          j2++;
+      var j3 = k << 1;
+      while (j3 <= s.heap_len) {
+        if (j3 < s.heap_len && smaller(tree, s.heap[j3 + 1], s.heap[j3], s.depth)) {
+          j3++;
         }
-        if (smaller(tree, v, s.heap[j2], s.depth)) {
+        if (smaller(tree, v, s.heap[j3], s.depth)) {
           break;
         }
-        s.heap[k] = s.heap[j2];
-        k = j2;
-        j2 <<= 1;
+        s.heap[k] = s.heap[j3];
+        k = j3;
+        j3 <<= 1;
       }
       s.heap[k] = v;
     }
@@ -13652,10 +13652,10 @@ var require_strings = __commonJS({
       STR_APPLY_UIA_OK = false;
     }
     var _utf8len = new utils.Buf8(256);
-    for (q = 0; q < 256; q++) {
-      _utf8len[q] = q >= 252 ? 6 : q >= 248 ? 5 : q >= 240 ? 4 : q >= 224 ? 3 : q >= 192 ? 2 : 1;
+    for (q2 = 0; q2 < 256; q2++) {
+      _utf8len[q2] = q2 >= 252 ? 6 : q2 >= 248 ? 5 : q2 >= 240 ? 4 : q2 >= 224 ? 3 : q2 >= 192 ? 2 : 1;
     }
-    var q;
+    var q2;
     _utf8len[254] = _utf8len[254] = 1;
     exports.string2buf = function(str) {
       var buf, c2, c22, m_pos, i, str_len = str.length, buf_len = 0;
@@ -14218,22 +14218,22 @@ var require_UTIF = __commonJS({
             W2.constructor = W2;
             return W2;
           })(), ak = (function ag() {
-            var p = new Uint8Array([0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, 14, 21, 28, 35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51, 58, 59, 52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63]), t = 4017, ac = 799, ah = 3406, ao = 2276, ar = 1567, ai = 3784, s = 5793, ad = 2896;
-            function ak2(Q) {
-              if (Q == null) Q = {};
-              if (Q.w == null) Q.w = -1;
-              this.V = Q.n;
-              this.N = Q.w;
+            var p = new Uint8Array([0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, 14, 21, 28, 35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51, 58, 59, 52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63]), t = 4017, ac = 799, ah = 3406, ao = 2276, ar2 = 1567, ai = 3784, s = 5793, ad = 2896;
+            function ak2(Q2) {
+              if (Q2 == null) Q2 = {};
+              if (Q2.w == null) Q2.w = -1;
+              this.V = Q2.n;
+              this.N = Q2.w;
             }
-            function a5(Q, h) {
-              var f = 0, G2 = [], n, E, a = 16, F;
-              while (a > 0 && !Q[a - 1]) {
-                a--;
+            function a5(Q2, h) {
+              var f = 0, G2 = [], n, E, a4 = 16, F;
+              while (a4 > 0 && !Q2[a4 - 1]) {
+                a4--;
               }
               G2.push({ children: [], index: 0 });
               var C = G2[0];
-              for (n = 0; n < a; n++) {
-                for (E = 0; E < Q[n]; E++) {
+              for (n = 0; n < a4; n++) {
+                for (E = 0; E < Q2[n]; E++) {
                   C = G2.pop();
                   C.children[C.index] = h[f];
                   while (C.index > 0) {
@@ -14248,7 +14248,7 @@ var require_UTIF = __commonJS({
                   }
                   f++;
                 }
-                if (n + 1 < a) {
+                if (n + 1 < a4) {
                   G2.push(F = { children: [], index: 0 });
                   C.children[C.index] = F.children;
                   C = F;
@@ -14256,31 +14256,31 @@ var require_UTIF = __commonJS({
               }
               return G2[0].children;
             }
-            function a2(Q, h, f) {
-              return 64 * ((Q.P + 1) * h + f);
+            function a22(Q2, h, f) {
+              return 64 * ((Q2.P + 1) * h + f);
             }
-            function a7(Q, h, f, G2, n, E, a, C, F, d) {
+            function a7(Q2, h, f, G2, n, E, a4, C, F, d) {
               if (d == null) d = false;
-              var T = f.m, U = f.Z, z2 = h, J = 0, V = 0, r = 0, D2 = 0, a8, q = 0, X, O, _, N, e, K, x2 = 0, k, g, R, c2;
-              function Y2() {
-                if (V > 0) {
-                  V--;
-                  return J >> V & 1;
+              var T = f.m, U = f.Z, z2 = h, J2 = 0, V2 = 0, r = 0, D3 = 0, a8, q2 = 0, X, O2, _2, N, e, K2, x2 = 0, k, g2, R, c2;
+              function Y3() {
+                if (V2 > 0) {
+                  V2--;
+                  return J2 >> V2 & 1;
                 }
-                J = Q[h++];
-                if (J === 255) {
-                  var I = Q[h++];
+                J2 = Q2[h++];
+                if (J2 === 255) {
+                  var I = Q2[h++];
                   if (I) {
                     if (I === 220 && d) {
                       h += 2;
-                      var l = Z(Q, h);
+                      var l = Z2(Q2, h);
                       h += 2;
                       if (l > 0 && l !== f.s) {
                         throw new DNLMarkerError("Found DNL marker (0xFFDC) while parsing scan data", l);
                       }
                     } else if (I === 217) {
                       if (d) {
-                        var M = q * 8;
+                        var M = q2 * 8;
                         if (M > 0 && M < f.s / 10) {
                           throw new DNLMarkerError("Found EOI marker (0xFFD9) while parsing scan data, possibly caused by incorrect `scanLines` parameter", M);
                         }
@@ -14290,13 +14290,13 @@ var require_UTIF = __commonJS({
                     throw new W("unexpected marker");
                   }
                 }
-                V = 7;
-                return J >>> 7;
+                V2 = 7;
+                return J2 >>> 7;
               }
               function u(I) {
                 var l = I;
                 while (true) {
-                  l = l[Y2()];
+                  l = l[Y3()];
                   switch (typeof l) {
                     case "number":
                       return l;
@@ -14309,14 +14309,14 @@ var require_UTIF = __commonJS({
               function m(I) {
                 var e2 = 0;
                 while (I > 0) {
-                  e2 = e2 << 1 | Y2();
+                  e2 = e2 << 1 | Y3();
                   I--;
                 }
                 return e2;
               }
-              function j2(I) {
+              function j3(I) {
                 if (I === 1) {
-                  return Y2() === 1 ? 1 : -1;
+                  return Y3() === 1 ? 1 : -1;
                 }
                 var e2 = m(I);
                 if (e2 >= 1 << I - 1) {
@@ -14325,7 +14325,7 @@ var require_UTIF = __commonJS({
                 return e2 + (-1 << I) + 1;
               }
               function v(X2, I) {
-                var l = u(X2.J), M = l === 0 ? 0 : j2(l), N2 = 1;
+                var l = u(X2.J), M = l === 0 ? 0 : j3(l), N2 = 1;
                 X2.D[I] = X2.Q += M;
                 while (N2 < 64) {
                   var S = u(X2.i), i = S & 15, A = S >> 4;
@@ -14338,23 +14338,23 @@ var require_UTIF = __commonJS({
                   }
                   N2 += A;
                   var o = p[N2];
-                  X2.D[I + o] = j2(i);
+                  X2.D[I + o] = j3(i);
                   N2++;
                 }
               }
               function $(X2, I) {
-                var l = u(X2.J), M = l === 0 ? 0 : j2(l) << F;
+                var l = u(X2.J), M = l === 0 ? 0 : j3(l) << F;
                 X2.D[I] = X2.Q += M;
               }
               function b(X2, I) {
-                X2.D[I] |= Y2() << F;
+                X2.D[I] |= Y3() << F;
               }
               function P(X2, I) {
                 if (r > 0) {
                   r--;
                   return;
                 }
-                var N2 = E, l = a;
+                var N2 = E, l = a4;
                 while (N2 <= l) {
                   var M = u(X2.i), S = M & 15, i = M >> 4;
                   if (S === 0) {
@@ -14367,15 +14367,15 @@ var require_UTIF = __commonJS({
                   }
                   N2 += i;
                   var A = p[N2];
-                  X2.D[I + A] = j2(S) * (1 << F);
+                  X2.D[I + A] = j3(S) * (1 << F);
                   N2++;
                 }
               }
-              function a4(X2, I) {
-                var N2 = E, l = a, M = 0, S, i;
+              function a42(X2, I) {
+                var N2 = E, l = a4, M = 0, S, i;
                 while (N2 <= l) {
                   var A = I + p[N2], o = X2.D[A] < 0 ? -1 : 1;
-                  switch (D2) {
+                  switch (D3) {
                     case 0:
                       i = u(X2.i);
                       S = i & 15;
@@ -14383,101 +14383,101 @@ var require_UTIF = __commonJS({
                       if (S === 0) {
                         if (M < 15) {
                           r = m(M) + (1 << M);
-                          D2 = 4;
+                          D3 = 4;
                         } else {
                           M = 16;
-                          D2 = 1;
+                          D3 = 1;
                         }
                       } else {
                         if (S !== 1) {
                           throw new W("invalid ACn encoding");
                         }
-                        a8 = j2(S);
-                        D2 = M ? 2 : 3;
+                        a8 = j3(S);
+                        D3 = M ? 2 : 3;
                       }
                       continue;
                     case 1:
                     case 2:
                       if (X2.D[A]) {
-                        X2.D[A] += o * (Y2() << F);
+                        X2.D[A] += o * (Y3() << F);
                       } else {
                         M--;
                         if (M === 0) {
-                          D2 = D2 === 2 ? 3 : 0;
+                          D3 = D3 === 2 ? 3 : 0;
                         }
                       }
                       break;
                     case 3:
                       if (X2.D[A]) {
-                        X2.D[A] += o * (Y2() << F);
+                        X2.D[A] += o * (Y3() << F);
                       } else {
                         X2.D[A] = a8 << F;
-                        D2 = 0;
+                        D3 = 0;
                       }
                       break;
                     case 4:
                       if (X2.D[A]) {
-                        X2.D[A] += o * (Y2() << F);
+                        X2.D[A] += o * (Y3() << F);
                       }
                       break;
                   }
                   N2++;
                 }
-                if (D2 === 4) {
+                if (D3 === 4) {
                   r--;
                   if (r === 0) {
-                    D2 = 0;
+                    D3 = 0;
                   }
                 }
               }
-              function H(X2, I, x3, l, M) {
+              function H2(X2, I, x3, l, M) {
                 var S = x3 / T | 0, i = x3 % T;
-                q = S * X2.A + l;
-                var A = i * X2.h + M, o = a2(X2, q, A);
+                q2 = S * X2.A + l;
+                var A = i * X2.h + M, o = a22(X2, q2, A);
                 I(X2, o);
               }
-              function w(X2, I, x3) {
-                q = x3 / X2.P | 0;
-                var l = x3 % X2.P, M = a2(X2, q, l);
+              function w2(X2, I, x3) {
+                q2 = x3 / X2.P | 0;
+                var l = x3 % X2.P, M = a22(X2, q2, l);
                 I(X2, M);
               }
               var y2 = G2.length;
               if (U) {
                 if (E === 0) {
-                  K = C === 0 ? $ : b;
+                  K2 = C === 0 ? $ : b;
                 } else {
-                  K = C === 0 ? P : a4;
+                  K2 = C === 0 ? P : a42;
                 }
               } else {
-                K = v;
+                K2 = v;
               }
               if (y2 === 1) {
-                g = G2[0].P * G2[0].c;
+                g2 = G2[0].P * G2[0].c;
               } else {
-                g = T * f.R;
+                g2 = T * f.R;
               }
-              while (x2 <= g) {
-                var L2 = n ? Math.min(g - x2, n) : g;
+              while (x2 <= g2) {
+                var L2 = n ? Math.min(g2 - x2, n) : g2;
                 if (L2 > 0) {
-                  for (O = 0; O < y2; O++) {
-                    G2[O].Q = 0;
+                  for (O2 = 0; O2 < y2; O2++) {
+                    G2[O2].Q = 0;
                   }
                   r = 0;
                   if (y2 === 1) {
                     X = G2[0];
                     for (e = 0; e < L2; e++) {
-                      w(X, K, x2);
+                      w2(X, K2, x2);
                       x2++;
                     }
                   } else {
                     for (e = 0; e < L2; e++) {
-                      for (O = 0; O < y2; O++) {
-                        X = G2[O];
+                      for (O2 = 0; O2 < y2; O2++) {
+                        X = G2[O2];
                         R = X.h;
                         c2 = X.A;
-                        for (_ = 0; _ < c2; _++) {
+                        for (_2 = 0; _2 < c2; _2++) {
                           for (N = 0; N < R; N++) {
-                            H(X, K, x2, _, N);
+                            H2(X, K2, x2, _2, N);
                           }
                         }
                       }
@@ -14485,8 +14485,8 @@ var require_UTIF = __commonJS({
                     }
                   }
                 }
-                V = 0;
-                k = an(Q, h);
+                V2 = 0;
+                k = an2(Q2, h);
                 if (!k) {
                   break;
                 }
@@ -14502,23 +14502,23 @@ var require_UTIF = __commonJS({
               }
               return h - z2;
             }
-            function al(Q, h, f) {
-              var G2 = Q.$, n = Q.D, E, a, C, F, d, T, U, z2, J, V, Y2, u, m, j2, v, $, b;
+            function al(Q2, h, f) {
+              var G2 = Q2.$, n = Q2.D, E, a4, C, F, d, T, U, z2, J2, V2, Y3, u, m, j3, v, $, b;
               if (!G2) {
                 throw new W("missing required Quantization Table.");
               }
               for (var r = 0; r < 64; r += 8) {
-                J = n[h + r];
-                V = n[h + r + 1];
-                Y2 = n[h + r + 2];
+                J2 = n[h + r];
+                V2 = n[h + r + 1];
+                Y3 = n[h + r + 2];
                 u = n[h + r + 3];
                 m = n[h + r + 4];
-                j2 = n[h + r + 5];
+                j3 = n[h + r + 5];
                 v = n[h + r + 6];
                 $ = n[h + r + 7];
-                J *= G2[r];
-                if ((V | Y2 | u | m | j2 | v | $) === 0) {
-                  b = s * J + 512 >> 10;
+                J2 *= G2[r];
+                if ((V2 | Y3 | u | m | j3 | v | $) === 0) {
+                  b = s * J2 + 512 >> 10;
                   f[r] = b;
                   f[r + 1] = b;
                   f[r + 2] = b;
@@ -14529,25 +14529,25 @@ var require_UTIF = __commonJS({
                   f[r + 7] = b;
                   continue;
                 }
-                V *= G2[r + 1];
-                Y2 *= G2[r + 2];
+                V2 *= G2[r + 1];
+                Y3 *= G2[r + 2];
                 u *= G2[r + 3];
                 m *= G2[r + 4];
-                j2 *= G2[r + 5];
+                j3 *= G2[r + 5];
                 v *= G2[r + 6];
                 $ *= G2[r + 7];
-                E = s * J + 128 >> 8;
-                a = s * m + 128 >> 8;
-                C = Y2;
+                E = s * J2 + 128 >> 8;
+                a4 = s * m + 128 >> 8;
+                C = Y3;
                 F = v;
-                d = ad * (V - $) + 128 >> 8;
-                z2 = ad * (V + $) + 128 >> 8;
+                d = ad * (V2 - $) + 128 >> 8;
+                z2 = ad * (V2 + $) + 128 >> 8;
                 T = u << 4;
-                U = j2 << 4;
-                E = E + a + 1 >> 1;
-                a = E - a;
-                b = C * ai + F * ar + 128 >> 8;
-                C = C * ar - F * ai + 128 >> 8;
+                U = j3 << 4;
+                E = E + a4 + 1 >> 1;
+                a4 = E - a4;
+                b = C * ai + F * ar2 + 128 >> 8;
+                C = C * ar2 - F * ai + 128 >> 8;
                 F = b;
                 d = d + U + 1 >> 1;
                 U = d - U;
@@ -14555,8 +14555,8 @@ var require_UTIF = __commonJS({
                 T = z2 - T;
                 E = E + F + 1 >> 1;
                 F = E - F;
-                a = a + C + 1 >> 1;
-                C = a - C;
+                a4 = a4 + C + 1 >> 1;
+                C = a4 - C;
                 b = d * ao + z2 * ah + 2048 >> 12;
                 d = d * ah - z2 * ao + 2048 >> 12;
                 z2 = b;
@@ -14565,24 +14565,24 @@ var require_UTIF = __commonJS({
                 U = b;
                 f[r] = E + z2;
                 f[r + 7] = E - z2;
-                f[r + 1] = a + U;
-                f[r + 6] = a - U;
+                f[r + 1] = a4 + U;
+                f[r + 6] = a4 - U;
                 f[r + 2] = C + T;
                 f[r + 5] = C - T;
                 f[r + 3] = F + d;
                 f[r + 4] = F - d;
               }
               for (var P = 0; P < 8; ++P) {
-                J = f[P];
-                V = f[P + 8];
-                Y2 = f[P + 16];
+                J2 = f[P];
+                V2 = f[P + 8];
+                Y3 = f[P + 16];
                 u = f[P + 24];
                 m = f[P + 32];
-                j2 = f[P + 40];
+                j3 = f[P + 40];
                 v = f[P + 48];
                 $ = f[P + 56];
-                if ((V | Y2 | u | m | j2 | v | $) === 0) {
-                  b = s * J + 8192 >> 14;
+                if ((V2 | Y3 | u | m | j3 | v | $) === 0) {
+                  b = s * J2 + 8192 >> 14;
                   if (b < -2040) {
                     b = 0;
                   } else if (b >= 2024) {
@@ -14600,18 +14600,18 @@ var require_UTIF = __commonJS({
                   n[h + P + 56] = b;
                   continue;
                 }
-                E = s * J + 2048 >> 12;
-                a = s * m + 2048 >> 12;
-                C = Y2;
+                E = s * J2 + 2048 >> 12;
+                a4 = s * m + 2048 >> 12;
+                C = Y3;
                 F = v;
-                d = ad * (V - $) + 2048 >> 12;
-                z2 = ad * (V + $) + 2048 >> 12;
+                d = ad * (V2 - $) + 2048 >> 12;
+                z2 = ad * (V2 + $) + 2048 >> 12;
                 T = u;
-                U = j2;
-                E = (E + a + 1 >> 1) + 4112;
-                a = E - a;
-                b = C * ai + F * ar + 2048 >> 12;
-                C = C * ar - F * ai + 2048 >> 12;
+                U = j3;
+                E = (E + a4 + 1 >> 1) + 4112;
+                a4 = E - a4;
+                b = C * ai + F * ar2 + 2048 >> 12;
+                C = C * ar2 - F * ai + 2048 >> 12;
                 F = b;
                 d = d + U + 1 >> 1;
                 U = d - U;
@@ -14619,42 +14619,42 @@ var require_UTIF = __commonJS({
                 T = z2 - T;
                 E = E + F + 1 >> 1;
                 F = E - F;
-                a = a + C + 1 >> 1;
-                C = a - C;
+                a4 = a4 + C + 1 >> 1;
+                C = a4 - C;
                 b = d * ao + z2 * ah + 2048 >> 12;
                 d = d * ah - z2 * ao + 2048 >> 12;
                 z2 = b;
                 b = T * ac + U * t + 2048 >> 12;
                 T = T * t - U * ac + 2048 >> 12;
                 U = b;
-                J = E + z2;
+                J2 = E + z2;
                 $ = E - z2;
-                V = a + U;
-                v = a - U;
-                Y2 = C + T;
-                j2 = C - T;
+                V2 = a4 + U;
+                v = a4 - U;
+                Y3 = C + T;
+                j3 = C - T;
                 u = F + d;
                 m = F - d;
-                if (J < 16) {
-                  J = 0;
-                } else if (J >= 4080) {
-                  J = 255;
+                if (J2 < 16) {
+                  J2 = 0;
+                } else if (J2 >= 4080) {
+                  J2 = 255;
                 } else {
-                  J >>= 4;
+                  J2 >>= 4;
                 }
-                if (V < 16) {
-                  V = 0;
-                } else if (V >= 4080) {
-                  V = 255;
+                if (V2 < 16) {
+                  V2 = 0;
+                } else if (V2 >= 4080) {
+                  V2 = 255;
                 } else {
-                  V >>= 4;
+                  V2 >>= 4;
                 }
-                if (Y2 < 16) {
-                  Y2 = 0;
-                } else if (Y2 >= 4080) {
-                  Y2 = 255;
+                if (Y3 < 16) {
+                  Y3 = 0;
+                } else if (Y3 >= 4080) {
+                  Y3 = 255;
                 } else {
-                  Y2 >>= 4;
+                  Y3 >>= 4;
                 }
                 if (u < 16) {
                   u = 0;
@@ -14670,12 +14670,12 @@ var require_UTIF = __commonJS({
                 } else {
                   m >>= 4;
                 }
-                if (j2 < 16) {
-                  j2 = 0;
-                } else if (j2 >= 4080) {
-                  j2 = 255;
+                if (j3 < 16) {
+                  j3 = 0;
+                } else if (j3 >= 4080) {
+                  j3 = 255;
                 } else {
-                  j2 >>= 4;
+                  j3 >>= 4;
                 }
                 if (v < 16) {
                   v = 0;
@@ -14691,63 +14691,63 @@ var require_UTIF = __commonJS({
                 } else {
                   $ >>= 4;
                 }
-                n[h + P] = J;
-                n[h + P + 8] = V;
-                n[h + P + 16] = Y2;
+                n[h + P] = J2;
+                n[h + P + 8] = V2;
+                n[h + P + 16] = Y3;
                 n[h + P + 24] = u;
                 n[h + P + 32] = m;
-                n[h + P + 40] = j2;
+                n[h + P + 40] = j3;
                 n[h + P + 48] = v;
                 n[h + P + 56] = $;
               }
             }
-            function a0(Q, h) {
+            function a0(Q2, h) {
               var f = h.P, G2 = h.c, n = new Int16Array(64);
               for (var E = 0; E < G2; E++) {
-                for (var a = 0; a < f; a++) {
-                  var C = a2(h, E, a);
+                for (var a4 = 0; a4 < f; a4++) {
+                  var C = a22(h, E, a4);
                   al(h, C, n);
                 }
               }
               return h.D;
             }
-            function an(Q, h, f) {
+            function an2(Q2, h, f) {
               if (f == null) f = h;
-              var G2 = Q.length - 1, n = f < h ? f : h;
+              var G2 = Q2.length - 1, n = f < h ? f : h;
               if (h >= G2) {
                 return null;
               }
-              var E = Z(Q, h);
+              var E = Z2(Q2, h);
               if (E >= 65472 && E <= 65534) {
                 return { u: null, M: E, offset: h };
               }
-              var a = Z(Q, n);
-              while (!(a >= 65472 && a <= 65534)) {
+              var a4 = Z2(Q2, n);
+              while (!(a4 >= 65472 && a4 <= 65534)) {
                 if (++n >= G2) {
                   return null;
                 }
-                a = Z(Q, n);
+                a4 = Z2(Q2, n);
               }
-              return { u: E.toString(16), M: a, offset: n };
+              return { u: E.toString(16), M: a4, offset: n };
             }
-            ak2.prototype = { parse(Q, h) {
+            ak2.prototype = { parse(Q2, h) {
               if (h == null) h = {};
-              var f = h.F, E = 0, a = null, C = null, F, d, T = 0;
+              var f = h.F, E = 0, a4 = null, C = null, F, d, T = 0;
               function G2() {
-                var o = Z(Q, E);
+                var o = Z2(Q2, E);
                 E += 2;
-                var B = E + o - 2, V2 = an(Q, B, E);
-                if (V2 && V2.u) {
-                  B = V2.offset;
+                var B = E + o - 2, V3 = an2(Q2, B, E);
+                if (V3 && V3.u) {
+                  B = V3.offset;
                 }
-                var ab = Q.subarray(E, B);
+                var ab = Q2.subarray(E, B);
                 E += ab.length;
                 return ab;
               }
               function n(F2) {
                 var o = Math.ceil(F2.o / 8 / F2.X), B = Math.ceil(F2.s / 8 / F2.B);
-                for (var Y3 = 0; Y3 < F2.W.length; Y3++) {
-                  R = F2.W[Y3];
+                for (var Y4 = 0; Y4 < F2.W.length; Y4++) {
+                  R = F2.W[Y4];
                   var ab = Math.ceil(Math.ceil(F2.o / 8) * R.h / F2.X), af = Math.ceil(Math.ceil(F2.s / 8) * R.A / F2.B), ap = o * R.h, aq = B * R.A, ae = 64 * aq * (ap + 1);
                   R.D = new Int16Array(ae);
                   R.P = ab;
@@ -14756,16 +14756,16 @@ var require_UTIF = __commonJS({
                 F2.m = o;
                 F2.R = B;
               }
-              var U = [], z2 = [], J = [], V = Z(Q, E);
+              var U = [], z2 = [], J2 = [], V2 = Z2(Q2, E);
               E += 2;
-              if (V !== 65496) {
+              if (V2 !== 65496) {
                 throw new W("SOI not found");
               }
-              V = Z(Q, E);
+              V2 = Z2(Q2, E);
               E += 2;
-              markerLoop: while (V !== 65497) {
-                var Y2, u, m;
-                switch (V) {
+              markerLoop: while (V2 !== 65497) {
+                var Y3, u, m;
+                switch (V2) {
                   case 65504:
                   case 65505:
                   case 65506:
@@ -14783,33 +14783,33 @@ var require_UTIF = __commonJS({
                   case 65518:
                   case 65519:
                   case 65534:
-                    var j2 = G2();
-                    if (V === 65504) {
-                      if (j2[0] === 74 && j2[1] === 70 && j2[2] === 73 && j2[3] === 70 && j2[4] === 0) {
-                        a = { version: { d: j2[5], T: j2[6] }, K: j2[7], j: j2[8] << 8 | j2[9], H: j2[10] << 8 | j2[11], S: j2[12], I: j2[13], C: j2.subarray(14, 14 + 3 * j2[12] * j2[13]) };
+                    var j3 = G2();
+                    if (V2 === 65504) {
+                      if (j3[0] === 74 && j3[1] === 70 && j3[2] === 73 && j3[3] === 70 && j3[4] === 0) {
+                        a4 = { version: { d: j3[5], T: j3[6] }, K: j3[7], j: j3[8] << 8 | j3[9], H: j3[10] << 8 | j3[11], S: j3[12], I: j3[13], C: j3.subarray(14, 14 + 3 * j3[12] * j3[13]) };
                       }
                     }
-                    if (V === 65518) {
-                      if (j2[0] === 65 && j2[1] === 100 && j2[2] === 111 && j2[3] === 98 && j2[4] === 101) {
-                        C = { version: j2[5] << 8 | j2[6], k: j2[7] << 8 | j2[8], q: j2[9] << 8 | j2[10], a: j2[11] };
+                    if (V2 === 65518) {
+                      if (j3[0] === 65 && j3[1] === 100 && j3[2] === 111 && j3[3] === 98 && j3[4] === 101) {
+                        C = { version: j3[5] << 8 | j3[6], k: j3[7] << 8 | j3[8], q: j3[9] << 8 | j3[10], a: j3[11] };
                       }
                     }
                     break;
                   case 65499:
-                    var v = Z(Q, E), b;
+                    var v = Z2(Q2, E), b;
                     E += 2;
                     var $ = v + E - 2;
                     while (E < $) {
-                      var r = Q[E++], P = new Uint16Array(64);
+                      var r = Q2[E++], P = new Uint16Array(64);
                       if (r >> 4 === 0) {
                         for (u = 0; u < 64; u++) {
                           b = p[u];
-                          P[b] = Q[E++];
+                          P[b] = Q2[E++];
                         }
                       } else if (r >> 4 === 1) {
                         for (u = 0; u < 64; u++) {
                           b = p[u];
-                          P[b] = Z(Q, E);
+                          P[b] = Z2(Q2, E);
                           E += 2;
                         }
                       } else {
@@ -14826,76 +14826,76 @@ var require_UTIF = __commonJS({
                     }
                     E += 2;
                     F = {};
-                    F.G = V === 65473;
-                    F.Z = V === 65474;
-                    F.precision = Q[E++];
-                    var D2 = Z(Q, E), a4, q = 0, H = 0;
+                    F.G = V2 === 65473;
+                    F.Z = V2 === 65474;
+                    F.precision = Q2[E++];
+                    var D3 = Z2(Q2, E), a42, q2 = 0, H2 = 0;
                     E += 2;
-                    F.s = f || D2;
-                    F.o = Z(Q, E);
+                    F.s = f || D3;
+                    F.o = Z2(Q2, E);
                     E += 2;
                     F.W = [];
                     F._ = {};
-                    var a8 = Q[E++];
-                    for (Y2 = 0; Y2 < a8; Y2++) {
-                      a4 = Q[E];
-                      var w = Q[E + 1] >> 4, y2 = Q[E + 1] & 15;
-                      if (q < w) {
-                        q = w;
+                    var a8 = Q2[E++];
+                    for (Y3 = 0; Y3 < a8; Y3++) {
+                      a42 = Q2[E];
+                      var w2 = Q2[E + 1] >> 4, y2 = Q2[E + 1] & 15;
+                      if (q2 < w2) {
+                        q2 = w2;
                       }
-                      if (H < y2) {
-                        H = y2;
+                      if (H2 < y2) {
+                        H2 = y2;
                       }
-                      var X = Q[E + 2];
-                      m = F.W.push({ h: w, A: y2, L: X, $: null });
-                      F._[a4] = m - 1;
+                      var X = Q2[E + 2];
+                      m = F.W.push({ h: w2, A: y2, L: X, $: null });
+                      F._[a42] = m - 1;
                       E += 3;
                     }
-                    F.X = q;
-                    F.B = H;
+                    F.X = q2;
+                    F.B = H2;
                     n(F);
                     break;
                   case 65476:
-                    var O = Z(Q, E);
+                    var O2 = Z2(Q2, E);
                     E += 2;
-                    for (Y2 = 2; Y2 < O; ) {
-                      var _ = Q[E++], N = new Uint8Array(16), e = 0;
+                    for (Y3 = 2; Y3 < O2; ) {
+                      var _2 = Q2[E++], N = new Uint8Array(16), e = 0;
                       for (u = 0; u < 16; u++, E++) {
-                        e += N[u] = Q[E];
+                        e += N[u] = Q2[E];
                       }
-                      var K = new Uint8Array(e);
+                      var K2 = new Uint8Array(e);
                       for (u = 0; u < e; u++, E++) {
-                        K[u] = Q[E];
+                        K2[u] = Q2[E];
                       }
-                      Y2 += 17 + e;
-                      (_ >> 4 === 0 ? J : z2)[_ & 15] = a5(N, K);
+                      Y3 += 17 + e;
+                      (_2 >> 4 === 0 ? J2 : z2)[_2 & 15] = a5(N, K2);
                     }
                     break;
                   case 65501:
                     E += 2;
-                    d = Z(Q, E);
+                    d = Z2(Q2, E);
                     E += 2;
                     break;
                   case 65498:
                     var x2 = ++T === 1 && !f, R;
                     E += 2;
-                    var k = Q[E++], g = [];
-                    for (Y2 = 0; Y2 < k; Y2++) {
-                      var c2 = Q[E++], L2 = F._[c2];
+                    var k = Q2[E++], g2 = [];
+                    for (Y3 = 0; Y3 < k; Y3++) {
+                      var c2 = Q2[E++], L2 = F._[c2];
                       R = F.W[L2];
                       R.index = c2;
-                      var a6 = Q[E++];
-                      R.J = J[a6 >> 4];
+                      var a6 = Q2[E++];
+                      R.J = J2[a6 >> 4];
                       R.i = z2[a6 & 15];
-                      g.push(R);
+                      g2.push(R);
                     }
-                    var I = Q[E++], l = Q[E++], M = Q[E++];
+                    var I = Q2[E++], l = Q2[E++], M = Q2[E++];
                     try {
-                      var S = a7(Q, E, F, g, d, I, l, M >> 4, M & 15, x2);
+                      var S = a7(Q2, E, F, g2, d, I, l, M >> 4, M & 15, x2);
                       E += S;
                     } catch (ex) {
                       if (ex instanceof DNLMarkerError) {
-                        return this.parse(Q, { F: ex.s });
+                        return this.parse(Q2, { F: ex.s });
                       } else if (ex instanceof EOIMarkerError) {
                         break markerLoop;
                       }
@@ -14906,31 +14906,31 @@ var require_UTIF = __commonJS({
                     E += 4;
                     break;
                   case 65535:
-                    if (Q[E] !== 255) {
+                    if (Q2[E] !== 255) {
                       E--;
                     }
                     break;
                   default:
-                    var i = an(Q, E - 2, E - 3);
+                    var i = an2(Q2, E - 2, E - 3);
                     if (i && i.u) {
                       E = i.offset;
                       break;
                     }
-                    if (E >= Q.length - 1) {
+                    if (E >= Q2.length - 1) {
                       break markerLoop;
                     }
-                    throw new W("JpegImage.parse - unknown marker: " + V.toString(16));
+                    throw new W("JpegImage.parse - unknown marker: " + V2.toString(16));
                 }
-                V = Z(Q, E);
+                V2 = Z2(Q2, E);
                 E += 2;
               }
               this.width = F.o;
               this.height = F.s;
-              this.g = a;
+              this.g = a4;
               this.b = C;
               this.W = [];
-              for (Y2 = 0; Y2 < F.W.length; Y2++) {
-                R = F.W[Y2];
+              for (Y3 = 0; Y3 < F.W.length; Y3++) {
+                R = F.W[Y3];
                 var A = U[R.L];
                 if (A) {
                   R.$ = A;
@@ -14939,29 +14939,29 @@ var require_UTIF = __commonJS({
               }
               this.p = this.W.length;
               return void 0;
-            }, Y(Q, h, f) {
+            }, Y(Q2, h, f) {
               if (f == null) f = false;
-              var G2 = this.width / Q, n = this.height / h, E, a, C, F, d, T, U, z2, J, V, Y2 = 0, u, m = this.W.length, j2 = Q * h * m, v = new Uint8ClampedArray(j2), $ = new Uint32Array(Q), b = 4294967288, r;
+              var G2 = this.width / Q2, n = this.height / h, E, a4, C, F, d, T, U, z2, J2, V2, Y3 = 0, u, m = this.W.length, j3 = Q2 * h * m, v = new Uint8ClampedArray(j3), $ = new Uint32Array(Q2), b = 4294967288, r;
               for (U = 0; U < m; U++) {
                 E = this.W[U];
-                a = E.l * G2;
+                a4 = E.l * G2;
                 C = E.t * n;
-                Y2 = U;
+                Y3 = U;
                 u = E.e;
                 F = E.P + 1 << 3;
-                if (a !== r) {
-                  for (d = 0; d < Q; d++) {
-                    z2 = 0 | d * a;
+                if (a4 !== r) {
+                  for (d = 0; d < Q2; d++) {
+                    z2 = 0 | d * a4;
                     $[d] = (z2 & b) << 3 | z2 & 7;
                   }
-                  r = a;
+                  r = a4;
                 }
                 for (T = 0; T < h; T++) {
                   z2 = 0 | T * C;
-                  V = F * (z2 & b) | (z2 & 7) << 3;
-                  for (d = 0; d < Q; d++) {
-                    v[Y2] = u[V + $[d]];
-                    Y2 += m;
+                  V2 = F * (z2 & b) | (z2 & 7) << 3;
+                  for (d = 0; d < Q2; d++) {
+                    v[Y3] = u[V2 + $[d]];
+                    Y3 += m;
                   }
                 }
               }
@@ -14970,9 +14970,9 @@ var require_UTIF = __commonJS({
                 P = new Int32Array([-256, 255, -256, 255, -256, 255, -256, 255]);
               }
               if (P) {
-                for (U = 0; U < j2; ) {
-                  for (z2 = 0, J = 0; z2 < m; z2++, U++, J += 2) {
-                    v[U] = (v[U] * P[J] >> 8) + P[J + 1];
+                for (U = 0; U < j3; ) {
+                  for (z2 = 0, J2 = 0; z2 < m; z2++, U++, J2 += 2) {
+                    v[U] = (v[U] * P[J2] >> 8) + P[J2 + 1];
                   }
                 }
               }
@@ -14993,61 +14993,61 @@ var require_UTIF = __commonJS({
                 return true;
               }
               return false;
-            }, z: function aj(Q) {
+            }, z: function aj(Q2) {
               var h, f, G2;
-              for (var n = 0, E = Q.length; n < E; n += 3) {
-                h = Q[n];
-                f = Q[n + 1];
-                G2 = Q[n + 2];
-                Q[n] = h - 179.456 + 1.402 * G2;
-                Q[n + 1] = h + 135.459 - 0.344 * f - 0.714 * G2;
-                Q[n + 2] = h - 226.816 + 1.772 * f;
+              for (var n = 0, E = Q2.length; n < E; n += 3) {
+                h = Q2[n];
+                f = Q2[n + 1];
+                G2 = Q2[n + 2];
+                Q2[n] = h - 179.456 + 1.402 * G2;
+                Q2[n + 1] = h + 135.459 - 0.344 * f - 0.714 * G2;
+                Q2[n + 2] = h - 226.816 + 1.772 * f;
               }
-              return Q;
-            }, O: function aa(Q) {
+              return Q2;
+            }, O: function aa(Q2) {
               var h, f, G2, n, E = 0;
-              for (var a = 0, C = Q.length; a < C; a += 4) {
-                h = Q[a];
-                f = Q[a + 1];
-                G2 = Q[a + 2];
-                n = Q[a + 3];
-                Q[E++] = -122.67195406894 + f * (-660635669420364e-19 * f + 437130475926232e-18 * G2 - 54080610064599e-18 * h + 48449797120281e-17 * n - 0.154362151871126) + G2 * (-957964378445773e-18 * G2 + 817076911346625e-18 * h - 0.00477271405408747 * n + 1.53380253221734) + h * (961250184130688e-18 * h - 0.00266257332283933 * n + 0.48357088451265) + n * (-336197177618394e-18 * n + 0.484791561490776);
-                Q[E++] = 107.268039397724 + f * (219927104525741e-19 * f - 640992018297945e-18 * G2 + 659397001245577e-18 * h + 426105652938837e-18 * n - 0.176491792462875) + G2 * (-778269941513683e-18 * G2 + 0.00130872261408275 * h + 770482631801132e-18 * n - 0.151051492775562) + h * (0.00126935368114843 * h - 0.00265090189010898 * n + 0.25802910206845) + n * (-318913117588328e-18 * n - 0.213742400323665);
-                Q[E++] = -20.810012546947 + f * (-570115196973677e-18 * f - 263409051004589e-19 * G2 + 0.0020741088115012 * h - 0.00288260236853442 * n + 0.814272968359295) + G2 * (-153496057440975e-19 * G2 - 132689043961446e-18 * h + 560833691242812e-18 * n - 0.195152027534049) + h * (0.00174418132927582 * h - 0.00255243321439347 * n + 0.116935020465145) + n * (-343531996510555e-18 * n + 0.24165260232407);
+              for (var a4 = 0, C = Q2.length; a4 < C; a4 += 4) {
+                h = Q2[a4];
+                f = Q2[a4 + 1];
+                G2 = Q2[a4 + 2];
+                n = Q2[a4 + 3];
+                Q2[E++] = -122.67195406894 + f * (-660635669420364e-19 * f + 437130475926232e-18 * G2 - 54080610064599e-18 * h + 48449797120281e-17 * n - 0.154362151871126) + G2 * (-957964378445773e-18 * G2 + 817076911346625e-18 * h - 0.00477271405408747 * n + 1.53380253221734) + h * (961250184130688e-18 * h - 0.00266257332283933 * n + 0.48357088451265) + n * (-336197177618394e-18 * n + 0.484791561490776);
+                Q2[E++] = 107.268039397724 + f * (219927104525741e-19 * f - 640992018297945e-18 * G2 + 659397001245577e-18 * h + 426105652938837e-18 * n - 0.176491792462875) + G2 * (-778269941513683e-18 * G2 + 0.00130872261408275 * h + 770482631801132e-18 * n - 0.151051492775562) + h * (0.00126935368114843 * h - 0.00265090189010898 * n + 0.25802910206845) + n * (-318913117588328e-18 * n - 0.213742400323665);
+                Q2[E++] = -20.810012546947 + f * (-570115196973677e-18 * f - 263409051004589e-19 * G2 + 0.0020741088115012 * h - 0.00288260236853442 * n + 0.814272968359295) + G2 * (-153496057440975e-19 * G2 - 132689043961446e-18 * h + 560833691242812e-18 * n - 0.195152027534049) + h * (0.00174418132927582 * h - 0.00255243321439347 * n + 0.116935020465145) + n * (-343531996510555e-18 * n + 0.24165260232407);
               }
-              return Q.subarray(0, E);
-            }, r: function a3(Q) {
+              return Q2.subarray(0, E);
+            }, r: function a32(Q2) {
               var h, f, G2;
-              for (var n = 0, E = Q.length; n < E; n += 4) {
-                h = Q[n];
-                f = Q[n + 1];
-                G2 = Q[n + 2];
-                Q[n] = 434.456 - h - 1.402 * G2;
-                Q[n + 1] = 119.541 - h + 0.344 * f + 0.714 * G2;
-                Q[n + 2] = 481.816 - h - 1.772 * f;
+              for (var n = 0, E = Q2.length; n < E; n += 4) {
+                h = Q2[n];
+                f = Q2[n + 1];
+                G2 = Q2[n + 2];
+                Q2[n] = 434.456 - h - 1.402 * G2;
+                Q2[n + 1] = 119.541 - h + 0.344 * f + 0.714 * G2;
+                Q2[n + 2] = 481.816 - h - 1.772 * f;
               }
-              return Q;
-            }, U: function as(Q) {
+              return Q2;
+            }, U: function as(Q2) {
               var h, f, G2, n, E = 0;
-              for (var a = 0, C = Q.length; a < C; a += 4) {
-                h = Q[a];
-                f = Q[a + 1];
-                G2 = Q[a + 2];
-                n = Q[a + 3];
-                Q[E++] = 255 + h * (-6747147073602441e-20 * h + 8379262121013727e-19 * f + 2894718188643294e-19 * G2 + 0.003264231057537806 * n - 1.1185611867203937) + f * (26374107616089405e-21 * f - 8626949158638572e-20 * G2 - 2748769067499491e-19 * n - 0.02155688794978967) + G2 * (-3878099212869363e-20 * G2 - 3267808279485286e-19 * n + 0.0686742238595345) - n * (3361971776183937e-19 * n + 0.7430659151342254);
-                Q[E++] = 255 + h * (13596372813588848e-20 * h + 924537132573585e-18 * f + 10567359618683593e-20 * G2 + 4791864687436512e-19 * n - 0.3109689587515875) + f * (-23545346108370344e-20 * f + 2702845253534714e-19 * G2 + 0.0020200308977307156 * n - 0.7488052167015494) + G2 * (6834815998235662e-20 * G2 + 15168452363460973e-20 * n - 0.09751927774728933) - n * (3189131175883281e-19 * n + 0.7364883807733168);
-                Q[E++] = 255 + h * (13598650411385307e-21 * h + 12423956175490851e-20 * f + 4751985097583589e-19 * G2 - 36729317476630422e-22 * n - 0.05562186980264034) + f * (16141380598724676e-20 * f + 9692239130725186e-19 * G2 + 7782692450036253e-19 * n - 0.44015232367526463) + G2 * (5068882914068769e-22 * G2 + 0.0017778369011375071 * n - 0.7591454649749609) - n * (3435319965105553e-19 * n + 0.7063770186160144);
+              for (var a4 = 0, C = Q2.length; a4 < C; a4 += 4) {
+                h = Q2[a4];
+                f = Q2[a4 + 1];
+                G2 = Q2[a4 + 2];
+                n = Q2[a4 + 3];
+                Q2[E++] = 255 + h * (-6747147073602441e-20 * h + 8379262121013727e-19 * f + 2894718188643294e-19 * G2 + 0.003264231057537806 * n - 1.1185611867203937) + f * (26374107616089405e-21 * f - 8626949158638572e-20 * G2 - 2748769067499491e-19 * n - 0.02155688794978967) + G2 * (-3878099212869363e-20 * G2 - 3267808279485286e-19 * n + 0.0686742238595345) - n * (3361971776183937e-19 * n + 0.7430659151342254);
+                Q2[E++] = 255 + h * (13596372813588848e-20 * h + 924537132573585e-18 * f + 10567359618683593e-20 * G2 + 4791864687436512e-19 * n - 0.3109689587515875) + f * (-23545346108370344e-20 * f + 2702845253534714e-19 * G2 + 0.0020200308977307156 * n - 0.7488052167015494) + G2 * (6834815998235662e-20 * G2 + 15168452363460973e-20 * n - 0.09751927774728933) - n * (3189131175883281e-19 * n + 0.7364883807733168);
+                Q2[E++] = 255 + h * (13598650411385307e-21 * h + 12423956175490851e-20 * f + 4751985097583589e-19 * G2 - 36729317476630422e-22 * n - 0.05562186980264034) + f * (16141380598724676e-20 * f + 9692239130725186e-19 * G2 + 7782692450036253e-19 * n - 0.44015232367526463) + G2 * (5068882914068769e-22 * G2 + 0.0017778369011375071 * n - 0.7591454649749609) - n * (3435319965105553e-19 * n + 0.7063770186160144);
               }
-              return Q.subarray(0, E);
-            }, getData: function(Q) {
-              var h = Q.width, f = Q.height, G2 = Q.forceRGB, n = Q.isSourcePDF;
+              return Q2.subarray(0, E);
+            }, getData: function(Q2) {
+              var h = Q2.width, f = Q2.height, G2 = Q2.forceRGB, n = Q2.isSourcePDF;
               if (this.p > 4) {
                 throw new W("Unsupported color mode");
               }
               var E = this.Y(h, f, n);
               if (this.p === 1 && G2) {
-                var a = E.length, C = new Uint8ClampedArray(a * 3), F = 0;
-                for (var d = 0; d < a; d++) {
+                var a4 = E.length, C = new Uint8ClampedArray(a4 * 3), F = 0;
+                for (var d = 0; d < a4; d++) {
                   var T = E[d];
                   C[F++] = T;
                   C[F++] = T;
@@ -15073,7 +15073,7 @@ var require_UTIF = __commonJS({
           function a9(p, t) {
             return p[t] << 24 >> 24;
           }
-          function Z(p, t) {
+          function Z2(p, t) {
             return p[t] << 8 | p[t + 1];
           }
           function am(p, t) {
@@ -15081,9 +15081,9 @@ var require_UTIF = __commonJS({
           }
           UTIF2.JpegDecoder = ak;
         })();
-        UTIF2.encodeImage = function(rgba, w, h, metadata) {
+        UTIF2.encodeImage = function(rgba, w2, h, metadata) {
           var idf = {
-            "t256": [w],
+            "t256": [w2],
             "t257": [h],
             "t258": [8, 8, 8, 8],
             "t259": [1],
@@ -15093,7 +15093,7 @@ var require_UTIF = __commonJS({
             "t277": [4],
             "t278": [h],
             /* rows per strip */
-            "t279": [w * h * 4],
+            "t279": [w2 * h * 4],
             // strip byte counts
             "t282": [[72, 1]],
             "t283": [[72, 1]],
@@ -15107,7 +15107,7 @@ var require_UTIF = __commonJS({
           if (metadata) for (var i in metadata) idf[i] = metadata[i];
           var prfx = new Uint8Array(UTIF2.encode([idf]));
           var img = new Uint8Array(rgba);
-          var data = new Uint8Array(1e3 + w * h * 4);
+          var data = new Uint8Array(1e3 + w2 * h * 4);
           for (var i = 0; i < prfx.length; i++) data[i] = prfx[i];
           for (var i = 0; i < img.length; i++) data[1e3 + i] = img[i];
           return data.buffer;
@@ -15209,13 +15209,13 @@ var require_UTIF = __commonJS({
           }
           img.data = new Uint8Array(bytes.buffer, 0, Math.ceil(bilen / 8) | 0);
         };
-        UTIF2.decode._decompress = function(img, ifds, data, off, len, cmpr, tgt, toff, fo, w, h) {
+        UTIF2.decode._decompress = function(img, ifds, data, off, len, cmpr, tgt, toff, fo, w2, h) {
           if (img["t271"] && img["t271"][0] == "Panasonic" && img["t45"] && img["t45"][0] == 6) cmpr = 34316;
           if (false) {
-          } else if (cmpr == 1) for (var j2 = 0; j2 < len; j2++) tgt[toff + j2] = data[off + j2];
-          else if (cmpr == 2) UTIF2.decode._decodeG2(data, off, len, tgt, toff, w, fo);
-          else if (cmpr == 3) UTIF2.decode._decodeG3(data, off, len, tgt, toff, w, fo, img["t292"] ? (img["t292"][0] & 1) == 1 : false);
-          else if (cmpr == 4) UTIF2.decode._decodeG4(data, off, len, tgt, toff, w, fo);
+          } else if (cmpr == 1) for (var j3 = 0; j3 < len; j3++) tgt[toff + j3] = data[off + j3];
+          else if (cmpr == 2) UTIF2.decode._decodeG2(data, off, len, tgt, toff, w2, fo);
+          else if (cmpr == 3) UTIF2.decode._decodeG3(data, off, len, tgt, toff, w2, fo, img["t292"] ? (img["t292"][0] & 1) == 1 : false);
+          else if (cmpr == 4) UTIF2.decode._decodeG4(data, off, len, tgt, toff, w2, fo);
           else if (cmpr == 5) UTIF2.decode._decodeLZW(data, off, len, tgt, toff, 8);
           else if (cmpr == 6) UTIF2.decode._decodeOldJPEG(img, data, off, len, tgt, toff);
           else if (cmpr == 7 || cmpr == 34892) UTIF2.decode._decodeNewJPEG(img, data, off, len, tgt, toff);
@@ -15233,7 +15233,7 @@ var require_UTIF = __commonJS({
           else if (cmpr == 34676) UTIF2.decode._decodeLogLuv32(img, data, off, len, tgt, toff);
           else log("Unknown compression", cmpr);
           var bps = img["t258"] ? Math.min(32, img["t258"][0]) : 1;
-          var noc = img["t277"] ? img["t277"][0] : 1, bpp = bps * noc >>> 3, bpl = Math.ceil(bps * noc * w / 8);
+          var noc = img["t277"] ? img["t277"][0] : 1, bpp = bps * noc >>> 3, bpl = Math.ceil(bps * noc * w2 / 8);
           if (bps == 16 && !img.isLE && img["t33422"] == null)
             for (var y2 = 0; y2 < h; y2++) {
               var roff = toff + y2 * bpl;
@@ -15246,17 +15246,17 @@ var require_UTIF = __commonJS({
           if (img["t317"] && img["t317"][0] == 2) {
             for (var y2 = 0; y2 < h; y2++) {
               var ntoff = toff + y2 * bpl;
-              if (bps == 16) for (var j2 = bpp; j2 < bpl; j2 += 2) {
-                var nv = (tgt[ntoff + j2 + 1] << 8 | tgt[ntoff + j2]) + (tgt[ntoff + j2 - bpp + 1] << 8 | tgt[ntoff + j2 - bpp]);
-                tgt[ntoff + j2] = nv & 255;
-                tgt[ntoff + j2 + 1] = nv >>> 8 & 255;
+              if (bps == 16) for (var j3 = bpp; j3 < bpl; j3 += 2) {
+                var nv = (tgt[ntoff + j3 + 1] << 8 | tgt[ntoff + j3]) + (tgt[ntoff + j3 - bpp + 1] << 8 | tgt[ntoff + j3 - bpp]);
+                tgt[ntoff + j3] = nv & 255;
+                tgt[ntoff + j3 + 1] = nv >>> 8 & 255;
               }
-              else if (noc == 3) for (var j2 = 3; j2 < bpl; j2 += 3) {
-                tgt[ntoff + j2] = tgt[ntoff + j2] + tgt[ntoff + j2 - 3] & 255;
-                tgt[ntoff + j2 + 1] = tgt[ntoff + j2 + 1] + tgt[ntoff + j2 - 2] & 255;
-                tgt[ntoff + j2 + 2] = tgt[ntoff + j2 + 2] + tgt[ntoff + j2 - 1] & 255;
+              else if (noc == 3) for (var j3 = 3; j3 < bpl; j3 += 3) {
+                tgt[ntoff + j3] = tgt[ntoff + j3] + tgt[ntoff + j3 - 3] & 255;
+                tgt[ntoff + j3 + 1] = tgt[ntoff + j3 + 1] + tgt[ntoff + j3 - 2] & 255;
+                tgt[ntoff + j3 + 2] = tgt[ntoff + j3 + 2] + tgt[ntoff + j3 - 1] & 255;
               }
-              else for (var j2 = bpp; j2 < bpl; j2++) tgt[ntoff + j2] = tgt[ntoff + j2] + tgt[ntoff + j2 - bpp] & 255;
+              else for (var j3 = bpp; j3 < bpl; j3++) tgt[ntoff + j3] = tgt[ntoff + j3] + tgt[ntoff + j3 - bpp] & 255;
             }
           }
         };
@@ -15272,7 +15272,7 @@ var require_UTIF = __commonJS({
           var byte = 0;
           var arr_a, arr_b;
           var bytes = RW2_Format == 6 ? new Uint32Array(18) : new Uint8Array(16);
-          var i, j2, sh, pred = [0, 0], nonz = [0, 0], isOdd, idx = 0, pixel_base;
+          var i, j3, sh, pred = [0, 0], nonz = [0, 0], isOdd, idx = 0, pixel_base;
           var row, col, crow;
           var buffer = new Uint8Array(16384);
           var result = new Uint16Array(tgt.buffer);
@@ -15425,12 +15425,12 @@ var require_UTIF = __commonJS({
                 if (i % 3 == 2)
                   sh = 4 >> 3 - getDataRaw(2);
                 if (nonz[isOdd]) {
-                  j2 = getDataRaw(8);
-                  if (j2 != 0) {
+                  j3 = getDataRaw(8);
+                  if (j3 != 0) {
                     pred[isOdd] -= 128 << sh;
                     if (pred[isOdd] < 0 || sh == 4)
                       pred[isOdd] &= ~(-1 << sh);
-                    pred[isOdd] += j2 << sh;
+                    pred[isOdd] += j3 << sh;
                   }
                 } else {
                   nonz[isOdd] = getDataRaw(8);
@@ -15443,7 +15443,7 @@ var require_UTIF = __commonJS({
           } else throw RW2_Format;
         };
         UTIF2.decode._decodeVC5 = (function() {
-          var x2 = [1, 0, 1, 0, 2, 2, 1, 1, 3, 7, 1, 2, 5, 25, 1, 3, 6, 48, 1, 4, 6, 54, 1, 5, 7, 111, 1, 8, 7, 99, 1, 6, 7, 105, 12, 0, 7, 107, 1, 7, 8, 209, 20, 0, 8, 212, 1, 9, 8, 220, 1, 10, 9, 393, 1, 11, 9, 394, 32, 0, 9, 416, 1, 12, 9, 427, 1, 13, 10, 887, 1, 18, 10, 784, 1, 14, 10, 790, 1, 15, 10, 835, 60, 0, 10, 852, 1, 16, 10, 885, 1, 17, 11, 1571, 1, 19, 11, 1668, 1, 20, 11, 1669, 100, 0, 11, 1707, 1, 21, 11, 1772, 1, 22, 12, 3547, 1, 29, 12, 3164, 1, 24, 12, 3166, 1, 25, 12, 3140, 1, 23, 12, 3413, 1, 26, 12, 3537, 1, 27, 12, 3539, 1, 28, 13, 7093, 1, 35, 13, 6283, 1, 30, 13, 6331, 1, 31, 13, 6335, 180, 0, 13, 6824, 1, 32, 13, 7072, 1, 33, 13, 7077, 320, 0, 13, 7076, 1, 34, 14, 12565, 1, 36, 14, 12661, 1, 37, 14, 12669, 1, 38, 14, 13651, 1, 39, 14, 14184, 1, 40, 15, 28295, 1, 46, 15, 28371, 1, 47, 15, 25320, 1, 42, 15, 25336, 1, 43, 15, 25128, 1, 41, 15, 27300, 1, 44, 15, 28293, 1, 45, 16, 50259, 1, 48, 16, 50643, 1, 49, 16, 50675, 1, 50, 16, 56740, 1, 53, 16, 56584, 1, 51, 16, 56588, 1, 52, 17, 113483, 1, 61, 17, 113482, 1, 60, 17, 101285, 1, 55, 17, 101349, 1, 56, 17, 109205, 1, 57, 17, 109207, 1, 58, 17, 100516, 1, 54, 17, 113171, 1, 59, 18, 202568, 1, 62, 18, 202696, 1, 63, 18, 218408, 1, 64, 18, 218412, 1, 65, 18, 226340, 1, 66, 18, 226356, 1, 67, 18, 226358, 1, 68, 19, 402068, 1, 69, 19, 405138, 1, 70, 19, 405394, 1, 71, 19, 436818, 1, 72, 19, 436826, 1, 73, 19, 452714, 1, 75, 19, 452718, 1, 76, 19, 452682, 1, 74, 20, 804138, 1, 77, 20, 810279, 1, 78, 20, 810790, 1, 79, 20, 873638, 1, 80, 20, 873654, 1, 81, 20, 905366, 1, 82, 20, 905430, 1, 83, 20, 905438, 1, 84, 21, 1608278, 1, 85, 21, 1620557, 1, 86, 21, 1621582, 1, 87, 21, 1621583, 1, 88, 21, 1747310, 1, 89, 21, 1810734, 1, 90, 21, 1810735, 1, 91, 21, 1810863, 1, 92, 21, 1810879, 1, 93, 22, 3621725, 1, 99, 22, 3621757, 1, 100, 22, 3241112, 1, 94, 22, 3494556, 1, 95, 22, 3494557, 1, 96, 22, 3494622, 1, 97, 22, 3494623, 1, 98, 23, 6482227, 1, 102, 23, 6433117, 1, 101, 23, 6989117, 1, 103, 23, 6989119, 1, 105, 23, 6989118, 1, 104, 23, 7243449, 1, 106, 23, 7243512, 1, 107, 24, 13978233, 1, 111, 24, 12964453, 1, 109, 24, 12866232, 1, 108, 24, 14486897, 1, 113, 24, 13978232, 1, 110, 24, 14486896, 1, 112, 24, 14487026, 1, 114, 24, 14487027, 1, 115, 25, 25732598, 1, 225, 25, 25732597, 1, 189, 25, 25732596, 1, 188, 25, 25732595, 1, 203, 25, 25732594, 1, 202, 25, 25732593, 1, 197, 25, 25732592, 1, 207, 25, 25732591, 1, 169, 25, 25732590, 1, 223, 25, 25732589, 1, 159, 25, 25732522, 1, 235, 25, 25732579, 1, 152, 25, 25732575, 1, 192, 25, 25732489, 1, 179, 25, 25732573, 1, 201, 25, 25732472, 1, 172, 25, 25732576, 1, 149, 25, 25732488, 1, 178, 25, 25732566, 1, 120, 25, 25732571, 1, 219, 25, 25732577, 1, 150, 25, 25732487, 1, 127, 25, 25732506, 1, 211, 25, 25732548, 1, 125, 25, 25732588, 1, 158, 25, 25732486, 1, 247, 25, 25732467, 1, 238, 25, 25732508, 1, 163, 25, 25732552, 1, 228, 25, 25732603, 1, 183, 25, 25732513, 1, 217, 25, 25732587, 1, 168, 25, 25732520, 1, 122, 25, 25732484, 1, 128, 25, 25732562, 1, 249, 25, 25732505, 1, 187, 25, 25732504, 1, 186, 25, 25732483, 1, 136, 25, 25928905, 1, 181, 25, 25732560, 1, 255, 25, 25732500, 1, 230, 25, 25732482, 1, 135, 25, 25732555, 1, 233, 25, 25732568, 1, 222, 25, 25732583, 1, 145, 25, 25732481, 1, 134, 25, 25732586, 1, 167, 25, 25732521, 1, 248, 25, 25732518, 1, 209, 25, 25732480, 1, 243, 25, 25732512, 1, 216, 25, 25732509, 1, 164, 25, 25732547, 1, 140, 25, 25732479, 1, 157, 25, 25732544, 1, 239, 25, 25732574, 1, 191, 25, 25732564, 1, 251, 25, 25732478, 1, 156, 25, 25732546, 1, 139, 25, 25732498, 1, 242, 25, 25732557, 1, 133, 25, 25732477, 1, 162, 25, 25732515, 1, 213, 25, 25732584, 1, 165, 25, 25732514, 1, 212, 25, 25732476, 1, 227, 25, 25732494, 1, 198, 25, 25732531, 1, 236, 25, 25732530, 1, 234, 25, 25732529, 1, 117, 25, 25732528, 1, 215, 25, 25732527, 1, 124, 25, 25732526, 1, 123, 25, 25732525, 1, 254, 25, 25732524, 1, 253, 25, 25732523, 1, 148, 25, 25732570, 1, 218, 25, 25732580, 1, 146, 25, 25732581, 1, 147, 25, 25732569, 1, 224, 25, 25732533, 1, 143, 25, 25732540, 1, 184, 25, 25732541, 1, 185, 25, 25732585, 1, 166, 25, 25732556, 1, 132, 25, 25732485, 1, 129, 25, 25732563, 1, 250, 25, 25732578, 1, 151, 25, 25732501, 1, 119, 25, 25732502, 1, 193, 25, 25732536, 1, 176, 25, 25732496, 1, 245, 25, 25732553, 1, 229, 25, 25732516, 1, 206, 25, 25732582, 1, 144, 25, 25732517, 1, 208, 25, 25732558, 1, 137, 25, 25732543, 1, 241, 25, 25732466, 1, 237, 25, 25732507, 1, 190, 25, 25732542, 1, 240, 25, 25732551, 1, 131, 25, 25732554, 1, 232, 25, 25732565, 1, 252, 25, 25732475, 1, 171, 25, 25732493, 1, 205, 25, 25732492, 1, 204, 25, 25732491, 1, 118, 25, 25732490, 1, 214, 25, 25928904, 1, 180, 25, 25732549, 1, 126, 25, 25732602, 1, 182, 25, 25732539, 1, 175, 25, 25732545, 1, 141, 25, 25732559, 1, 138, 25, 25732537, 1, 177, 25, 25732534, 1, 153, 25, 25732503, 1, 194, 25, 25732606, 1, 160, 25, 25732567, 1, 121, 25, 25732538, 1, 174, 25, 25732497, 1, 246, 25, 25732550, 1, 130, 25, 25732572, 1, 200, 25, 25732474, 1, 170, 25, 25732511, 1, 221, 25, 25732601, 1, 196, 25, 25732532, 1, 142, 25, 25732519, 1, 210, 25, 25732495, 1, 199, 25, 25732605, 1, 155, 25, 25732535, 1, 154, 25, 25732499, 1, 244, 25, 25732510, 1, 220, 25, 25732600, 1, 195, 25, 25732607, 1, 161, 25, 25732604, 1, 231, 25, 25732473, 1, 173, 25, 25732599, 1, 226, 26, 51465122, 1, 116, 26, 51465123, 0, 1], o, C, k, P = [3, 3, 3, 3, 2, 2, 2, 1, 1, 1], V = 24576, ar = 16384, H = 8192, az = ar | H;
+          var x2 = [1, 0, 1, 0, 2, 2, 1, 1, 3, 7, 1, 2, 5, 25, 1, 3, 6, 48, 1, 4, 6, 54, 1, 5, 7, 111, 1, 8, 7, 99, 1, 6, 7, 105, 12, 0, 7, 107, 1, 7, 8, 209, 20, 0, 8, 212, 1, 9, 8, 220, 1, 10, 9, 393, 1, 11, 9, 394, 32, 0, 9, 416, 1, 12, 9, 427, 1, 13, 10, 887, 1, 18, 10, 784, 1, 14, 10, 790, 1, 15, 10, 835, 60, 0, 10, 852, 1, 16, 10, 885, 1, 17, 11, 1571, 1, 19, 11, 1668, 1, 20, 11, 1669, 100, 0, 11, 1707, 1, 21, 11, 1772, 1, 22, 12, 3547, 1, 29, 12, 3164, 1, 24, 12, 3166, 1, 25, 12, 3140, 1, 23, 12, 3413, 1, 26, 12, 3537, 1, 27, 12, 3539, 1, 28, 13, 7093, 1, 35, 13, 6283, 1, 30, 13, 6331, 1, 31, 13, 6335, 180, 0, 13, 6824, 1, 32, 13, 7072, 1, 33, 13, 7077, 320, 0, 13, 7076, 1, 34, 14, 12565, 1, 36, 14, 12661, 1, 37, 14, 12669, 1, 38, 14, 13651, 1, 39, 14, 14184, 1, 40, 15, 28295, 1, 46, 15, 28371, 1, 47, 15, 25320, 1, 42, 15, 25336, 1, 43, 15, 25128, 1, 41, 15, 27300, 1, 44, 15, 28293, 1, 45, 16, 50259, 1, 48, 16, 50643, 1, 49, 16, 50675, 1, 50, 16, 56740, 1, 53, 16, 56584, 1, 51, 16, 56588, 1, 52, 17, 113483, 1, 61, 17, 113482, 1, 60, 17, 101285, 1, 55, 17, 101349, 1, 56, 17, 109205, 1, 57, 17, 109207, 1, 58, 17, 100516, 1, 54, 17, 113171, 1, 59, 18, 202568, 1, 62, 18, 202696, 1, 63, 18, 218408, 1, 64, 18, 218412, 1, 65, 18, 226340, 1, 66, 18, 226356, 1, 67, 18, 226358, 1, 68, 19, 402068, 1, 69, 19, 405138, 1, 70, 19, 405394, 1, 71, 19, 436818, 1, 72, 19, 436826, 1, 73, 19, 452714, 1, 75, 19, 452718, 1, 76, 19, 452682, 1, 74, 20, 804138, 1, 77, 20, 810279, 1, 78, 20, 810790, 1, 79, 20, 873638, 1, 80, 20, 873654, 1, 81, 20, 905366, 1, 82, 20, 905430, 1, 83, 20, 905438, 1, 84, 21, 1608278, 1, 85, 21, 1620557, 1, 86, 21, 1621582, 1, 87, 21, 1621583, 1, 88, 21, 1747310, 1, 89, 21, 1810734, 1, 90, 21, 1810735, 1, 91, 21, 1810863, 1, 92, 21, 1810879, 1, 93, 22, 3621725, 1, 99, 22, 3621757, 1, 100, 22, 3241112, 1, 94, 22, 3494556, 1, 95, 22, 3494557, 1, 96, 22, 3494622, 1, 97, 22, 3494623, 1, 98, 23, 6482227, 1, 102, 23, 6433117, 1, 101, 23, 6989117, 1, 103, 23, 6989119, 1, 105, 23, 6989118, 1, 104, 23, 7243449, 1, 106, 23, 7243512, 1, 107, 24, 13978233, 1, 111, 24, 12964453, 1, 109, 24, 12866232, 1, 108, 24, 14486897, 1, 113, 24, 13978232, 1, 110, 24, 14486896, 1, 112, 24, 14487026, 1, 114, 24, 14487027, 1, 115, 25, 25732598, 1, 225, 25, 25732597, 1, 189, 25, 25732596, 1, 188, 25, 25732595, 1, 203, 25, 25732594, 1, 202, 25, 25732593, 1, 197, 25, 25732592, 1, 207, 25, 25732591, 1, 169, 25, 25732590, 1, 223, 25, 25732589, 1, 159, 25, 25732522, 1, 235, 25, 25732579, 1, 152, 25, 25732575, 1, 192, 25, 25732489, 1, 179, 25, 25732573, 1, 201, 25, 25732472, 1, 172, 25, 25732576, 1, 149, 25, 25732488, 1, 178, 25, 25732566, 1, 120, 25, 25732571, 1, 219, 25, 25732577, 1, 150, 25, 25732487, 1, 127, 25, 25732506, 1, 211, 25, 25732548, 1, 125, 25, 25732588, 1, 158, 25, 25732486, 1, 247, 25, 25732467, 1, 238, 25, 25732508, 1, 163, 25, 25732552, 1, 228, 25, 25732603, 1, 183, 25, 25732513, 1, 217, 25, 25732587, 1, 168, 25, 25732520, 1, 122, 25, 25732484, 1, 128, 25, 25732562, 1, 249, 25, 25732505, 1, 187, 25, 25732504, 1, 186, 25, 25732483, 1, 136, 25, 25928905, 1, 181, 25, 25732560, 1, 255, 25, 25732500, 1, 230, 25, 25732482, 1, 135, 25, 25732555, 1, 233, 25, 25732568, 1, 222, 25, 25732583, 1, 145, 25, 25732481, 1, 134, 25, 25732586, 1, 167, 25, 25732521, 1, 248, 25, 25732518, 1, 209, 25, 25732480, 1, 243, 25, 25732512, 1, 216, 25, 25732509, 1, 164, 25, 25732547, 1, 140, 25, 25732479, 1, 157, 25, 25732544, 1, 239, 25, 25732574, 1, 191, 25, 25732564, 1, 251, 25, 25732478, 1, 156, 25, 25732546, 1, 139, 25, 25732498, 1, 242, 25, 25732557, 1, 133, 25, 25732477, 1, 162, 25, 25732515, 1, 213, 25, 25732584, 1, 165, 25, 25732514, 1, 212, 25, 25732476, 1, 227, 25, 25732494, 1, 198, 25, 25732531, 1, 236, 25, 25732530, 1, 234, 25, 25732529, 1, 117, 25, 25732528, 1, 215, 25, 25732527, 1, 124, 25, 25732526, 1, 123, 25, 25732525, 1, 254, 25, 25732524, 1, 253, 25, 25732523, 1, 148, 25, 25732570, 1, 218, 25, 25732580, 1, 146, 25, 25732581, 1, 147, 25, 25732569, 1, 224, 25, 25732533, 1, 143, 25, 25732540, 1, 184, 25, 25732541, 1, 185, 25, 25732585, 1, 166, 25, 25732556, 1, 132, 25, 25732485, 1, 129, 25, 25732563, 1, 250, 25, 25732578, 1, 151, 25, 25732501, 1, 119, 25, 25732502, 1, 193, 25, 25732536, 1, 176, 25, 25732496, 1, 245, 25, 25732553, 1, 229, 25, 25732516, 1, 206, 25, 25732582, 1, 144, 25, 25732517, 1, 208, 25, 25732558, 1, 137, 25, 25732543, 1, 241, 25, 25732466, 1, 237, 25, 25732507, 1, 190, 25, 25732542, 1, 240, 25, 25732551, 1, 131, 25, 25732554, 1, 232, 25, 25732565, 1, 252, 25, 25732475, 1, 171, 25, 25732493, 1, 205, 25, 25732492, 1, 204, 25, 25732491, 1, 118, 25, 25732490, 1, 214, 25, 25928904, 1, 180, 25, 25732549, 1, 126, 25, 25732602, 1, 182, 25, 25732539, 1, 175, 25, 25732545, 1, 141, 25, 25732559, 1, 138, 25, 25732537, 1, 177, 25, 25732534, 1, 153, 25, 25732503, 1, 194, 25, 25732606, 1, 160, 25, 25732567, 1, 121, 25, 25732538, 1, 174, 25, 25732497, 1, 246, 25, 25732550, 1, 130, 25, 25732572, 1, 200, 25, 25732474, 1, 170, 25, 25732511, 1, 221, 25, 25732601, 1, 196, 25, 25732532, 1, 142, 25, 25732519, 1, 210, 25, 25732495, 1, 199, 25, 25732605, 1, 155, 25, 25732535, 1, 154, 25, 25732499, 1, 244, 25, 25732510, 1, 220, 25, 25732600, 1, 195, 25, 25732607, 1, 161, 25, 25732604, 1, 231, 25, 25732473, 1, 173, 25, 25732599, 1, 226, 26, 51465122, 1, 116, 26, 51465123, 0, 1], o, C, k, P = [3, 3, 3, 3, 2, 2, 2, 1, 1, 1], V2 = 24576, ar2 = 16384, H2 = 8192, az = ar2 | H2;
           function d(t) {
             var E = t[1], h = t[0][E >>> 3] >>> 7 - (E & 7) & 1;
             t[1]++;
@@ -15454,14 +15454,14 @@ var require_UTIF = __commonJS({
               o = {};
               for (var h = 0; h < x2.length; h += 4) o[x2[h + 1]] = x2.slice(h, h + 4);
             }
-            var L2 = d(t), g = o[L2];
-            while (g == null) {
+            var L2 = d(t), g2 = o[L2];
+            while (g2 == null) {
               L2 = L2 << 1 | d(t);
-              g = o[L2];
+              g2 = o[L2];
             }
-            var n = g[3];
+            var n = g2[3];
             if (n != 0) n = d(t) == 0 ? n : -n;
-            E[0] = g[2];
+            E[0] = g2[2];
             E[1] = n;
           }
           function m(t, E) {
@@ -15474,38 +15474,38 @@ var require_UTIF = __commonJS({
           function A(t, E) {
             return t >> E;
           }
-          function O(t, E, h, L2, g, n) {
-            E[h] = A(A(11 * t[g] - 4 * t[g + n] + t[g + n + n] + 4, 3) + t[L2], 1);
-            E[h + n] = A(A(5 * t[g] + 4 * t[g + n] - t[g + n + n] + 4, 3) - t[L2], 1);
+          function O2(t, E, h, L2, g2, n) {
+            E[h] = A(A(11 * t[g2] - 4 * t[g2 + n] + t[g2 + n + n] + 4, 3) + t[L2], 1);
+            E[h + n] = A(A(5 * t[g2] + 4 * t[g2 + n] - t[g2 + n + n] + 4, 3) - t[L2], 1);
           }
-          function J(t, E, h, L2, g, n) {
-            var W = t[g - n] - t[g + n], j2 = t[g], $ = t[L2];
-            E[h] = A(A(W + 4, 3) + j2 + $, 1);
-            E[h + n] = A(A(-W + 4, 3) + j2 - $, 1);
+          function J2(t, E, h, L2, g2, n) {
+            var W = t[g2 - n] - t[g2 + n], j3 = t[g2], $ = t[L2];
+            E[h] = A(A(W + 4, 3) + j3 + $, 1);
+            E[h + n] = A(A(-W + 4, 3) + j3 - $, 1);
           }
-          function y2(t, E, h, L2, g, n) {
-            E[h] = A(A(5 * t[g] + 4 * t[g - n] - t[g - n - n] + 4, 3) + t[L2], 1);
-            E[h + n] = A(A(11 * t[g] - 4 * t[g - n] + t[g - n - n] + 4, 3) - t[L2], 1);
+          function y2(t, E, h, L2, g2, n) {
+            E[h] = A(A(5 * t[g2] + 4 * t[g2 - n] - t[g2 - n - n] + 4, 3) + t[L2], 1);
+            E[h + n] = A(A(11 * t[g2] - 4 * t[g2 - n] + t[g2 - n - n] + 4, 3) - t[L2], 1);
           }
-          function q(t) {
+          function q2(t) {
             t = t < 0 ? 0 : t > 4095 ? 4095 : t;
             t = k[t] >>> 2;
             return t;
           }
-          function av(t, E, h, L2, g, n) {
+          function av(t, E, h, L2, g2, n) {
             L2 = new Uint16Array(L2.buffer);
-            var W = Date.now(), j2 = UTIF2._binBE, $ = E + h, r, u, X, I, ax, a3, R, ai, aa, ap, ah, ae, aD, al, i, aE, T, B;
+            var W = Date.now(), j3 = UTIF2._binBE, $ = E + h, r, u, X, I, ax, a32, R, ai, aa, ap, ah, ae, aD, al, i, aE, T, B;
             E += 4;
             var a5 = n[0] == 1;
             while (E < $) {
-              var S = j2.readShort(t, E), s = j2.readUshort(t, E + 2);
+              var S = j3.readShort(t, E), s = j3.readUshort(t, E + 2);
               E += 4;
               if (S == 12) r = s;
               else if (S == 20) u = s;
               else if (S == 21) X = s;
               else if (S == 48) I = s;
               else if (S == 53) ax = s;
-              else if (S == 35) a3 = s;
+              else if (S == 35) a32 = s;
               else if (S == 62) R = s;
               else if (S == 101) ai = s;
               else if (S == 109) aa = s;
@@ -15517,16 +15517,16 @@ var require_UTIF = __commonJS({
               else if (S == 104) i = s;
               else if (S == 105) aE = s;
               else {
-                var F = S < 0 ? -S : S, D2 = F & 65280, _ = 0;
+                var F = S < 0 ? -S : S, D3 = F & 65280, _2 = 0;
                 if (F & az) {
-                  if (F & H) {
-                    _ = s & 65535;
-                    _ += (F & 255) << 16;
+                  if (F & H2) {
+                    _2 = s & 65535;
+                    _2 += (F & 255) << 16;
                   } else {
-                    _ = s & 65535;
+                    _2 = s & 65535;
                   }
                 }
-                if ((F & V) == V) {
+                if ((F & V2) == V2) {
                   if (T == null) {
                     T = [];
                     for (var M = 0; M < 4; M++) T[M] = new Int16Array((u >>> 1) * (X >>> 1));
@@ -15539,62 +15539,62 @@ var require_UTIF = __commonJS({
                     k = new Uint16Array(4096);
                     var aA = (1 << 16) - 1;
                     for (var M = 0; M < 4096; M++) {
-                      var at2 = M, a1 = aA * (Math.pow(113, at2 / 4095) - 1) / 112;
+                      var at3 = M, a1 = aA * (Math.pow(113, at3 / 4095) - 1) / 112;
                       k[M] = Math.min(a1, aA);
                     }
                   }
-                  var w = T[R], v = m(u, 1 + P[I]), N = m(X, 1 + P[I]);
+                  var w2 = T[R], v = m(u, 1 + P[I]), N = m(X, 1 + P[I]);
                   if (I == 0) {
                     for (var b = 0; b < N; b++) for (var G2 = 0; G2 < v; G2++) {
                       var c2 = E + (b * v + G2) * 2;
-                      w[b * (u >>> 1) + G2] = t[c2] << 8 | t[c2 + 1];
+                      w2[b * (u >>> 1) + G2] = t[c2] << 8 | t[c2 + 1];
                     }
                   } else {
-                    var a7 = [t, E * 8], a4 = [], ay = 0, aw = v * N, f = [0, 0], Q = 0, s = 0;
+                    var a7 = [t, E * 8], a4 = [], ay = 0, aw = v * N, f = [0, 0], Q2 = 0, s = 0;
                     while (ay < aw) {
                       ag(a7, f);
-                      Q = f[0];
+                      Q2 = f[0];
                       s = f[1];
-                      while (Q > 0) {
+                      while (Q2 > 0) {
                         a4[ay++] = s;
-                        Q--;
+                        Q2--;
                       }
                     }
-                    var l = (I - 1) % 3, aF = l != 1 ? v : 0, a2 = l != 0 ? N : 0;
+                    var l = (I - 1) % 3, aF = l != 1 ? v : 0, a22 = l != 0 ? N : 0;
                     for (var b = 0; b < N; b++) {
-                      var af = (b + a2) * (u >>> 1) + aF, au = b * v;
-                      for (var G2 = 0; G2 < v; G2++) w[af + G2] = C[a4[au + G2] + 512] * ax;
+                      var af = (b + a22) * (u >>> 1) + aF, au = b * v;
+                      for (var G2 = 0; G2 < v; G2++) w2[af + G2] = C[a4[au + G2] + 512] * ax;
                     }
                     if (l == 2) {
-                      var i = u >>> 1, an = v * 2, a9 = N * 2;
+                      var i = u >>> 1, an2 = v * 2, a9 = N * 2;
                       for (var b = 0; b < N; b++) {
-                        for (var G2 = 0; G2 < an; G2++) {
-                          var M = b * 2 * i + G2, a = b * i + G2, e = N * i + a;
-                          if (b == 0) O(w, B, M, e, a, i);
-                          else if (b == N - 1) y2(w, B, M, e, a, i);
-                          else J(w, B, M, e, a, i);
+                        for (var G2 = 0; G2 < an2; G2++) {
+                          var M = b * 2 * i + G2, a6 = b * i + G2, e = N * i + a6;
+                          if (b == 0) O2(w2, B, M, e, a6, i);
+                          else if (b == N - 1) y2(w2, B, M, e, a6, i);
+                          else J2(w2, B, M, e, a6, i);
                         }
                       }
-                      var Z = w;
-                      w = B;
-                      B = Z;
+                      var Z2 = w2;
+                      w2 = B;
+                      B = Z2;
                       for (var b = 0; b < a9; b++) {
                         for (var G2 = 0; G2 < v; G2++) {
-                          var M = b * i + 2 * G2, a = b * i + G2, e = v + a;
-                          if (G2 == 0) O(w, B, M, e, a, 1);
-                          else if (G2 == v - 1) y2(w, B, M, e, a, 1);
-                          else J(w, B, M, e, a, 1);
+                          var M = b * i + 2 * G2, a6 = b * i + G2, e = v + a6;
+                          if (G2 == 0) O2(w2, B, M, e, a6, 1);
+                          else if (G2 == v - 1) y2(w2, B, M, e, a6, 1);
+                          else J2(w2, B, M, e, a6, 1);
                         }
                       }
-                      var Z = w;
-                      w = B;
-                      B = Z;
+                      var Z2 = w2;
+                      w2 = B;
+                      B = Z2;
                       var aC = [], aB = 2 - ~~((I - 1) / 3);
-                      for (var K = 0; K < 3; K++) aC[K] = aa >> 14 - K * 2 & 3;
-                      var a6 = aC[aB];
-                      if (a6 != 0) for (var b = 0; b < a9; b++) for (var G2 = 0; G2 < an; G2++) {
+                      for (var K2 = 0; K2 < 3; K2++) aC[K2] = aa >> 14 - K2 * 2 & 3;
+                      var a62 = aC[aB];
+                      if (a62 != 0) for (var b = 0; b < a9; b++) for (var G2 = 0; G2 < an2; G2++) {
                         var M = b * i + G2;
-                        w[M] = w[M] << a6;
+                        w2[M] = w2[M] << a62;
                       }
                     }
                   }
@@ -15603,22 +15603,22 @@ var require_UTIF = __commonJS({
                     for (var b = 0; b < X; b += 2) for (var G2 = 0; G2 < u; G2 += 2) {
                       var U = b * u + G2, c2 = (b >>> 1) * (u >>> 1) + (G2 >>> 1), z2 = a8[c2], ao = ab[c2] - 2048, ak = aq[c2] - 2048, ad = as[c2] - 2048, aj = (ao << 1) + z2, a0 = (ak << 1) + z2, aH = z2 + ad, am = z2 - ad;
                       if (a5) {
-                        L2[U] = q(aH);
-                        L2[U + 1] = q(a0);
-                        L2[U + u] = q(aj);
-                        L2[U + u + 1] = q(am);
+                        L2[U] = q2(aH);
+                        L2[U + 1] = q2(a0);
+                        L2[U + u] = q2(aj);
+                        L2[U + u + 1] = q2(am);
                       } else {
-                        L2[U] = q(aj);
-                        L2[U + 1] = q(aH);
-                        L2[U + u] = q(am);
-                        L2[U + u + 1] = q(a0);
+                        L2[U] = q2(aj);
+                        L2[U + 1] = q2(aH);
+                        L2[U + u] = q2(am);
+                        L2[U + u + 1] = q2(a0);
                       }
                     }
                   }
-                  E += _ * 4;
+                  E += _2 * 4;
                 } else if (F == 16388) {
-                  E += _ * 4;
-                } else if (D2 == 8192 || D2 == 8448 || D2 == 9216) {
+                  E += _2 * 4;
+                } else if (D3 == 8192 || D3 == 8448 || D3 == 9216) {
                 } else throw F.toString(16);
               }
             }
@@ -15627,7 +15627,7 @@ var require_UTIF = __commonJS({
           return av;
         })();
         UTIF2.decode._decodeLogLuv32 = function(img, data, off, len, tgt, toff) {
-          var w = img.width, qw = w * 4;
+          var w2 = img.width, qw = w2 * 4;
           var io = 0, out = new Uint8Array(qw);
           while (io < len) {
             var oo = 0;
@@ -15635,21 +15635,21 @@ var require_UTIF = __commonJS({
               var c2 = data[off + io];
               io++;
               if (c2 < 128) {
-                for (var j2 = 0; j2 < c2; j2++) out[oo + j2] = data[off + io + j2];
+                for (var j3 = 0; j3 < c2; j3++) out[oo + j3] = data[off + io + j3];
                 oo += c2;
                 io += c2;
               } else {
                 c2 = c2 - 126;
-                for (var j2 = 0; j2 < c2; j2++) out[oo + j2] = data[off + io];
+                for (var j3 = 0; j3 < c2; j3++) out[oo + j3] = data[off + io];
                 oo += c2;
                 io++;
               }
             }
-            for (var x2 = 0; x2 < w; x2++) {
+            for (var x2 = 0; x2 < w2; x2++) {
               tgt[toff + 0] = out[x2];
-              tgt[toff + 1] = out[x2 + w];
-              tgt[toff + 2] = out[x2 + w * 2];
-              tgt[toff + 4] = out[x2 + w * 3];
+              tgt[toff + 1] = out[x2 + w2];
+              tgt[toff + 2] = out[x2 + w2 * 2];
+              tgt[toff + 4] = out[x2 + w2 * 3];
               toff += 6;
             }
           }
@@ -15721,7 +15721,7 @@ var require_UTIF = __commonJS({
           var row, col, val, max, min, imax, imin, sh, bit, i, dp;
           var data = new Uint8Array(raw_width + 1);
           for (row = 0; row < height; row++) {
-            for (var j2 = 0; j2 < raw_width; j2++) data[j2] = inp[off++];
+            for (var j3 = 0; j3 < raw_width; j3++) data[j3] = inp[off++];
             for (dp = 0, col = 0; col < raw_width - 30; dp += 16) {
               max = 2047 & (val = bin.readUint(data, dp));
               min = 2047 & val >>> 11;
@@ -15956,14 +15956,14 @@ var require_UTIF = __commonJS({
           var tree = 0, split = 0;
           var make_decoder = UTIF2.decode._make_decoder;
           var getbithuff = UTIF2.decode._getbithuff;
-          var mn = imgs[0].exifIFD.makerNote, md = mn["t150"] ? mn["t150"] : mn["t140"], mdo = 0;
+          var mn2 = imgs[0].exifIFD.makerNote, md = mn2["t150"] ? mn2["t150"] : mn2["t140"], mdo = 0;
           var ver0 = md[mdo++], ver1 = md[mdo++];
           if (ver0 == 73 || ver1 == 88) mdo += 2110;
           if (ver0 == 70) tree = 2;
           if (tiff_bps == 14) tree += 3;
           var vpred = [[0, 0], [0, 0]], bin = img.isLE ? UTIF2._binLE : UTIF2._binBE;
-          for (var i = 0; i < 2; i++) for (var j2 = 0; j2 < 2; j2++) {
-            vpred[i][j2] = bin.readShort(md, mdo);
+          for (var i = 0; i < 2; i++) for (var j3 = 0; j3 < 2; j3++) {
+            vpred[i][j3] = bin.readShort(md, mdo);
             mdo += 2;
           }
           var max = 1 << tiff_bps & 32767, step = 0;
@@ -15997,12 +15997,12 @@ var require_UTIF = __commonJS({
             }
           }
         };
-        UTIF2.decode._putsF = function(dt, pos, val) {
+        UTIF2.decode._putsF = function(dt2, pos, val) {
           val = val << 8 - (pos & 7);
           var o = pos >>> 3;
-          dt[o] |= val >>> 16;
-          dt[o + 1] |= val >>> 8;
-          dt[o + 2] |= val;
+          dt2[o] |= val >>> 16;
+          dt2[o + 1] |= val >>> 8;
+          dt2[o + 2] |= val;
         };
         UTIF2.decode._getbithuff = function(data, prm, nbits, huff) {
           var zero_after_ff = 0;
@@ -16028,14 +16028,14 @@ var require_UTIF = __commonJS({
           return c2;
         };
         UTIF2.decode._make_decoder = function(source) {
-          var max, len, h, i, j2;
+          var max, len, h, i, j3;
           var huff = [];
           for (max = 16; max != 0 && !source[max]; max--) ;
           var si = 17;
           huff[0] = max;
           for (h = len = 1; len <= max; len++)
             for (i = 0; i < source[len]; i++, ++si)
-              for (j2 = 0; j2 < 1 << max - len; j2++)
+              for (j3 = 0; j3 < 1 << max - len; j3++)
                 if (h <= 1 << max)
                   huff[h++] = len << 8 | source[si];
           return huff;
@@ -16085,7 +16085,7 @@ var require_UTIF = __commonJS({
         };
         UTIF2.decode._decodeOldJPEGInit = function(img, data, off, len) {
           var SOI2 = 216, EOI3 = 217, DQT = 219, DHT = 196, DRI = 221, SOF0 = 192, SOS3 = 218;
-          var joff = 0, soff = 0, tables, sosMarker2, isTiled = false, i, j2, k;
+          var joff = 0, soff = 0, tables, sosMarker2, isTiled = false, i, j3, k;
           var jpgIchgFmt = img["t513"], jifoff = jpgIchgFmt ? jpgIchgFmt[0] : 0;
           var jpgIchgFmtLen = img["t514"], jiflen = jpgIchgFmtLen ? jpgIchgFmtLen[0] : 0;
           var soffTag = img["t324"] || img["t273"] || jpgIchgFmt;
@@ -16131,7 +16131,7 @@ var require_UTIF = __commonJS({
               out[ooff++] = 0;
               out[ooff++] = 67;
               out[ooff++] = i;
-              for (j2 = 0; j2 < 64; j2++) out[ooff++] = data[off + qtables[i] + j2];
+              for (j3 = 0; j3 < 64; j3++) out[ooff++] = data[off + qtables[i] + j3];
             }
             for (k = 0; k < 2; k++) {
               var htables = img[k == 0 ? "t520" : "t521"];
@@ -16140,12 +16140,12 @@ var require_UTIF = __commonJS({
                 out[ooff++] = 255;
                 out[ooff++] = DHT;
                 var nc = 19;
-                for (j2 = 0; j2 < 16; j2++) nc += data[off + htables[i] + j2];
+                for (j3 = 0; j3 < 16; j3++) nc += data[off + htables[i] + j3];
                 out[ooff++] = nc >>> 8;
                 out[ooff++] = nc & 255;
                 out[ooff++] = i | k << 4;
-                for (j2 = 0; j2 < 16; j2++) out[ooff++] = data[off + htables[i] + j2];
-                for (j2 = 0; j2 < nc; j2++) out[ooff++] = data[off + htables[i] + 16 + j2];
+                for (j3 = 0; j3 < 16; j3++) out[ooff++] = data[off + htables[i] + j3];
+                for (j3 = 0; j3 < nc; j3++) out[ooff++] = data[off + htables[i] + 16 + j3];
               }
             }
             out[ooff++] = 255;
@@ -16348,14 +16348,14 @@ var require_UTIF = __commonJS({
           addKeys(lensB, makeA, 1792, 64);
           return [lensW, lensB];
         })();
-        UTIF2.decode._decodeG4 = function(data, off, slen, tgt, toff, w, fo) {
+        UTIF2.decode._decodeG4 = function(data, off, slen, tgt, toff, w2, fo) {
           var U = UTIF2.decode, boff = off << 3, len = 0, wrd = "";
           var line = [], pline = [];
-          for (var i = 0; i < w; i++) pline.push(0);
+          for (var i = 0; i < w2; i++) pline.push(0);
           pline = U._makeDiff(pline);
-          var a0 = 0, a1 = 0, a2 = 0, b1 = 0, b2 = 0, clr = 0;
+          var a0 = 0, a1 = 0, a22 = 0, b1 = 0, b2 = 0, clr = 0;
           var y2 = 0, mode = "", toRead = 0;
-          var bipl = Math.ceil(w / 8) * 8;
+          var bipl = Math.ceil(w2 / 8) * 8;
           while (boff >>> 3 < off + slen) {
             b1 = U._findDiff(pline, a0 + (a0 == 0 ? 0 : 1), 1 - clr), b2 = U._findDiff(pline, b1, clr);
             var bit = 0;
@@ -16396,7 +16396,7 @@ var require_UTIF = __commonJS({
                 clr = 1 - clr;
               }
             }
-            if (line.length == w && mode == "") {
+            if (line.length == w2 && mode == "") {
               U._writeBits(line, tgt, toff * 8 + y2 * bipl);
               clr = 0;
               y2++;
@@ -16416,12 +16416,12 @@ var require_UTIF = __commonJS({
           out.push(line.length, 0, line.length, 1);
           return out;
         };
-        UTIF2.decode._decodeG2 = function(data, off, slen, tgt, toff, w, fo) {
+        UTIF2.decode._decodeG2 = function(data, off, slen, tgt, toff, w2, fo) {
           var U = UTIF2.decode, boff = off << 3, len = 0, wrd = "";
           var line = [];
           var clr = 0;
           var y2 = 0;
-          var bipl = Math.ceil(w / 8) * 8;
+          var bipl = Math.ceil(w2 / 8) * 8;
           while (boff >>> 3 < off + slen) {
             var bit = 0;
             if (fo == 1) bit = data[boff >>> 3] >>> 7 - (boff & 7) & 1;
@@ -16433,7 +16433,7 @@ var require_UTIF = __commonJS({
               U._addNtimes(line, len, clr);
               wrd = "";
               if (len < 64) clr = 1 - clr;
-              if (line.length == w) {
+              if (line.length == w2) {
                 U._writeBits(line, tgt, toff * 8 + y2 * bipl);
                 line = [];
                 y2++;
@@ -16444,13 +16444,13 @@ var require_UTIF = __commonJS({
             }
           }
         };
-        UTIF2.decode._decodeG3 = function(data, off, slen, tgt, toff, w, fo, twoDim) {
+        UTIF2.decode._decodeG3 = function(data, off, slen, tgt, toff, w2, fo, twoDim) {
           var U = UTIF2.decode, boff = off << 3, len = 0, wrd = "";
           var line = [], pline = [];
-          for (var i = 0; i < w; i++) line.push(0);
-          var a0 = 0, a1 = 0, a2 = 0, b1 = 0, b2 = 0, clr = 0;
+          for (var i = 0; i < w2; i++) line.push(0);
+          var a0 = 0, a1 = 0, a22 = 0, b1 = 0, b2 = 0, clr = 0;
           var y2 = -1, mode = "", toRead = 0, is1D = true;
-          var bipl = Math.ceil(w / 8) * 8;
+          var bipl = Math.ceil(w2 / 8) * 8;
           while (boff >>> 3 < off + slen) {
             b1 = U._findDiff(pline, a0 + (a0 == 0 ? 0 : 1), 1 - clr), b2 = U._findDiff(pline, b1, clr);
             var bit = 0;
@@ -16519,7 +16519,7 @@ var require_UTIF = __commonJS({
               line = [];
             }
           }
-          if (line.length == w) U._writeBits(line, tgt, toff * 8 + y2 * bipl);
+          if (line.length == w2) U._writeBits(line, tgt, toff * 8 + y2 * bipl);
         };
         UTIF2.decode._addNtimes = function(arr, n, val) {
           for (var i = 0; i < n; i++) arr.push(val);
@@ -16528,62 +16528,62 @@ var require_UTIF = __commonJS({
           for (var i = 0; i < bits.length; i++) tgt[boff + i >>> 3] |= bits[i] << 7 - (boff + i & 7);
         };
         UTIF2.decode._decodeLZW = UTIF2.decode._decodeLZW = (function() {
-          var e, U, Z, u, K = 0, V = 0, g = 0, N = 0, O = function() {
-            var S = e >>> 3, A = U[S] << 16 | U[S + 1] << 8 | U[S + 2], j2 = A >>> 24 - (e & 7) - V & (1 << V) - 1;
-            e += V;
-            return j2;
-          }, h = new Uint32Array(4096 * 4), w = 0, m = function(S) {
-            if (S == w) return;
-            w = S;
-            g = 1 << S;
-            N = g + 1;
+          var e, U, Z2, u, K2 = 0, V2 = 0, g2 = 0, N = 0, O2 = function() {
+            var S = e >>> 3, A = U[S] << 16 | U[S + 1] << 8 | U[S + 2], j3 = A >>> 24 - (e & 7) - V2 & (1 << V2) - 1;
+            e += V2;
+            return j3;
+          }, h = new Uint32Array(4096 * 4), w2 = 0, m = function(S) {
+            if (S == w2) return;
+            w2 = S;
+            g2 = 1 << S;
+            N = g2 + 1;
             for (var A = 0; A < N + 1; A++) {
               h[4 * A] = h[4 * A + 3] = A;
               h[4 * A + 1] = 65535;
               h[4 * A + 2] = 1;
             }
           }, i = function(S) {
-            V = S + 1;
-            K = N + 1;
-          }, D2 = function(S) {
-            var A = S << 2, j2 = h[A + 2], a = u + j2 - 1;
+            V2 = S + 1;
+            K2 = N + 1;
+          }, D3 = function(S) {
+            var A = S << 2, j3 = h[A + 2], a4 = u + j3 - 1;
             while (A != 65535) {
-              Z[a--] = h[A];
+              Z2[a4--] = h[A];
               A = h[A + 1];
             }
-            u += j2;
+            u += j3;
           }, L2 = function(S, A) {
-            var j2 = K << 2, a = S << 2;
-            h[j2] = h[(A << 2) + 3];
-            h[j2 + 1] = a;
-            h[j2 + 2] = h[a + 2] + 1;
-            h[j2 + 3] = h[a + 3];
-            K++;
-            if (K + 1 == 1 << V && V != 12) V++;
-          }, T = function(S, A, j2, a, n, q) {
+            var j3 = K2 << 2, a4 = S << 2;
+            h[j3] = h[(A << 2) + 3];
+            h[j3 + 1] = a4;
+            h[j3 + 2] = h[a4 + 2] + 1;
+            h[j3 + 3] = h[a4 + 3];
+            K2++;
+            if (K2 + 1 == 1 << V2 && V2 != 12) V2++;
+          }, T = function(S, A, j3, a4, n, q2) {
             e = A << 3;
             U = S;
-            Z = a;
+            Z2 = a4;
             u = n;
-            var B = A + j2 << 3, _ = 0, t = 0;
-            m(q);
-            i(q);
-            while (e < B && (_ = O()) != N) {
-              if (_ == g) {
-                i(q);
-                _ = O();
-                if (_ == N) break;
-                D2(_);
+            var B = A + j3 << 3, _2 = 0, t = 0;
+            m(q2);
+            i(q2);
+            while (e < B && (_2 = O2()) != N) {
+              if (_2 == g2) {
+                i(q2);
+                _2 = O2();
+                if (_2 == N) break;
+                D3(_2);
               } else {
-                if (_ < K) {
-                  D2(_);
-                  L2(t, _);
+                if (_2 < K2) {
+                  D3(_2);
+                  L2(t, _2);
                 } else {
                   L2(t, t);
-                  D2(K - 1);
+                  D3(K2 - 1);
                 }
               }
-              t = _;
+              t = _2;
             }
             return u;
           };
@@ -16632,26 +16632,26 @@ var require_UTIF = __commonJS({
               else arr = new Uint8Array(data.buffer, o0, len);
             }
             if (type == 3) {
-              for (var j2 = 0; j2 < num; j2++) arr.push(bin.readUshort(data, (num < 3 ? offset - 4 : voff) + 2 * j2));
+              for (var j3 = 0; j3 < num; j3++) arr.push(bin.readUshort(data, (num < 3 ? offset - 4 : voff) + 2 * j3));
             }
             if (type == 4 || type == 13) {
-              for (var j2 = 0; j2 < num; j2++) arr.push(bin.readUint(data, (num < 2 ? offset - 4 : voff) + 4 * j2));
+              for (var j3 = 0; j3 < num; j3++) arr.push(bin.readUint(data, (num < 2 ? offset - 4 : voff) + 4 * j3));
             }
             if (type == 5 || type == 10) {
               var ri = type == 5 ? bin.readUint : bin.readInt;
-              for (var j2 = 0; j2 < num; j2++) arr.push([ri(data, voff + j2 * 8), ri(data, voff + j2 * 8 + 4)]);
+              for (var j3 = 0; j3 < num; j3++) arr.push([ri(data, voff + j3 * 8), ri(data, voff + j3 * 8 + 4)]);
             }
             if (type == 8) {
-              for (var j2 = 0; j2 < num; j2++) arr.push(bin.readShort(data, (num < 3 ? offset - 4 : voff) + 2 * j2));
+              for (var j3 = 0; j3 < num; j3++) arr.push(bin.readShort(data, (num < 3 ? offset - 4 : voff) + 2 * j3));
             }
             if (type == 9) {
-              for (var j2 = 0; j2 < num; j2++) arr.push(bin.readInt(data, (num < 2 ? offset - 4 : voff) + 4 * j2));
+              for (var j3 = 0; j3 < num; j3++) arr.push(bin.readInt(data, (num < 2 ? offset - 4 : voff) + 4 * j3));
             }
             if (type == 11) {
-              for (var j2 = 0; j2 < num; j2++) arr.push(bin.readFloat(data, voff + j2 * 4));
+              for (var j3 = 0; j3 < num; j3++) arr.push(bin.readFloat(data, voff + j3 * 4));
             }
             if (type == 12) {
-              for (var j2 = 0; j2 < num; j2++) arr.push(bin.readDouble(data, voff + j2 * 8));
+              for (var j3 = 0; j3 < num; j3++) arr.push(bin.readDouble(data, voff + j3 * 8));
             }
             if (num != 0 && arr.length == 0) {
               log(tag, "unknown TIFF tag type: ", type, "num:", num);
@@ -16664,7 +16664,7 @@ var require_UTIF = __commonJS({
             } else if (tag == 330 || tag == 34665 || tag == 34853 || tag == 50740 && bin.readUshort(data, bin.readUint(arr, 0)) < 300 || tag == 61440) {
               var oarr = tag == 50740 ? [bin.readUint(arr, 0)] : arr;
               var subfd = [];
-              for (var j2 = 0; j2 < oarr.length; j2++) UTIF2._readIFD(bin, data, oarr[j2], subfd, depth + 1, prm);
+              for (var j3 = 0; j3 < oarr.length; j3++) UTIF2._readIFD(bin, data, oarr[j3], subfd, depth + 1, prm);
               if (tag == 330) ifd.subIFD = subfd;
               if (tag == 34665) ifd.exifIFD = subfd[0];
               if (tag == 34853) ifd.gpsiIFD = subfd[0];
@@ -16672,17 +16672,17 @@ var require_UTIF = __commonJS({
               if (tag == 61440) ifd.fujiIFD = subfd[0];
             }
             if (tag == 37500 && prm.parseMN) {
-              var mn = arr;
-              if (bin.readASCII(mn, 0, 5) == "Nikon") ifd.makerNote = UTIF2["decode"](mn.slice(10).buffer)[0];
-              else if (bin.readASCII(mn, 0, 5) == "OLYMP" || bin.readASCII(mn, 0, 9) == "OM SYSTEM") {
+              var mn2 = arr;
+              if (bin.readASCII(mn2, 0, 5) == "Nikon") ifd.makerNote = UTIF2["decode"](mn2.slice(10).buffer)[0];
+              else if (bin.readASCII(mn2, 0, 5) == "OLYMP" || bin.readASCII(mn2, 0, 9) == "OM SYSTEM") {
                 var inds = [8208, 8224, 8240, 8256, 8272];
                 var subsub = [];
-                UTIF2._readIFD(bin, mn, mn[1] == 77 ? 16 : mn[5] == 85 ? 12 : 8, subsub, depth + 1, prm);
+                UTIF2._readIFD(bin, mn2, mn2[1] == 77 ? 16 : mn2[5] == 85 ? 12 : 8, subsub, depth + 1, prm);
                 var obj = ifd.makerNote = subsub.pop();
-                for (var j2 = 0; j2 < inds.length; j2++) {
-                  var k = "t" + inds[j2];
+                for (var j3 = 0; j3 < inds.length; j3++) {
+                  var k = "t" + inds[j3];
                   if (obj[k] == null) continue;
-                  UTIF2._readIFD(bin, mn, obj[k][0], subsub, depth + 1, prm);
+                  UTIF2._readIFD(bin, mn2, obj[k][0], subsub, depth + 1, prm);
                   obj[k] = subsub.pop();
                 }
                 if (obj["t12288"]) {
@@ -16773,35 +16773,35 @@ var require_UTIF = __commonJS({
           function gamma(x3) {
             return x3 < 31308e-7 ? 12.92 * x3 : 1.055 * Math.pow(x3, 1 / 2.4) - 0.055;
           }
-          var w = out.width, h = out.height, area = w * h, qarea = area * 4, data = out.data;
+          var w2 = out.width, h = out.height, area = w2 * h, qarea = area * 4, data = out.data;
           var img = new Uint8Array(area * 4);
           var intp = out["t262"] ? out["t262"][0] : 2, bps = out["t258"] ? Math.min(32, out["t258"][0]) : 1;
           if (out["t262"] == null && bps == 1) intp = 0;
           var smpls = out["t277"] ? out["t277"][0] : out["t258"] ? out["t258"].length : [1, 1, 3, 1, 1, 4, 3][intp];
           var sfmt = out["t339"] ? out["t339"][0] : null;
           if (intp == 1 && bps == 32 && sfmt != 3) throw "e";
-          var bpl = Math.ceil(smpls * bps * w / 8);
+          var bpl = Math.ceil(smpls * bps * w2 / 8);
           if (false) {
           } else if (intp == 0) {
             scl = 1 / 256;
             for (var y2 = 0; y2 < h; y2++) {
-              var off = y2 * bpl, io = y2 * w;
-              if (bps == 1) for (var i = 0; i < w; i++) {
+              var off = y2 * bpl, io = y2 * w2;
+              if (bps == 1) for (var i = 0; i < w2; i++) {
                 var qi = io + i << 2, px = data[off + (i >> 3)] >> 7 - (i & 7) & 1;
                 img[qi] = img[qi + 1] = img[qi + 2] = (1 - px) * 255;
                 img[qi + 3] = 255;
               }
-              if (bps == 4) for (var i = 0; i < w; i++) {
+              if (bps == 4) for (var i = 0; i < w2; i++) {
                 var qi = io + i << 2, px = data[off + (i >> 1)] >> 4 - 4 * (i & 1) & 15;
                 img[qi] = img[qi + 1] = img[qi + 2] = (15 - px) * 17;
                 img[qi + 3] = 255;
               }
-              if (bps == 8) for (var i = 0; i < w; i++) {
+              if (bps == 8) for (var i = 0; i < w2; i++) {
                 var qi = io + i << 2, px = data[off + i];
                 img[qi] = img[qi + 1] = img[qi + 2] = 255 - px;
                 img[qi + 3] = 255;
               }
-              if (bps == 16) for (var i = 0; i < w; i++) {
+              if (bps == 16) for (var i = 0; i < w2; i++) {
                 var qi = io + i << 2, o = off + 2 * i, px = data[o + 1] << 8 | data[o];
                 img[qi] = img[qi + 1] = img[qi + 2] = Math.min(255, 255 - ~~(px * scl));
                 img[qi + 3] = 255;
@@ -16811,28 +16811,28 @@ var require_UTIF = __commonJS({
             if (scl == null) scl = 1 / 256;
             var f32 = (data.length & 3) == 0 ? new Float32Array(data.buffer) : null;
             for (var y2 = 0; y2 < h; y2++) {
-              var off = y2 * bpl, io = y2 * w;
-              if (bps == 1) for (var i = 0; i < w; i++) {
+              var off = y2 * bpl, io = y2 * w2;
+              if (bps == 1) for (var i = 0; i < w2; i++) {
                 var qi = io + i << 2, px = data[off + (i >> 3)] >> 7 - (i & 7) & 1;
                 img[qi] = img[qi + 1] = img[qi + 2] = px * 255;
                 img[qi + 3] = 255;
               }
-              if (bps == 2) for (var i = 0; i < w; i++) {
+              if (bps == 2) for (var i = 0; i < w2; i++) {
                 var qi = io + i << 2, px = data[off + (i >> 2)] >> 6 - 2 * (i & 3) & 3;
                 img[qi] = img[qi + 1] = img[qi + 2] = px * 85;
                 img[qi + 3] = 255;
               }
-              if (bps == 8) for (var i = 0; i < w; i++) {
+              if (bps == 8) for (var i = 0; i < w2; i++) {
                 var qi = io + i << 2, px = data[off + i * smpls];
                 img[qi] = img[qi + 1] = img[qi + 2] = px;
                 img[qi + 3] = 255;
               }
-              if (bps == 16) for (var i = 0; i < w; i++) {
+              if (bps == 16) for (var i = 0; i < w2; i++) {
                 var qi = io + i << 2, o = off + 2 * i, px = data[o + 1] << 8 | data[o];
                 img[qi] = img[qi + 1] = img[qi + 2] = Math.min(255, ~~(px * scl));
                 img[qi + 3] = 255;
               }
-              if (bps == 32) for (var i = 0; i < w; i++) {
+              if (bps == 32) for (var i = 0; i < w2; i++) {
                 var qi = io + i << 2, o = (off >>> 2) + i, px = f32[o];
                 img[qi] = img[qi + 1] = img[qi + 2] = ~~(0.5 + 255 * px);
                 img[qi + 3] = 255;
@@ -16909,11 +16909,11 @@ var require_UTIF = __commonJS({
             } else throw bps;
           } else if (intp == 3) {
             var map2 = out["t320"];
-            var cn = 1 << bps;
+            var cn2 = 1 << bps;
             var nexta = bps == 8 && smpls > 1 && out["t338"] && out["t338"][0] != 0;
             for (var y2 = 0; y2 < h; y2++)
-              for (var x2 = 0; x2 < w; x2++) {
-                var i = y2 * w + x2;
+              for (var x2 = 0; x2 < w2; x2++) {
+                var i = y2 * w2 + x2;
                 var qi = i << 2, mi = 0;
                 var dof = y2 * bpl;
                 if (false) {
@@ -16923,8 +16923,8 @@ var require_UTIF = __commonJS({
                 else if (bps == 8) mi = data[dof + x2 * smpls];
                 else throw bps;
                 img[qi] = map2[mi] >> 8;
-                img[qi + 1] = map2[cn + mi] >> 8;
-                img[qi + 2] = map2[cn + cn + mi] >> 8;
+                img[qi + 1] = map2[cn2 + mi] >> 8;
+                img[qi + 2] = map2[cn2 + cn2 + mi] >> 8;
                 img[qi + 3] = nexta ? data[dof + x2 * smpls + 1] : 255;
               }
           } else if (intp == 5) {
@@ -16932,39 +16932,39 @@ var require_UTIF = __commonJS({
             for (var i = 0; i < area; i++) {
               var qi = i << 2, si = i * smpls;
               if (window.UDOC) {
-                var C = data[si], M = data[si + 1], Y2 = data[si + 2], K = data[si + 3];
-                var c2 = UDOC.C.cmykToRgb([C * (1 / 255), M * (1 / 255), Y2 * (1 / 255), K * (1 / 255)]);
+                var C = data[si], M = data[si + 1], Y3 = data[si + 2], K2 = data[si + 3];
+                var c2 = UDOC.C.cmykToRgb([C * (1 / 255), M * (1 / 255), Y3 * (1 / 255), K2 * (1 / 255)]);
                 img[qi] = ~~(0.5 + 255 * c2[0]);
                 img[qi + 1] = ~~(0.5 + 255 * c2[1]);
                 img[qi + 2] = ~~(0.5 + 255 * c2[2]);
               } else {
-                var C = 255 - data[si], M = 255 - data[si + 1], Y2 = 255 - data[si + 2], K = (255 - data[si + 3]) * (1 / 255);
-                img[qi] = ~~(C * K + 0.5);
-                img[qi + 1] = ~~(M * K + 0.5);
-                img[qi + 2] = ~~(Y2 * K + 0.5);
+                var C = 255 - data[si], M = 255 - data[si + 1], Y3 = 255 - data[si + 2], K2 = (255 - data[si + 3]) * (1 / 255);
+                img[qi] = ~~(C * K2 + 0.5);
+                img[qi + 1] = ~~(M * K2 + 0.5);
+                img[qi + 2] = ~~(Y3 * K2 + 0.5);
               }
               img[qi + 3] = 255 * (1 - gotAlpha) + data[si + 4] * gotAlpha;
             }
           } else if (intp == 6 && out["t278"]) {
             var rps = out["t278"][0];
             for (var y2 = 0; y2 < h; y2 += rps) {
-              var i = y2 * w, len = rps * w;
-              for (var j2 = 0; j2 < len; j2++) {
-                var qi = 4 * (i + j2), si = 3 * i + 4 * (j2 >>> 1);
-                var Y2 = data[si + (j2 & 1)], Cb = data[si + 2] - 128, Cr = data[si + 3] - 128;
-                var r = Y2 + ((Cr >> 2) + (Cr >> 3) + (Cr >> 5));
-                var g = Y2 - ((Cb >> 2) + (Cb >> 4) + (Cb >> 5)) - ((Cr >> 1) + (Cr >> 3) + (Cr >> 4) + (Cr >> 5));
-                var b = Y2 + (Cb + (Cb >> 1) + (Cb >> 2) + (Cb >> 6));
+              var i = y2 * w2, len = rps * w2;
+              for (var j3 = 0; j3 < len; j3++) {
+                var qi = 4 * (i + j3), si = 3 * i + 4 * (j3 >>> 1);
+                var Y3 = data[si + (j3 & 1)], Cb = data[si + 2] - 128, Cr = data[si + 3] - 128;
+                var r = Y3 + ((Cr >> 2) + (Cr >> 3) + (Cr >> 5));
+                var g2 = Y3 - ((Cb >> 2) + (Cb >> 4) + (Cb >> 5)) - ((Cr >> 1) + (Cr >> 3) + (Cr >> 4) + (Cr >> 5));
+                var b = Y3 + (Cb + (Cb >> 1) + (Cb >> 2) + (Cb >> 6));
                 img[qi] = Math.max(0, Math.min(255, r));
-                img[qi + 1] = Math.max(0, Math.min(255, g));
+                img[qi + 1] = Math.max(0, Math.min(255, g2));
                 img[qi + 2] = Math.max(0, Math.min(255, b));
                 img[qi + 3] = 255;
               }
             }
           } else if (intp == 32845) {
             for (var y2 = 0; y2 < h; y2++)
-              for (var x2 = 0; x2 < w; x2++) {
-                var si = (y2 * w + x2) * 6, qi = (y2 * w + x2) * 4;
+              for (var x2 = 0; x2 < w2; x2++) {
+                var si = (y2 * w2 + x2) * 6, qi = (y2 * w2 + x2) * 4;
                 var L2 = data[si + 1] << 8 | data[si];
                 var L2 = Math.pow(2, (L2 + 0.5) / 256 - 64);
                 var u = (data[si + 3] + 0.5) / 410;
@@ -16972,12 +16972,12 @@ var require_UTIF = __commonJS({
                 var sX = 9 * u / (6 * u - 16 * v + 12);
                 var sY = 4 * v / (6 * u - 16 * v + 12);
                 var bY = L2;
-                var X = sX * bY / sY, Y2 = bY, Z = (1 - sX - sY) * bY / sY;
-                var r = 2.69 * X - 1.276 * Y2 - 0.414 * Z;
-                var g = -1.022 * X + 1.978 * Y2 + 0.044 * Z;
-                var b = 0.061 * X - 0.224 * Y2 + 1.163 * Z;
+                var X = sX * bY / sY, Y3 = bY, Z2 = (1 - sX - sY) * bY / sY;
+                var r = 2.69 * X - 1.276 * Y3 - 0.414 * Z2;
+                var g2 = -1.022 * X + 1.978 * Y3 + 0.044 * Z2;
+                var b = 0.061 * X - 0.224 * Y3 + 1.163 * Z2;
                 img[qi] = gamma(Math.min(r, 1)) * 255;
-                img[qi + 1] = gamma(Math.min(g, 1)) * 255;
+                img[qi + 1] = gamma(Math.min(g2, 1)) * 255;
                 img[qi + 2] = gamma(Math.min(b, 1)) * 255;
                 img[qi + 3] = 255;
               }
@@ -17016,19 +17016,19 @@ var require_UTIF = __commonJS({
           for (var i = 0; i < vsns.length; i++) {
             var img = vsns[i];
             if (img["t258"] == null || img["t258"].length < 3) continue;
-            var ar = img["t256"] * img["t257"];
-            if (ar > ma) {
-              ma = ar;
+            var ar2 = img["t256"] * img["t257"];
+            if (ar2 > ma) {
+              ma = ar2;
               page = img;
             }
           }
           UTIF2.decodeImage(buff, page, ifds);
-          var rgba = UTIF2.toRGBA8(page), w = page.width, h = page.height;
+          var rgba = UTIF2.toRGBA8(page), w2 = page.width, h = page.height;
           var cnv = document.createElement("canvas");
-          cnv.width = w;
+          cnv.width = w2;
           cnv.height = h;
           var ctx = cnv.getContext("2d");
-          var imgd = new ImageData(new Uint8ClampedArray(rgba.buffer), w, h);
+          var imgd = new ImageData(new Uint8ClampedArray(rgba.buffer), w2, h);
           ctx.putImageData(imgd, 0, 0);
           return cnv.toDataURL();
         };
@@ -17041,25 +17041,25 @@ var require_UTIF = __commonJS({
             return buff[p] << 8 | buff[p + 1];
           },
           readShort: function(buff, p) {
-            var a = UTIF2._binBE.ui8;
-            a[0] = buff[p + 1];
-            a[1] = buff[p + 0];
+            var a4 = UTIF2._binBE.ui8;
+            a4[0] = buff[p + 1];
+            a4[1] = buff[p + 0];
             return UTIF2._binBE.i16[0];
           },
           readInt: function(buff, p) {
-            var a = UTIF2._binBE.ui8;
-            a[0] = buff[p + 3];
-            a[1] = buff[p + 2];
-            a[2] = buff[p + 1];
-            a[3] = buff[p + 0];
+            var a4 = UTIF2._binBE.ui8;
+            a4[0] = buff[p + 3];
+            a4[1] = buff[p + 2];
+            a4[2] = buff[p + 1];
+            a4[3] = buff[p + 0];
             return UTIF2._binBE.i32[0];
           },
           readUint: function(buff, p) {
-            var a = UTIF2._binBE.ui8;
-            a[0] = buff[p + 3];
-            a[1] = buff[p + 2];
-            a[2] = buff[p + 1];
-            a[3] = buff[p + 0];
+            var a4 = UTIF2._binBE.ui8;
+            a4[0] = buff[p + 3];
+            a4[1] = buff[p + 2];
+            a4[2] = buff[p + 1];
+            a4[3] = buff[p + 0];
             return UTIF2._binBE.ui32[0];
           },
           readASCII: function(buff, p, l) {
@@ -17068,13 +17068,13 @@ var require_UTIF = __commonJS({
             return s;
           },
           readFloat: function(buff, p) {
-            var a = UTIF2._binBE.ui8;
-            for (var i = 0; i < 4; i++) a[i] = buff[p + 3 - i];
+            var a4 = UTIF2._binBE.ui8;
+            for (var i = 0; i < 4; i++) a4[i] = buff[p + 3 - i];
             return UTIF2._binBE.fl32[0];
           },
           readDouble: function(buff, p) {
-            var a = UTIF2._binBE.ui8;
-            for (var i = 0; i < 8; i++) a[i] = buff[p + 7 - i];
+            var a4 = UTIF2._binBE.ui8;
+            for (var i = 0; i < 8; i++) a4[i] = buff[p + 7 - i];
             return UTIF2._binBE.fl64[0];
           },
           writeUshort: function(buff, p, n) {
@@ -17082,12 +17082,12 @@ var require_UTIF = __commonJS({
             buff[p + 1] = n & 255;
           },
           writeInt: function(buff, p, n) {
-            var a = UTIF2._binBE.ui8;
+            var a4 = UTIF2._binBE.ui8;
             UTIF2._binBE.i32[0] = n;
-            buff[p + 3] = a[0];
-            buff[p + 2] = a[1];
-            buff[p + 1] = a[2];
-            buff[p + 0] = a[3];
+            buff[p + 3] = a4[0];
+            buff[p + 2] = a4[1];
+            buff[p + 1] = a4[2];
+            buff[p + 0] = a4[3];
           },
           writeUint: function(buff, p, n) {
             buff[p] = n >> 24 & 255;
@@ -17115,36 +17115,36 @@ var require_UTIF = __commonJS({
             return buff[p + 1] << 8 | buff[p];
           },
           readShort: function(buff, p) {
-            var a = UTIF2._binBE.ui8;
-            a[0] = buff[p + 0];
-            a[1] = buff[p + 1];
+            var a4 = UTIF2._binBE.ui8;
+            a4[0] = buff[p + 0];
+            a4[1] = buff[p + 1];
             return UTIF2._binBE.i16[0];
           },
           readInt: function(buff, p) {
-            var a = UTIF2._binBE.ui8;
-            a[0] = buff[p + 0];
-            a[1] = buff[p + 1];
-            a[2] = buff[p + 2];
-            a[3] = buff[p + 3];
+            var a4 = UTIF2._binBE.ui8;
+            a4[0] = buff[p + 0];
+            a4[1] = buff[p + 1];
+            a4[2] = buff[p + 2];
+            a4[3] = buff[p + 3];
             return UTIF2._binBE.i32[0];
           },
           readUint: function(buff, p) {
-            var a = UTIF2._binBE.ui8;
-            a[0] = buff[p + 0];
-            a[1] = buff[p + 1];
-            a[2] = buff[p + 2];
-            a[3] = buff[p + 3];
+            var a4 = UTIF2._binBE.ui8;
+            a4[0] = buff[p + 0];
+            a4[1] = buff[p + 1];
+            a4[2] = buff[p + 2];
+            a4[3] = buff[p + 3];
             return UTIF2._binBE.ui32[0];
           },
           readASCII: UTIF2._binBE.readASCII,
           readFloat: function(buff, p) {
-            var a = UTIF2._binBE.ui8;
-            for (var i = 0; i < 4; i++) a[i] = buff[p + i];
+            var a4 = UTIF2._binBE.ui8;
+            for (var i = 0; i < 4; i++) a4[i] = buff[p + i];
             return UTIF2._binBE.fl32[0];
           },
           readDouble: function(buff, p) {
-            var a = UTIF2._binBE.ui8;
-            for (var i = 0; i < 8; i++) a[i] = buff[p + i];
+            var a4 = UTIF2._binBE.ui8;
+            for (var i = 0; i < 8; i++) a4[i] = buff[p + i];
             return UTIF2._binBE.fl64[0];
           },
           writeUshort: function(buff, p, n) {
@@ -17152,12 +17152,12 @@ var require_UTIF = __commonJS({
             buff[p + 1] = n >> 8 & 255;
           },
           writeInt: function(buff, p, n) {
-            var a = UTIF2._binBE.ui8;
+            var a4 = UTIF2._binBE.ui8;
             UTIF2._binBE.i32[0] = n;
-            buff[p + 0] = a[0];
-            buff[p + 1] = a[1];
-            buff[p + 2] = a[2];
-            buff[p + 3] = a[3];
+            buff[p + 0] = a4[0];
+            buff[p + 1] = a4[1];
+            buff[p + 2] = a4[2];
+            buff[p + 3] = a4[3];
           },
           writeUint: function(buff, p, n) {
             buff[p] = n >>> 0 & 255;
@@ -17167,104 +17167,104 @@ var require_UTIF = __commonJS({
           },
           writeASCII: UTIF2._binBE.writeASCII
         };
-        UTIF2._copyTile = function(tb, tw, th, b, w, h, xoff, yoff) {
-          var xlim = Math.min(tw, w - xoff);
+        UTIF2._copyTile = function(tb, tw, th, b, w2, h, xoff, yoff) {
+          var xlim = Math.min(tw, w2 - xoff);
           var ylim = Math.min(th, h - yoff);
           for (var y2 = 0; y2 < ylim; y2++) {
-            var tof = (yoff + y2) * w + xoff;
+            var tof = (yoff + y2) * w2 + xoff;
             var sof = y2 * tw;
             for (var x2 = 0; x2 < xlim; x2++) b[tof + x2] = tb[sof + x2];
           }
         };
         UTIF2.LosslessJpegDecode = /* @__PURE__ */ (function() {
-          var b, O;
+          var b, O2;
           function l() {
-            return b[O++];
+            return b[O2++];
           }
           function m() {
-            return b[O++] << 8 | b[O++];
+            return b[O2++] << 8 | b[O2++];
           }
           function a0(h) {
-            var V = l(), I = [0, 0, 0, 255], f = [], G2 = 8;
-            for (var w = 0; w < 16; w++) f[w] = l();
-            for (var w = 0; w < 16; w++) {
-              for (var x2 = 0; x2 < f[w]; x2++) {
-                var T = z2(I, 0, w + 1, 1);
+            var V2 = l(), I = [0, 0, 0, 255], f = [], G2 = 8;
+            for (var w2 = 0; w2 < 16; w2++) f[w2] = l();
+            for (var w2 = 0; w2 < 16; w2++) {
+              for (var x2 = 0; x2 < f[w2]; x2++) {
+                var T = z2(I, 0, w2 + 1, 1);
                 I[T + 3] = l();
               }
             }
             var E = new Uint8Array(1 << G2);
-            h[V] = [new Uint8Array(I), E];
-            for (var w = 0; w < 1 << G2; w++) {
-              var s = G2, _ = w, Y2 = 0, F = 0;
-              while (I[Y2 + 3] == 255 && s != 0) {
-                F = _ >> --s & 1;
-                Y2 = I[Y2 + F];
+            h[V2] = [new Uint8Array(I), E];
+            for (var w2 = 0; w2 < 1 << G2; w2++) {
+              var s = G2, _2 = w2, Y3 = 0, F = 0;
+              while (I[Y3 + 3] == 255 && s != 0) {
+                F = _2 >> --s & 1;
+                Y3 = I[Y3 + F];
               }
-              E[w] = Y2;
+              E[w2] = Y3;
             }
           }
-          function z2(h, V, I, f) {
-            if (h[V + 3] != 255) return 0;
-            if (I == 0) return V;
-            for (var w = 0; w < 2; w++) {
-              if (h[V + w] == 0) {
-                h[V + w] = h.length;
+          function z2(h, V2, I, f) {
+            if (h[V2 + 3] != 255) return 0;
+            if (I == 0) return V2;
+            for (var w2 = 0; w2 < 2; w2++) {
+              if (h[V2 + w2] == 0) {
+                h[V2 + w2] = h.length;
                 h.push(0, 0, f, 255);
               }
-              var x2 = z2(h, h[V + w], I - 1, f + 1);
+              var x2 = z2(h, h[V2 + w2], I - 1, f + 1);
               if (x2 != 0) return x2;
             }
             return 0;
           }
           function i(h) {
-            var V = h.b, I = h.f;
-            while (V < 25 && h.a < h.d) {
+            var V2 = h.b, I = h.f;
+            while (V2 < 25 && h.a < h.d) {
               var f = h.data[h.a++];
               if (f == 255 && !h.c) h.a++;
               I = I << 8 | f;
-              V += 8;
+              V2 += 8;
             }
-            if (V < 0) throw "e";
-            h.b = V;
+            if (V2 < 0) throw "e";
+            h.b = V2;
             h.f = I;
           }
-          function H(h, V) {
-            if (V.b < h) i(V);
-            return V.f >> (V.b -= h) & 65535 >> 16 - h;
+          function H2(h, V2) {
+            if (V2.b < h) i(V2);
+            return V2.f >> (V2.b -= h) & 65535 >> 16 - h;
           }
-          function g(h, V) {
-            var I = h[0], f = 0, w = 255, x2 = 0;
-            if (V.b < 16) i(V);
-            var T = V.f >> V.b - 8 & 255;
+          function g2(h, V2) {
+            var I = h[0], f = 0, w2 = 255, x2 = 0;
+            if (V2.b < 16) i(V2);
+            var T = V2.f >> V2.b - 8 & 255;
             f = h[1][T];
-            w = I[f + 3];
-            V.b -= I[f + 2];
-            while (w == 255) {
-              x2 = V.f >> --V.b & 1;
+            w2 = I[f + 3];
+            V2.b -= I[f + 2];
+            while (w2 == 255) {
+              x2 = V2.f >> --V2.b & 1;
               f = I[f + x2];
-              w = I[f + 3];
+              w2 = I[f + 3];
             }
-            return w;
+            return w2;
           }
-          function P(h, V) {
-            if (h < 32768 >> 16 - V) h += -(1 << V) + 1;
+          function P(h, V2) {
+            if (h < 32768 >> 16 - V2) h += -(1 << V2) + 1;
             return h;
           }
-          function a2(h, V) {
-            var I = g(h, V);
+          function a22(h, V2) {
+            var I = g2(h, V2);
             if (I == 0) return 0;
             if (I == 16) return -32768;
-            var f = H(I, V);
+            var f = H2(I, V2);
             return P(f, I);
           }
-          function X(h, V, I, f, w, x2) {
+          function X(h, V2, I, f, w2, x2) {
             var T = 0;
             for (var G2 = 0; G2 < x2; G2++) {
-              var s = G2 * V;
-              for (var _ = 0; _ < V; _ += w) {
+              var s = G2 * V2;
+              for (var _2 = 0; _2 < V2; _2 += w2) {
                 T++;
-                for (var Y2 = 0; Y2 < w; Y2++) h[s + _ + Y2] = a2(f[Y2], I);
+                for (var Y3 = 0; Y3 < w2; Y3++) h[s + _2 + Y3] = a22(f[Y3], I);
               }
               if (I.e != 0 && T % I.e == 0 && G2 != 0) {
                 var F = I.a, t = I.data;
@@ -17275,101 +17275,101 @@ var require_UTIF = __commonJS({
               }
             }
           }
-          function o(h, V) {
-            return P(H(h, V), h);
+          function o(h, V2) {
+            return P(H2(h, V2), h);
           }
-          function a1(h, V, I, f, w) {
-            var x2 = b.length - O;
+          function a1(h, V2, I, f, w2) {
+            var x2 = b.length - O2;
             for (var T = 0; T < x2; T += 4) {
-              var G2 = b[O + T];
-              b[O + T] = b[O + T + 3];
-              b[O + T + 3] = G2;
-              var G2 = b[O + T + 1];
-              b[O + T + 1] = b[O + T + 2];
-              b[O + T + 2] = G2;
+              var G2 = b[O2 + T];
+              b[O2 + T] = b[O2 + T + 3];
+              b[O2 + T + 3] = G2;
+              var G2 = b[O2 + T + 1];
+              b[O2 + T + 1] = b[O2 + T + 2];
+              b[O2 + T + 2] = G2;
             }
-            for (var E = 0; E < w; E++) {
-              var s = 32768, _ = 32768;
-              for (var Y2 = 0; Y2 < V; Y2 += 2) {
-                var F = g(f, I), t = g(f, I);
+            for (var E = 0; E < w2; E++) {
+              var s = 32768, _2 = 32768;
+              for (var Y3 = 0; Y3 < V2; Y3 += 2) {
+                var F = g2(f, I), t = g2(f, I);
                 if (F != 0) s += o(F, I);
-                if (t != 0) _ += o(t, I);
-                h[E * V + Y2] = s & 65535;
-                h[E * V + Y2 + 1] = _ & 65535;
+                if (t != 0) _2 += o(t, I);
+                h[E * V2 + Y3] = s & 65535;
+                h[E * V2 + Y3 + 1] = _2 & 65535;
               }
             }
           }
           function C(h) {
             b = h;
-            O = 0;
+            O2 = 0;
             if (m() != 65496) throw "e";
-            var V = [], I = 0, f = 0, w = 0, x2 = [], T = [], G2 = [], E = 0, s = 0, _ = 0;
+            var V2 = [], I = 0, f = 0, w2 = 0, x2 = [], T = [], G2 = [], E = 0, s = 0, _2 = 0;
             while (true) {
-              var Y2 = m();
-              if (Y2 == 65535) {
-                O--;
+              var Y3 = m();
+              if (Y3 == 65535) {
+                O2--;
                 continue;
               }
               var F = m();
-              if (Y2 == 65475) {
+              if (Y3 == 65475) {
                 f = l();
                 s = m();
-                _ = m();
+                _2 = m();
                 E = l();
                 for (var t = 0; t < E; t++) {
-                  var a = l(), J = l(), r = l();
+                  var a4 = l(), J2 = l(), r = l();
                   if (r != 0) throw "e";
-                  V[a] = [t, J >> 4, J & 15];
+                  V2[a4] = [t, J2 >> 4, J2 & 15];
                 }
-              } else if (Y2 == 65476) {
-                var a3 = O + F - 2;
-                while (O < a3) a0(T);
-              } else if (Y2 == 65498) {
-                O++;
+              } else if (Y3 == 65476) {
+                var a32 = O2 + F - 2;
+                while (O2 < a32) a0(T);
+              } else if (Y3 == 65498) {
+                O2++;
                 for (var t = 0; t < E; t++) {
-                  var a5 = l(), v = V[a5];
+                  var a5 = l(), v = V2[a5];
                   G2[v[0]] = T[l() >>> 4];
                   x2[v[0]] = v.slice(1);
                 }
                 I = l();
-                O += 2;
+                O2 += 2;
                 break;
-              } else if (Y2 == 65501) {
-                w = m();
+              } else if (Y3 == 65501) {
+                w2 = m();
               } else {
-                O += F - 2;
+                O2 += F - 2;
               }
             }
-            var a4 = f > 8 ? Uint16Array : Uint8Array, $ = new a4(s * _ * E), M = { b: 0, f: 0, c: I == 8, a: O, data: b, d: b.length, e: w };
-            if (M.c) a1($, _ * E, M, G2[0], s);
+            var a42 = f > 8 ? Uint16Array : Uint8Array, $ = new a42(s * _2 * E), M = { b: 0, f: 0, c: I == 8, a: O2, data: b, d: b.length, e: w2 };
+            if (M.c) a1($, _2 * E, M, G2[0], s);
             else {
-              var c2 = [], p = 0, D2 = 0;
+              var c2 = [], p = 0, D3 = 0;
               for (var t = 0; t < E; t++) {
-                var N = x2[t], S = N[0], K = N[1];
+                var N = x2[t], S = N[0], K2 = N[1];
                 if (S > p) p = S;
-                if (K > D2) D2 = K;
-                c2.push(S * K);
+                if (K2 > D3) D3 = K2;
+                c2.push(S * K2);
               }
-              if (p != 1 || D2 != 1) {
+              if (p != 1 || D3 != 1) {
                 if (E != 3 || c2[1] != 1 || c2[2] != 1) throw "e";
-                if (p != 2 || D2 != 1 && D2 != 2) throw "e";
-                var u = [], Z = 0;
+                if (p != 2 || D3 != 1 && D3 != 2) throw "e";
+                var u = [], Z2 = 0;
                 for (var t = 0; t < E; t++) {
                   for (var R = 0; R < c2[t]; R++) u.push(G2[t]);
-                  Z += c2[t];
+                  Z2 += c2[t];
                 }
-                var B = _ / p, e = s / D2, d = B * e;
-                X($, B * Z, M, u, Z, e);
-                j2($, I, B, e, Z - 2, Z, Z, f);
+                var B = _2 / p, e = s / D3, d = B * e;
+                X($, B * Z2, M, u, Z2, e);
+                j3($, I, B, e, Z2 - 2, Z2, Z2, f);
                 var A = new Uint16Array(d * c2[0]);
-                if (p == 2 && D2 == 2) {
+                if (p == 2 && D3 == 2) {
                   for (var t = 0; t < d; t++) {
                     A[4 * t] = $[6 * t];
                     A[4 * t + 1] = $[6 * t + 1];
                     A[4 * t + 2] = $[6 * t + 2];
                     A[4 * t + 3] = $[6 * t + 3];
                   }
-                  j2(A, I, B * 4, e, 0, 1, 1, f);
+                  j3(A, I, B * 4, e, 0, 1, 1, f);
                   for (var t = 0; t < d; t++) {
                     $[6 * t] = A[4 * t];
                     $[6 * t + 1] = A[4 * t + 1];
@@ -17377,67 +17377,67 @@ var require_UTIF = __commonJS({
                     $[6 * t + 3] = A[4 * t + 3];
                   }
                 }
-                if (p == 2 && D2 == 1) {
+                if (p == 2 && D3 == 1) {
                   for (var t = 0; t < d; t++) {
                     A[2 * t] = $[4 * t];
                     A[2 * t + 1] = $[4 * t + 1];
                   }
-                  j2(A, I, B * 2, e, 0, 1, 1, f);
+                  j3(A, I, B * 2, e, 0, 1, 1, f);
                   for (var t = 0; t < d; t++) {
                     $[4 * t] = A[2 * t];
                     $[4 * t + 1] = A[2 * t + 1];
                   }
                 }
                 var n = $.slice(0);
-                for (var K = 0; K < s; K++) {
-                  if (D2 == 2) for (var S = 0; S < _; S++) {
-                    var q = (K * _ + S) * E, k = ((K >>> 1) * B + (S >>> 1)) * Z, y2 = (K & 1) * 2 + (S & 1);
-                    $[q] = n[k + y2];
-                    $[q + 1] = n[k + 4];
-                    $[q + 2] = n[k + 5];
+                for (var K2 = 0; K2 < s; K2++) {
+                  if (D3 == 2) for (var S = 0; S < _2; S++) {
+                    var q2 = (K2 * _2 + S) * E, k = ((K2 >>> 1) * B + (S >>> 1)) * Z2, y2 = (K2 & 1) * 2 + (S & 1);
+                    $[q2] = n[k + y2];
+                    $[q2 + 1] = n[k + 4];
+                    $[q2 + 2] = n[k + 5];
                   }
-                  else for (var S = 0; S < _; S++) {
-                    var q = (K * _ + S) * E, k = (K * B + (S >>> 1)) * Z, y2 = S & 1;
-                    $[q] = n[k + y2];
-                    $[q + 1] = n[k + 2];
-                    $[q + 2] = n[k + 3];
+                  else for (var S = 0; S < _2; S++) {
+                    var q2 = (K2 * _2 + S) * E, k = (K2 * B + (S >>> 1)) * Z2, y2 = S & 1;
+                    $[q2] = n[k + y2];
+                    $[q2 + 1] = n[k + 2];
+                    $[q2 + 2] = n[k + 3];
                   }
                 }
               } else {
-                X($, _ * E, M, G2, E, s);
-                if (w == 0) j2($, I, _, s, 0, E, E, f);
+                X($, _2 * E, M, G2, E, s);
+                if (w2 == 0) j3($, I, _2, s, 0, E, E, f);
                 else {
-                  var U = Math.floor(w / _);
-                  for (var K = 0; K < s; K += U) {
-                    var L2 = $.slice(K * _ * E, (K + U) * _ * E);
-                    j2(L2, I, _, U, 0, E, E, f);
-                    $.set(L2, K * _ * E);
+                  var U = Math.floor(w2 / _2);
+                  for (var K2 = 0; K2 < s; K2 += U) {
+                    var L2 = $.slice(K2 * _2 * E, (K2 + U) * _2 * E);
+                    j3(L2, I, _2, U, 0, E, E, f);
+                    $.set(L2, K2 * _2 * E);
                   }
                 }
               }
             }
             return $;
           }
-          function j2(h, V, I, f, w, x2, G2, E) {
+          function j3(h, V2, I, f, w2, x2, G2, E) {
             var s = I * G2;
-            for (var _ = w; _ < x2; _++) h[_] += 1 << E - 1;
-            for (var Y2 = G2; Y2 < s; Y2 += G2) for (var _ = w; _ < x2; _++) h[Y2 + _] += h[Y2 + _ - G2];
+            for (var _2 = w2; _2 < x2; _2++) h[_2] += 1 << E - 1;
+            for (var Y3 = G2; Y3 < s; Y3 += G2) for (var _2 = w2; _2 < x2; _2++) h[Y3 + _2] += h[Y3 + _2 - G2];
             for (var F = 1; F < f; F++) {
               var t = F * s;
-              for (var _ = w; _ < x2; _++) h[t + _] += h[t + _ - s];
-              for (var Y2 = G2; Y2 < s; Y2 += G2) {
-                for (var _ = w; _ < x2; _++) {
-                  var a = t + Y2 + _, J = a - s, r = h[a - G2], Q = 0;
-                  if (V == 0) Q = 0;
-                  else if (V == 1) Q = r;
-                  else if (V == 2) Q = h[J];
-                  else if (V == 3) Q = h[J - G2];
-                  else if (V == 4) Q = r + (h[J] - h[J - G2]);
-                  else if (V == 5) Q = r + (h[J] - h[J - G2] >>> 1);
-                  else if (V == 6) Q = h[J] + (r - h[J - G2] >>> 1);
-                  else if (V == 7) Q = r + h[J] >>> 1;
-                  else throw V;
-                  h[a] += Q;
+              for (var _2 = w2; _2 < x2; _2++) h[t + _2] += h[t + _2 - s];
+              for (var Y3 = G2; Y3 < s; Y3 += G2) {
+                for (var _2 = w2; _2 < x2; _2++) {
+                  var a4 = t + Y3 + _2, J2 = a4 - s, r = h[a4 - G2], Q2 = 0;
+                  if (V2 == 0) Q2 = 0;
+                  else if (V2 == 1) Q2 = r;
+                  else if (V2 == 2) Q2 = h[J2];
+                  else if (V2 == 3) Q2 = h[J2 - G2];
+                  else if (V2 == 4) Q2 = r + (h[J2] - h[J2 - G2]);
+                  else if (V2 == 5) Q2 = r + (h[J2] - h[J2 - G2] >>> 1);
+                  else if (V2 == 6) Q2 = h[J2] + (r - h[J2 - G2] >>> 1);
+                  else if (V2 == 7) Q2 = r + h[J2] >>> 1;
+                  else throw V2;
+                  h[a4] += Q2;
                 }
               }
             }
@@ -17445,9 +17445,9 @@ var require_UTIF = __commonJS({
           return C;
         })();
         (function() {
-          var G2 = 0, F = 1, i = 2, b = 3, J = 4, N = 5, E = 6, s = 7, c2 = 8, T = 9, a3 = 10, f = 11, q = 12, M = 13, m = 14, x2 = 15, L2 = 16, $ = 17, p = 18;
+          var G2 = 0, F = 1, i = 2, b = 3, J2 = 4, N = 5, E = 6, s = 7, c2 = 8, T = 9, a32 = 10, f = 11, q2 = 12, M = 13, m = 14, x2 = 15, L2 = 16, $ = 17, p = 18;
           function a5(t) {
-            var Z = UTIF2._binBE.readUshort, u = { b: Z(t, 0), i: t[2], C: t[3], u: t[4], q: Z(t, 5), k: Z(t, 7), e: Z(t, 9), l: Z(t, 11), s: t[13], d: Z(t, 14) };
+            var Z2 = UTIF2._binBE.readUshort, u = { b: Z2(t, 0), i: t[2], C: t[3], u: t[4], q: Z2(t, 5), k: Z2(t, 7), e: Z2(t, 9), l: Z2(t, 11), s: t[13], d: Z2(t, 14) };
             if (u.b != 18771 || u.i > 1 || u.q < 6 || u.q % 6 || u.e < 768 || u.e % 24 || u.l != 768 || u.k < u.l || u.k % u.l || u.k - u.e >= u.l || u.s > 16 || u.s != u.k / u.l || u.s != Math.ceil(u.e / u.l) || u.d != u.q / 6 || u.u != 12 && u.u != 14 && u.u != 16 || u.C != 16 && u.C != 0) {
               throw "Invalid data";
             }
@@ -17462,217 +17462,217 @@ var require_UTIF = __commonJS({
             u.n = 4 * u.u;
             return u;
           }
-          function a7(t, Z) {
-            var u = new Array(Z.s), e = 4 * Z.s, Q = 16 + e;
-            if (e & 12) Q += 16 - (e & 12);
-            for (var V = 0, O = 16; V < Z.s; O += 4) {
-              var o = UTIF2._binBE.readUint(t, O);
-              u[V] = t.slice(Q, Q + o);
-              u[V].j = 0;
-              u[V].a = 0;
-              Q += o;
-              V++;
+          function a7(t, Z2) {
+            var u = new Array(Z2.s), e = 4 * Z2.s, Q2 = 16 + e;
+            if (e & 12) Q2 += 16 - (e & 12);
+            for (var V2 = 0, O2 = 16; V2 < Z2.s; O2 += 4) {
+              var o = UTIF2._binBE.readUint(t, O2);
+              u[V2] = t.slice(Q2, Q2 + o);
+              u[V2].j = 0;
+              u[V2].a = 0;
+              Q2 += o;
+              V2++;
             }
-            if (Q != t.length) throw "Invalid data";
+            if (Q2 != t.length) throw "Invalid data";
             return u;
           }
-          function a6(t, Z) {
-            for (var u = -Z[4], e = 0; u <= Z[4]; e++, u++) {
-              t[e] = u <= -Z[3] ? -4 : u <= -Z[2] ? -3 : u <= -Z[1] ? -2 : u < -Z[0] ? -1 : u <= Z[0] ? 0 : u < Z[1] ? 1 : u < Z[2] ? 2 : u < Z[3] ? 3 : 4;
+          function a6(t, Z2) {
+            for (var u = -Z2[4], e = 0; u <= Z2[4]; e++, u++) {
+              t[e] = u <= -Z2[3] ? -4 : u <= -Z2[2] ? -3 : u <= -Z2[1] ? -2 : u < -Z2[0] ? -1 : u <= Z2[0] ? 0 : u < Z2[1] ? 1 : u < Z2[2] ? 2 : u < Z2[3] ? 3 : 4;
             }
           }
-          function a1(t, Z, u) {
-            var e = [Z, 3 * Z + 18, 5 * Z + 67, 7 * Z + 276, u];
-            t.o = Z;
-            t.w = (e[4] + 2 * Z) / (2 * Z + 1) + 1 | 0;
+          function a1(t, Z2, u) {
+            var e = [Z2, 3 * Z2 + 18, 5 * Z2 + 67, 7 * Z2 + 276, u];
+            t.o = Z2;
+            t.w = (e[4] + 2 * Z2) / (2 * Z2 + 1) + 1 | 0;
             t.v = Math.ceil(Math.log2(t.w));
             t.t = 9;
             a6(t.c, e);
           }
-          function a2(t) {
-            var Z = { c: new Int8Array(2 << t.u) };
-            a1(Z, 0, t.g);
-            return Z;
+          function a22(t) {
+            var Z2 = { c: new Int8Array(2 << t.u) };
+            a1(Z2, 0, t.g);
+            return Z2;
           }
-          function D2(t) {
-            var Z = [[], [], []], u = Math.max(2, t.w + 32 >>> 6);
+          function D3(t) {
+            var Z2 = [[], [], []], u = Math.max(2, t.w + 32 >>> 6);
             for (var e = 0; e < 3; e++) {
-              for (var Q = 0; Q < 41; Q++) {
-                Z[e][Q] = [u, 1];
+              for (var Q2 = 0; Q2 < 41; Q2++) {
+                Z2[e][Q2] = [u, 1];
               }
             }
-            return Z;
+            return Z2;
           }
           function a4(t) {
-            for (var Z = -1, u = 0; !u; Z++) {
+            for (var Z2 = -1, u = 0; !u; Z2++) {
               u = t[t.j] >>> 7 - t.a & 1;
               t.a++;
               t.a &= 7;
               if (!t.a) t.j++;
             }
-            return Z;
+            return Z2;
           }
-          function K(t, Z) {
-            var u = 0, e = 8 - t.a, Q = t.j, V = t.a;
-            if (Z) {
-              if (Z >= e) {
+          function K2(t, Z2) {
+            var u = 0, e = 8 - t.a, Q2 = t.j, V2 = t.a;
+            if (Z2) {
+              if (Z2 >= e) {
                 do {
                   u <<= e;
-                  Z -= e;
+                  Z2 -= e;
                   u |= t[t.j] & (1 << e) - 1;
                   t.j++;
                   e = 8;
-                } while (Z >= 8);
+                } while (Z2 >= 8);
               }
-              if (Z) {
-                u <<= Z;
-                e -= Z;
-                u |= t[t.j] >>> e & (1 << Z) - 1;
+              if (Z2) {
+                u <<= Z2;
+                e -= Z2;
+                u |= t[t.j] >>> e & (1 << Z2) - 1;
               }
               t.a = 8 - e;
             }
             return u;
           }
-          function a0(t, Z) {
+          function a0(t, Z2) {
             var u = 0;
-            if (Z < t) {
-              while (u <= 14 && Z << ++u < t) ;
+            if (Z2 < t) {
+              while (u <= 14 && Z2 << ++u < t) ;
             }
             return u;
           }
-          function r(t, Z, u, e, Q, V, O, o) {
+          function r(t, Z2, u, e, Q2, V2, O2, o) {
             if (o == null) o = 0;
-            var X = V + 1, k = X % 2, j2 = 0, I = 0, a = 0, l, R, w = e[Q], S = e[Q - 1], H = e[Q - 2][X], g = S[X - 1], Y2 = S[X], P = S[X + 1], A = w[X - 1], v = w[X + 1], y2 = Math.abs, d, C, n, h;
+            var X = V2 + 1, k = X % 2, j3 = 0, I = 0, a10 = 0, l, R, w2 = e[Q2], S = e[Q2 - 1], H2 = e[Q2 - 2][X], g2 = S[X - 1], Y3 = S[X], P = S[X + 1], A = w2[X - 1], v = w2[X + 1], y2 = Math.abs, d, C, n, h;
             if (k) {
-              d = y2(P - Y2);
-              C = y2(H - Y2);
-              n = y2(g - Y2);
+              d = y2(P - Y3);
+              C = y2(H2 - Y3);
+              n = y2(g2 - Y3);
             }
             if (k) {
-              h = d > n && C < d ? H + g : d < n && C < n ? H + P : P + g;
-              h = h + 2 * Y2 >>> 2;
+              h = d > n && C < d ? H2 + g2 : d < n && C < n ? H2 + P : P + g2;
+              h = h + 2 * Y3 >>> 2;
               if (o) {
-                w[X] = h;
+                w2[X] = h;
                 return;
               }
-              l = Z.t * Z.c[t.g + Y2 - H] + Z.c[t.g + g - Y2];
+              l = Z2.t * Z2.c[t.g + Y3 - H2] + Z2.c[t.g + g2 - Y3];
             } else {
-              h = Y2 > g && Y2 > P || Y2 < g && Y2 < P ? v + A + 2 * Y2 >>> 2 : A + v >>> 1;
-              l = Z.t * Z.c[t.g + Y2 - g] + Z.c[t.g + g - A];
+              h = Y3 > g2 && Y3 > P || Y3 < g2 && Y3 < P ? v + A + 2 * Y3 >>> 2 : A + v >>> 1;
+              l = Z2.t * Z2.c[t.g + Y3 - g2] + Z2.c[t.g + g2 - A];
             }
             R = y2(l);
             var W = a4(u);
-            if (W < t.n - Z.v - 1) {
-              var z2 = a0(O[R][0], O[R][1]);
-              a = K(u, z2) + (W << z2);
+            if (W < t.n - Z2.v - 1) {
+              var z2 = a0(O2[R][0], O2[R][1]);
+              a10 = K2(u, z2) + (W << z2);
             } else {
-              a = K(u, Z.v) + 1;
+              a10 = K2(u, Z2.v) + 1;
             }
-            a = a & 1 ? -1 - (a >>> 1) : a >>> 1;
-            O[R][0] += y2(a);
-            if (O[R][1] == t.f) {
-              O[R][0] >>>= 1;
-              O[R][1] >>>= 1;
+            a10 = a10 & 1 ? -1 - (a10 >>> 1) : a10 >>> 1;
+            O2[R][0] += y2(a10);
+            if (O2[R][1] == t.f) {
+              O2[R][0] >>>= 1;
+              O2[R][1] >>>= 1;
             }
-            O[R][1]++;
-            h = l < 0 ? h - a : h + a;
+            O2[R][1]++;
+            h = l < 0 ? h - a10 : h + a10;
             if (t.i) {
-              if (h < 0) h += Z.w;
-              else if (h > t.g) h -= Z.w;
+              if (h < 0) h += Z2.w;
+              else if (h > t.g) h -= Z2.w;
             }
-            w[X] = h >= 0 ? Math.min(h, t.g) : 0;
+            w2[X] = h >= 0 ? Math.min(h, t.g) : 0;
           }
-          function U(t, Z, u) {
+          function U(t, Z2, u) {
             var e = t[0].length;
-            for (var Q = Z; Q <= u; Q++) {
-              t[Q][0] = t[Q - 1][1];
-              t[Q][e - 1] = t[Q - 1][e - 2];
+            for (var Q2 = Z2; Q2 <= u; Q2++) {
+              t[Q2][0] = t[Q2 - 1][1];
+              t[Q2][e - 1] = t[Q2 - 1][e - 2];
             }
           }
           function B(t) {
-            U(t, s, q);
-            U(t, i, J);
+            U(t, s, q2);
+            U(t, i, J2);
             U(t, x2, $);
           }
-          function _(t, Z, u, e, Q, V, O, o, X, k, j2, I, a) {
-            var l = 0, R = 1, w = Q < M && Q > J;
+          function _2(t, Z2, u, e, Q2, V2, O2, o, X, k, j3, I, a10) {
+            var l = 0, R = 1, w2 = Q2 < M && Q2 > J2;
             while (R < t.m) {
               if (l < t.m) {
-                r(t, Z, u, e, Q, l, O[X], t.h && (w && k || !w && (j2 || (l & I) == a)));
-                r(t, Z, u, e, V, l, O[X], t.h && (!w && k || w && (j2 || (l & I) == a)));
+                r(t, Z2, u, e, Q2, l, O2[X], t.h && (w2 && k || !w2 && (j3 || (l & I) == a10)));
+                r(t, Z2, u, e, V2, l, O2[X], t.h && (!w2 && k || w2 && (j3 || (l & I) == a10)));
                 l += 2;
               }
               if (l > 8) {
-                r(t, Z, u, e, Q, R, o[X]);
-                r(t, Z, u, e, V, R, o[X]);
+                r(t, Z2, u, e, Q2, R, o[X]);
+                r(t, Z2, u, e, V2, R, o[X]);
                 R += 2;
               }
             }
             B(e);
           }
-          function a8(t, Z, u, e, Q, V) {
-            _(t, Z, u, e, i, s, Q, V, 0, 0, 1, 0, 8);
-            _(t, Z, u, e, c2, x2, Q, V, 1, 0, 1, 0, 8);
-            _(t, Z, u, e, b, T, Q, V, 2, 1, 0, 3, 0);
-            _(t, Z, u, e, a3, L2, Q, V, 0, 0, 0, 3, 2);
-            _(t, Z, u, e, J, f, Q, V, 1, 0, 0, 3, 2);
-            _(t, Z, u, e, q, $, Q, V, 2, 1, 0, 3, 0);
+          function a8(t, Z2, u, e, Q2, V2) {
+            _2(t, Z2, u, e, i, s, Q2, V2, 0, 0, 1, 0, 8);
+            _2(t, Z2, u, e, c2, x2, Q2, V2, 1, 0, 1, 0, 8);
+            _2(t, Z2, u, e, b, T, Q2, V2, 2, 1, 0, 3, 0);
+            _2(t, Z2, u, e, a32, L2, Q2, V2, 0, 0, 0, 3, 2);
+            _2(t, Z2, u, e, J2, f, Q2, V2, 1, 0, 0, 3, 2);
+            _2(t, Z2, u, e, q2, $, Q2, V2, 2, 1, 0, 3, 0);
           }
-          function a9(t, Z, u, e, Q, V) {
-            var O = V.length, o = t.l;
-            if (Q + 1 == t.s) o = t.e - Q * t.l;
-            var X = 6 * t.e * e + Q * t.l;
+          function a9(t, Z2, u, e, Q2, V2) {
+            var O2 = V2.length, o = t.l;
+            if (Q2 + 1 == t.s) o = t.e - Q2 * t.l;
+            var X = 6 * t.e * e + Q2 * t.l;
             for (var k = 0; k < 6; k++) {
-              for (var j2 = 0; j2 < o; j2++) {
-                var I = V[k % O][j2 % O], a;
+              for (var j3 = 0; j3 < o; j3++) {
+                var I = V2[k % O2][j3 % O2], a10;
                 if (I == 0) {
-                  a = i + (k >>> 1);
+                  a10 = i + (k >>> 1);
                 } else if (I == 2) {
-                  a = x2 + (k >>> 1);
+                  a10 = x2 + (k >>> 1);
                 } else {
-                  a = s + k;
+                  a10 = s + k;
                 }
-                var l = t.h ? (j2 * 2 / 3 & 2147483646 | j2 % 3 & 1) + (j2 % 3 >>> 1) : j2 >>> 1;
-                Z[X + j2] = u[a][l + 1];
+                var l = t.h ? (j3 * 2 / 3 & 2147483646 | j3 % 3 & 1) + (j3 % 3 >>> 1) : j3 >>> 1;
+                Z2[X + j3] = u[a10][l + 1];
               }
               X += t.e;
             }
           }
-          UTIF2._decompressRAF = function(t, Z) {
-            var u = a5(t), e = a7(t, u), Q = a2(u), V = new Int16Array(u.e * u.q);
-            if (Z == null) {
-              Z = u.h ? [[1, 1, 0, 1, 1, 2], [1, 1, 2, 1, 1, 0], [2, 0, 1, 0, 2, 1], [1, 1, 2, 1, 1, 0], [1, 1, 0, 1, 1, 2], [0, 2, 1, 2, 0, 1]] : [[0, 1], [3, 2]];
+          UTIF2._decompressRAF = function(t, Z2) {
+            var u = a5(t), e = a7(t, u), Q2 = a22(u), V2 = new Int16Array(u.e * u.q);
+            if (Z2 == null) {
+              Z2 = u.h ? [[1, 1, 0, 1, 1, 2], [1, 1, 2, 1, 1, 0], [2, 0, 1, 0, 2, 1], [1, 1, 2, 1, 1, 0], [1, 1, 0, 1, 1, 2], [0, 2, 1, 2, 0, 1]] : [[0, 1], [3, 2]];
             }
-            var O = [[G2, b], [F, J], [N, f], [E, q], [M, L2], [m, $]], o = [];
+            var O2 = [[G2, b], [F, J2], [N, f], [E, q2], [M, L2], [m, $]], o = [];
             for (var X = 0; X < p; X++) {
               o[X] = new Uint16Array(u.A);
             }
             for (var k = 0; k < u.s; k++) {
-              var j2 = D2(Q), I = D2(Q);
+              var j3 = D3(Q2), I = D3(Q2);
               for (var X = 0; X < p; X++) {
-                for (var a = 0; a < u.A; a++) {
-                  o[X][a] = 0;
+                for (var a10 = 0; a10 < u.A; a10++) {
+                  o[X][a10] = 0;
                 }
               }
               for (var l = 0; l < u.d; l++) {
-                a8(u, Q, e[k], o, j2, I);
+                a8(u, Q2, e[k], o, j3, I);
                 for (var X = 0; X < 6; X++) {
-                  for (var a = 0; a < u.A; a++) {
-                    o[O[X][0]][a] = o[O[X][1]][a];
+                  for (var a10 = 0; a10 < u.A; a10++) {
+                    o[O2[X][0]][a10] = o[O2[X][1]][a10];
                   }
                 }
-                a9(u, V, o, l, k, Z);
+                a9(u, V2, o, l, k, Z2);
                 for (var X = i; X < p; X++) {
                   if ([N, E, M, m].indexOf(X) == -1) {
-                    for (var a = 0; a < u.A; a++) {
-                      o[X][a] = 0;
+                    for (var a10 = 0; a10 < u.A; a10++) {
+                      o[X][a10] = 0;
                     }
                   }
                 }
                 B(o);
               }
             }
-            return V;
+            return V2;
           };
         })();
       })(UTIF, pako);
@@ -19174,8 +19174,8 @@ function decodeASCII(bytes) {
   for (let i = 0; i < bytes.length; i += CHUNK) {
     const end = Math.min(bytes.length, i + CHUNK);
     const codes = new Array(end - i);
-    for (let j2 = i, k = 0; j2 < end; j2++, k++) {
-      codes[k] = bytes[j2] & 127;
+    for (let j3 = i, k = 0; j3 < end; j3++, k++) {
+      codes[k] = bytes[j3] & 127;
     }
     parts.push(String.fromCharCode.apply(null, codes));
   }
@@ -19186,8 +19186,8 @@ function decodeLatin12(bytes) {
   for (let i = 0; i < bytes.length; i += CHUNK) {
     const end = Math.min(bytes.length, i + CHUNK);
     const codes = new Array(end - i);
-    for (let j2 = i, k = 0; j2 < end; j2++, k++) {
-      codes[k] = bytes[j2];
+    for (let j3 = i, k = 0; j3 < end; j3++, k++) {
+      codes[k] = bytes[j3];
     }
     parts.push(String.fromCharCode.apply(null, codes));
   }
@@ -19384,7 +19384,7 @@ var require_ieee754 = __commonJS({
       var eLen = nBytes * 8 - mLen - 1;
       var eMax = (1 << eLen) - 1;
       var eBias = eMax >> 1;
-      var rt = mLen === 23 ? Math.pow(2, -24) - Math.pow(2, -77) : 0;
+      var rt2 = mLen === 23 ? Math.pow(2, -24) - Math.pow(2, -77) : 0;
       var i = isLE ? 0 : nBytes - 1;
       var d = isLE ? 1 : -1;
       var s = value < 0 || value === 0 && 1 / value < 0 ? 1 : 0;
@@ -19399,9 +19399,9 @@ var require_ieee754 = __commonJS({
           c2 *= 2;
         }
         if (e + eBias >= 1) {
-          value += rt / c2;
+          value += rt2 / c2;
         } else {
-          value += rt * Math.pow(2, 1 - eBias);
+          value += rt2 * Math.pow(2, 1 - eBias);
         }
         if (value * c2 >= 2) {
           e++;
@@ -20573,7 +20573,7 @@ var require_ms = __commonJS({
     var m = s * 60;
     var h = m * 60;
     var d = h * 24;
-    var w = d * 7;
+    var w2 = d * 7;
     var y2 = d * 365.25;
     module.exports = function(val, options) {
       options = options || {};
@@ -20610,7 +20610,7 @@ var require_ms = __commonJS({
         case "weeks":
         case "week":
         case "w":
-          return n * w;
+          return n * w2;
         case "days":
         case "day":
         case "d":
@@ -21133,7 +21133,7 @@ var require_node = __commonJS({
     exports.inspectOpts = Object.keys(process.env).filter((key) => {
       return /^debug_/i.test(key);
     }).reduce((obj, key) => {
-      const prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
+      const prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_2, k) => {
         return k.toUpperCase();
       });
       let val = process.env[key];
@@ -21609,8 +21609,8 @@ var init_ZipHandler = __esm({
             controller.close();
           }
         });
-        const ds = new DecompressionStream("deflate-raw");
-        const output2 = input2.pipeThrough(ds);
+        const ds2 = new DecompressionStream("deflate-raw");
+        const output2 = input2.pipeThrough(ds2);
         const reader = output2.getReader();
         const chunks = [];
         let totalSize = 0;
@@ -21742,7 +21742,7 @@ var init_uint8array_extras = __esm({
       utf8: new globalThis.TextDecoder("utf8")
     };
     cachedEncoder = new globalThis.TextEncoder();
-    byteToHexLookupTable = Array.from({ length: 256 }, (_, index) => index.toString(16).padStart(2, "0"));
+    byteToHexLookupTable = Array.from({ length: 256 }, (_2, index) => index.toString(16).padStart(2, "0"));
   }
 });
 
@@ -24492,18 +24492,18 @@ var require_parse_bmfont_ascii = __commonJS({
       });
       var data = [];
       for (var i = 0; i < line.length; i++) {
-        var dt = line[i];
+        var dt2 = line[i];
         if (i === 0) {
           data.push({
-            key: dt[0],
+            key: dt2[0],
             data: ""
           });
         } else if (i === line.length - 1) {
-          data[data.length - 1].data = parseData(dt[0]);
+          data[data.length - 1].data = parseData(dt2[0]);
         } else {
-          data[data.length - 1].data = parseData(dt[0]);
+          data[data.length - 1].data = parseData(dt2[0]);
           data.push({
-            key: dt[1],
+            key: dt2[1],
             data: ""
           });
         }
@@ -24767,13 +24767,13 @@ function __awaiter(thisArg, _arguments, P, generator) {
   });
 }
 function __generator(thisArg, body) {
-  var _ = { label: 0, sent: function() {
+  var _2 = { label: 0, sent: function() {
     if (t[0] & 1) throw t[1];
     return t[1];
-  }, trys: [], ops: [] }, f, y2, t, g;
-  return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() {
+  }, trys: [], ops: [] }, f, y2, t, g2;
+  return g2 = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g2[Symbol.iterator] = function() {
     return this;
-  }), g;
+  }), g2;
   function verb(n) {
     return function(v) {
       return step([n, v]);
@@ -24781,7 +24781,7 @@ function __generator(thisArg, body) {
   }
   function step(op) {
     if (f) throw new TypeError("Generator is already executing.");
-    while (_) try {
+    while (_2) try {
       if (f = 1, y2 && (t = op[0] & 2 ? y2["return"] : op[0] ? y2["throw"] || ((t = y2["return"]) && t.call(y2), 0) : y2.next) && !(t = t.call(y2, op[1])).done) return t;
       if (y2 = 0, t) op = [op[0] & 2, t.value];
       switch (op[0]) {
@@ -24790,41 +24790,41 @@ function __generator(thisArg, body) {
           t = op;
           break;
         case 4:
-          _.label++;
+          _2.label++;
           return { value: op[1], done: false };
         case 5:
-          _.label++;
+          _2.label++;
           y2 = op[1];
           op = [0];
           continue;
         case 7:
-          op = _.ops.pop();
-          _.trys.pop();
+          op = _2.ops.pop();
+          _2.trys.pop();
           continue;
         default:
-          if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
-            _ = 0;
+          if (!(t = _2.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+            _2 = 0;
             continue;
           }
           if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
-            _.label = op[1];
+            _2.label = op[1];
             break;
           }
-          if (op[0] === 6 && _.label < t[1]) {
-            _.label = t[1];
+          if (op[0] === 6 && _2.label < t[1]) {
+            _2.label = t[1];
             t = op;
             break;
           }
-          if (t && _.label < t[2]) {
-            _.label = t[2];
-            _.ops.push(op);
+          if (t && _2.label < t[2]) {
+            _2.label = t[2];
+            _2.ops.push(op);
             break;
           }
-          if (t[2]) _.ops.pop();
-          _.trys.pop();
+          if (t[2]) _2.ops.pop();
+          _2.trys.pop();
           continue;
       }
-      op = body.call(thisArg, _);
+      op = body.call(thisArg, _2);
     } catch (e) {
       op = [6, e];
       y2 = 0;
@@ -24856,9 +24856,9 @@ function __values(o) {
 function __read(o, n) {
   var m = typeof Symbol === "function" && o[Symbol.iterator];
   if (!m) return o;
-  var i = m.call(o), r, ar = [], e;
+  var i = m.call(o), r, ar2 = [], e;
   try {
-    while ((n === void 0 || n-- > 0) && !(r = i.next()).done) ar.push(r.value);
+    while ((n === void 0 || n-- > 0) && !(r = i.next()).done) ar2.push(r.value);
   } catch (error62) {
     e = { error: error62 };
   } finally {
@@ -24868,18 +24868,18 @@ function __read(o, n) {
       if (e) throw e.error;
     }
   }
-  return ar;
+  return ar2;
 }
 function __spread() {
-  for (var ar = [], i = 0; i < arguments.length; i++)
-    ar = ar.concat(__read(arguments[i]));
-  return ar;
+  for (var ar2 = [], i = 0; i < arguments.length; i++)
+    ar2 = ar2.concat(__read(arguments[i]));
+  return ar2;
 }
 function __spreadArrays() {
   for (var s = 0, i = 0, il = arguments.length; i < il; i++) s += arguments[i].length;
   for (var r = Array(s), k = 0, i = 0; i < il; i++)
-    for (var a = arguments[i], j2 = 0, jl = a.length; j2 < jl; j2++, k++)
-      r[k] = a[j2];
+    for (var a4 = arguments[i], j3 = 0, jl = a4.length; j3 < jl; j3++, k++)
+      r[k] = a4[j3];
   return r;
 }
 function __await(v) {
@@ -24887,26 +24887,26 @@ function __await(v) {
 }
 function __asyncGenerator(thisArg, _arguments, generator) {
   if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-  var g = generator.apply(thisArg, _arguments || []), i, q = [];
+  var g2 = generator.apply(thisArg, _arguments || []), i, q2 = [];
   return i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
     return this;
   }, i;
   function verb(n) {
-    if (g[n]) i[n] = function(v) {
-      return new Promise(function(a, b) {
-        q.push([n, v, a, b]) > 1 || resume(n, v);
+    if (g2[n]) i[n] = function(v) {
+      return new Promise(function(a4, b) {
+        q2.push([n, v, a4, b]) > 1 || resume(n, v);
       });
     };
   }
   function resume(n, v) {
     try {
-      step(g[n](v));
+      step(g2[n](v));
     } catch (e) {
-      settle2(q[0][3], e);
+      settle2(q2[0][3], e);
     }
   }
   function step(r) {
-    r.value instanceof __await ? Promise.resolve(r.value.v).then(fulfill, reject) : settle2(q[0][2], r);
+    r.value instanceof __await ? Promise.resolve(r.value.v).then(fulfill, reject) : settle2(q2[0][2], r);
   }
   function fulfill(value) {
     resume("next", value);
@@ -24915,7 +24915,7 @@ function __asyncGenerator(thisArg, _arguments, generator) {
     resume("throw", value);
   }
   function settle2(f, v) {
-    if (f(v), q.shift(), q.length) resume(q[0][0], q[0][1]);
+    if (f(v), q2.shift(), q2.length) resume(q2[0][0], q2[0][1]);
   }
 }
 function __asyncDelegator(o) {
@@ -25207,7 +25207,7 @@ var require_strings2 = __commonJS({
       var match = dateStr.match(dateRegex2);
       if (!match)
         return void 0;
-      var year = match[1], _a3 = match[2], month = _a3 === void 0 ? "01" : _a3, _b = match[3], day = _b === void 0 ? "01" : _b, _c = match[4], hours = _c === void 0 ? "00" : _c, _d = match[5], mins = _d === void 0 ? "00" : _d, _e = match[6], secs = _e === void 0 ? "00" : _e, _f = match[7], offsetSign = _f === void 0 ? "Z" : _f, _g = match[8], offsetHours = _g === void 0 ? "00" : _g, _h = match[9], offsetMins = _h === void 0 ? "00" : _h;
+      var year = match[1], _a3 = match[2], month = _a3 === void 0 ? "01" : _a3, _b = match[3], day = _b === void 0 ? "01" : _b, _c = match[4], hours = _c === void 0 ? "00" : _c, _d = match[5], mins = _d === void 0 ? "00" : _d, _e2 = match[6], secs = _e2 === void 0 ? "00" : _e2, _f = match[7], offsetSign = _f === void 0 ? "Z" : _f, _g = match[8], offsetHours = _g === void 0 ? "00" : _g, _h = match[9], offsetMins = _h === void 0 ? "00" : _h;
       var tzOffset = offsetSign === "Z" ? "Z" : "" + offsetSign + offsetHours + ":" + offsetMins;
       var date5 = /* @__PURE__ */ new Date(year + "-" + month + "-" + day + "T" + hours + ":" + mins + ":" + secs + tzOffset);
       return date5;
@@ -25295,8 +25295,8 @@ var require_arrays = __commonJS({
       }
       return str;
     };
-    exports.byAscendingId = function(a, b) {
-      return a.id - b.id;
+    exports.byAscendingId = function(a4, b) {
+      return a4.id - b.id;
     };
     exports.sortedUniq = function(array2, indexer) {
       var uniq = [];
@@ -25864,8 +25864,8 @@ var require_Encoding = __commonJS({
             return { code: mapped[0], name: mapped[1] };
           };
           this.name = name;
-          this.supportedCodePoints = Object.keys(unicodeMappings).map(Number).sort(function(a, b) {
-            return a - b;
+          this.supportedCodePoints = Object.keys(unicodeMappings).map(Number).sort(function(a4, b) {
+            return a4 - b;
           });
           this.unicodeMappings = unicodeMappings;
         }
@@ -25909,8 +25909,8 @@ var require_objects = __commonJS({
     exports.isStandardFont = function(input2) {
       return exports.StandardFontValues.includes(input2);
     };
-    exports.rectanglesAreEqual = function(a, b) {
-      return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+    exports.rectanglesAreEqual = function(a4, b) {
+      return a4.x === b.x && a4.y === b.y && a4.width === b.width && a4.height === b.height;
     };
   }
 });
@@ -27087,7 +27087,7 @@ var require_PDFName = __commonJS({
     var Irregular_1 = require_Irregular();
     var utils_1 = require_utils3();
     var decodeName = function(name) {
-      return name.replace(/#([\dABCDEF]{2})/g, function(_, hex4) {
+      return name.replace(/#([\dABCDEF]{2})/g, function(_2, hex4) {
         return utils_1.charFromHexCode(hex4);
       });
     };
@@ -27892,9 +27892,9 @@ var require_PDFContext = __commonJS({
     var utils_1 = require_utils3();
     var rng_1 = require_rng();
     var byAscendingObjectNumber = function(_a3, _b) {
-      var a = _a3[0];
+      var a4 = _a3[0];
       var b = _b[0];
-      return a.objectNumber - b.objectNumber;
+      return a4.objectNumber - b.objectNumber;
     };
     var PDFContext = (
       /** @class */
@@ -29409,9 +29409,9 @@ var require_CMap = __commonJS({
       if (unicode_1.isWithinBMP(codePoint))
         return cmapHexString(codePoint);
       if (unicode_1.hasSurrogates(codePoint)) {
-        var hs = unicode_1.highSurrogate(codePoint);
+        var hs2 = unicode_1.highSurrogate(codePoint);
         var ls = unicode_1.lowSurrogate(codePoint);
-        return "" + cmapHexString(hs) + cmapHexString(ls);
+        return "" + cmapHexString(hs2) + cmapHexString(ls);
       }
       var hex4 = utils_1.toHexString(codePoint);
       var msg = "0x" + hex4 + " is not a valid UTF-8 or UTF-16 codepoint.";
@@ -29608,8 +29608,8 @@ var require_CustomFontEmbedder = __commonJS({
               var codePoint = _this.font.characterSet[idx];
               glyphs[idx] = _this.font.glyphForCodePoint(codePoint);
             }
-            return utils_1.sortedUniq(glyphs.sort(utils_1.byAscendingId), function(g) {
-              return g.id;
+            return utils_1.sortedUniq(glyphs.sort(utils_1.byAscendingId), function(g2) {
+              return g2.id;
             });
           };
           this.font = font;
@@ -30118,28 +30118,28 @@ var require_UPNG = __commonJS({
     }
     var UPNG = {};
     UPNG.toRGBA8 = function(out) {
-      var w = out.width, h = out.height;
-      if (out.tabs.acTL == null) return [UPNG.toRGBA8.decodeImage(out.data, w, h, out).buffer];
+      var w2 = out.width, h = out.height;
+      if (out.tabs.acTL == null) return [UPNG.toRGBA8.decodeImage(out.data, w2, h, out).buffer];
       var frms = [];
       if (out.frames[0].data == null) out.frames[0].data = out.data;
-      var len = w * h * 4, img = new Uint8Array(len), empty = new Uint8Array(len), prev = new Uint8Array(len);
+      var len = w2 * h * 4, img = new Uint8Array(len), empty = new Uint8Array(len), prev = new Uint8Array(len);
       for (var i = 0; i < out.frames.length; i++) {
         var frm = out.frames[i];
         var fx = frm.rect.x, fy = frm.rect.y, fw = frm.rect.width, fh = frm.rect.height;
         var fdata = UPNG.toRGBA8.decodeImage(frm.data, fw, fh, out);
-        if (i != 0) for (var j2 = 0; j2 < len; j2++) prev[j2] = img[j2];
-        if (frm.blend == 0) UPNG._copyTile(fdata, fw, fh, img, w, h, fx, fy, 0);
-        else if (frm.blend == 1) UPNG._copyTile(fdata, fw, fh, img, w, h, fx, fy, 1);
+        if (i != 0) for (var j3 = 0; j3 < len; j3++) prev[j3] = img[j3];
+        if (frm.blend == 0) UPNG._copyTile(fdata, fw, fh, img, w2, h, fx, fy, 0);
+        else if (frm.blend == 1) UPNG._copyTile(fdata, fw, fh, img, w2, h, fx, fy, 1);
         frms.push(img.buffer.slice(0));
         if (frm.dispose == 0) {
-        } else if (frm.dispose == 1) UPNG._copyTile(empty, fw, fh, img, w, h, fx, fy, 0);
-        else if (frm.dispose == 2) for (var j2 = 0; j2 < len; j2++) img[j2] = prev[j2];
+        } else if (frm.dispose == 1) UPNG._copyTile(empty, fw, fh, img, w2, h, fx, fy, 0);
+        else if (frm.dispose == 2) for (var j3 = 0; j3 < len; j3++) img[j3] = prev[j3];
       }
       return frms;
     };
-    UPNG.toRGBA8.decodeImage = function(data, w, h, out) {
-      var area = w * h, bpp = UPNG.decode._getBPP(out);
-      var bpl = Math.ceil(w * bpp / 8);
+    UPNG.toRGBA8.decodeImage = function(data, w2, h, out) {
+      var area = w2 * h, bpp = UPNG.decode._getBPP(out);
+      var bpl = Math.ceil(w2 * bpp / 8);
       var bf = new Uint8Array(area * 4), bf32 = new Uint32Array(bf.buffer);
       var ctype = out.ctype, depth = out.depth;
       var rs = UPNG._bin.readUshort;
@@ -30167,95 +30167,95 @@ var require_UPNG = __commonJS({
             bf32[i] = 255 << 24 | data[ti + 4] << 16 | data[ti + 2] << 8 | data[ti];
           }
         } else {
-          var tr = ts[0], tg = ts[1], tb = ts[2];
+          var tr2 = ts[0], tg = ts[1], tb = ts[2];
           if (depth == 8) for (var i = 0; i < area; i++) {
             var qi = i << 2, ti = i * 3;
             bf32[i] = 255 << 24 | data[ti + 2] << 16 | data[ti + 1] << 8 | data[ti];
-            if (data[ti] == tr && data[ti + 1] == tg && data[ti + 2] == tb) bf[qi + 3] = 0;
+            if (data[ti] == tr2 && data[ti + 1] == tg && data[ti + 2] == tb) bf[qi + 3] = 0;
           }
           if (depth == 16) for (var i = 0; i < area; i++) {
             var qi = i << 2, ti = i * 6;
             bf32[i] = 255 << 24 | data[ti + 4] << 16 | data[ti + 2] << 8 | data[ti];
-            if (rs(data, ti) == tr && rs(data, ti + 2) == tg && rs(data, ti + 4) == tb) bf[qi + 3] = 0;
+            if (rs(data, ti) == tr2 && rs(data, ti + 2) == tg && rs(data, ti + 4) == tb) bf[qi + 3] = 0;
           }
         }
       } else if (ctype == 3) {
         var p = out.tabs["PLTE"], ap = out.tabs["tRNS"], tl = ap ? ap.length : 0;
         if (depth == 1) for (var y2 = 0; y2 < h; y2++) {
-          var s0 = y2 * bpl, t0 = y2 * w;
-          for (var i = 0; i < w; i++) {
-            var qi = t0 + i << 2, j2 = data[s0 + (i >> 3)] >> 7 - ((i & 7) << 0) & 1, cj = 3 * j2;
+          var s0 = y2 * bpl, t0 = y2 * w2;
+          for (var i = 0; i < w2; i++) {
+            var qi = t0 + i << 2, j3 = data[s0 + (i >> 3)] >> 7 - ((i & 7) << 0) & 1, cj = 3 * j3;
             bf[qi] = p[cj];
             bf[qi + 1] = p[cj + 1];
             bf[qi + 2] = p[cj + 2];
-            bf[qi + 3] = j2 < tl ? ap[j2] : 255;
+            bf[qi + 3] = j3 < tl ? ap[j3] : 255;
           }
         }
         if (depth == 2) for (var y2 = 0; y2 < h; y2++) {
-          var s0 = y2 * bpl, t0 = y2 * w;
-          for (var i = 0; i < w; i++) {
-            var qi = t0 + i << 2, j2 = data[s0 + (i >> 2)] >> 6 - ((i & 3) << 1) & 3, cj = 3 * j2;
+          var s0 = y2 * bpl, t0 = y2 * w2;
+          for (var i = 0; i < w2; i++) {
+            var qi = t0 + i << 2, j3 = data[s0 + (i >> 2)] >> 6 - ((i & 3) << 1) & 3, cj = 3 * j3;
             bf[qi] = p[cj];
             bf[qi + 1] = p[cj + 1];
             bf[qi + 2] = p[cj + 2];
-            bf[qi + 3] = j2 < tl ? ap[j2] : 255;
+            bf[qi + 3] = j3 < tl ? ap[j3] : 255;
           }
         }
         if (depth == 4) for (var y2 = 0; y2 < h; y2++) {
-          var s0 = y2 * bpl, t0 = y2 * w;
-          for (var i = 0; i < w; i++) {
-            var qi = t0 + i << 2, j2 = data[s0 + (i >> 1)] >> 4 - ((i & 1) << 2) & 15, cj = 3 * j2;
+          var s0 = y2 * bpl, t0 = y2 * w2;
+          for (var i = 0; i < w2; i++) {
+            var qi = t0 + i << 2, j3 = data[s0 + (i >> 1)] >> 4 - ((i & 1) << 2) & 15, cj = 3 * j3;
             bf[qi] = p[cj];
             bf[qi + 1] = p[cj + 1];
             bf[qi + 2] = p[cj + 2];
-            bf[qi + 3] = j2 < tl ? ap[j2] : 255;
+            bf[qi + 3] = j3 < tl ? ap[j3] : 255;
           }
         }
         if (depth == 8) for (var i = 0; i < area; i++) {
-          var qi = i << 2, j2 = data[i], cj = 3 * j2;
+          var qi = i << 2, j3 = data[i], cj = 3 * j3;
           bf[qi] = p[cj];
           bf[qi + 1] = p[cj + 1];
           bf[qi + 2] = p[cj + 2];
-          bf[qi + 3] = j2 < tl ? ap[j2] : 255;
+          bf[qi + 3] = j3 < tl ? ap[j3] : 255;
         }
       } else if (ctype == 4) {
         if (depth == 8) for (var i = 0; i < area; i++) {
-          var qi = i << 2, di = i << 1, gr = data[di];
-          bf[qi] = gr;
-          bf[qi + 1] = gr;
-          bf[qi + 2] = gr;
+          var qi = i << 2, di = i << 1, gr2 = data[di];
+          bf[qi] = gr2;
+          bf[qi + 1] = gr2;
+          bf[qi + 2] = gr2;
           bf[qi + 3] = data[di + 1];
         }
         if (depth == 16) for (var i = 0; i < area; i++) {
-          var qi = i << 2, di = i << 2, gr = data[di];
-          bf[qi] = gr;
-          bf[qi + 1] = gr;
-          bf[qi + 2] = gr;
+          var qi = i << 2, di = i << 2, gr2 = data[di];
+          bf[qi] = gr2;
+          bf[qi + 1] = gr2;
+          bf[qi + 2] = gr2;
           bf[qi + 3] = data[di + 2];
         }
       } else if (ctype == 0) {
-        var tr = out.tabs["tRNS"] ? out.tabs["tRNS"] : -1;
+        var tr2 = out.tabs["tRNS"] ? out.tabs["tRNS"] : -1;
         for (var y2 = 0; y2 < h; y2++) {
-          var off = y2 * bpl, to = y2 * w;
-          if (depth == 1) for (var x2 = 0; x2 < w; x2++) {
-            var gr = 255 * (data[off + (x2 >>> 3)] >>> 7 - (x2 & 7) & 1), al = gr == tr * 255 ? 0 : 255;
-            bf32[to + x2] = al << 24 | gr << 16 | gr << 8 | gr;
+          var off = y2 * bpl, to = y2 * w2;
+          if (depth == 1) for (var x2 = 0; x2 < w2; x2++) {
+            var gr2 = 255 * (data[off + (x2 >>> 3)] >>> 7 - (x2 & 7) & 1), al = gr2 == tr2 * 255 ? 0 : 255;
+            bf32[to + x2] = al << 24 | gr2 << 16 | gr2 << 8 | gr2;
           }
-          else if (depth == 2) for (var x2 = 0; x2 < w; x2++) {
-            var gr = 85 * (data[off + (x2 >>> 2)] >>> 6 - ((x2 & 3) << 1) & 3), al = gr == tr * 85 ? 0 : 255;
-            bf32[to + x2] = al << 24 | gr << 16 | gr << 8 | gr;
+          else if (depth == 2) for (var x2 = 0; x2 < w2; x2++) {
+            var gr2 = 85 * (data[off + (x2 >>> 2)] >>> 6 - ((x2 & 3) << 1) & 3), al = gr2 == tr2 * 85 ? 0 : 255;
+            bf32[to + x2] = al << 24 | gr2 << 16 | gr2 << 8 | gr2;
           }
-          else if (depth == 4) for (var x2 = 0; x2 < w; x2++) {
-            var gr = 17 * (data[off + (x2 >>> 1)] >>> 4 - ((x2 & 1) << 2) & 15), al = gr == tr * 17 ? 0 : 255;
-            bf32[to + x2] = al << 24 | gr << 16 | gr << 8 | gr;
+          else if (depth == 4) for (var x2 = 0; x2 < w2; x2++) {
+            var gr2 = 17 * (data[off + (x2 >>> 1)] >>> 4 - ((x2 & 1) << 2) & 15), al = gr2 == tr2 * 17 ? 0 : 255;
+            bf32[to + x2] = al << 24 | gr2 << 16 | gr2 << 8 | gr2;
           }
-          else if (depth == 8) for (var x2 = 0; x2 < w; x2++) {
-            var gr = data[off + x2], al = gr == tr ? 0 : 255;
-            bf32[to + x2] = al << 24 | gr << 16 | gr << 8 | gr;
+          else if (depth == 8) for (var x2 = 0; x2 < w2; x2++) {
+            var gr2 = data[off + x2], al = gr2 == tr2 ? 0 : 255;
+            bf32[to + x2] = al << 24 | gr2 << 16 | gr2 << 8 | gr2;
           }
-          else if (depth == 16) for (var x2 = 0; x2 < w; x2++) {
-            var gr = data[off + (x2 << 1)], al = rs(data, off + (x2 << i)) == tr ? 0 : 255;
-            bf32[to + x2] = al << 24 | gr << 16 | gr << 8 | gr;
+          else if (depth == 16) for (var x2 = 0; x2 < w2; x2++) {
+            var gr2 = data[off + (x2 << 1)], al = rs(data, off + (x2 << i)) == tr2 ? 0 : 255;
+            bf32[to + x2] = al << 24 | gr2 << 16 | gr2 << 8 | gr2;
           }
         }
       }
@@ -30289,8 +30289,8 @@ var require_UPNG = __commonJS({
           fd = new Uint8Array(data.length);
         } else if (type == "fcTL") {
           if (foff != 0) {
-            var fr = out.frames[out.frames.length - 1];
-            fr.data = UPNG.decode._decompress(out, fd.slice(0, foff), fr.rect.width, fr.rect.height);
+            var fr2 = out.frames[out.frames.length - 1];
+            fr2.data = UPNG.decode._decompress(out, fd.slice(0, foff), fr2.rect.width, fr2.rect.height);
             foff = 0;
           }
           var rct = {
@@ -30362,8 +30362,8 @@ var require_UPNG = __commonJS({
         offset += 4;
       }
       if (foff != 0) {
-        var fr = out.frames[out.frames.length - 1];
-        fr.data = UPNG.decode._decompress(out, fd.slice(0, foff), fr.rect.width, fr.rect.height);
+        var fr2 = out.frames[out.frames.length - 1];
+        fr2.data = UPNG.decode._decompress(out, fd.slice(0, foff), fr2.rect.width, fr2.rect.height);
         foff = 0;
       }
       out.data = UPNG.decode._decompress(out, dd, out.width, out.height);
@@ -30372,12 +30372,12 @@ var require_UPNG = __commonJS({
       delete out.filter;
       return out;
     };
-    UPNG.decode._decompress = function(out, dd, w, h) {
+    UPNG.decode._decompress = function(out, dd, w2, h) {
       var time3 = Date.now();
-      var bpp = UPNG.decode._getBPP(out), bpl = Math.ceil(w * bpp / 8), buff = new Uint8Array((bpl + 1 + out.interlace) * h);
+      var bpp = UPNG.decode._getBPP(out), bpl = Math.ceil(w2 * bpp / 8), buff = new Uint8Array((bpl + 1 + out.interlace) * h);
       dd = UPNG.decode._inflate(dd, buff);
       var time3 = Date.now();
-      if (out.interlace == 0) dd = UPNG.decode._filterZero(dd, out, 0, w, h);
+      if (out.interlace == 0) dd = UPNG.decode._filterZero(dd, out, 0, w2, h);
       else if (out.interlace == 1) dd = UPNG.decode._readInterlace(dd, out);
       return dd;
     };
@@ -30386,27 +30386,27 @@ var require_UPNG = __commonJS({
       return out;
     };
     UPNG.inflateRaw = (function() {
-      var H = {};
-      H.H = {};
-      H.H.N = function(N, W) {
-        var R = Uint8Array, i = 0, m = 0, J = 0, h = 0, Q = 0, X = 0, u = 0, w = 0, d = 0, v, C;
+      var H2 = {};
+      H2.H = {};
+      H2.H.N = function(N, W) {
+        var R = Uint8Array, i = 0, m = 0, J2 = 0, h = 0, Q2 = 0, X = 0, u = 0, w2 = 0, d = 0, v, C;
         if (N[0] == 3 && N[1] == 0) return W ? W : new R(0);
-        var V = H.H, n = V.b, A = V.e, l = V.R, M = V.n, I = V.A, e = V.Z, b = V.m, Z = W == null;
-        if (Z) W = new R(N.length >>> 2 << 3);
+        var V2 = H2.H, n = V2.b, A = V2.e, l = V2.R, M = V2.n, I = V2.A, e = V2.Z, b = V2.m, Z2 = W == null;
+        if (Z2) W = new R(N.length >>> 2 << 3);
         while (i == 0) {
           i = n(N, d, 1);
           m = n(N, d + 1, 2);
           d += 3;
           if (m == 0) {
             if ((d & 7) != 0) d += 8 - (d & 7);
-            var D2 = (d >>> 3) + 4, q = N[D2 - 4] | N[D2 - 3] << 8;
-            if (Z) W = H.H.W(W, w + q);
-            W.set(new R(N.buffer, N.byteOffset + D2, q), w);
-            d = D2 + q << 3;
-            w += q;
+            var D3 = (d >>> 3) + 4, q2 = N[D3 - 4] | N[D3 - 3] << 8;
+            if (Z2) W = H2.H.W(W, w2 + q2);
+            W.set(new R(N.buffer, N.byteOffset + D3, q2), w2);
+            d = D3 + q2 << 3;
+            w2 += q2;
             continue;
           }
-          if (Z) W = H.H.W(W, w + (1 << 17));
+          if (Z2) W = H2.H.W(W, w2 + (1 << 17));
           if (m == 1) {
             v = b.J;
             C = b.h;
@@ -30414,29 +30414,29 @@ var require_UPNG = __commonJS({
             u = (1 << 5) - 1;
           }
           if (m == 2) {
-            J = A(N, d, 5) + 257;
+            J2 = A(N, d, 5) + 257;
             h = A(N, d + 5, 5) + 1;
-            Q = A(N, d + 10, 4) + 4;
+            Q2 = A(N, d + 10, 4) + 4;
             d += 14;
-            var E = d, j2 = 1;
+            var E = d, j3 = 1;
             for (var c2 = 0; c2 < 38; c2 += 2) {
               b.Q[c2] = 0;
               b.Q[c2 + 1] = 0;
             }
-            for (var c2 = 0; c2 < Q; c2++) {
-              var K = A(N, d + c2 * 3, 3);
-              b.Q[(b.X[c2] << 1) + 1] = K;
-              if (K > j2) j2 = K;
+            for (var c2 = 0; c2 < Q2; c2++) {
+              var K2 = A(N, d + c2 * 3, 3);
+              b.Q[(b.X[c2] << 1) + 1] = K2;
+              if (K2 > j3) j3 = K2;
             }
-            d += 3 * Q;
-            M(b.Q, j2);
-            I(b.Q, j2, b.u);
+            d += 3 * Q2;
+            M(b.Q, j3);
+            I(b.Q, j3, b.u);
             v = b.w;
             C = b.d;
-            d = l(b.u, (1 << j2) - 1, J + h, N, d, b.v);
-            var r = V.V(b.v, 0, J, b.C);
+            d = l(b.u, (1 << j3) - 1, J2 + h, N, d, b.v);
+            var r = V2.V(b.v, 0, J2, b.C);
             X = (1 << r) - 1;
-            var S = V.V(b.v, J, h, b.D);
+            var S = V2.V(b.v, J2, h, b.D);
             u = (1 << S) - 1;
             M(b.C, r);
             I(b.C, r, v);
@@ -30448,90 +30448,90 @@ var require_UPNG = __commonJS({
             d += T & 15;
             var p = T >>> 4;
             if (p >>> 8 == 0) {
-              W[w++] = p;
+              W[w2++] = p;
             } else if (p == 256) {
               break;
             } else {
-              var z2 = w + p - 254;
+              var z2 = w2 + p - 254;
               if (p > 264) {
-                var _ = b.q[p - 257];
-                z2 = w + (_ >>> 3) + A(N, d, _ & 7);
-                d += _ & 7;
+                var _2 = b.q[p - 257];
+                z2 = w2 + (_2 >>> 3) + A(N, d, _2 & 7);
+                d += _2 & 7;
               }
               var $ = C[e(N, d) & u];
               d += $ & 15;
-              var s = $ >>> 4, Y2 = b.c[s], a = (Y2 >>> 4) + n(N, d, Y2 & 15);
-              d += Y2 & 15;
-              while (w < z2) {
-                W[w] = W[w++ - a];
-                W[w] = W[w++ - a];
-                W[w] = W[w++ - a];
-                W[w] = W[w++ - a];
+              var s = $ >>> 4, Y3 = b.c[s], a4 = (Y3 >>> 4) + n(N, d, Y3 & 15);
+              d += Y3 & 15;
+              while (w2 < z2) {
+                W[w2] = W[w2++ - a4];
+                W[w2] = W[w2++ - a4];
+                W[w2] = W[w2++ - a4];
+                W[w2] = W[w2++ - a4];
               }
-              w = z2;
+              w2 = z2;
             }
           }
         }
-        return W.length == w ? W : W.slice(0, w);
+        return W.length == w2 ? W : W.slice(0, w2);
       };
-      H.H.W = function(N, W) {
+      H2.H.W = function(N, W) {
         var R = N.length;
         if (W <= R) return N;
-        var V = new Uint8Array(R << 1);
-        V.set(N, 0);
-        return V;
+        var V2 = new Uint8Array(R << 1);
+        V2.set(N, 0);
+        return V2;
       };
-      H.H.R = function(N, W, R, V, n, A) {
-        var l = H.H.e, M = H.H.Z, I = 0;
+      H2.H.R = function(N, W, R, V2, n, A) {
+        var l = H2.H.e, M = H2.H.Z, I = 0;
         while (I < R) {
-          var e = N[M(V, n) & W];
+          var e = N[M(V2, n) & W];
           n += e & 15;
           var b = e >>> 4;
           if (b <= 15) {
             A[I] = b;
             I++;
           } else {
-            var Z = 0, m = 0;
+            var Z2 = 0, m = 0;
             if (b == 16) {
-              m = 3 + l(V, n, 2);
+              m = 3 + l(V2, n, 2);
               n += 2;
-              Z = A[I - 1];
+              Z2 = A[I - 1];
             } else if (b == 17) {
-              m = 3 + l(V, n, 3);
+              m = 3 + l(V2, n, 3);
               n += 3;
             } else if (b == 18) {
-              m = 11 + l(V, n, 7);
+              m = 11 + l(V2, n, 7);
               n += 7;
             }
-            var J = I + m;
-            while (I < J) {
-              A[I] = Z;
+            var J2 = I + m;
+            while (I < J2) {
+              A[I] = Z2;
               I++;
             }
           }
         }
         return n;
       };
-      H.H.V = function(N, W, R, V) {
-        var n = 0, A = 0, l = V.length >>> 1;
+      H2.H.V = function(N, W, R, V2) {
+        var n = 0, A = 0, l = V2.length >>> 1;
         while (A < R) {
           var M = N[A + W];
-          V[A << 1] = 0;
-          V[(A << 1) + 1] = M;
+          V2[A << 1] = 0;
+          V2[(A << 1) + 1] = M;
           if (M > n) n = M;
           A++;
         }
         while (A < l) {
-          V[A << 1] = 0;
-          V[(A << 1) + 1] = 0;
+          V2[A << 1] = 0;
+          V2[(A << 1) + 1] = 0;
           A++;
         }
         return n;
       };
-      H.H.n = function(N, W) {
-        var R = H.H.m, V = N.length, n, A, l, M, I, e = R.j;
+      H2.H.n = function(N, W) {
+        var R = H2.H.m, V2 = N.length, n, A, l, M, I, e = R.j;
         for (var M = 0; M <= W; M++) e[M] = 0;
-        for (M = 1; M < V; M += 2) e[N[M]]++;
+        for (M = 1; M < V2; M += 2) e[N[M]]++;
         var b = R.K;
         n = 0;
         e[0] = 0;
@@ -30539,7 +30539,7 @@ var require_UPNG = __commonJS({
           n = n + e[A - 1] << 1;
           b[A] = n;
         }
-        for (l = 0; l < V; l += 2) {
+        for (l = 0; l < V2; l += 2) {
           I = N[l + 1];
           if (I != 0) {
             N[l] = b[I];
@@ -30547,50 +30547,50 @@ var require_UPNG = __commonJS({
           }
         }
       };
-      H.H.A = function(N, W, R) {
-        var V = N.length, n = H.H.m, A = n.r;
-        for (var l = 0; l < V; l += 2) if (N[l + 1] != 0) {
-          var M = l >> 1, I = N[l + 1], e = M << 4 | I, b = W - I, Z = N[l] << b, m = Z + (1 << b);
-          while (Z != m) {
-            var J = A[Z] >>> 15 - W;
-            R[J] = e;
-            Z++;
+      H2.H.A = function(N, W, R) {
+        var V2 = N.length, n = H2.H.m, A = n.r;
+        for (var l = 0; l < V2; l += 2) if (N[l + 1] != 0) {
+          var M = l >> 1, I = N[l + 1], e = M << 4 | I, b = W - I, Z2 = N[l] << b, m = Z2 + (1 << b);
+          while (Z2 != m) {
+            var J2 = A[Z2] >>> 15 - W;
+            R[J2] = e;
+            Z2++;
           }
         }
       };
-      H.H.l = function(N, W) {
-        var R = H.H.m.r, V = 15 - W;
+      H2.H.l = function(N, W) {
+        var R = H2.H.m.r, V2 = 15 - W;
         for (var n = 0; n < N.length; n += 2) {
           var A = N[n] << W - N[n + 1];
-          N[n] = R[A] >>> V;
+          N[n] = R[A] >>> V2;
         }
       };
-      H.H.M = function(N, W, R) {
+      H2.H.M = function(N, W, R) {
         R = R << (W & 7);
-        var V = W >>> 3;
-        N[V] |= R;
-        N[V + 1] |= R >>> 8;
+        var V2 = W >>> 3;
+        N[V2] |= R;
+        N[V2 + 1] |= R >>> 8;
       };
-      H.H.I = function(N, W, R) {
+      H2.H.I = function(N, W, R) {
         R = R << (W & 7);
-        var V = W >>> 3;
-        N[V] |= R;
-        N[V + 1] |= R >>> 8;
-        N[V + 2] |= R >>> 16;
+        var V2 = W >>> 3;
+        N[V2] |= R;
+        N[V2 + 1] |= R >>> 8;
+        N[V2 + 2] |= R >>> 16;
       };
-      H.H.e = function(N, W, R) {
+      H2.H.e = function(N, W, R) {
         return (N[W >>> 3] | N[(W >>> 3) + 1] << 8) >>> (W & 7) & (1 << R) - 1;
       };
-      H.H.b = function(N, W, R) {
+      H2.H.b = function(N, W, R) {
         return (N[W >>> 3] | N[(W >>> 3) + 1] << 8 | N[(W >>> 3) + 2] << 16) >>> (W & 7) & (1 << R) - 1;
       };
-      H.H.Z = function(N, W) {
+      H2.H.Z = function(N, W) {
         return (N[W >>> 3] | N[(W >>> 3) + 1] << 8 | N[(W >>> 3) + 2] << 16) >>> (W & 7);
       };
-      H.H.i = function(N, W) {
+      H2.H.i = function(N, W) {
         return (N[W >>> 3] | N[(W >>> 3) + 1] << 8 | N[(W >>> 3) + 2] << 16 | N[(W >>> 3) + 3] << 24) >>> (W & 7);
       };
-      H.H.m = (function() {
+      H2.H.m = (function() {
         var N = Uint16Array, W = Uint32Array;
         return {
           K: new N(16),
@@ -30623,14 +30623,14 @@ var require_UPNG = __commonJS({
         };
       })();
       (function() {
-        var N = H.H.m, W = 1 << 15;
+        var N = H2.H.m, W = 1 << 15;
         for (var R = 0; R < W; R++) {
-          var V = R;
-          V = (V & 2863311530) >>> 1 | (V & 1431655765) << 1;
-          V = (V & 3435973836) >>> 2 | (V & 858993459) << 2;
-          V = (V & 4042322160) >>> 4 | (V & 252645135) << 4;
-          V = (V & 4278255360) >>> 8 | (V & 16711935) << 8;
-          N.r[R] = (V >>> 16 | V << 16) >>> 17;
+          var V2 = R;
+          V2 = (V2 & 2863311530) >>> 1 | (V2 & 1431655765) << 1;
+          V2 = (V2 & 3435973836) >>> 2 | (V2 & 858993459) << 2;
+          V2 = (V2 & 4042322160) >>> 4 | (V2 & 252645135) << 4;
+          V2 = (V2 & 4278255360) >>> 8 | (V2 & 16711935) << 8;
+          N.r[R] = (V2 >>> 16 | V2 << 16) >>> 17;
         }
         function n(A, l, M) {
           while (l-- != 0) A.push(0, M);
@@ -30643,23 +30643,23 @@ var require_UPNG = __commonJS({
         n(N._, 255 - 143, 9);
         n(N._, 279 - 255, 7);
         n(N._, 287 - 279, 8);
-        H.H.n(N._, 9);
-        H.H.A(N._, 9, N.J);
-        H.H.l(N._, 9);
+        H2.H.n(N._, 9);
+        H2.H.A(N._, 9, N.J);
+        H2.H.l(N._, 9);
         n(N.$, 32, 5);
-        H.H.n(N.$, 5);
-        H.H.A(N.$, 5, N.h);
-        H.H.l(N.$, 5);
+        H2.H.n(N.$, 5);
+        H2.H.A(N.$, 5, N.h);
+        H2.H.l(N.$, 5);
         n(N.Q, 19, 0);
         n(N.C, 286, 0);
         n(N.D, 30, 0);
         n(N.v, 320, 0);
       })();
-      return H.H.N;
+      return H2.H.N;
     })();
     UPNG.decode._readInterlace = function(data, out) {
-      var w = out.width, h = out.height;
-      var bpp = UPNG.decode._getBPP(out), cbpp = bpp >> 3, bpl = Math.ceil(w * bpp / 8);
+      var w2 = out.width, h = out.height;
+      var bpp = UPNG.decode._getBPP(out), cbpp = bpp >> 3, bpl = Math.ceil(w2 * bpp / 8);
       var img = new Uint8Array(h * bpl);
       var di = 0;
       var starting_row = [0, 0, 4, 0, 2, 0, 1];
@@ -30670,13 +30670,13 @@ var require_UPNG = __commonJS({
       while (pass < 7) {
         var ri = row_increment[pass], ci = col_increment[pass];
         var sw = 0, sh = 0;
-        var cr = starting_row[pass];
-        while (cr < h) {
-          cr += ri;
+        var cr2 = starting_row[pass];
+        while (cr2 < h) {
+          cr2 += ri;
           sh++;
         }
         var cc = starting_col[pass];
-        while (cc < w) {
+        while (cc < w2) {
           cc += ci;
           sw++;
         }
@@ -30686,7 +30686,7 @@ var require_UPNG = __commonJS({
         while (row < h) {
           var col = starting_col[pass];
           var cdi = di + y2 * bpll << 3;
-          while (col < w) {
+          while (col < w2) {
             if (bpp == 1) {
               var val = data[cdi >> 3];
               val = val >> 7 - (cdi & 7) & 1;
@@ -30704,7 +30704,7 @@ var require_UPNG = __commonJS({
             }
             if (bpp >= 8) {
               var ii = row * bpl + col * cbpp;
-              for (var j2 = 0; j2 < cbpp; j2++) img[ii + j2] = data[(cdi >> 3) + j2];
+              for (var j3 = 0; j3 < cbpp; j3++) img[ii + j3] = data[(cdi >> 3) + j3];
             }
             cdi += bpp;
             col += ci;
@@ -30721,8 +30721,8 @@ var require_UPNG = __commonJS({
       var noc = [1, null, 3, 1, 2, null, 4][out.ctype];
       return noc * out.depth;
     };
-    UPNG.decode._filterZero = function(data, out, off, w, h) {
-      var bpp = UPNG.decode._getBPP(out), bpl = Math.ceil(w * bpp / 8), paeth2 = UPNG.decode._paeth;
+    UPNG.decode._filterZero = function(data, out, off, w2, h) {
+      var bpp = UPNG.decode._getBPP(out), bpl = Math.ceil(w2 * bpp / 8), paeth2 = UPNG.decode._paeth;
       bpp = Math.ceil(bpp / 8);
       var i = 0, di = 1, type = data[off], x2 = 0;
       if (type > 1) data[off] = [0, 0, 1][type - 2];
@@ -30748,9 +30748,9 @@ var require_UPNG = __commonJS({
       }
       return data;
     };
-    UPNG.decode._paeth = function(a, b, c2) {
-      var p = a + b - c2, pa = p - a, pb = p - b, pc = p - c2;
-      if (pa * pa <= pb * pb && pa * pa <= pc * pc) return a;
+    UPNG.decode._paeth = function(a4, b, c2) {
+      var p = a4 + b - c2, pa = p - a4, pb = p - b, pc = p - c2;
+      if (pa * pa <= pb * pb && pa * pa <= pc * pc) return a4;
       else if (pb * pb <= pc * pc) return b;
       return c2;
     };
@@ -30820,9 +30820,9 @@ var require_UPNG = __commonJS({
       }
     };
     UPNG._copyTile = function(sb, sw, sh, tb, tw, th, xoff, yoff, mode) {
-      var w = Math.min(sw, tw), h = Math.min(sh, th);
+      var w2 = Math.min(sw, tw), h = Math.min(sh, th);
       var si = 0, ti = 0;
-      for (var y2 = 0; y2 < h; y2++) for (var x2 = 0; x2 < w; x2++) {
+      for (var y2 = 0; y2 < h; y2++) for (var x2 = 0; x2 < w2; x2++) {
         if (xoff >= 0 && yoff >= 0) {
           si = y2 * sw + x2 << 2;
           ti = (yoff + y2) * tw + xoff + x2 << 2;
@@ -30836,56 +30836,56 @@ var require_UPNG = __commonJS({
           tb[ti + 2] = sb[si + 2];
           tb[ti + 3] = sb[si + 3];
         } else if (mode == 1) {
-          var fa = sb[si + 3] * (1 / 255), fr = sb[si] * fa, fg = sb[si + 1] * fa, fb = sb[si + 2] * fa;
-          var ba = tb[ti + 3] * (1 / 255), br = tb[ti] * ba, bg = tb[ti + 1] * ba, bb = tb[ti + 2] * ba;
+          var fa = sb[si + 3] * (1 / 255), fr2 = sb[si] * fa, fg = sb[si + 1] * fa, fb = sb[si + 2] * fa;
+          var ba = tb[ti + 3] * (1 / 255), br2 = tb[ti] * ba, bg = tb[ti + 1] * ba, bb = tb[ti + 2] * ba;
           var ifa = 1 - fa, oa = fa + ba * ifa, ioa = oa == 0 ? 0 : 1 / oa;
           tb[ti + 3] = 255 * oa;
-          tb[ti + 0] = (fr + br * ifa) * ioa;
+          tb[ti + 0] = (fr2 + br2 * ifa) * ioa;
           tb[ti + 1] = (fg + bg * ifa) * ioa;
           tb[ti + 2] = (fb + bb * ifa) * ioa;
         } else if (mode == 2) {
-          var fa = sb[si + 3], fr = sb[si], fg = sb[si + 1], fb = sb[si + 2];
-          var ba = tb[ti + 3], br = tb[ti], bg = tb[ti + 1], bb = tb[ti + 2];
-          if (fa == ba && fr == br && fg == bg && fb == bb) {
+          var fa = sb[si + 3], fr2 = sb[si], fg = sb[si + 1], fb = sb[si + 2];
+          var ba = tb[ti + 3], br2 = tb[ti], bg = tb[ti + 1], bb = tb[ti + 2];
+          if (fa == ba && fr2 == br2 && fg == bg && fb == bb) {
             tb[ti] = 0;
             tb[ti + 1] = 0;
             tb[ti + 2] = 0;
             tb[ti + 3] = 0;
           } else {
-            tb[ti] = fr;
+            tb[ti] = fr2;
             tb[ti + 1] = fg;
             tb[ti + 2] = fb;
             tb[ti + 3] = fa;
           }
         } else if (mode == 3) {
-          var fa = sb[si + 3], fr = sb[si], fg = sb[si + 1], fb = sb[si + 2];
-          var ba = tb[ti + 3], br = tb[ti], bg = tb[ti + 1], bb = tb[ti + 2];
-          if (fa == ba && fr == br && fg == bg && fb == bb) continue;
+          var fa = sb[si + 3], fr2 = sb[si], fg = sb[si + 1], fb = sb[si + 2];
+          var ba = tb[ti + 3], br2 = tb[ti], bg = tb[ti + 1], bb = tb[ti + 2];
+          if (fa == ba && fr2 == br2 && fg == bg && fb == bb) continue;
           if (fa < 220 && ba > 20) return false;
         }
       }
       return true;
     };
-    UPNG.encode = function(bufs, w, h, ps, dels, tabs, forbidPlte) {
-      if (ps == null) ps = 0;
+    UPNG.encode = function(bufs, w2, h, ps2, dels, tabs, forbidPlte) {
+      if (ps2 == null) ps2 = 0;
       if (forbidPlte == null) forbidPlte = false;
-      var nimg = UPNG.encode.compress(bufs, w, h, ps, [false, false, false, 0, forbidPlte]);
+      var nimg = UPNG.encode.compress(bufs, w2, h, ps2, [false, false, false, 0, forbidPlte]);
       UPNG.encode.compressPNG(nimg, -1);
-      return UPNG.encode._main(nimg, w, h, dels, tabs);
+      return UPNG.encode._main(nimg, w2, h, dels, tabs);
     };
-    UPNG.encodeLL = function(bufs, w, h, cc, ac, depth, dels, tabs) {
+    UPNG.encodeLL = function(bufs, w2, h, cc, ac, depth, dels, tabs) {
       var nimg = {
         ctype: 0 + (cc == 1 ? 0 : 2) + (ac == 0 ? 0 : 4),
         depth,
         frames: []
       };
       var time3 = Date.now();
-      var bipp = (cc + ac) * depth, bipl = bipp * w;
+      var bipp = (cc + ac) * depth, bipl = bipp * w2;
       for (var i = 0; i < bufs.length; i++) nimg.frames.push({
         rect: {
           x: 0,
           y: 0,
-          width: w,
+          width: w2,
           height: h
         },
         img: new Uint8Array(bufs[i]),
@@ -30895,10 +30895,10 @@ var require_UPNG = __commonJS({
         bpl: Math.ceil(bipl / 8)
       });
       UPNG.encode.compressPNG(nimg, 0, true);
-      var out = UPNG.encode._main(nimg, w, h, dels, tabs);
+      var out = UPNG.encode._main(nimg, w2, h, dels, tabs);
       return out;
     };
-    UPNG.encode._main = function(nimg, w, h, dels, tabs) {
+    UPNG.encode._main = function(nimg, w2, h, dels, tabs) {
       if (tabs == null) tabs = {};
       var crc = UPNG.crc.crc, wUi = UPNG._bin.writeUint, wUs = UPNG._bin.writeUshort, wAs = UPNG._bin.writeASCII;
       var offset = 8, anim = nimg.frames.length > 1, pltAlpha = false;
@@ -30910,11 +30910,11 @@ var require_UPNG = __commonJS({
         for (var i = 0; i < dl; i++) if (nimg.plte[i] >>> 24 != 255) pltAlpha = true;
         leng += 8 + dl * 3 + 4 + (pltAlpha ? 8 + dl * 1 + 4 : 0);
       }
-      for (var j2 = 0; j2 < nimg.frames.length; j2++) {
-        var fr = nimg.frames[j2];
+      for (var j3 = 0; j3 < nimg.frames.length; j3++) {
+        var fr2 = nimg.frames[j3];
         if (anim) leng += 38;
-        leng += fr.cimg.length + 12;
-        if (j2 != 0) leng += 4;
+        leng += fr2.cimg.length + 12;
+        if (j3 != 0) leng += 4;
       }
       leng += 12;
       var data = new Uint8Array(leng);
@@ -30924,7 +30924,7 @@ var require_UPNG = __commonJS({
       offset += 4;
       wAs(data, offset, "IHDR");
       offset += 4;
-      wUi(data, offset, w);
+      wUi(data, offset, w2);
       offset += 4;
       wUi(data, offset, h);
       offset += 4;
@@ -30983,9 +30983,9 @@ var require_UPNG = __commonJS({
         wAs(data, offset, "PLTE");
         offset += 4;
         for (var i = 0; i < dl; i++) {
-          var ti = i * 3, c2 = nimg.plte[i], r = c2 & 255, g = c2 >>> 8 & 255, b = c2 >>> 16 & 255;
+          var ti = i * 3, c2 = nimg.plte[i], r = c2 & 255, g2 = c2 >>> 8 & 255, b = c2 >>> 16 & 255;
           data[offset + ti + 0] = r;
-          data[offset + ti + 1] = g;
+          data[offset + ti + 1] = g2;
           data[offset + ti + 2] = b;
         }
         offset += dl * 3;
@@ -31003,8 +31003,8 @@ var require_UPNG = __commonJS({
         }
       }
       var fi = 0;
-      for (var j2 = 0; j2 < nimg.frames.length; j2++) {
-        var fr = nimg.frames[j2];
+      for (var j3 = 0; j3 < nimg.frames.length; j3++) {
+        var fr2 = nimg.frames[j3];
         if (anim) {
           wUi(data, offset, 26);
           offset += 4;
@@ -31012,32 +31012,32 @@ var require_UPNG = __commonJS({
           offset += 4;
           wUi(data, offset, fi++);
           offset += 4;
-          wUi(data, offset, fr.rect.width);
+          wUi(data, offset, fr2.rect.width);
           offset += 4;
-          wUi(data, offset, fr.rect.height);
+          wUi(data, offset, fr2.rect.height);
           offset += 4;
-          wUi(data, offset, fr.rect.x);
+          wUi(data, offset, fr2.rect.x);
           offset += 4;
-          wUi(data, offset, fr.rect.y);
+          wUi(data, offset, fr2.rect.y);
           offset += 4;
-          wUs(data, offset, dels[j2]);
+          wUs(data, offset, dels[j3]);
           offset += 2;
           wUs(data, offset, 1e3);
           offset += 2;
-          data[offset] = fr.dispose;
+          data[offset] = fr2.dispose;
           offset++;
-          data[offset] = fr.blend;
+          data[offset] = fr2.blend;
           offset++;
           wUi(data, offset, crc(data, offset - 30, 30));
           offset += 4;
         }
-        var imgd = fr.cimg, dl = imgd.length;
-        wUi(data, offset, dl + (j2 == 0 ? 0 : 4));
+        var imgd = fr2.cimg, dl = imgd.length;
+        wUi(data, offset, dl + (j3 == 0 ? 0 : 4));
         offset += 4;
         var ioff = offset;
-        wAs(data, offset, j2 == 0 ? "IDAT" : "fdAT");
+        wAs(data, offset, j3 == 0 ? "IDAT" : "fdAT");
         offset += 4;
-        if (j2 != 0) {
+        if (j3 != 0) {
           wUi(data, offset, fi++);
           offset += 4;
         }
@@ -31061,36 +31061,36 @@ var require_UPNG = __commonJS({
         frm.cimg = UPNG.encode._filterZero(frm.img, nh, frm.bpp, frm.bpl, fdata, filter2, levelZero);
       }
     };
-    UPNG.encode.compress = function(bufs, w, h, ps, prms) {
+    UPNG.encode.compress = function(bufs, w2, h, ps2, prms) {
       var onlyBlend = prms[0], evenCrd = prms[1], forbidPrev = prms[2], minBits = prms[3], forbidPlte = prms[4];
       var ctype = 6, depth = 8, alphaAnd = 255;
-      for (var j2 = 0; j2 < bufs.length; j2++) {
-        var img = new Uint8Array(bufs[j2]), ilen = img.length;
+      for (var j3 = 0; j3 < bufs.length; j3++) {
+        var img = new Uint8Array(bufs[j3]), ilen = img.length;
         for (var i = 0; i < ilen; i += 4) alphaAnd &= img[i + 3];
       }
       var gotAlpha = alphaAnd != 255;
-      var frms = UPNG.encode.framize(bufs, w, h, onlyBlend, evenCrd, forbidPrev);
+      var frms = UPNG.encode.framize(bufs, w2, h, onlyBlend, evenCrd, forbidPrev);
       var cmap = {}, plte = [], inds = [];
-      if (ps != 0) {
+      if (ps2 != 0) {
         var nbufs = [];
         for (var i = 0; i < frms.length; i++) nbufs.push(frms[i].img.buffer);
-        var abuf = UPNG.encode.concatRGBA(nbufs), qres = UPNG.quantize(abuf, ps);
+        var abuf = UPNG.encode.concatRGBA(nbufs), qres = UPNG.quantize(abuf, ps2);
         var cof = 0, bb = new Uint8Array(qres.abuf);
         for (var i = 0; i < frms.length; i++) {
           var ti = frms[i].img, bln = ti.length;
           inds.push(new Uint8Array(qres.inds.buffer, cof >> 2, bln >> 2));
-          for (var j2 = 0; j2 < bln; j2 += 4) {
-            ti[j2] = bb[cof + j2];
-            ti[j2 + 1] = bb[cof + j2 + 1];
-            ti[j2 + 2] = bb[cof + j2 + 2];
-            ti[j2 + 3] = bb[cof + j2 + 3];
+          for (var j3 = 0; j3 < bln; j3 += 4) {
+            ti[j3] = bb[cof + j3];
+            ti[j3 + 1] = bb[cof + j3 + 1];
+            ti[j3 + 2] = bb[cof + j3 + 2];
+            ti[j3 + 3] = bb[cof + j3 + 3];
           }
           cof += bln;
         }
         for (var i = 0; i < qres.plte.length; i++) plte.push(qres.plte[i].est.rgba);
       } else {
-        for (var j2 = 0; j2 < frms.length; j2++) {
-          var frm = frms[j2], img32 = new Uint32Array(frm.img.buffer), nw = frm.rect.width, ilen = img32.length;
+        for (var j3 = 0; j3 < frms.length; j3++) {
+          var frm = frms[j3], img32 = new Uint32Array(frm.img.buffer), nw = frm.rect.width, ilen = img32.length;
           var ind = new Uint8Array(ilen);
           inds.push(ind);
           for (var i = 0; i < ilen; i++) {
@@ -31117,14 +31117,14 @@ var require_UPNG = __commonJS({
         else depth = 8;
         depth = Math.max(depth, minBits);
       }
-      for (var j2 = 0; j2 < frms.length; j2++) {
-        var frm = frms[j2], nx = frm.rect.x, ny = frm.rect.y, nw = frm.rect.width, nh = frm.rect.height;
+      for (var j3 = 0; j3 < frms.length; j3++) {
+        var frm = frms[j3], nx = frm.rect.x, ny = frm.rect.y, nw = frm.rect.width, nh = frm.rect.height;
         var cimg = frm.img, cimg32 = new Uint32Array(cimg.buffer);
         var bpl = 4 * nw, bpp = 4;
         if (cc <= 256 && forbidPlte == false) {
           bpl = Math.ceil(depth * nw / 8);
           var nimg = new Uint8Array(bpl * nh);
-          var inj = inds[j2];
+          var inj = inds[j3];
           for (var y2 = 0; y2 < nh; y2++) {
             var i = y2 * bpl, ii = y2 * nw;
             if (depth == 8) for (var x2 = 0; x2 < nw; x2++) nimg[i + x2] = inj[ii + x2];
@@ -31159,19 +31159,19 @@ var require_UPNG = __commonJS({
         frames: frms
       };
     };
-    UPNG.encode.framize = function(bufs, w, h, alwaysBlend, evenCrd, forbidPrev) {
+    UPNG.encode.framize = function(bufs, w2, h, alwaysBlend, evenCrd, forbidPrev) {
       var frms = [];
-      for (var j2 = 0; j2 < bufs.length; j2++) {
-        var cimg = new Uint8Array(bufs[j2]), cimg32 = new Uint32Array(cimg.buffer);
+      for (var j3 = 0; j3 < bufs.length; j3++) {
+        var cimg = new Uint8Array(bufs[j3]), cimg32 = new Uint32Array(cimg.buffer);
         var nimg;
-        var nx = 0, ny = 0, nw = w, nh = h, blend3 = alwaysBlend ? 1 : 0;
-        if (j2 != 0) {
-          var tlim = forbidPrev || alwaysBlend || j2 == 1 || frms[j2 - 2].dispose != 0 ? 1 : 2, tstp = 0, tarea = 1e9;
-          for (var it = 0; it < tlim; it++) {
-            var pimg = new Uint8Array(bufs[j2 - 1 - it]), p32 = new Uint32Array(bufs[j2 - 1 - it]);
-            var mix = w, miy = h, max = -1, may = -1;
-            for (var y2 = 0; y2 < h; y2++) for (var x2 = 0; x2 < w; x2++) {
-              var i = y2 * w + x2;
+        var nx = 0, ny = 0, nw = w2, nh = h, blend3 = alwaysBlend ? 1 : 0;
+        if (j3 != 0) {
+          var tlim = forbidPrev || alwaysBlend || j3 == 1 || frms[j3 - 2].dispose != 0 ? 1 : 2, tstp = 0, tarea = 1e9;
+          for (var it2 = 0; it2 < tlim; it2++) {
+            var pimg = new Uint8Array(bufs[j3 - 1 - it2]), p32 = new Uint32Array(bufs[j3 - 1 - it2]);
+            var mix = w2, miy = h, max = -1, may = -1;
+            for (var y2 = 0; y2 < h; y2++) for (var x2 = 0; x2 < w2; x2++) {
+              var i = y2 * w2 + x2;
               if (cimg32[i] != p32[i]) {
                 if (x2 < mix) mix = x2;
                 if (x2 > max) max = x2;
@@ -31187,25 +31187,25 @@ var require_UPNG = __commonJS({
             var sarea = (max - mix + 1) * (may - miy + 1);
             if (sarea < tarea) {
               tarea = sarea;
-              tstp = it;
+              tstp = it2;
               nx = mix;
               ny = miy;
               nw = max - mix + 1;
               nh = may - miy + 1;
             }
           }
-          var pimg = new Uint8Array(bufs[j2 - 1 - tstp]);
-          if (tstp == 1) frms[j2 - 1].dispose = 2;
+          var pimg = new Uint8Array(bufs[j3 - 1 - tstp]);
+          if (tstp == 1) frms[j3 - 1].dispose = 2;
           nimg = new Uint8Array(nw * nh * 4);
-          UPNG._copyTile(pimg, w, h, nimg, nw, nh, -nx, -ny, 0);
-          blend3 = UPNG._copyTile(cimg, w, h, nimg, nw, nh, -nx, -ny, 3) ? 1 : 0;
-          if (blend3 == 1) UPNG.encode._prepareDiff(cimg, w, h, nimg, {
+          UPNG._copyTile(pimg, w2, h, nimg, nw, nh, -nx, -ny, 0);
+          blend3 = UPNG._copyTile(cimg, w2, h, nimg, nw, nh, -nx, -ny, 3) ? 1 : 0;
+          if (blend3 == 1) UPNG.encode._prepareDiff(cimg, w2, h, nimg, {
             x: nx,
             y: ny,
             width: nw,
             height: nh
           });
-          else UPNG._copyTile(cimg, w, h, nimg, nw, nh, -nx, -ny, 0);
+          else UPNG._copyTile(cimg, w2, h, nimg, nw, nh, -nx, -ny, 0);
         } else nimg = cimg.slice(0);
         frms.push({
           rect: {
@@ -31219,10 +31219,10 @@ var require_UPNG = __commonJS({
           dispose: 0
         });
       }
-      if (alwaysBlend) for (var j2 = 0; j2 < frms.length; j2++) {
-        var frm = frms[j2];
+      if (alwaysBlend) for (var j3 = 0; j3 < frms.length; j3++) {
+        var frm = frms[j3];
         if (frm.blend == 1) continue;
-        var r0 = frm.rect, r1 = frms[j2 - 1].rect;
+        var r0 = frm.rect, r1 = frms[j3 - 1].rect;
         var miX = Math.min(r0.x, r1.x), miY = Math.min(r0.y, r1.y);
         var maX = Math.max(r0.x + r0.width, r1.x + r1.width), maY = Math.max(r0.y + r0.height, r1.y + r1.height);
         var r = {
@@ -31231,9 +31231,9 @@ var require_UPNG = __commonJS({
           width: maX - miX,
           height: maY - miY
         };
-        frms[j2 - 1].dispose = 1;
-        if (j2 - 1 != 0) UPNG.encode._updateFrame(bufs, w, h, frms, j2 - 1, r, evenCrd);
-        UPNG.encode._updateFrame(bufs, w, h, frms, j2, r, evenCrd);
+        frms[j3 - 1].dispose = 1;
+        if (j3 - 1 != 0) UPNG.encode._updateFrame(bufs, w2, h, frms, j3 - 1, r, evenCrd);
+        UPNG.encode._updateFrame(bufs, w2, h, frms, j3, r, evenCrd);
       }
       var area = 0;
       if (bufs.length != 1) for (var i = 0; i < frms.length; i++) {
@@ -31242,15 +31242,15 @@ var require_UPNG = __commonJS({
       }
       return frms;
     };
-    UPNG.encode._updateFrame = function(bufs, w, h, frms, i, r, evenCrd) {
+    UPNG.encode._updateFrame = function(bufs, w2, h, frms, i, r, evenCrd) {
       var U8 = Uint8Array, U32 = Uint32Array;
       var pimg = new U8(bufs[i - 1]), pimg32 = new U32(bufs[i - 1]), nimg = i + 1 < bufs.length ? new U8(bufs[i + 1]) : null;
       var cimg = new U8(bufs[i]), cimg32 = new U32(cimg.buffer);
-      var mix = w, miy = h, max = -1, may = -1;
+      var mix = w2, miy = h, max = -1, may = -1;
       for (var y2 = 0; y2 < r.height; y2++) for (var x2 = 0; x2 < r.width; x2++) {
         var cx = r.x + x2, cy = r.y + y2;
-        var j2 = cy * w + cx, cc = cimg32[j2];
-        if (cc == 0 || frms[i - 1].dispose == 0 && pimg32[j2] == cc && (nimg == null || nimg[j2 * 4 + 3] != 0)) {
+        var j3 = cy * w2 + cx, cc = cimg32[j3];
+        if (cc == 0 || frms[i - 1].dispose == 0 && pimg32[j3] == cc && (nimg == null || nimg[j3 * 4 + 3] != 0)) {
         } else {
           if (cx < mix) mix = cx;
           if (cx > max) max = cx;
@@ -31269,17 +31269,17 @@ var require_UPNG = __commonJS({
         width: max - mix + 1,
         height: may - miy + 1
       };
-      var fr = frms[i];
-      fr.rect = r;
-      fr.blend = 1;
-      fr.img = new Uint8Array(r.width * r.height * 4);
+      var fr2 = frms[i];
+      fr2.rect = r;
+      fr2.blend = 1;
+      fr2.img = new Uint8Array(r.width * r.height * 4);
       if (frms[i - 1].dispose == 0) {
-        UPNG._copyTile(pimg, w, h, fr.img, r.width, r.height, -r.x, -r.y, 0);
-        UPNG.encode._prepareDiff(cimg, w, h, fr.img, r);
-      } else UPNG._copyTile(cimg, w, h, fr.img, r.width, r.height, -r.x, -r.y, 0);
+        UPNG._copyTile(pimg, w2, h, fr2.img, r.width, r.height, -r.x, -r.y, 0);
+        UPNG.encode._prepareDiff(cimg, w2, h, fr2.img, r);
+      } else UPNG._copyTile(cimg, w2, h, fr2.img, r.width, r.height, -r.x, -r.y, 0);
     };
-    UPNG.encode._prepareDiff = function(cimg, w, h, nimg, rec) {
-      UPNG._copyTile(cimg, w, h, nimg, rec.width, rec.height, -rec.x, -rec.y, 2);
+    UPNG.encode._prepareDiff = function(cimg, w2, h, nimg, rec) {
+      UPNG._copyTile(cimg, w2, h, nimg, rec.width, rec.height, -rec.x, -rec.y, 2);
     };
     UPNG.encode._filterZero = function(img, h, bpp, bpl, data, filter2, levelZero) {
       var fls = [], ftry = [0, 1, 2, 3, 4];
@@ -31351,16 +31351,16 @@ var require_UPNG = __commonJS({
         return UPNG.crc.update(4294967295, b, o, l) ^ 4294967295;
       }
     };
-    UPNG.quantize = function(abuf, ps) {
+    UPNG.quantize = function(abuf, ps2) {
       var oimg = new Uint8Array(abuf), nimg = oimg.slice(0), nimg32 = new Uint32Array(nimg.buffer);
-      var KD = UPNG.quantize.getKDtree(nimg, ps);
+      var KD = UPNG.quantize.getKDtree(nimg, ps2);
       var root = KD[0], leafs = KD[1];
       var planeDst = UPNG.quantize.planeDst;
       var sb = oimg, tb = nimg32, len = sb.length;
       var inds = new Uint8Array(oimg.length >> 2);
       for (var i = 0; i < len; i += 4) {
-        var r = sb[i] * (1 / 255), g = sb[i + 1] * (1 / 255), b = sb[i + 2] * (1 / 255), a = sb[i + 3] * (1 / 255);
-        var nd = UPNG.quantize.getNearest(root, r, g, b, a);
+        var r = sb[i] * (1 / 255), g2 = sb[i + 1] * (1 / 255), b = sb[i + 2] * (1 / 255), a4 = sb[i + 3] * (1 / 255);
+        var nd = UPNG.quantize.getNearest(root, r, g2, b, a4);
         inds[i >> 2] = nd.ind;
         tb[i >> 2] = nd.est.rgba;
       }
@@ -31370,7 +31370,7 @@ var require_UPNG = __commonJS({
         plte: leafs
       };
     };
-    UPNG.quantize.getKDtree = function(nimg, ps, err) {
+    UPNG.quantize.getKDtree = function(nimg, ps2, err) {
       if (err == null) err = 1e-4;
       var nimg32 = new Uint32Array(nimg.buffer);
       var root = {
@@ -31385,7 +31385,7 @@ var require_UPNG = __commonJS({
       root.bst = UPNG.quantize.stats(nimg, root.i0, root.i1);
       root.est = UPNG.quantize.estats(root.bst);
       var leafs = [root];
-      while (leafs.length < ps) {
+      while (leafs.length < ps2) {
         var maxL = 0, mi = 0;
         for (var i = 0; i < leafs.length; i++) if (leafs[i].est.L > maxL) {
           maxL = leafs[i].est.L;
@@ -31399,7 +31399,7 @@ var require_UPNG = __commonJS({
           node2.est.L = 0;
           continue;
         }
-        var ln = {
+        var ln2 = {
           i0: node2.i0,
           i1: s0,
           bst: null,
@@ -31408,9 +31408,9 @@ var require_UPNG = __commonJS({
           left: null,
           right: null
         };
-        ln.bst = UPNG.quantize.stats(nimg, ln.i0, ln.i1);
-        ln.est = UPNG.quantize.estats(ln.bst);
-        var rn = {
+        ln2.bst = UPNG.quantize.stats(nimg, ln2.i0, ln2.i1);
+        ln2.est = UPNG.quantize.estats(ln2.bst);
+        var rn2 = {
           i0: s0,
           i1: node2.i1,
           bst: null,
@@ -31419,47 +31419,47 @@ var require_UPNG = __commonJS({
           left: null,
           right: null
         };
-        rn.bst = {
+        rn2.bst = {
           R: [],
           m: [],
-          N: node2.bst.N - ln.bst.N
+          N: node2.bst.N - ln2.bst.N
         };
-        for (var i = 0; i < 16; i++) rn.bst.R[i] = node2.bst.R[i] - ln.bst.R[i];
-        for (var i = 0; i < 4; i++) rn.bst.m[i] = node2.bst.m[i] - ln.bst.m[i];
-        rn.est = UPNG.quantize.estats(rn.bst);
-        node2.left = ln;
-        node2.right = rn;
-        leafs[mi] = ln;
-        leafs.push(rn);
+        for (var i = 0; i < 16; i++) rn2.bst.R[i] = node2.bst.R[i] - ln2.bst.R[i];
+        for (var i = 0; i < 4; i++) rn2.bst.m[i] = node2.bst.m[i] - ln2.bst.m[i];
+        rn2.est = UPNG.quantize.estats(rn2.bst);
+        node2.left = ln2;
+        node2.right = rn2;
+        leafs[mi] = ln2;
+        leafs.push(rn2);
       }
-      leafs.sort(function(a, b) {
-        return b.bst.N - a.bst.N;
+      leafs.sort(function(a4, b) {
+        return b.bst.N - a4.bst.N;
       });
       for (var i = 0; i < leafs.length; i++) leafs[i].ind = i;
       return [root, leafs];
     };
-    UPNG.quantize.getNearest = function(nd, r, g, b, a) {
+    UPNG.quantize.getNearest = function(nd, r, g2, b, a4) {
       if (nd.left == null) {
-        nd.tdst = UPNG.quantize.dist(nd.est.q, r, g, b, a);
+        nd.tdst = UPNG.quantize.dist(nd.est.q, r, g2, b, a4);
         return nd;
       }
-      var planeDst = UPNG.quantize.planeDst(nd.est, r, g, b, a);
+      var planeDst = UPNG.quantize.planeDst(nd.est, r, g2, b, a4);
       var node0 = nd.left, node1 = nd.right;
       if (planeDst > 0) {
         node0 = nd.right;
         node1 = nd.left;
       }
-      var ln = UPNG.quantize.getNearest(node0, r, g, b, a);
-      if (ln.tdst <= planeDst * planeDst) return ln;
-      var rn = UPNG.quantize.getNearest(node1, r, g, b, a);
-      return rn.tdst < ln.tdst ? rn : ln;
+      var ln2 = UPNG.quantize.getNearest(node0, r, g2, b, a4);
+      if (ln2.tdst <= planeDst * planeDst) return ln2;
+      var rn2 = UPNG.quantize.getNearest(node1, r, g2, b, a4);
+      return rn2.tdst < ln2.tdst ? rn2 : ln2;
     };
-    UPNG.quantize.planeDst = function(est, r, g, b, a) {
+    UPNG.quantize.planeDst = function(est, r, g2, b, a4) {
       var e = est.e;
-      return e[0] * r + e[1] * g + e[2] * b + e[3] * a - est.eMq;
+      return e[0] * r + e[1] * g2 + e[2] * b + e[3] * a4 - est.eMq;
     };
-    UPNG.quantize.dist = function(q, r, g, b, a) {
-      var d0 = r - q[0], d1 = g - q[1], d2 = b - q[2], d3 = a - q[3];
+    UPNG.quantize.dist = function(q2, r, g2, b, a4) {
+      var d0 = r - q2[0], d1 = g2 - q2[1], d2 = b - q2[2], d3 = a4 - q2[3];
       return d0 * d0 + d1 * d1 + d2 * d2 + d3 * d3;
     };
     UPNG.quantize.splitPixels = function(nimg, nimg32, i0, i1, e, eMq) {
@@ -31487,21 +31487,21 @@ var require_UPNG = __commonJS({
       var m = [0, 0, 0, 0];
       var N = i1 - i0 >> 2;
       for (var i = i0; i < i1; i += 4) {
-        var r = nimg[i] * (1 / 255), g = nimg[i + 1] * (1 / 255), b = nimg[i + 2] * (1 / 255), a = nimg[i + 3] * (1 / 255);
+        var r = nimg[i] * (1 / 255), g2 = nimg[i + 1] * (1 / 255), b = nimg[i + 2] * (1 / 255), a4 = nimg[i + 3] * (1 / 255);
         m[0] += r;
-        m[1] += g;
+        m[1] += g2;
         m[2] += b;
-        m[3] += a;
+        m[3] += a4;
         R[0] += r * r;
-        R[1] += r * g;
+        R[1] += r * g2;
         R[2] += r * b;
-        R[3] += r * a;
-        R[5] += g * g;
-        R[6] += g * b;
-        R[7] += g * a;
+        R[3] += r * a4;
+        R[5] += g2 * g2;
+        R[6] += g2 * b;
+        R[7] += g2 * a4;
         R[10] += b * b;
-        R[11] += b * a;
-        R[15] += a * a;
+        R[11] += b * a4;
+        R[15] += a4 * a4;
       }
       R[4] = R[1];
       R[8] = R[2];
@@ -31528,16 +31528,16 @@ var require_UPNG = __commonJS({
         if (Math.abs(tmi - mi) < 1e-9) break;
         mi = tmi;
       }
-      var q = [m0 * iN, m1 * iN, m2 * iN, m3 * iN];
-      var eMq255 = M.dot(M.sml(255, q), b);
+      var q2 = [m0 * iN, m1 * iN, m2 * iN, m3 * iN];
+      var eMq255 = M.dot(M.sml(255, q2), b);
       return {
         Cov: Rj,
-        q,
+        q: q2,
         e: b,
         L: mi,
         eMq255,
-        eMq: M.dot(b, q),
-        rgba: (Math.round(255 * q[3]) << 24 | Math.round(255 * q[2]) << 16 | Math.round(255 * q[1]) << 8 | Math.round(255 * q[0]) << 0) >>> 0
+        eMq: M.dot(b, q2),
+        rgba: (Math.round(255 * q2[3]) << 24 | Math.round(255 * q2[2]) << 16 | Math.round(255 * q2[1]) << 8 | Math.round(255 * q2[0]) << 0) >>> 0
       };
     };
     UPNG.M4 = {
@@ -31547,8 +31547,8 @@ var require_UPNG = __commonJS({
       dot: function(x2, y2) {
         return x2[0] * y2[0] + x2[1] * y2[1] + x2[2] * y2[2] + x2[3] * y2[3];
       },
-      sml: function(a, y2) {
-        return [a * y2[0], a * y2[1], a * y2[2], a * y2[3]];
+      sml: function(a4, y2) {
+        return [a4 * y2[0], a4 * y2[1], a4 * y2[2], a4 * y2[3]];
       }
     };
     UPNG.encode.concatRGBA = function(bufs) {
@@ -31557,13 +31557,13 @@ var require_UPNG = __commonJS({
       var nimg = new Uint8Array(tlen), noff = 0;
       for (var i = 0; i < bufs.length; i++) {
         var img = new Uint8Array(bufs[i]), il = img.length;
-        for (var j2 = 0; j2 < il; j2 += 4) {
-          var r = img[j2], g = img[j2 + 1], b = img[j2 + 2], a = img[j2 + 3];
-          if (a == 0) r = g = b = 0;
-          nimg[noff + j2] = r;
-          nimg[noff + j2 + 1] = g;
-          nimg[noff + j2 + 2] = b;
-          nimg[noff + j2 + 3] = a;
+        for (var j3 = 0; j3 < il; j3 += 4) {
+          var r = img[j3], g2 = img[j3 + 1], b = img[j3 + 2], a4 = img[j3 + 3];
+          if (a4 == 0) r = g2 = b = 0;
+          nimg[noff + j3] = r;
+          nimg[noff + j3 + 1] = g2;
+          nimg[noff + j3 + 2] = b;
+          nimg[noff + j3 + 3] = a4;
         }
         noff += il;
       }
@@ -31629,8 +31629,8 @@ var require_png = __commonJS({
           var frame = new Uint8Array(frames[0]);
           var _a3 = splitAlphaChannel(frame), rgbChannel = _a3.rgbChannel, alphaChannel = _a3.alphaChannel;
           this.rgbChannel = rgbChannel;
-          var hasAlphaValues = alphaChannel.some(function(a) {
-            return a < 255;
+          var hasAlphaValues = alphaChannel.some(function(a4) {
+            return a4 < 255;
           });
           if (hasAlphaValues)
             this.alphaChannel = alphaChannel;
@@ -33051,8 +33051,8 @@ var require_LZWStream = __commonJS({
           var estimatedDecodedSize = blockSize * 2;
           var decodedSizeDelta = blockSize;
           var i;
-          var j2;
-          var q;
+          var j3;
+          var q2;
           var lzwState = this.lzwState;
           if (!lzwState) {
             return;
@@ -33078,9 +33078,9 @@ var require_LZWStream = __commonJS({
             } else if (code >= 258) {
               if (code < nextCode) {
                 currentSequenceLength = dictionaryLengths[code];
-                for (j2 = currentSequenceLength - 1, q = code; j2 >= 0; j2--) {
-                  currentSequence[j2] = dictionaryValues[q];
-                  q = dictionaryPrevCodes[q];
+                for (j3 = currentSequenceLength - 1, q2 = code; j3 >= 0; j3--) {
+                  currentSequence[j3] = dictionaryValues[q2];
+                  q2 = dictionaryPrevCodes[q2];
                 }
               } else {
                 currentSequence[currentSequenceLength++] = currentSequence[0];
@@ -33110,8 +33110,8 @@ var require_LZWStream = __commonJS({
               } while (estimatedDecodedSize < decodedLength);
               buffer = this.ensureBuffer(this.bufferLength + estimatedDecodedSize);
             }
-            for (j2 = 0; j2 < currentSequenceLength; j2++) {
-              buffer[currentBufferLength++] = currentSequence[j2];
+            for (j3 = 0; j3 < currentSequenceLength; j3++) {
+              buffer[currentBufferLength++] = currentSequence[j3];
             }
           }
           lzwState.nextCode = nextCode;
@@ -33873,8 +33873,8 @@ var require_PDFAnnotation = __commonJS({
             return void 0;
           var N = AP.lookup(PDFName_1.default.of("N"), PDFDict_1.default, PDFStream_1.default);
           var R = AP.lookupMaybe(PDFName_1.default.of("R"), PDFDict_1.default, PDFStream_1.default);
-          var D2 = AP.lookupMaybe(PDFName_1.default.of("D"), PDFDict_1.default, PDFStream_1.default);
-          return { normal: N, rollover: R, down: D2 };
+          var D3 = AP.lookupMaybe(PDFName_1.default.of("D"), PDFDict_1.default, PDFStream_1.default);
+          return { normal: N, rollover: R, down: D3 };
         };
         PDFAnnotation2.prototype.getFlags = function() {
           var _a3, _b;
@@ -34682,9 +34682,9 @@ var require_PDFAcroText = __commonJS({
           return void 0;
         };
         PDFAcroText2.prototype.Q = function() {
-          var q = this.dict.lookup(PDFName_1.default.of("Q"));
-          if (q instanceof PDFNumber_1.default)
-            return q;
+          var q2 = this.dict.lookup(PDFName_1.default.of("Q"));
+          if (q2 instanceof PDFNumber_1.default)
+            return q2;
           return void 0;
         };
         PDFAcroText2.prototype.setMaxLength = function(maxLength) {
@@ -36744,19 +36744,19 @@ var require_rotations = __commonJS({
       if (degreeAngle === void 0) {
         degreeAngle = 0;
       }
-      var x2 = rectangle.x, y2 = rectangle.y, w = rectangle.width, h = rectangle.height;
+      var x2 = rectangle.x, y2 = rectangle.y, w2 = rectangle.width, h = rectangle.height;
       var r = exports.reduceRotation(degreeAngle);
       var b = borderWidth / 2;
       if (r === 0)
-        return { x: x2 - b, y: y2 - b, width: w, height: h };
+        return { x: x2 - b, y: y2 - b, width: w2, height: h };
       else if (r === 90)
-        return { x: x2 - h + b, y: y2 - b, width: h, height: w };
+        return { x: x2 - h + b, y: y2 - b, width: h, height: w2 };
       else if (r === 180)
-        return { x: x2 - w + b, y: y2 - h + b, width: w, height: h };
+        return { x: x2 - w2 + b, y: y2 - h + b, width: w2, height: h };
       else if (r === 270)
-        return { x: x2 - b, y: y2 - w + b, width: h, height: w };
+        return { x: x2 - b, y: y2 - w2 + b, width: h, height: w2 };
       else
-        return { x: x2 - b, y: y2 - b, width: w, height: h };
+        return { x: x2 - b, y: y2 - b, width: w2, height: h };
     };
   }
 });
@@ -36779,9 +36779,9 @@ var require_operators = __commonJS({
     var cos = Math.cos;
     var sin = Math.sin;
     var tan2 = Math.tan;
-    exports.concatTransformationMatrix = function(a, b, c2, d, e, f) {
+    exports.concatTransformationMatrix = function(a4, b, c2, d, e, f) {
       return core_1.PDFOperator.of(core_1.PDFOperatorNames.ConcatTransformationMatrix, [
-        objects_1.asPDFNumber(a),
+        objects_1.asPDFNumber(a4),
         objects_1.asPDFNumber(b),
         objects_1.asPDFNumber(c2),
         objects_1.asPDFNumber(d),
@@ -36943,9 +36943,9 @@ var require_operators = __commonJS({
     exports.setTextRenderingMode = function(mode) {
       return core_1.PDFOperator.of(core_1.PDFOperatorNames.SetTextRenderingMode, [objects_1.asPDFNumber(mode)]);
     };
-    exports.setTextMatrix = function(a, b, c2, d, e, f) {
+    exports.setTextMatrix = function(a4, b, c2, d, e, f) {
       return core_1.PDFOperator.of(core_1.PDFOperatorNames.SetTextMatrix, [
-        objects_1.asPDFNumber(a),
+        objects_1.asPDFNumber(a4),
         objects_1.asPDFNumber(b),
         objects_1.asPDFNumber(c2),
         objects_1.asPDFNumber(d),
@@ -37174,77 +37174,77 @@ var require_svgPath = __commonJS({
       return cmds;
     };
     var runners = {
-      M: function(a) {
-        cx = a[0];
-        cy = a[1];
+      M: function(a4) {
+        cx = a4[0];
+        cy = a4[1];
         px = py = null;
         sx = cx;
         sy = cy;
         return operators_1.moveTo(cx, cy);
       },
-      m: function(a) {
-        cx += a[0];
-        cy += a[1];
+      m: function(a4) {
+        cx += a4[0];
+        cy += a4[1];
         px = py = null;
         sx = cx;
         sy = cy;
         return operators_1.moveTo(cx, cy);
       },
-      C: function(a) {
-        cx = a[4];
-        cy = a[5];
-        px = a[2];
-        py = a[3];
-        return operators_1.appendBezierCurve(a[0], a[1], a[2], a[3], a[4], a[5]);
+      C: function(a4) {
+        cx = a4[4];
+        cy = a4[5];
+        px = a4[2];
+        py = a4[3];
+        return operators_1.appendBezierCurve(a4[0], a4[1], a4[2], a4[3], a4[4], a4[5]);
       },
-      c: function(a) {
-        var cmd = operators_1.appendBezierCurve(a[0] + cx, a[1] + cy, a[2] + cx, a[3] + cy, a[4] + cx, a[5] + cy);
-        px = cx + a[2];
-        py = cy + a[3];
-        cx += a[4];
-        cy += a[5];
+      c: function(a4) {
+        var cmd = operators_1.appendBezierCurve(a4[0] + cx, a4[1] + cy, a4[2] + cx, a4[3] + cy, a4[4] + cx, a4[5] + cy);
+        px = cx + a4[2];
+        py = cy + a4[3];
+        cx += a4[4];
+        cy += a4[5];
         return cmd;
       },
-      S: function(a) {
+      S: function(a4) {
         if (px === null || py === null) {
           px = cx;
           py = cy;
         }
-        var cmd = operators_1.appendBezierCurve(cx - (px - cx), cy - (py - cy), a[0], a[1], a[2], a[3]);
-        px = a[0];
-        py = a[1];
-        cx = a[2];
-        cy = a[3];
+        var cmd = operators_1.appendBezierCurve(cx - (px - cx), cy - (py - cy), a4[0], a4[1], a4[2], a4[3]);
+        px = a4[0];
+        py = a4[1];
+        cx = a4[2];
+        cy = a4[3];
         return cmd;
       },
-      s: function(a) {
+      s: function(a4) {
         if (px === null || py === null) {
           px = cx;
           py = cy;
         }
-        var cmd = operators_1.appendBezierCurve(cx - (px - cx), cy - (py - cy), cx + a[0], cy + a[1], cx + a[2], cy + a[3]);
-        px = cx + a[0];
-        py = cy + a[1];
-        cx += a[2];
-        cy += a[3];
+        var cmd = operators_1.appendBezierCurve(cx - (px - cx), cy - (py - cy), cx + a4[0], cy + a4[1], cx + a4[2], cy + a4[3]);
+        px = cx + a4[0];
+        py = cy + a4[1];
+        cx += a4[2];
+        cy += a4[3];
         return cmd;
       },
-      Q: function(a) {
-        px = a[0];
-        py = a[1];
-        cx = a[2];
-        cy = a[3];
-        return operators_1.appendQuadraticCurve(a[0], a[1], cx, cy);
+      Q: function(a4) {
+        px = a4[0];
+        py = a4[1];
+        cx = a4[2];
+        cy = a4[3];
+        return operators_1.appendQuadraticCurve(a4[0], a4[1], cx, cy);
       },
-      q: function(a) {
-        var cmd = operators_1.appendQuadraticCurve(a[0] + cx, a[1] + cy, a[2] + cx, a[3] + cy);
-        px = cx + a[0];
-        py = cy + a[1];
-        cx += a[2];
-        cy += a[3];
+      q: function(a4) {
+        var cmd = operators_1.appendQuadraticCurve(a4[0] + cx, a4[1] + cy, a4[2] + cx, a4[3] + cy);
+        px = cx + a4[0];
+        py = cy + a4[1];
+        cx += a4[2];
+        cy += a4[3];
         return cmd;
       },
-      T: function(a) {
+      T: function(a4) {
         if (px === null || py === null) {
           px = cx;
           py = cy;
@@ -37252,14 +37252,14 @@ var require_svgPath = __commonJS({
           px = cx - (px - cx);
           py = cy - (py - cy);
         }
-        var cmd = operators_1.appendQuadraticCurve(px, py, a[0], a[1]);
+        var cmd = operators_1.appendQuadraticCurve(px, py, a4[0], a4[1]);
         px = cx - (px - cx);
         py = cy - (py - cy);
-        cx = a[0];
-        cy = a[1];
+        cx = a4[0];
+        cy = a4[1];
         return cmd;
       },
-      t: function(a) {
+      t: function(a4) {
         if (px === null || py === null) {
           px = cx;
           py = cy;
@@ -37267,54 +37267,54 @@ var require_svgPath = __commonJS({
           px = cx - (px - cx);
           py = cy - (py - cy);
         }
-        var cmd = operators_1.appendQuadraticCurve(px, py, cx + a[0], cy + a[1]);
-        cx += a[0];
-        cy += a[1];
+        var cmd = operators_1.appendQuadraticCurve(px, py, cx + a4[0], cy + a4[1]);
+        cx += a4[0];
+        cy += a4[1];
         return cmd;
       },
-      A: function(a) {
-        var cmds = solveArc(cx, cy, a);
-        cx = a[5];
-        cy = a[6];
+      A: function(a4) {
+        var cmds = solveArc(cx, cy, a4);
+        cx = a4[5];
+        cy = a4[6];
         return cmds;
       },
-      a: function(a) {
-        a[5] += cx;
-        a[6] += cy;
-        var cmds = solveArc(cx, cy, a);
-        cx = a[5];
-        cy = a[6];
+      a: function(a4) {
+        a4[5] += cx;
+        a4[6] += cy;
+        var cmds = solveArc(cx, cy, a4);
+        cx = a4[5];
+        cy = a4[6];
         return cmds;
       },
-      L: function(a) {
-        cx = a[0];
-        cy = a[1];
+      L: function(a4) {
+        cx = a4[0];
+        cy = a4[1];
         px = py = null;
         return operators_1.lineTo(cx, cy);
       },
-      l: function(a) {
-        cx += a[0];
-        cy += a[1];
+      l: function(a4) {
+        cx += a4[0];
+        cy += a4[1];
         px = py = null;
         return operators_1.lineTo(cx, cy);
       },
-      H: function(a) {
-        cx = a[0];
+      H: function(a4) {
+        cx = a4[0];
         px = py = null;
         return operators_1.lineTo(cx, cy);
       },
-      h: function(a) {
-        cx += a[0];
+      h: function(a4) {
+        cx += a4[0];
         px = py = null;
         return operators_1.lineTo(cx, cy);
       },
-      V: function(a) {
-        cy = a[0];
+      V: function(a4) {
+        cy = a4[0];
         px = py = null;
         return operators_1.lineTo(cx, cy);
       },
-      v: function(a) {
-        cy += a[0];
+      v: function(a4) {
+        cy += a4[0];
         px = py = null;
         return operators_1.lineTo(cx, cy);
       },
@@ -37535,7 +37535,7 @@ var require_operations = __commonJS({
       y2 -= yScale;
       var ox = xScale * KAPPA;
       var oy = yScale * KAPPA;
-      var xe = x2 + xScale * 2;
+      var xe2 = x2 + xScale * 2;
       var ye = y2 + yScale * 2;
       var xm = x2 + xScale;
       var ym = y2 + yScale;
@@ -37543,8 +37543,8 @@ var require_operations = __commonJS({
         operators_1.pushGraphicsState(),
         operators_1.moveTo(x2, ym),
         operators_1.appendBezierCurve(x2, ym - oy, xm - ox, y2, xm, y2),
-        operators_1.appendBezierCurve(xm + ox, y2, xe, ym - oy, xe, ym),
-        operators_1.appendBezierCurve(xe, ym + oy, xm + ox, ye, xm, ye),
+        operators_1.appendBezierCurve(xm + ox, y2, xe2, ym - oy, xe2, ym),
+        operators_1.appendBezierCurve(xe2, ym + oy, xm + ox, ye, xm, ye),
         operators_1.appendBezierCurve(xm - ox, ye, x2, ym + oy, x2, ym),
         operators_1.popGraphicsState()
       ];
@@ -37558,7 +37558,7 @@ var require_operations = __commonJS({
       var y2 = -yScale;
       var ox = xScale * KAPPA;
       var oy = yScale * KAPPA;
-      var xe = x2 + xScale * 2;
+      var xe2 = x2 + xScale * 2;
       var ye = y2 + yScale * 2;
       var xm = x2 + xScale;
       var ym = y2 + yScale;
@@ -37567,8 +37567,8 @@ var require_operations = __commonJS({
         operators_1.rotateRadians(rotations_1.toRadians(config2.rotate)),
         operators_1.moveTo(x2, ym),
         operators_1.appendBezierCurve(x2, ym - oy, xm - ox, y2, xm, y2),
-        operators_1.appendBezierCurve(xm + ox, y2, xe, ym - oy, xe, ym),
-        operators_1.appendBezierCurve(xe, ym + oy, xm + ox, ye, xm, ye),
+        operators_1.appendBezierCurve(xm + ox, y2, xe2, ym - oy, xe2, ym),
+        operators_1.appendBezierCurve(xe2, ym + oy, xm + ox, ye, xm, ye),
         operators_1.appendBezierCurve(xm - ox, ye, x2, ym + oy, x2, ym)
       ];
     };
@@ -38439,7 +38439,7 @@ var require_appearances = __commonJS({
       };
     };
     exports.defaultButtonAppearanceProvider = function(button, widget, font) {
-      var _a3, _b, _c, _d, _e;
+      var _a3, _b, _c, _d, _e2;
       var widgetColor = getDefaultColor(widget);
       var fieldColor = getDefaultColor(button.acroField);
       var widgetFontSize = getDefaultFontSize(widget);
@@ -38477,7 +38477,7 @@ var require_appearances = __commonJS({
         bounds
       });
       var fontSize = Math.min(normalLayout.fontSize, downLayout.fontSize);
-      var textColor = (_e = widgetColor !== null && widgetColor !== void 0 ? widgetColor : fieldColor) !== null && _e !== void 0 ? _e : black;
+      var textColor = (_e2 = widgetColor !== null && widgetColor !== void 0 ? widgetColor : fieldColor) !== null && _e2 !== void 0 ? _e2 : black;
       if (widgetColor || widgetFontSize !== void 0) {
         updateDefaultAppearance(widget, textColor, font, fontSize);
       } else {
@@ -38511,7 +38511,7 @@ var require_appearances = __commonJS({
       var text = (_a3 = textField.getText()) !== null && _a3 !== void 0 ? _a3 : "";
       var borderWidth = (_b = bs === null || bs === void 0 ? void 0 : bs.getWidth()) !== null && _b !== void 0 ? _b : 0;
       var rotation = rotations_1.reduceRotation(ap === null || ap === void 0 ? void 0 : ap.getRotation());
-      var _e = rotations_1.adjustDimsForRotation(rectangle, rotation), width = _e.width, height = _e.height;
+      var _e2 = rotations_1.adjustDimsForRotation(rectangle, rotation), width = _e2.width, height = _e2.height;
       var rotate = operations_1.rotateInPlace(tslib_1.__assign(tslib_1.__assign({}, rectangle), { rotation }));
       var black = colors_1.rgb(0, 0, 0);
       var borderColor = colors_1.componentsToColor(ap === null || ap === void 0 ? void 0 : ap.getBorderColor());
@@ -38599,12 +38599,12 @@ var require_appearances = __commonJS({
         width: width - (borderWidth + padding) * 2,
         height: height - (borderWidth + padding) * 2
       };
-      var _e = layout_1.layoutSinglelineText(text, {
+      var _e2 = layout_1.layoutSinglelineText(text, {
         alignment: alignment_1.TextAlignment.Left,
         fontSize: widgetFontSize !== null && widgetFontSize !== void 0 ? widgetFontSize : fieldFontSize,
         font,
         bounds
-      }), line = _e.line, fontSize = _e.fontSize;
+      }), line = _e2.line, fontSize = _e2.fontSize;
       var textColor = (_c = widgetColor !== null && widgetColor !== void 0 ? widgetColor : fieldColor) !== null && _c !== void 0 ? _c : black;
       if (widgetColor || widgetFontSize !== void 0) {
         updateDefaultAppearance(widget, textColor, font, fontSize);
@@ -39214,7 +39214,7 @@ var require_PDFCheckBox = __commonJS({
           return !!onValue && onValue === this.acroField.getValue();
         };
         PDFCheckBox2.prototype.addToPage = function(page, options) {
-          var _a3, _b, _c, _d, _e, _f;
+          var _a3, _b, _c, _d, _e2, _f;
           utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
@@ -39235,7 +39235,7 @@ var require_PDFCheckBox = __commonJS({
             textColor: options.textColor,
             backgroundColor: options.backgroundColor,
             borderColor: options.borderColor,
-            borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
+            borderWidth: (_e2 = options.borderWidth) !== null && _e2 !== void 0 ? _e2 : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
             page: page.ref
@@ -39435,7 +39435,7 @@ var require_PDFDropdown = __commonJS({
           this.acroField.setFlagTo(core_1.AcroChoiceFlags.CommitOnSelChange, false);
         };
         PDFDropdown2.prototype.addToPage = function(page, options) {
-          var _a3, _b, _c, _d, _e, _f, _g;
+          var _a3, _b, _c, _d, _e2, _f, _g;
           utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
@@ -39456,7 +39456,7 @@ var require_PDFDropdown = __commonJS({
             textColor: options.textColor,
             backgroundColor: options.backgroundColor,
             borderColor: options.borderColor,
-            borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
+            borderWidth: (_e2 = options.borderWidth) !== null && _e2 !== void 0 ? _e2 : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
             page: page.ref
@@ -39631,7 +39631,7 @@ var require_PDFOptionList = __commonJS({
           this.acroField.setFlagTo(core_1.AcroChoiceFlags.CommitOnSelChange, false);
         };
         PDFOptionList2.prototype.addToPage = function(page, options) {
-          var _a3, _b, _c, _d, _e, _f, _g;
+          var _a3, _b, _c, _d, _e2, _f, _g;
           utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
@@ -39652,7 +39652,7 @@ var require_PDFOptionList = __commonJS({
             textColor: options.textColor,
             backgroundColor: options.backgroundColor,
             borderColor: options.borderColor,
-            borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
+            borderWidth: (_e2 = options.borderWidth) !== null && _e2 !== void 0 ? _e2 : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
             page: page.ref
@@ -39804,7 +39804,7 @@ var require_PDFRadioGroup = __commonJS({
           this.acroField.setFlagTo(core_1.AcroButtonFlags.RadiosInUnison, true);
         };
         PDFRadioGroup2.prototype.addOptionToPage = function(option, page, options) {
-          var _a3, _b, _c, _d, _e, _f, _g, _h, _j;
+          var _a3, _b, _c, _d, _e2, _f, _g, _h, _j;
           utils_1.assertIs(option, "option", ["string"]);
           utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
@@ -39813,7 +39813,7 @@ var require_PDFRadioGroup = __commonJS({
             y: (_b = options === null || options === void 0 ? void 0 : options.y) !== null && _b !== void 0 ? _b : 0,
             width: (_c = options === null || options === void 0 ? void 0 : options.width) !== null && _c !== void 0 ? _c : 50,
             height: (_d = options === null || options === void 0 ? void 0 : options.height) !== null && _d !== void 0 ? _d : 50,
-            textColor: (_e = options === null || options === void 0 ? void 0 : options.textColor) !== null && _e !== void 0 ? _e : colors_1.rgb(0, 0, 0),
+            textColor: (_e2 = options === null || options === void 0 ? void 0 : options.textColor) !== null && _e2 !== void 0 ? _e2 : colors_1.rgb(0, 0, 0),
             backgroundColor: (_f = options === null || options === void 0 ? void 0 : options.backgroundColor) !== null && _f !== void 0 ? _f : colors_1.rgb(1, 1, 1),
             borderColor: (_g = options === null || options === void 0 ? void 0 : options.borderColor) !== null && _g !== void 0 ? _g : colors_1.rgb(0, 0, 0),
             borderWidth: (_h = options === null || options === void 0 ? void 0 : options.borderWidth) !== null && _h !== void 0 ? _h : 1,
@@ -40072,7 +40072,7 @@ var require_PDFTextField = __commonJS({
           this.acroField.setFlagTo(core_1.AcroTextFlags.RichText, false);
         };
         PDFTextField2.prototype.addToPage = function(page, options) {
-          var _a3, _b, _c, _d, _e, _f, _g;
+          var _a3, _b, _c, _d, _e2, _f, _g;
           utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
@@ -40093,7 +40093,7 @@ var require_PDFTextField = __commonJS({
             textColor: options.textColor,
             backgroundColor: options.backgroundColor,
             borderColor: options.borderColor,
-            borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
+            borderWidth: (_e2 = options.borderWidth) !== null && _e2 !== void 0 ? _e2 : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
             page: page.ref
@@ -40356,8 +40356,8 @@ var require_PDFForm = __commonJS({
           for (var i = 0, lenFields = fields.length; i < lenFields; i++) {
             var field = fields[i];
             var widgets = field.acroField.getWidgets();
-            for (var j2 = 0, lenWidgets = widgets.length; j2 < lenWidgets; j2++) {
-              var widget = widgets[j2];
+            for (var j3 = 0, lenWidgets = widgets.length; j3 < lenWidgets; j3++) {
+              var widget = widgets[j3];
               var page = this.findWidgetPage(widget);
               var widgetRef = this.findWidgetAppearanceRef(field, widget);
               var xObjectKey = page.node.newXObject("FlatWidget", widgetRef);
@@ -40869,11 +40869,11 @@ var require_PDFDocument = __commonJS({
             options = {};
           }
           return tslib_1.__awaiter(this, void 0, void 0, function() {
-            var _a3, ignoreEncryption, _b, parseSpeed, _c, throwOnInvalidObject, _d, updateMetadata, _e, capNumbers, bytes, context;
+            var _a3, ignoreEncryption, _b, parseSpeed, _c, throwOnInvalidObject, _d, updateMetadata, _e2, capNumbers, bytes, context;
             return tslib_1.__generator(this, function(_f) {
               switch (_f.label) {
                 case 0:
-                  _a3 = options.ignoreEncryption, ignoreEncryption = _a3 === void 0 ? false : _a3, _b = options.parseSpeed, parseSpeed = _b === void 0 ? PDFDocumentOptions_1.ParseSpeeds.Slow : _b, _c = options.throwOnInvalidObject, throwOnInvalidObject = _c === void 0 ? false : _c, _d = options.updateMetadata, updateMetadata = _d === void 0 ? true : _d, _e = options.capNumbers, capNumbers = _e === void 0 ? false : _e;
+                  _a3 = options.ignoreEncryption, ignoreEncryption = _a3 === void 0 ? false : _a3, _b = options.parseSpeed, parseSpeed = _b === void 0 ? PDFDocumentOptions_1.ParseSpeeds.Slow : _b, _c = options.throwOnInvalidObject, throwOnInvalidObject = _c === void 0 ? false : _c, _d = options.updateMetadata, updateMetadata = _d === void 0 ? true : _d, _e2 = options.capNumbers, capNumbers = _e2 === void 0 ? false : _e2;
                   utils_1.assertIs(pdf, "pdf", ["string", Uint8Array, ArrayBuffer]);
                   utils_1.assertIs(ignoreEncryption, "ignoreEncryption", ["boolean"]);
                   utils_1.assertIs(parseSpeed, "parseSpeed", ["number"]);
@@ -41392,8 +41392,8 @@ var require_PDFDocument = __commonJS({
           }
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             var _a3, useObjectStreams, _b, addDefaultPage, _c, objectsPerTick, _d, updateFieldAppearances, form, Writer;
-            return tslib_1.__generator(this, function(_e) {
-              switch (_e.label) {
+            return tslib_1.__generator(this, function(_e2) {
+              switch (_e2.label) {
                 case 0:
                   _a3 = options.useObjectStreams, useObjectStreams = _a3 === void 0 ? true : _a3, _b = options.addDefaultPage, addDefaultPage = _b === void 0 ? true : _b, _c = options.objectsPerTick, objectsPerTick = _c === void 0 ? 50 : _c, _d = options.updateFieldAppearances, updateFieldAppearances = _d === void 0 ? true : _d;
                   utils_1.assertIs(useObjectStreams, "useObjectStreams", ["boolean"]);
@@ -41409,7 +41409,7 @@ var require_PDFDocument = __commonJS({
                   }
                   return [4, this.flush()];
                 case 1:
-                  _e.sent();
+                  _e2.sent();
                   Writer = useObjectStreams ? core_1.PDFStreamWriter : core_1.PDFWriter;
                   return [2, Writer.forContext(this.context, objectsPerTick).serializeToBuffer()];
               }
@@ -41788,7 +41788,7 @@ var require_PDFPage = __commonJS({
           contentStream.push.apply(contentStream, operator);
         };
         PDFPage2.prototype.drawText = function(text, options) {
-          var _a3, _b, _c, _d, _e, _f, _g;
+          var _a3, _b, _c, _d, _e2, _f, _g;
           if (options === void 0) {
             options = {};
           }
@@ -41829,7 +41829,7 @@ var require_PDFPage = __commonJS({
             rotate: (_b = options.rotate) !== null && _b !== void 0 ? _b : rotations_1.degrees(0),
             xSkew: (_c = options.xSkew) !== null && _c !== void 0 ? _c : rotations_1.degrees(0),
             ySkew: (_d = options.ySkew) !== null && _d !== void 0 ? _d : rotations_1.degrees(0),
-            x: (_e = options.x) !== null && _e !== void 0 ? _e : this.x,
+            x: (_e2 = options.x) !== null && _e2 !== void 0 ? _e2 : this.x,
             y: (_f = options.y) !== null && _f !== void 0 ? _f : this.y,
             lineHeight: (_g = options.lineHeight) !== null && _g !== void 0 ? _g : this.lineHeight,
             graphicsState: graphicsStateKey
@@ -41842,7 +41842,7 @@ var require_PDFPage = __commonJS({
           }
         };
         PDFPage2.prototype.drawImage = function(image, options) {
-          var _a3, _b, _c, _d, _e, _f, _g;
+          var _a3, _b, _c, _d, _e2, _f, _g;
           if (options === void 0) {
             options = {};
           }
@@ -41867,14 +41867,14 @@ var require_PDFPage = __commonJS({
             y: (_b = options.y) !== null && _b !== void 0 ? _b : this.y,
             width: (_c = options.width) !== null && _c !== void 0 ? _c : image.size().width,
             height: (_d = options.height) !== null && _d !== void 0 ? _d : image.size().height,
-            rotate: (_e = options.rotate) !== null && _e !== void 0 ? _e : rotations_1.degrees(0),
+            rotate: (_e2 = options.rotate) !== null && _e2 !== void 0 ? _e2 : rotations_1.degrees(0),
             xSkew: (_f = options.xSkew) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             ySkew: (_g = options.ySkew) !== null && _g !== void 0 ? _g : rotations_1.degrees(0),
             graphicsState: graphicsStateKey
           }));
         };
         PDFPage2.prototype.drawPage = function(embeddedPage, options) {
-          var _a3, _b, _c, _d, _e;
+          var _a3, _b, _c, _d, _e2;
           if (options === void 0) {
             options = {};
           }
@@ -41907,12 +41907,12 @@ var require_PDFPage = __commonJS({
             yScale,
             rotate: (_c = options.rotate) !== null && _c !== void 0 ? _c : rotations_1.degrees(0),
             xSkew: (_d = options.xSkew) !== null && _d !== void 0 ? _d : rotations_1.degrees(0),
-            ySkew: (_e = options.ySkew) !== null && _e !== void 0 ? _e : rotations_1.degrees(0),
+            ySkew: (_e2 = options.ySkew) !== null && _e2 !== void 0 ? _e2 : rotations_1.degrees(0),
             graphicsState: graphicsStateKey
           }));
         };
         PDFPage2.prototype.drawSvgPath = function(path7, options) {
-          var _a3, _b, _c, _d, _e, _f, _g, _h, _j;
+          var _a3, _b, _c, _d, _e2, _f, _g, _h, _j;
           if (options === void 0) {
             options = {};
           }
@@ -41951,7 +41951,7 @@ var require_PDFPage = __commonJS({
             scale: options.scale,
             rotate: (_c = options.rotate) !== null && _c !== void 0 ? _c : rotations_1.degrees(0),
             color: (_d = options.color) !== null && _d !== void 0 ? _d : void 0,
-            borderColor: (_e = options.borderColor) !== null && _e !== void 0 ? _e : void 0,
+            borderColor: (_e2 = options.borderColor) !== null && _e2 !== void 0 ? _e2 : void 0,
             borderWidth: (_f = options.borderWidth) !== null && _f !== void 0 ? _f : 0,
             borderDashArray: (_g = options.borderDashArray) !== null && _g !== void 0 ? _g : void 0,
             borderDashPhase: (_h = options.borderDashPhase) !== null && _h !== void 0 ? _h : void 0,
@@ -41960,7 +41960,7 @@ var require_PDFPage = __commonJS({
           }));
         };
         PDFPage2.prototype.drawLine = function(options) {
-          var _a3, _b, _c, _d, _e;
+          var _a3, _b, _c, _d, _e2;
           utils_1.assertIs(options.start, "options.start", [
             [Object, "{ x: number, y: number }"]
           ]);
@@ -41993,12 +41993,12 @@ var require_PDFPage = __commonJS({
             color: (_b = options.color) !== null && _b !== void 0 ? _b : void 0,
             dashArray: (_c = options.dashArray) !== null && _c !== void 0 ? _c : void 0,
             dashPhase: (_d = options.dashPhase) !== null && _d !== void 0 ? _d : void 0,
-            lineCap: (_e = options.lineCap) !== null && _e !== void 0 ? _e : void 0,
+            lineCap: (_e2 = options.lineCap) !== null && _e2 !== void 0 ? _e2 : void 0,
             graphicsState: graphicsStateKey
           }));
         };
         PDFPage2.prototype.drawRectangle = function(options) {
-          var _a3, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
+          var _a3, _b, _c, _d, _e2, _f, _g, _h, _j, _k, _l, _m, _o;
           if (options === void 0) {
             options = {};
           }
@@ -42038,7 +42038,7 @@ var require_PDFPage = __commonJS({
             y: (_b = options.y) !== null && _b !== void 0 ? _b : this.y,
             width: (_c = options.width) !== null && _c !== void 0 ? _c : 150,
             height: (_d = options.height) !== null && _d !== void 0 ? _d : 100,
-            rotate: (_e = options.rotate) !== null && _e !== void 0 ? _e : rotations_1.degrees(0),
+            rotate: (_e2 = options.rotate) !== null && _e2 !== void 0 ? _e2 : rotations_1.degrees(0),
             xSkew: (_f = options.xSkew) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             ySkew: (_g = options.ySkew) !== null && _g !== void 0 ? _g : rotations_1.degrees(0),
             borderWidth: (_h = options.borderWidth) !== null && _h !== void 0 ? _h : 0,
@@ -42059,7 +42059,7 @@ var require_PDFPage = __commonJS({
           this.drawRectangle(tslib_1.__assign(tslib_1.__assign({}, options), { width: size, height: size }));
         };
         PDFPage2.prototype.drawEllipse = function(options) {
-          var _a3, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+          var _a3, _b, _c, _d, _e2, _f, _g, _h, _j, _k, _l;
           if (options === void 0) {
             options = {};
           }
@@ -42097,7 +42097,7 @@ var require_PDFPage = __commonJS({
             y: (_b = options.y) !== null && _b !== void 0 ? _b : this.y,
             xScale: (_c = options.xScale) !== null && _c !== void 0 ? _c : 100,
             yScale: (_d = options.yScale) !== null && _d !== void 0 ? _d : 100,
-            rotate: (_e = options.rotate) !== null && _e !== void 0 ? _e : void 0,
+            rotate: (_e2 = options.rotate) !== null && _e2 !== void 0 ? _e2 : void 0,
             color: (_f = options.color) !== null && _f !== void 0 ? _f : void 0,
             borderColor: (_g = options.borderColor) !== null && _g !== void 0 ? _g : void 0,
             borderWidth: (_h = options.borderWidth) !== null && _h !== void 0 ? _h : 0,
@@ -42249,14 +42249,14 @@ var require_PDFButton = __commonJS({
           this.markAsDirty();
         };
         PDFButton2.prototype.addToPage = function(text, page, options) {
-          var _a3, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+          var _a3, _b, _c, _d, _e2, _f, _g, _h, _j, _k, _l;
           utils_1.assertOrUndefined(text, "text", ["string"]);
           utils_1.assertOrUndefined(page, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           var widget = this.createWidget({
             x: ((_a3 = options === null || options === void 0 ? void 0 : options.x) !== null && _a3 !== void 0 ? _a3 : 0) - ((_b = options === null || options === void 0 ? void 0 : options.borderWidth) !== null && _b !== void 0 ? _b : 0) / 2,
             y: ((_c = options === null || options === void 0 ? void 0 : options.y) !== null && _c !== void 0 ? _c : 0) - ((_d = options === null || options === void 0 ? void 0 : options.borderWidth) !== null && _d !== void 0 ? _d : 0) / 2,
-            width: (_e = options === null || options === void 0 ? void 0 : options.width) !== null && _e !== void 0 ? _e : 100,
+            width: (_e2 = options === null || options === void 0 ? void 0 : options.width) !== null && _e2 !== void 0 ? _e2 : 100,
             height: (_f = options === null || options === void 0 ? void 0 : options.height) !== null && _f !== void 0 ? _f : 50,
             textColor: (_g = options === null || options === void 0 ? void 0 : options.textColor) !== null && _g !== void 0 ? _g : colors_1.rgb(0, 0, 0),
             backgroundColor: (_h = options === null || options === void 0 ? void 0 : options.backgroundColor) !== null && _h !== void 0 ? _h : colors_1.rgb(0.75, 0.75, 0.75),
@@ -42441,7 +42441,7 @@ var require_cjs = __commonJS({
 // node_modules/zod/v3/helpers/util.js
 var util;
 (function(util2) {
-  util2.assertEqual = (_) => {
+  util2.assertEqual = (_2) => {
   };
   function assertIs2(_arg) {
   }
@@ -42491,7 +42491,7 @@ var util;
     return array2.map((val) => typeof val === "string" ? `'${val}'` : val).join(separator);
   }
   util2.joinValues = joinValues2;
-  util2.jsonStringifyReplacer = (_, value) => {
+  util2.jsonStringifyReplacer = (_2, value) => {
     if (typeof value === "bigint") {
       return value.toString();
     }
@@ -45237,21 +45237,21 @@ var ZodDiscriminatedUnion = class _ZodDiscriminatedUnion extends ZodType {
     });
   }
 };
-function mergeValues(a, b) {
-  const aType = getParsedType(a);
+function mergeValues(a4, b) {
+  const aType = getParsedType(a4);
   const bType = getParsedType(b);
-  if (a === b) {
-    return { valid: true, data: a };
+  if (a4 === b) {
+    return { valid: true, data: a4 };
   } else if (aType === ZodParsedType.object && bType === ZodParsedType.object) {
     const bKeys = util.objectKeys(b);
-    const sharedKeys = util.objectKeys(a).filter((key) => bKeys.indexOf(key) !== -1);
-    const newObj = { ...a, ...b };
+    const sharedKeys = util.objectKeys(a4).filter((key) => bKeys.indexOf(key) !== -1);
+    const newObj = { ...a4, ...b };
     if (Object.prototype.hasOwnProperty.call(newObj, "__proto__"))
       delete newObj.__proto__;
     for (const key of sharedKeys) {
       if (key === "__proto__")
         continue;
-      const sharedValue = mergeValues(a[key], b[key]);
+      const sharedValue = mergeValues(a4[key], b[key]);
       if (!sharedValue.valid) {
         return { valid: false };
       }
@@ -45259,12 +45259,12 @@ function mergeValues(a, b) {
     }
     return { valid: true, data: newObj };
   } else if (aType === ZodParsedType.array && bType === ZodParsedType.array) {
-    if (a.length !== b.length) {
+    if (a4.length !== b.length) {
       return { valid: false };
     }
     const newArray = [];
-    for (let index = 0; index < a.length; index++) {
-      const itemA = a[index];
+    for (let index = 0; index < a4.length; index++) {
+      const itemA = a4[index];
       const itemB = b[index];
       const sharedValue = mergeValues(itemA, itemB);
       if (!sharedValue.valid) {
@@ -45273,8 +45273,8 @@ function mergeValues(a, b) {
       newArray.push(sharedValue.data);
     }
     return { valid: true, data: newArray };
-  } else if (aType === ZodParsedType.date && bType === ZodParsedType.date && +a === +b) {
-    return { valid: true, data: a };
+  } else if (aType === ZodParsedType.date && bType === ZodParsedType.date && +a4 === +b) {
+    return { valid: true, data: a4 };
   } else {
     return { valid: false };
   }
@@ -45641,31 +45641,31 @@ var ZodFunction = class _ZodFunction extends ZodType {
       });
     }
     const params = { errorMap: ctx.common.contextualErrorMap };
-    const fn = ctx.data;
+    const fn2 = ctx.data;
     if (this._def.returns instanceof ZodPromise) {
-      const me = this;
+      const me2 = this;
       return OK(async function(...args) {
         const error62 = new ZodError([]);
-        const parsedArgs = await me._def.args.parseAsync(args, params).catch((e) => {
+        const parsedArgs = await me2._def.args.parseAsync(args, params).catch((e) => {
           error62.addIssue(makeArgsIssue(args, e));
           throw error62;
         });
-        const result = await Reflect.apply(fn, this, parsedArgs);
-        const parsedReturns = await me._def.returns._def.type.parseAsync(result, params).catch((e) => {
+        const result = await Reflect.apply(fn2, this, parsedArgs);
+        const parsedReturns = await me2._def.returns._def.type.parseAsync(result, params).catch((e) => {
           error62.addIssue(makeReturnsIssue(result, e));
           throw error62;
         });
         return parsedReturns;
       });
     } else {
-      const me = this;
+      const me2 = this;
       return OK(function(...args) {
-        const parsedArgs = me._def.args.safeParse(args, params);
+        const parsedArgs = me2._def.args.safeParse(args, params);
         if (!parsedArgs.success) {
           throw new ZodError([makeArgsIssue(args, parsedArgs.error)]);
         }
-        const result = Reflect.apply(fn, this, parsedArgs.data);
-        const parsedReturns = me._def.returns.safeParse(result, params);
+        const result = Reflect.apply(fn2, this, parsedArgs.data);
+        const parsedReturns = me2._def.returns.safeParse(result, params);
         if (!parsedReturns.success) {
           throw new ZodError([makeReturnsIssue(result, parsedReturns.error)]);
         }
@@ -46226,9 +46226,9 @@ var ZodPipeline = class _ZodPipeline extends ZodType {
       }
     }
   }
-  static create(a, b) {
+  static create(a4, b) {
     return new _ZodPipeline({
-      in: a,
+      in: a4,
       out: b,
       typeName: ZodFirstPartyTypeKind.ZodPipeline
     });
@@ -46744,17 +46744,17 @@ function assertIs(_arg) {
 function assertNever(_x) {
   throw new Error("Unexpected value in exhaustive check");
 }
-function assert(_) {
+function assert(_2) {
 }
 function getEnumValues(entries) {
   const numericValues = Object.values(entries).filter((v) => typeof v === "number");
-  const values = Object.entries(entries).filter(([k, _]) => numericValues.indexOf(+k) === -1).map(([_, v]) => v);
+  const values = Object.entries(entries).filter(([k, _2]) => numericValues.indexOf(+k) === -1).map(([_2, v]) => v);
   return values;
 }
 function joinValues(array2, separator = "|") {
   return array2.map((val) => stringifyPrimitive(val)).join(separator);
 }
-function jsonStringifyReplacer(_, value) {
+function jsonStringifyReplacer(_2, value) {
   if (typeof value === "bigint")
     return value.toString();
   return value;
@@ -46933,7 +46933,7 @@ var allowsEval = /* @__PURE__ */ cached(() => {
     const F = Function;
     new F("");
     return true;
-  } catch (_) {
+  } catch (_2) {
     return false;
   }
 });
@@ -47054,31 +47054,31 @@ function normalizeParams(_params) {
 function createTransparentProxy(getter) {
   let target;
   return new Proxy({}, {
-    get(_, prop, receiver) {
+    get(_2, prop, receiver) {
       target ?? (target = getter());
       return Reflect.get(target, prop, receiver);
     },
-    set(_, prop, value, receiver) {
+    set(_2, prop, value, receiver) {
       target ?? (target = getter());
       return Reflect.set(target, prop, value, receiver);
     },
-    has(_, prop) {
+    has(_2, prop) {
       target ?? (target = getter());
       return Reflect.has(target, prop);
     },
-    deleteProperty(_, prop) {
+    deleteProperty(_2, prop) {
       target ?? (target = getter());
       return Reflect.deleteProperty(target, prop);
     },
-    ownKeys(_) {
+    ownKeys(_2) {
       target ?? (target = getter());
       return Reflect.ownKeys(target);
     },
-    getOwnPropertyDescriptor(_, prop) {
+    getOwnPropertyDescriptor(_2, prop) {
       target ?? (target = getter());
       return Reflect.getOwnPropertyDescriptor(target, prop);
     },
-    defineProperty(_, prop, descriptor) {
+    defineProperty(_2, prop, descriptor) {
       target ?? (target = getter());
       return Reflect.defineProperty(target, prop, descriptor);
     }
@@ -47170,24 +47170,24 @@ function safeExtend(schema, shape) {
   }
   return clone(schema, mergeDefs(schema._zod.def, { shape: extended(schema, shape) }));
 }
-function merge(a, b) {
+function merge(a4, b) {
   if (!b?._zod?.def) {
     throw new Error("Invalid input to merge: expected an object schema. To merge a plain shape, use `.extend()`.");
   }
-  if (a._zod.def.checks?.length) {
+  if (a4._zod.def.checks?.length) {
     throw new Error(".merge() cannot be used on object schemas containing refinements. Use .safeExtend() instead.");
   }
   const newShape = {};
-  mirrorShape(newShape, a, Reflect.ownKeys(sourceShape(a)));
+  mirrorShape(newShape, a4, Reflect.ownKeys(sourceShape(a4)));
   mirrorShape(newShape, b, Reflect.ownKeys(sourceShape(b)));
-  const def = mergeDefs(a._zod.def, {
+  const def = mergeDefs(a4._zod.def, {
     shape: newShape,
     get catchall() {
       return b._zod.def.catchall;
     },
     checks: b._zod.def.checks ?? []
   });
-  return clone(a, def);
+  return clone(a4, def);
 }
 function partial(Class2, schema, mask, name = "partial") {
   const currDef = schema._zod.def;
@@ -47347,7 +47347,7 @@ function issue(...args) {
   return { ...iss };
 }
 function cleanEnum(obj) {
-  return Object.entries(obj).filter(([k, _]) => {
+  return Object.entries(obj).filter(([k, _2]) => {
     return Number.isNaN(Number.parseInt(k, 10));
   }).map((el) => el[1]);
 }
@@ -47425,11 +47425,11 @@ function derived(computes, table3) {
   }
   return table3;
 }
-function defineBound(proto, key, fn) {
+function defineBound(proto, key, fn2) {
   Object.defineProperty(proto, key, {
     configurable: true,
     get() {
-      return this == null ? fn : own(this, key, fn.bind(this));
+      return this == null ? fn2 : own(this, key, fn2.bind(this));
     },
     set(value) {
       own(this, key, value);
@@ -47501,9 +47501,9 @@ function installLazyProp(inst, key, make, enumerable) {
 }
 var CONSTANT_CATCH = "~constantCatch";
 function constantCatch(value) {
-  const fn = () => value;
-  fn[CONSTANT_CATCH] = true;
-  return fn;
+  const fn2 = () => value;
+  fn2[CONSTANT_CATCH] = true;
+  return fn2;
 }
 
 // node_modules/zod/v4/core/core.js
@@ -47538,7 +47538,7 @@ function $constructor(name, initializer3, proto, params) {
   const zodProto = {};
   function Internals(def) {
     this.def = def;
-    this.constr = _;
+    this.constr = _2;
     this.traits = /* @__PURE__ */ new Set();
   }
   Internals.prototype = zodProto;
@@ -47569,7 +47569,7 @@ function $constructor(name, initializer3, proto, params) {
         members(target, protoMembers);
       }
     }
-    const proto2 = _.prototype;
+    const proto2 = _2.prototype;
     for (const k in proto2) {
       if (!Object.prototype.hasOwnProperty.call(proto2, k))
         continue;
@@ -47582,13 +47582,13 @@ function $constructor(name, initializer3, proto, params) {
   class Definition extends Parent {
   }
   Object.defineProperty(Definition, "name", { value: name });
-  function _(def) {
+  function _2(def) {
     const inst = params?.Parent ? newError(Definition) : this;
     init(inst, def);
     const deferred = inst._zod.deferred;
     if (deferred) {
-      for (const fn of deferred) {
-        fn();
+      for (const fn2 of deferred) {
+        fn2();
       }
       inst._zod.deferred = void 0;
     }
@@ -47597,16 +47597,16 @@ function $constructor(name, initializer3, proto, params) {
       pp(inst);
     return inst;
   }
-  Object.defineProperty(_, "init", { value: init });
-  Object.defineProperty(_, Symbol.hasInstance, {
+  Object.defineProperty(_2, "init", { value: init });
+  Object.defineProperty(_2, Symbol.hasInstance, {
     value: (inst) => {
       if (params?.Parent && inst instanceof params.Parent)
         return true;
       return inst?._zod?.traits?.has(name);
     }
   });
-  Object.defineProperty(_, "name", { value: name });
-  return _;
+  Object.defineProperty(_2, "name", { value: name });
+  return _2;
 }
 var $brand = /* @__PURE__ */ Symbol("zod_brand");
 var $ZodAsyncError = class extends Error {
@@ -47811,7 +47811,7 @@ function toDotPath(_path) {
 }
 function prettifyError(error62) {
   const lines = [];
-  const issues = [...error62.issues].sort((a, b) => (a.path ?? []).length - (b.path ?? []).length);
+  const issues = [...error62.issues].sort((a4, b) => (a4.path ?? []).length - (b.path ?? []).length);
   for (const issue2 of issues) {
     lines.push(`\u2716 ${issue2.message}`);
     if (issue2.path?.length)
@@ -47825,7 +47825,7 @@ function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
 var _parse = (_Err) => {
-  const fn = (schema, value, _ctx, _params) => {
+  const fn2 = (schema, value, _ctx, _params) => {
     const ctx = _ctx ? { ..._ctx, async: false } : { async: false };
     const result = schema._zod.run({ value, issues: [] }, ctx);
     if (result instanceof Promise) {
@@ -47833,28 +47833,28 @@ var _parse = (_Err) => {
     }
     if (result.issues.length) {
       const e = new (_params?.Err ?? _Err)(result.issues.map((iss) => finalizeIssue(iss, ctx, config())));
-      captureStackTrace(e, _params?.callee ?? fn);
+      captureStackTrace(e, _params?.callee ?? fn2);
       throw e;
     }
     return result.value;
   };
-  return fn;
+  return fn2;
 };
 var parse = /* @__PURE__ */ _parse($ZodRealError);
 var _parseAsync = (_Err) => {
-  const fn = async (schema, value, _ctx, params) => {
+  const fn2 = async (schema, value, _ctx, params) => {
     const ctx = _ctx ? { ..._ctx, async: true } : { async: true };
     let result = schema._zod.run({ value, issues: [] }, ctx);
     if (result instanceof Promise)
       result = await result;
     if (result.issues.length) {
       const e = new (params?.Err ?? _Err)(result.issues.map((iss) => finalizeIssue(iss, ctx, config())));
-      captureStackTrace(e, params?.callee ?? fn);
+      captureStackTrace(e, params?.callee ?? fn2);
       throw e;
     }
     return result.value;
   };
-  return fn;
+  return fn2;
 };
 var parseAsync = /* @__PURE__ */ _parseAsync($ZodRealError);
 var _safeParse = (_Err) => (schema, value, _ctx) => {
@@ -47929,36 +47929,36 @@ var validateAsync = async (schema, value, _ctx) => {
 };
 var _encode = (_Err) => {
   const parse3 = _parse(_Err);
-  const fn = (schema, value, _ctx, _params) => {
+  const fn2 = (schema, value, _ctx, _params) => {
     const ctx = _ctx ? { ..._ctx, direction: "backward" } : { direction: "backward" };
-    return parse3(schema, value, ctx, finalizeParams(fn, _params));
+    return parse3(schema, value, ctx, finalizeParams(fn2, _params));
   };
-  return fn;
+  return fn2;
 };
 var encode = /* @__PURE__ */ _encode($ZodRealError);
 var _decode = (_Err) => {
   const parse3 = _parse(_Err);
-  const fn = (schema, value, _ctx, _params) => {
-    return parse3(schema, value, _ctx, finalizeParams(fn, _params));
+  const fn2 = (schema, value, _ctx, _params) => {
+    return parse3(schema, value, _ctx, finalizeParams(fn2, _params));
   };
-  return fn;
+  return fn2;
 };
 var decode = /* @__PURE__ */ _decode($ZodRealError);
 var _encodeAsync = (_Err) => {
   const parseAsync3 = _parseAsync(_Err);
-  const fn = async (schema, value, _ctx, _params) => {
+  const fn2 = async (schema, value, _ctx, _params) => {
     const ctx = _ctx ? { ..._ctx, direction: "backward" } : { direction: "backward" };
-    return await parseAsync3(schema, value, ctx, finalizeParams(fn, _params));
+    return await parseAsync3(schema, value, ctx, finalizeParams(fn2, _params));
   };
-  return fn;
+  return fn2;
 };
 var encodeAsync = /* @__PURE__ */ _encodeAsync($ZodRealError);
 var _decodeAsync = (_Err) => {
   const parseAsync3 = _parseAsync(_Err);
-  const fn = async (schema, value, _ctx, _params) => {
-    return await parseAsync3(schema, value, _ctx, finalizeParams(fn, _params));
+  const fn2 = async (schema, value, _ctx, _params) => {
+    return await parseAsync3(schema, value, _ctx, finalizeParams(fn2, _params));
   };
-  return fn;
+  return fn2;
 };
 var decodeAsync = /* @__PURE__ */ _decodeAsync($ZodRealError);
 var _safeEncode = (_Err) => (schema, value, _ctx) => {
@@ -48637,10 +48637,10 @@ var Doc = class {
     this.closed = closed;
   }
   // the compiler catches a child's throw and keeps writing into this doc, so the indent has to unwind with it
-  indented(fn) {
+  indented(fn2) {
     this.indent += 1;
     try {
-      fn(this);
+      fn2(this);
     } finally {
       this.indent -= 1;
     }
@@ -48686,8 +48686,8 @@ var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   const defChecks = inst._zod.def.checks;
   const checks = inst._zod.traits.has("$ZodCheck") ? [inst, ...defChecks ?? []] : defChecks?.length ? [...defChecks] : [];
   for (const ch of checks) {
-    for (const fn of ch._zod.onattach) {
-      fn(inst);
+    for (const fn2 of ch._zod.onattach) {
+      fn2(inst);
     }
   }
   if (checks.length === 0) {
@@ -48712,13 +48712,13 @@ var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
           continue;
         }
         const currLen = payload.issues.length;
-        const _ = ch._zod.check(payload);
-        if (_ instanceof Promise && ctx?.async === false) {
+        const _2 = ch._zod.check(payload);
+        if (_2 instanceof Promise && ctx?.async === false) {
           throw new $ZodAsyncError();
         }
-        if (asyncResult || _ instanceof Promise) {
+        if (asyncResult || _2 instanceof Promise) {
           asyncResult = (asyncResult ?? Promise.resolve()).then(async () => {
-            await _;
+            await _2;
             const nextLen = payload.issues.length;
             if (nextLen === currLen)
               return;
@@ -48799,7 +48799,7 @@ function standardProps(inst) {
         const r = inst._zod.run({ value, issues: [] }, ctx);
         if (!(r instanceof Promise))
           return toStandardResult(r, ctx);
-      } catch (_) {
+      } catch (_2) {
       }
       return validateAsync2(inst, value);
     },
@@ -48810,11 +48810,11 @@ function standardProps(inst) {
 var $ZodString = /* @__PURE__ */ $constructor("$ZodString", (inst, def) => {
   $ZodType.init(inst, def);
   inst._zod.pattern = def.pattern ?? anyString;
-  inst._zod.parse = (payload, _) => {
+  inst._zod.parse = (payload, _2) => {
     if (def.coerce)
       try {
         payload.value = String(payload.value);
-      } catch (_2) {
+      } catch (_3) {
       }
     if (typeof payload.value === "string")
       return payload;
@@ -48959,7 +48959,7 @@ var $ZodURL = /* @__PURE__ */ $constructor("$ZodURL", (inst, def) => {
       }
       payload.value = def.normalize ? url2.href : stripTabAndNewline(trimmed);
       return;
-    } catch (_) {
+    } catch (_2) {
       payload.issues.push({
         code: "invalid_format",
         format: "url",
@@ -49255,7 +49255,7 @@ var $ZodNumber = /* @__PURE__ */ $constructor("$ZodNumber", (inst, def) => {
     if (def.coerce)
       try {
         payload.value = Number(payload.value);
-      } catch (_) {
+      } catch (_2) {
       }
     const input2 = payload.value;
     if (typeof input2 === "number" && !Number.isNaN(input2) && Number.isFinite(input2)) {
@@ -49283,7 +49283,7 @@ var $ZodBoolean = /* @__PURE__ */ $constructor("$ZodBoolean", (inst, def) => {
     if (def.coerce)
       try {
         payload.value = Boolean(payload.value);
-      } catch (_) {
+      } catch (_2) {
       }
     const input2 = payload.value;
     if (typeof input2 === "boolean")
@@ -49304,7 +49304,7 @@ var $ZodBigInt = /* @__PURE__ */ $constructor("$ZodBigInt", (inst, def) => {
     if (def.coerce)
       try {
         payload.value = BigInt(payload.value);
-      } catch (_) {
+      } catch (_2) {
       }
     if (typeof payload.value === "bigint")
       return payload;
@@ -50038,23 +50038,23 @@ var $ZodIntersection = /* @__PURE__ */ $constructor("$ZodIntersection", (inst, d
     return handleIntersectionResults(payload, left, right);
   };
 });
-function mergeValues2(a, b) {
-  if (a === b) {
-    return { valid: true, data: a };
+function mergeValues2(a4, b) {
+  if (a4 === b) {
+    return { valid: true, data: a4 };
   }
-  if (a instanceof Date && b instanceof Date && +a === +b) {
-    return { valid: true, data: a };
+  if (a4 instanceof Date && b instanceof Date && +a4 === +b) {
+    return { valid: true, data: a4 };
   }
-  if (isPlainObject(a) && isPlainObject(b)) {
+  if (isPlainObject(a4) && isPlainObject(b)) {
     const bKeys = Object.keys(b);
-    const sharedKeys = Object.keys(a).filter((key) => bKeys.indexOf(key) !== -1);
-    const newObj = { ...a, ...b };
+    const sharedKeys = Object.keys(a4).filter((key) => bKeys.indexOf(key) !== -1);
+    const newObj = { ...a4, ...b };
     if (Object.prototype.hasOwnProperty.call(newObj, "__proto__"))
       delete newObj.__proto__;
     for (const key of sharedKeys) {
       if (key === "__proto__")
         continue;
-      const sharedValue = mergeValues2(a[key], b[key]);
+      const sharedValue = mergeValues2(a4[key], b[key]);
       if (!sharedValue.valid) {
         return {
           valid: false,
@@ -50065,13 +50065,13 @@ function mergeValues2(a, b) {
     }
     return { valid: true, data: newObj };
   }
-  if (Array.isArray(a) && Array.isArray(b)) {
-    if (a.length !== b.length) {
+  if (Array.isArray(a4) && Array.isArray(b)) {
+    if (a4.length !== b.length) {
       return { valid: false, mergeErrorPath: [] };
     }
     const newArray = [];
-    for (let index = 0; index < a.length; index++) {
-      const itemA = a[index];
+    for (let index = 0; index < a4.length; index++) {
+      const itemA = a4[index];
       const itemB = b[index];
       const sharedValue = mergeValues2(itemA, itemB);
       if (!sharedValue.valid) {
@@ -50186,8 +50186,8 @@ var $ZodTuple = /* @__PURE__ */ $constructor("$ZodTuple", (inst, def) => {
     for (let i = 0; i < items.length; i++) {
       const r = items[i]._zod.run({ value: input2[i], issues: [] }, ctx);
       if (r instanceof Promise) {
-        proms.push(r.then((rr) => {
-          itemResults[i] = rr;
+        proms.push(r.then((rr2) => {
+          itemResults[i] = rr2;
         }));
       } else {
         itemResults[i] = r;
@@ -51087,7 +51087,7 @@ var $ZodLazy = /* @__PURE__ */ $constructor("$ZodLazy", (inst, def) => {
 var $ZodCustom = /* @__PURE__ */ $constructor("$ZodCustom", (inst, def) => {
   $ZodCheck.init(inst, def);
   $ZodType.init(inst, def);
-  inst._zod.parse = (payload, _) => {
+  inst._zod.parse = (payload, _2) => {
     return payload;
   };
   inst._zod.check = (payload) => {
@@ -59129,18 +59129,18 @@ ${code}` : code : "";
   const factoryCode = `return (input) => {
 ${code}
 }`;
-  let fn;
+  let fn2;
   try {
     const factory = new F(...constantNames, factoryCode);
-    fn = factory(...constantValues);
+    fn2 = factory(...constantValues);
   } catch (err) {
     throw new ZodCompileUnsupportedError(`this schema (generated code failed to evaluate: ${err.message})`);
   }
   if (options?.debug) {
-    fn.code = fullCode;
+    fn2.code = fullCode;
   }
-  fn.definite = ctx.definite;
-  return fn;
+  fn2.definite = ctx.definite;
+  return fn2;
 }
 function addConstant(ctx, value) {
   for (const [name2, v] of ctx.constants) {
@@ -59151,9 +59151,9 @@ function addConstant(ctx, value) {
   ctx.constants.set(name, value);
   return name;
 }
-function addUserConstant(ctx, fn) {
+function addUserConstant(ctx, fn2) {
   ctx.definite = false;
-  return addConstant(ctx, fn);
+  return addConstant(ctx, fn2);
 }
 function newVar(ctx) {
   return `v${ctx.varCounter++}`;
@@ -60547,8 +60547,8 @@ function generatePipeCheck(doc, ctx, schema, accessor) {
     return generateCheck(doc, ctx, def.out, inputOutput);
   }
 }
-function isAsyncFunction(fn) {
-  return typeof fn === "function" && (fn.constructor.name === "AsyncFunction" || fn[Symbol.toStringTag] === "AsyncFunction");
+function isAsyncFunction(fn2) {
+  return typeof fn2 === "function" && (fn2.constructor.name === "AsyncFunction" || fn2[Symbol.toStringTag] === "AsyncFunction");
 }
 function generateCustomCheck(doc, ctx, schema, accessor) {
   const def = schema._zod.def;
@@ -61441,10 +61441,10 @@ function _file(Class2, params) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function _transform(Class2, fn) {
+function _transform(Class2, fn2) {
   return new Class2({
     type: "transform",
-    transform: fn
+    transform: fn2
   });
 }
 // @__NO_SIDE_EFFECTS__
@@ -61532,29 +61532,29 @@ function _promise(Class2, innerType) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function _custom(Class2, fn, _params) {
+function _custom(Class2, fn2, _params) {
   const norm = normalizeParams(_params);
   norm.abort ?? (norm.abort = true);
   const schema = new Class2({
     type: "custom",
     check: "custom",
-    fn,
+    fn: fn2,
     ...norm
   });
   return schema;
 }
 // @__NO_SIDE_EFFECTS__
-function _refine(Class2, fn, _params) {
+function _refine(Class2, fn2, _params) {
   const schema = new Class2({
     type: "custom",
     check: "custom",
-    fn,
+    fn: fn2,
     ...normalizeParams(_params)
   });
   return schema;
 }
 // @__NO_SIDE_EFFECTS__
-function _superRefine(fn, params) {
+function _superRefine(fn2, params) {
   const ch = /* @__PURE__ */ _check((payload) => {
     payload.addIssue = (issue2) => {
       if (typeof issue2 === "string") {
@@ -61571,17 +61571,17 @@ function _superRefine(fn, params) {
         payload.issues.push(issue(_issue));
       }
     };
-    return fn(payload.value, payload);
+    return fn2(payload.value, payload);
   }, params);
   return ch;
 }
 // @__NO_SIDE_EFFECTS__
-function _check(fn, params) {
+function _check(fn2, params) {
   const ch = new $ZodCheck({
     check: "custom",
     ...normalizeParams(params)
   });
-  ch._zod.check = fn;
+  ch._zod.check = fn2;
   return ch;
 }
 // @__NO_SIDE_EFFECTS__
@@ -62599,7 +62599,7 @@ var unionProcessor = (schema, ctx, json2, params) => {
 };
 var intersectionProcessor = (schema, ctx, json2, params) => {
   const def = schema._zod.def;
-  const a = processSchema(def.left, ctx, {
+  const a4 = processSchema(def.left, ctx, {
     ...params,
     path: [...params.path, "allOf", 0]
   });
@@ -62609,7 +62609,7 @@ var intersectionProcessor = (schema, ctx, json2, params) => {
   });
   const isSimpleIntersection = (val) => "allOf" in val && Object.keys(val).length === 1;
   const allOf = [
-    ...isSimpleIntersection(a) ? a.allOf : [a],
+    ...isSimpleIntersection(a4) ? a4.allOf : [a4],
     ...isSimpleIntersection(b) ? b.allOf : [b]
   ];
   json2.allOf = allOf;
@@ -62805,7 +62805,7 @@ var nonoptionalProcessor = (schema, ctx, _json, params) => {
 var UNREPRESENTABLE_DEFAULT = /* @__PURE__ */ Symbol();
 function serializeDefaultValue(value, schema, ctx, json2, params) {
   let unrepresentable = false;
-  const serialized = JSON.stringify(value, (_, val) => {
+  const serialized = JSON.stringify(value, (_2, val) => {
     if (typeof val !== "bigint")
       return val;
     unrepresentable = true;
@@ -62930,7 +62930,7 @@ function toJSONSchema(input2, params) {
     const ctx2 = initializeContext({ ...params, processors: allProcessors });
     const defs = {};
     for (const entry of registry2._idmap.entries()) {
-      const [_, schema] = entry;
+      const [_2, schema] = entry;
       processSchema(schema, ctx2);
     }
     const schemas = {};
@@ -63032,7 +63032,7 @@ var JSONSchemaGenerator = class {
     this.ctx.sharedEmitDoneFor = void 0;
     extractDefs(this.ctx, schema);
     const result = finalize(this.ctx, schema);
-    const { "~standard": _, ...plainResult } = result;
+    const { "~standard": _2, ...plainResult } = result;
     return plainResult;
   }
 };
@@ -63087,8 +63087,8 @@ var ZodMiniType = /* @__PURE__ */ $constructor("ZodMiniType", (inst, def) => {
     reg.add(this, meta3);
     return this;
   },
-  apply(fn, ...args) {
-    return args.length === 0 ? fn(this) : fn(this, ...args);
+  apply(fn2, ...args) {
+    return args.length === 0 ? fn2(this) : fn2(this, ...args);
   }
 });
 var ZodMiniObject = /* @__PURE__ */ $constructor("ZodMiniObject", (inst, def) => {
@@ -63109,7 +63109,7 @@ function object(shape, params) {
 // node_modules/zod/v4/core/visit.js
 var RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
-  const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
+  const fn2 = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
     const h = fnOrHandlers[node2._zod.def.type];
     return h ? h(node2, rewritten) : node2;
   };
@@ -63126,7 +63126,7 @@ function visit(schema, fnOrHandlers) {
       return cached2;
     cache.set(s, RESOLVING);
     const inner = mapInner(s);
-    const mapped = fn(inner, inner !== s);
+    const mapped = fn2(inner, inner !== s);
     cache.set(s, mapped);
     return mapped;
   }
@@ -64004,8 +64004,8 @@ var ZodType2 = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
   superRefine(refinement, params) {
     return this.check(superRefine(refinement, params));
   },
-  overwrite(fn) {
-    return this.check(_overwrite(fn));
+  overwrite(fn2) {
+    return this.check(_overwrite(fn2));
   },
   optional() {
     return optional(this);
@@ -64067,8 +64067,8 @@ var ZodType2 = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
   isNullable() {
     return this.safeParse(null).success;
   },
-  apply(fn, ...args) {
-    return args.length === 0 ? fn(this) : fn(this, ...args);
+  apply(fn2, ...args) {
+    return args.length === 0 ? fn2(this) : fn2(this, ...args);
   },
   // Overrides core's `~standard` to add `jsonSchema`. Must stay a prototype entry: redefining it per instance demotes instances to dictionary mode.
   get "~standard"() {
@@ -65128,10 +65128,10 @@ var ZodTransform = /* @__PURE__ */ $constructor("ZodTransform", (inst, def) => {
     return payload;
   };
 });
-function transform(fn) {
+function transform(fn2) {
   return new ZodTransform({
     type: "transform",
-    transform: fn
+    transform: fn2
   });
 }
 var ZodOptional2 = /* @__PURE__ */ $constructor("ZodOptional", (inst, def) => {
@@ -65358,22 +65358,22 @@ var ZodCustom = /* @__PURE__ */ $constructor("ZodCustom", (inst, def) => {
   ZodType2.init(inst, def);
   inst._zod.processJSONSchema = (ctx, json2, params) => customProcessor(inst, ctx, json2, params);
 });
-function check(fn) {
+function check(fn2) {
   const ch = new $ZodCheck({
     check: "custom"
     // ...util.normalizeParams(params),
   });
-  ch._zod.check = fn;
+  ch._zod.check = fn2;
   return ch;
 }
-function custom(fn, _params) {
-  return _custom(ZodCustom, fn ?? (() => true), _params);
+function custom(fn2, _params) {
+  return _custom(ZodCustom, fn2 ?? (() => true), _params);
 }
-function refine(fn, _params = {}) {
-  return _refine(ZodCustom, fn, _params);
+function refine(fn2, _params = {}) {
+  return _refine(ZodCustom, fn2, _params);
 }
-function superRefine(fn, params) {
-  return _superRefine(fn, params);
+function superRefine(fn2, params) {
+  return _superRefine(fn2, params);
 }
 var describe2 = describe;
 var meta2 = meta;
@@ -65417,10 +65417,10 @@ function json(params) {
   });
   return jsonSchema;
 }
-function preprocess(fn, schema) {
+function preprocess(fn2, schema) {
   return new ZodPreprocess({
     type: "pipe",
-    in: transform(fn),
+    in: transform(fn2),
     out: schema
   });
 }
@@ -68355,7 +68355,7 @@ function parseStringDef(def, refs) {
         case "trim":
           break;
         default:
-          /* @__PURE__ */ ((_) => {
+          /* @__PURE__ */ ((_2) => {
           })(check2);
       }
     }
@@ -68660,7 +68660,7 @@ function parseUnionDef(def, refs) {
       }
     }, []);
     if (types.length === options.length) {
-      const uniqueTypes = types.filter((x2, i, a) => a.indexOf(x2) === i);
+      const uniqueTypes = types.filter((x2, i, a4) => a4.indexOf(x2) === i);
       return {
         type: uniqueTypes.length > 1 ? uniqueTypes : uniqueTypes[0],
         enum: options.reduce((acc, x2) => {
@@ -68864,16 +68864,16 @@ var parsePipelineDef = (def, refs) => {
   } else if (refs.pipeStrategy === "output") {
     return parseDef(def.out._def, refs);
   }
-  const a = parseDef(def.in._def, {
+  const a4 = parseDef(def.in._def, {
     ...refs,
     currentPath: [...refs.currentPath, "allOf", "0"]
   });
   const b = parseDef(def.out._def, {
     ...refs,
-    currentPath: [...refs.currentPath, "allOf", a ? "1" : "0"]
+    currentPath: [...refs.currentPath, "allOf", a4 ? "1" : "0"]
   });
   return {
-    allOf: [a, b].filter((x2) => x2 !== void 0)
+    allOf: [a4, b].filter((x2) => x2 !== void 0)
   };
 };
 
@@ -69019,7 +69019,7 @@ var selectParser = (def, typeName, refs) => {
     case ZodFirstPartyTypeKind.ZodSymbol:
       return void 0;
     default:
-      return /* @__PURE__ */ ((_) => void 0)(typeName);
+      return /* @__PURE__ */ ((_2) => void 0)(typeName);
   }
 };
 
@@ -71289,7 +71289,7 @@ var McpServer = class {
       }
     });
     this.server.setRequestHandler(ListResourcesRequestSchema, async (request, extra) => {
-      const resources = Object.entries(this._registeredResources).filter(([_, resource]) => resource.enabled).map(([uri, resource]) => ({
+      const resources = Object.entries(this._registeredResources).filter(([_2, resource]) => resource.enabled).map(([uri, resource]) => ({
         uri,
         name: resource.name,
         ...resource.metadata
@@ -72377,7 +72377,7 @@ var MistakeDatabase = class _MistakeDatabase {
       all = all.filter((m) => m.errorCauses.some((c2) => c2.toLowerCase() === needle));
     }
     if (filter2.query && filter2.query.trim()) {
-      const q = filter2.query.trim().toLowerCase();
+      const q2 = filter2.query.trim().toLowerCase();
       all = all.filter((m) => {
         const hay = [
           m.title,
@@ -72389,7 +72389,7 @@ var MistakeDatabase = class _MistakeDatabase {
           ...m.tags,
           ...m.errorCauses
         ].join("\n").toLowerCase();
-        return hay.includes(q);
+        return hay.includes(q2);
       });
     }
     if (filter2.limit && filter2.limit > 0) {
@@ -72536,25 +72536,25 @@ var MistakeDatabase = class _MistakeDatabase {
   createPracticeSet(input2) {
     const id = makeId("prc");
     const ts = nowIso();
-    const questions = input2.questions.map((q, idx) => ({
+    const questions = input2.questions.map((q2, idx) => ({
       id: makeId("q"),
       index: idx + 1,
-      type: q.type,
-      promptMd: q.promptMd,
-      options: q.options,
-      correctAnswer: q.correctAnswer,
-      acceptedAnswers: q.acceptedAnswers,
-      rubricMd: q.rubricMd ?? "",
-      explanationMd: q.explanationMd ?? "",
-      sourceMistakeId: q.sourceMistakeId,
+      type: q2.type,
+      promptMd: q2.promptMd,
+      options: q2.options,
+      correctAnswer: q2.correctAnswer,
+      acceptedAnswers: q2.acceptedAnswers,
+      rubricMd: q2.rubricMd ?? "",
+      explanationMd: q2.explanationMd ?? "",
+      sourceMistakeId: q2.sourceMistakeId,
       userAnswer: "",
       isCorrect: null,
       score: null,
-      maxScore: q.maxScore ?? (q.type === "subjective" || q.type === "code" ? 10 : 5),
+      maxScore: q2.maxScore ?? (q2.type === "subjective" || q2.type === "code" ? 10 : 5),
       aiFeedbackMd: "",
       gradedBy: null
     }));
-    const maxTotalScore = questions.reduce((sum, q) => sum + q.maxScore, 0);
+    const maxTotalScore = questions.reduce((sum, q2) => sum + q2.maxScore, 0);
     this.sqlDb.run(
       `INSERT INTO practice_sets (
         id, title, target_topic, subject, source_mistake_ids_json,
@@ -72587,8 +72587,8 @@ var MistakeDatabase = class _MistakeDatabase {
   updatePracticeSet(id, questions, status) {
     const existing = this.getPracticeSetById(id);
     if (!existing) return null;
-    const totalScore = questions.reduce((sum, q) => sum + (q.score ?? 0), 0);
-    const maxTotalScore = questions.reduce((sum, q) => sum + q.maxScore, 0);
+    const totalScore = questions.reduce((sum, q2) => sum + (q2.score ?? 0), 0);
+    const maxTotalScore = questions.reduce((sum, q2) => sum + q2.maxScore, 0);
     const ts = nowIso();
     this.sqlDb.run(
       `UPDATE practice_sets SET questions_json = ?, status = ?, total_score = ?, max_total_score = ?, updated_at = ? WHERE id = ?`,
@@ -72733,16 +72733,16 @@ var MistakeDatabase = class _MistakeDatabase {
       if (bucket) bucket.added += 1;
     }
     const attempts = this.queryAll("SELECT mistake_id, is_correct, created_at FROM practice_attempts");
-    for (const a of attempts) {
+    for (const a4 of attempts) {
       if (subjectFilter && subjectFilter !== "\u5168\u90E8") {
-        const mid = a.mistake_id ? String(a.mistake_id) : "";
+        const mid = a4.mistake_id ? String(a4.mistake_id) : "";
         if (!mid || !mistakeIdSet.has(mid)) continue;
       }
-      const dk = formatDateKey(String(a.created_at));
+      const dk = formatDateKey(String(a4.created_at));
       const bucket = trendMap.get(dk);
       if (bucket) {
         bucket.practiced += 1;
-        if (Number(a.is_correct) === 1) bucket.correct += 1;
+        if (Number(a4.is_correct) === 1) bucket.correct += 1;
       }
     }
     return {
@@ -72762,9 +72762,9 @@ var MistakeDatabase = class _MistakeDatabase {
         label: MASTERY_LABELS[level],
         count: masteryCounts[level]
       })),
-      errorCauseBreakdown: Array.from(causeCounts.entries()).map(([cause, count]) => ({ cause, count })).sort((a, b) => b.count - a.count),
-      subjectBreakdown: Array.from(subjectMap.entries()).map(([subject, data]) => ({ subject, ...data })).sort((a, b) => b.count - a.count),
-      weakPoints: Array.from(weakMap.values()).map((w) => ({ ...w, score: Number(w.score.toFixed(2)) })).sort((a, b) => b.score - a.score || b.mistakeCount - a.mistakeCount).slice(0, 12),
+      errorCauseBreakdown: Array.from(causeCounts.entries()).map(([cause, count]) => ({ cause, count })).sort((a4, b) => b.count - a4.count),
+      subjectBreakdown: Array.from(subjectMap.entries()).map(([subject, data]) => ({ subject, ...data })).sort((a4, b) => b.count - a4.count),
+      weakPoints: Array.from(weakMap.values()).map((w2) => ({ ...w2, score: Number(w2.score.toFixed(2)) })).sort((a4, b) => b.score - a4.score || b.mistakeCount - a4.mistakeCount).slice(0, 12),
       trends: Array.from(trendMap.entries()).map(([date5, data]) => ({ date: date5, ...data }))
     };
   }
@@ -72786,8 +72786,8 @@ function findExistingMistakeFiles(mistakesRoot, mistakeId) {
   const walk = (dir) => {
     for (const entry of readdirSync(dir)) {
       const full = path3.join(dir, entry);
-      const st = statSync(full);
-      if (st.isDirectory()) {
+      const st2 = statSync(full);
+      if (st2.isDirectory()) {
         walk(full);
       } else if (entry.startsWith(`${mistakeId}-`) && entry.endsWith(".md")) {
         matches.push(full);
@@ -72834,7 +72834,7 @@ var MarkdownMirror = class {
     const assetBlock = assets.length > 0 ? [
       "## \u539F\u56FE\u9644\u4EF6",
       "",
-      ...assets.map((a) => `![${a.filename}](../../assets/${a.filename})`),
+      ...assets.map((a4) => `![${a4.filename}](../../assets/${a4.filename})`),
       ""
     ].join("\n") : "";
     const sections = [
@@ -72976,7 +72976,7 @@ ${mistake.analysisMd.trim()}
         ""
       ];
       for (const m of mistakes) {
-        const assets = m.assetIds.map((aid) => this.db.getAssetById(aid)).filter((a) => a !== null);
+        const assets = m.assetIds.map((aid) => this.db.getAssetById(aid)).filter((a4) => a4 !== null);
         parts.push("---", "");
         parts.push(`## [${m.subject}] ${m.title}`);
         parts.push(
@@ -72985,7 +72985,7 @@ ${mistake.analysisMd.trim()}
         );
         parts.push("### \u9898\u76EE", "", m.questionMd.trim(), "");
         if (assets.length > 0) {
-          parts.push(...assets.map((a) => `![${a.filename}](../assets/${a.filename})`), "");
+          parts.push(...assets.map((a4) => `![${a4.filename}](../assets/${a4.filename})`), "");
         }
         if (m.studentAnswerMd.trim()) {
           parts.push("### \u6211\u7684\u4F5C\u7B54", "", m.studentAnswerMd.trim(), "");
@@ -73020,18 +73020,1951 @@ import { fileURLToPath as fileURLToPath2 } from "node:url";
 // node_modules/@modelcontextprotocol/ext-apps/dist/src/server/index.js
 var D = "ui/resourceUri";
 var L = "text/html;profile=mcp-app";
-function j(B, Q, F, V) {
-  let q = F._meta, J = q.ui, Z = q[D], $ = q;
-  if (J?.resourceUri && !Z) $ = { ...q, [D]: J.resourceUri };
-  else if (Z && !J?.resourceUri) $ = { ...q, ui: { ...J, resourceUri: Z } };
-  return B.registerTool(Q, { ...F, _meta: $ }, V);
+function j(B, Q2, F, V2) {
+  let q2 = F._meta, J2 = q2.ui, Z2 = q2[D], $ = q2;
+  if (J2?.resourceUri && !Z2) $ = { ...q2, [D]: J2.resourceUri };
+  else if (Z2 && !J2?.resourceUri) $ = { ...q2, ui: { ...J2, resourceUri: Z2 } };
+  return B.registerTool(Q2, { ...F, _meta: $ }, V2);
 }
-function G(B, Q, F, V, q) {
-  return B.registerResource(Q, F, { mimeType: L, ...V }, q);
+function G(B, Q2, F, V2, q2) {
+  return B.registerResource(Q2, F, { mimeType: L, ...V2 }, q2);
 }
 
 // src/server/exporters.ts
 import path4 from "node:path";
+
+// node_modules/marked/lib/marked.esm.js
+function fe() {
+  return { async: false, breaks: false, extensions: null, gfm: true, hooks: null, pedantic: false, renderer: null, silent: false, tokenizer: null, walkTokens: null };
+}
+var j2 = fe();
+function Ue(a4) {
+  j2 = a4;
+}
+var ge = { exec: () => null };
+function le(a4) {
+  let e = [];
+  return (n) => {
+    let t = Math.max(0, Math.min(3, n - 1)), s = e[t];
+    return s || (s = a4(t), e[t] = s), s;
+  };
+}
+var Ot = /(^|[^\[])\^/g;
+function g(a4, e = "") {
+  let n = typeof a4 == "string" ? a4 : a4.source, t = { replace: (s, r) => {
+    let i = typeof r == "string" ? r : r.source;
+    return i = i.replace(Ot, "$1"), n = n.replace(s, i), t;
+  }, getRegex: () => new RegExp(n, e) };
+  return t;
+}
+var Ke = ((a4 = "") => {
+  try {
+    return !!new RegExp("(?<=1)(?<!1)" + a4);
+  } catch {
+    return false;
+  }
+})();
+var Tt = /(?!-[ \t])(?:\|[ \t]*)?:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*(?:\|[ \t]*)?/;
+var wt = g(/^ *([^\n ].*)\n {0,3}(delimiter)/).replace("delimiter", Tt).getRegex();
+var Qe = /\[[\t\fxX\p{Z}]\]/u;
+var Pt = { codeRemoveIndent: /^(?: {0,3}\t| {1,4})/gm, listInterruptsParagraph: /^ {0,3}(?:[*+-]|0{0,8}1[.)])[ \t]+[^ \t\n]/, indentCodeCompensation: /^( {1,3})(?:`{3}|~{3})/, beginningSpace: /^[ \t]{1,3}/, endingHash: /#$/, startingSpaceChar: /^ /, endingSpaceChar: / $/, endingSpaceTabChar: /[ \t]$/, nonSpaceChar: /[^ ]/, newLineCharGlobal: /\n/g, tabCharGlobal: /\t/g, leadingSpaceTab: /^[ \t]+/, leadingSpaceTabGlobal: /^[ \t]+/gm, multipleSpaceGlobal: /\s+/g, multipleSpaceTabGlobal: /[ \t\r\n]+/g, blankLine: /^[ \t]*$/, doubleBlankLine: /\n[ \t]*\n[ \t]*$/, textIndentedContinuation: /^(?:\n(?: {4}| {0,3}\t)[ \t]*[^ \t\n][^\n]*)+/, blockquoteStart: /^ {0,3}>/, blockquoteSetextReplace: /\n {0,3}((?:=+|-+)[ \t]*)(?=\n|$)/g, blockquoteSetextReplace2: /^ {0,3}>[ \t]?/gm, blockquoteMarkerWhitespace: /^( {0,3}>)(\t[ \t]*)/gm, blockquoteFenceOpen: /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/, blockquoteFenceClose: /^ {0,3}(`{3,}|~{3,})[ \t]*$/, blockquoteListItemStart: /^ {0,3}(?:[*+-]|\d{1,9}[.)])(?:[ \t]|$)/, nestedBlockMarker: /^ {0,3}(?:(?:[*+-]|\d{1,9}[.)])(?: |$)|> ?)/, listSetextUnderline: /^ {0,3}(?:=+|-+)[ \t]*$/, setextContinuationIndent: /\n[ \t]+/g, listReplaceNesting: /^ {1,4}(?=( {4})*[^ ])/g, listIsTask: g(/^marker[ \t]+\S/, "u").replace("marker", Qe).getRegex(), listReplaceTask: g(/^marker[ \t]+/, "u").replace("marker", Qe).getRegex(), listTaskCheckbox: Qe, anyLine: /\n.*\n/, hrefBrackets: /^<(.*)>$/, tableHeader: g(/^header(?:\n|$)/).replace("header", wt).getRegex(), tableDelimiter: /[:|]/, tableDelimiterRow: g(/^(?=[- \t]*[:|])[ \t]*delimiter$/).replace("delimiter", Tt).getRegex(), tableContent: /[^ \t\r\n]/, tableRowBlankLine: /\n[ \t]*$/, tableAlignChars: /^\||\|[ \t]*$/g, tableAlignRight: /^[ \t]*-+:[ \t]*$/, tableAlignCenter: /^[ \t]*:-+:[ \t]*$/, tableAlignLeft: /^[ \t]*:-+[ \t]*$/, startATag: /^<a /i, endATag: /^<\/a>/i, startPreScriptTag: /^<(pre|code|kbd|script)(\s|>)/i, endPreScriptTag: /^<\/(pre|code|kbd|script)(\s|>)/i, startAngleBracket: /^</, endAngleBracket: />$/, pedanticHrefTitle: /^([^'"]*[^\s])\s+(['"])(.*)\2/, unicodeAlphaNumeric: /[\p{L}\p{N}\p{M}\p{Cf}]/u, numericCharacterReference: /&#(?:(\d{1,7})|[Xx]([A-Fa-f0-9]{1,6}));/, numericCharacterReferenceOrAmpersand: /&#(?:(\d{1,7})|[Xx]([A-Fa-f0-9]{1,6}));|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g, escapeTest: /[&<>"']/, escapeReplace: /[&<>"']/g, escapeTestNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/, escapeReplaceNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g, caret: Ot, percentDecode: /%25/g, findPipe: /\|/g, splitPipe: / \|/, slashPipe: /\\\|/g, carriageReturn: /\r\n|\r/g, spaceLine: /^ +$/gm, notSpaceStart: /^\S*/, endingNewline: /\n$/, listItemRegex: (a4) => new RegExp(`^( {0,3}${a4})((?:[	 ][^\\n]*)?(?:\\n|$))`), nextBulletRegex: le((a4) => new RegExp(`^ {0,${a4}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`)), hrRegex: le((a4) => new RegExp(`^ {0,${a4}}((?:-[ 	]*){3,}|(?:_[ 	]*){3,}|(?:\\*[ 	]*){3,})(?:\\n+|$)`)), fencesBeginRegex: le((a4) => new RegExp(`^ {0,${a4}}(?:\`{3,}(?=[^\`\\n]*(?:\\n|$))|~~~)`)), headingBeginRegex: le((a4) => new RegExp(`^ {0,${a4}}#{1,6}(?:[ \\t\\n]|$)`)), pedanticHeadingBeginRegex: le((a4) => new RegExp(`^ {0,${a4}}#`)), htmlBeginRegex: le((a4) => new RegExp(`^ {0,${a4}}(?:</?(?:${Ve})(?:[ \\t]+|\\n|$|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)`, "i")), blockquoteBeginRegex: le((a4) => new RegExp(`^ {0,${a4}}>`)), nestedContainerMarkers: /^(?: {0,3}(?:(?:[*+-]|\d{1,9}[.)])[ \t]+|>[ \t]?))+/, listTextInterrupt: /^(?:[><]|#{1,6}(?:[ \t]|$)|```|~~~|(?:[*+-]|\d{1,9}[.)])(?:[ \t]|$)|(?:=+|-+)[ \t]*$|(?:[-*_][ \t]*){3,}$)|\|/ };
+var on = /^(?:[ \t]*(?:\n|$))+/;
+var an = /^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/;
+var ln = /^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}(?:(?=`)\1`*|(?=~)\1~*)[ \t]*(?=\n|$)|$)/;
+var Le = /^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/;
+var un = /^ {0,3}(#{1,6})(?=[ \t\n]|$)(.*)(?:\n+|$)/;
+var ue = / {0,3}#{1,6}(?:[ \t\n]|$)/;
+var yt = / {0,3}(?:[*+-]|\d{1,9}[.)])/;
+var Ve = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul";
+var Je = g(" {0,3}(?:</?(?:tag)(?:[ \\t]+|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", Ve).getRegex();
+var St = /^(?!bull |blockCode|fences|blockquote|heading|html)((?:.|\n(?![ \t]*\n|listInterrupt|fences|blockquote|heading|hr|html))+?)\n {0,3}(=+|-+)[ \t]*(?:\n+|$)/;
+var Re = (a4, e, n = Pt.listInterruptsParagraph) => g(a4).replace("listInterrupt", n).replace(/bull/g, yt).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, e).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/html/g, Je).getRegex();
+var xt = Re(St, ue);
+var cn = /^(?:bull |blockCode)/;
+var pn = /^(?:[ \t]*(?:\n|$)|listInterrupt|fences|blockquote|heading|hr|html)/;
+var hn = /\n(?:[ \t]*\n|listInterrupt|fences|blockquote|heading|hr|html)/;
+var O = { ...Pt, lheadingStartBlocker: Re(cn, ue), lheadingLineInterrupt: Re(pn, ue), lheadingContInterrupt: Re(hn, ue) };
+var Ct = /^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table|[ \t]+\n)[^\n]+)*)/;
+var dn = /^[^\n]+/;
+var Ye = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+/;
+var fn = g(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<(?:\\.|[^\n<>\\])*>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label", Ye).replace("title", /(?:"(?:\\[^\n]|\\(?=\n)|[^"\\\n]|\n(?![ \t]*\n))*"|'(?:\\[^\n]|\\(?=\n)|[^'\\\n]|\n(?![ \t]*\n))*'|\((?:\\[^\n]|\\(?=\n)|[^()\\\n]|\n(?![ \t]*\n))*\))/).getRegex();
+var gn = g(/^(bull)([ \t][^\n]*?)?(?:\n|$)/).replace(/bull/g, yt).getRegex();
+var et = /<!--(?:-?>|[\s\S]*?(?:-->|$))/;
+var kn = g("^ {0,3}(?:<(script|pre|style|textarea)(?:[\\s>]|$)[\\s\\S]*?(?:</(?:script|pre|style|textarea)>[^\\n]*\\n*|$)|comment[^\\n]*(\\n+|$)|<(?=\\?)[\\s\\S]*?(?:\\?>[^\\n]*\\n*|$)|<![A-Z][\\s\\S]*?(?:>[^\\n]*\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>[^\\n]*\\n*|$)|</?(tag)(?:[ \\t]+|\\n|/?>|$)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!(?:script|pre|style|textarea)(?![a-z0-9-]))([a-z][a-z0-9-]*)(?:attribute)*?[ \\t]*/?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</[a-z][a-z0-9-]*[ \\t]*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))", "i").replace("comment", et).replace("tag", Ve).replace("attribute", /[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*"[^"\n]*"|[ \t]*=[ \t]*'[^'\n]*'|[ \t]*=[ \t]*[^\s"'=<>`]+)?/).getRegex();
+var Ee = (a4, e = ue, n = false) => g(Ct).replace("hr", Le).replace("heading", e).replace("|lheading", "").replace(n ? "table" : "|table", n ? O.tableHeader : "").replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", a4).replace("html", Je).getRegex();
+var It = Ee(O.listInterruptsParagraph);
+var _t = Ee(O.listInterruptsParagraph, ue, true);
+function Lt(a4) {
+  return a4 === _t ? It : a4;
+}
+var tt = / {0,3}(?:[*+-]|\d{1,9}[.)])(?:[ \t]|\n|$)/;
+var mn = Ee(tt);
+var bt = / {0,3}> ?(?:(?!blank)(paragraph)|[^\n]*)(?:\n|$)/;
+var Et = (a4) => g(/^(first)(?:next)*/).replace("first", g(bt).replace("blank", /[ \t]*(?:\n|$)| {4}/).getRegex()).replace("next", g(bt).replace("blank", /[ \t]*(?:\n|$)/).getRegex()).replace(/paragraph/g, a4).getRegex();
+var xn = Et(mn);
+var nt = { blockquote: xn, code: an, def: fn, fences: ln, heading: un, hr: Le, html: kn, lheading: xt, lheadingAfterDef: g(xt).replace("(?: {4}| {0,3}\\t)|", "").getRegex(), list: gn, newline: on, paragraph: It, table: ge, text: dn };
+var bn = g(/^header(?:\n((?:(?! *\n|hr|heading|blockquote|code|fences|list|html).*(?:\n|$))*)\n*|$)/).replace("header", wt).replace("hr", Le).replace("heading", ue).replace("blockquote", " {0,3}>").replace("code", "(?: {4}| {0,3}	)[^\\n]").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", tt).replace("html", Je).getRegex();
+var Rn = { ...nt, table: bn, paragraph: _t };
+var At = / {0,3}#{1,6}(?:\s|$)/;
+var On = Re(St, At, /bull /);
+var Tn = { ...nt, blockquote: Et(Ee(tt, At)), html: g(`^ *(?:comment(?: *\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1>(?: *\\n{2,}|\\s*$)|<tag(?:"[^"]*"|'[^']*'|\\s[^'"/>\\s]*)*?/?>(?: *\\n{2,}|\\s*$))`).replace("comment", et).replace(/tag/g, "(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(), def: /^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/, heading: /^(#{1,6})(.*)(?:\n+|$)/, fences: ge, lheading: /^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/, paragraph: g(Ct).replace("hr", Le).replace("heading", ` *#{1,6} *[^
+]`).replace("|table", "").replace("blockquote", " {0,3}>").replace("|fences", "").replace("|list", "").replace("|html", "").replace("lheading", On).getRegex() };
+var wn = /^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/;
+var Pn = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/;
+var $t = /^( {2,}|\\)\n(?!\s*$)[ \t]*/;
+var yn = /^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/;
+var V = /[\p{P}\p{S}]/u;
+var ke = /[\s\p{P}\p{S}]/u;
+var me = /[^\s\p{P}\p{S}]/u;
+var Sn = g(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, ke).getRegex();
+var Cn = /[\p{Pi}\p{Ps}"']/u;
+var zt = /(?!~)[\p{P}\p{S}]/u;
+var In = /(?!~)[\s\p{P}\p{S}]/u;
+var _n = /(?:[^\s\p{P}\p{S}]|~)/u;
+var Ln = g(/link|precode-code|html/, "g").replace("link", /\[(?:[^\[\]`]|(?<a>`+)[^`]+\k<a>(?!`))*?\]\((?:\\[\s\S]|[^\\\(\)]|\((?:\\[\s\S]|[^\\\(\)])*\))*\)/).replace("precode-", Ke ? "(?<!`)()" : "(^^|[^`])").replace("code", /(?<b>`+)[^`]+\k<b>(?!`)/).replace("html", /<(?! )(?:[^<>]*?>|(?=[^<>]*<))/).getRegex();
+var Mt = /^(?:\*+(?:((?!\*)punct)|([^\s*]))?)|^_+(?:((?!_)punct)|([^\s_]))?/;
+var En = g(Mt, "u").replace(/punct/g, V).getRegex();
+var An = g(Mt, "u").replace(/punct/g, zt).getRegex();
+var $n = /^(?:\*+(?:((?!\*)(?!openQuote)punct)|([^\s*]))?)|^_+(?:((?!_)(?!openQuote)punct)|([^\s_]))?/;
+var zn = g($n, "u").replace(/openQuote/g, Cn).replace(/punct/g, V).getRegex();
+var Bt = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)";
+var Mn = g(Bt, "gu").replace(/notPunctSpace/g, me).replace(/punctSpace/g, ke).replace(/punct/g, V).getRegex();
+var Bn = g(Bt, "gu").replace(/\(\?=\[\\s\]\|\$\)/g, "(?=~*(?:[\\s]|$))").replace(/\(\?=punctSpace\|\$\)/g, "(?=~*(?:punctSpace|$))").replace(/\(\?=notPunctSpace\)/g, `(?=~*${me.source})`).replace(/\(\?=punct\)/g, "(?=~*punct)").replace(/notPunctSpace/g, _n).replace(/punctSpace/g, In).replace(/punct/g, zt).getRegex();
+var Dn = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)[\\s](\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|(?:(?!\\*)punct|notPunctSpace)(\\*+)(?!\\*)(?=notPunctSpace)";
+var qn = g(Dn, "gu").replace(/notPunctSpace/g, me).replace(/punctSpace/g, ke).replace(/punct/g, V).getRegex();
+var Hn = g("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)", "gu").replace(/notPunctSpace/g, me).replace(/punctSpace/g, ke).replace(/punct/g, V).getRegex();
+var jn = "^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)[\\s](_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)|(?:(?!_)punct|notPunctSpace)(_+)(?!_)(?=notPunctSpace)";
+var Fn = g(jn, "gu").replace(/notPunctSpace/g, me).replace(/punctSpace/g, ke).replace(/punct/g, V).getRegex();
+var Nn = g(/^~~?(?:((?!~)punct)|[^\s~])/, "u").replace(/punct/g, V).getRegex();
+var vn = "^[^~]+(?=[^~])|(?!~)punct(~~?)(?=[\\s]|$)|notPunctSpace(~~?)(?!~)(?=punctSpace|$)|(?!~)punctSpace(~~?)(?=notPunctSpace)|[\\s](~~?)(?!~)(?=punct)|(?!~)punct(~~?)(?!~)(?=punct)|notPunctSpace(~~?)(?=notPunctSpace)";
+var Zn = g(vn, "gu").replace(/notPunctSpace/g, me).replace(/punctSpace/g, ke).replace(/punct/g, V).getRegex();
+var Gn = /\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/g;
+var Wn = g(/(`+)(?:[^`]|[^`][\s\S]*?[^`])\1(?!`)|`+|\\(punct)/, "gu").replace(/punct/g, V).getRegex();
+var Un = g(/^<(scheme:[^ \x00-\x1f<>]*|email)>/).replace("scheme", /[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email", /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex();
+var Qn = g(et).replace("(?:-->|$)", "-->").getRegex();
+var Kn = g("^comment|^</[a-zA-Z][a-zA-Z0-9-]*\\s*>|^<[a-zA-Z][a-zA-Z0-9-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment", Qn).replace("attribute", /\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex();
+var Dt = /\[(?:\\[\s\S]|[^\[\]\\])*\]/;
+var _e = g(/(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\])|[^\[\]\\`])*?/).replace("brackets", Dt).getRegex();
+var Ae = /\\[^ \t\n\x00-\x1f]|\\(?=[ \t\n])|[^ \t\n\x00-\x1f\\()]/;
+var Xn = g(/\((?:char)*\)/).replace("char", Ae).getRegex();
+var Vn = g(/\((?:char|p1)*\)/).replace("char", Ae).replace("p1", Xn).getRegex();
+var Jn = g(/\((?:char|p2)*\)/).replace("char", Ae).replace("p2", Vn).getRegex();
+var Yn = g(/(?!<)(?:char|p3)+/).replace("char", Ae).replace("p3", Jn).getRegex();
+var er = g(/^!?\[(label)\]\([ \t\n]*(href)(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)(title))?[ \t\n]*\)/).replace("label", _e).replace("href", g(/<(?:\\.|[^\n<>\\])*>|bareHref|(?=\))/).replace("bareHref", Yn).getRegex()).replace("title", /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^()\\])*\)/).getRegex();
+var tr = g(/^!?\[(label)\]\[(ref)\]/).replace("label", _e).replace("ref", Ye).getRegex();
+var nr = g(/^!?\[(ref)\](?:\[\])?/).replace("ref", Ye).getRegex();
+var Rt = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\]){1,999}/;
+var rr = g(/(?:[^\[\]\\`]*(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\]))){0,999}?[^\[\]\\`]*?/).replace("brackets", Dt).getRegex();
+var sr = g("reflink|nolink(?!\\()", "g").replace("reflink", g(/^!?\[(label)\]\[(ref)\]/).replace("label", rr).replace("ref", Rt).getRegex()).replace("nolink", g(/^!?\[(ref)\](?:\[\])?/).replace("ref", Rt).getRegex()).getRegex();
+var rt = /[hH][tT][tT][pP][sS]?|[fF][tT][pP]/;
+var qt = /[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/;
+var Ht = g(/[A-Za-z0-9._+-]+@domain/).replace("domain", qt).getRegex();
+var ir = g(/(?:mailto:email|xmpp:email(?:\/[A-Za-z0-9@.]+)?)/).replace(/email/g, Ht).getRegex();
+var st = { anyPunctuation: Gn, anyPunctuationOutsideCode: Wn, autolink: Un, blockSkip: Ln, br: $t, code: Pn, del: ge, delLDelim: ge, delRDelim: ge, emStrongLDelim: En, emStrongRDelimAst: Mn, emStrongRDelimUnd: Hn, escape: wn, link: er, nolink: nr, punctuation: Sn, reflink: tr, reflinkSearch: sr, tag: Kn, text: yn, url: ge };
+var or = { ...st, emStrongLDelim: zn, emStrongRDelimAst: qn, emStrongRDelimUnd: Fn, link: g(/^!?\[(label)\]\((.*?)\)/).replace("label", _e).getRegex(), reflink: g(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label", _e).getRegex() };
+function jt(a4) {
+  return g(/^(?:emailHead[^a-zA-Z0-9](?=emailProtocol)|(`+|~+|[^`~])(?:(?=[`~])|(?= {2,}\n)|emailAhead[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocolStart(?:protocol):\/\/|wwwStart|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9](?=emailProtocol)emailTail)))/).replace("emailHead", a4 ? /[A-Za-z0-9.+-]+(?=@)|/ : "").replace("emailAhead", a4 ? /(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|/ : "").replace("emailTail", a4 ? /|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)/ : "").replace("protocolStart", Ke ? "(?<![a-zA-Z])" : "").replace("protocol", rt).replace(/emailProtocol/g, /(?:mailto|xmpp):/).replace("wwwStart", Ke ? "(?<![^\\s*_~(])www\\." : "www\\.").getRegex();
+}
+function Ft(a4) {
+  return g(a4).replace("\\b_", "\\b_| {2,}\\n").replace(/\{2,\}/g, "*").getRegex();
+}
+var Oe = { ...st, emStrongRDelimAst: Bn, emStrongLDelim: An, delLDelim: Nn, delRDelim: Zn, url: g(/^emailProtocol|^((?:protocol):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/).replace("emailProtocol", ir).replace("protocol", rt).replace("email", g(Ht).replace("@", "(@)").getRegex()).getRegex(), del: /^(~~?)(?=[^\s~])((?:\\[\s\S]|[^\\])*?(?:\\[\s\S]|[^\s~\\]))\1(?=[^~]|$)/, text: jt(true) };
+var Nt = { ...Oe, br: g($t).replace("{2,}", "*").getRegex(), text: Ft(Oe.text) };
+var Xe = { bare: g(/(^|[^A-Za-z0-9._+-])[A-Za-z0-9._+-]+(?=@domain)/, "g").replace("domain", qt).getRegex(), urlStart: g(/^(?:(?:protocol):\/\/|www\.[a-zA-Z0-9-]|(?:mailto|xmpp):)/).replace("protocol", rt).getRegex(), text: jt(false) };
+var ar = { ...Xe, text: Ft(Xe.text) };
+function vt(a4) {
+  if (a4.url === Oe.url) {
+    if (a4.text === Oe.text) return Xe;
+    if (a4.text === Nt.text) return ar;
+  }
+}
+var Te = { normal: nt, gfm: Rn, pedantic: Tn };
+var J = { normal: st, gfm: Oe, breaks: Nt, pedantic: or };
+var lr = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+var Zt = (a4) => lr[a4];
+function D2(a4, e) {
+  if (e) {
+    if (O.escapeTest.test(a4)) return a4.replace(O.escapeReplace, Zt);
+  } else if (O.escapeTestNoEncode.test(a4)) return a4.replace(O.escapeReplaceNoEncode, Zt);
+  return a4;
+}
+function Wt(a4) {
+  return O.numericCharacterReference.test(a4) ? a4.replace(O.numericCharacterReferenceOrAmpersand, (e, n, t) => {
+    if (n === void 0 && t === void 0) return "&amp;";
+    let s = n === void 0 ? Number.parseInt(t, 16) : Number.parseInt(n, 10);
+    return s === 0 || s > 1114111 || s >= 55296 && s <= 57343 ? "\uFFFD" : s === 38 ? "&amp;" : String.fromCodePoint(s);
+  }) : a4;
+}
+function it(a4) {
+  try {
+    a4 = encodeURI(a4).replace(O.percentDecode, "%");
+  } catch {
+    return null;
+  }
+  return a4;
+}
+function $e(a4, e) {
+  let t = a4.replace(O.findPipe, (s, r, i) => {
+    let o = r;
+    for (; i[o - 1] === "\\"; ) o--;
+    return (r - o) % 2 ? "|" : " |";
+  }).split(O.splitPipe);
+  if (O.tableContent.test(t[0]) || t.shift(), t.length > 0 && !O.tableContent.test(t[t.length - 1]) && t.pop(), e) for (t.length > e && (t.length = e); t.length < e; ) t.push("");
+  for (let s = 0; s < t.length; s++) {
+    let r = t[s], i = r.search(O.tableContent);
+    if (i === -1) {
+      t[s] = "";
+      continue;
+    }
+    let o = r.length;
+    for (; !O.tableContent.test(r[o - 1]); ) o--;
+    t[s] = r.slice(i, o).replace(O.slashPipe, "|");
+  }
+  return t;
+}
+function Q(a4, e) {
+  let n = a4.length;
+  for (; n > 0 && a4[n - 1] === e; ) n--;
+  return a4.slice(0, n);
+}
+function ze(a4) {
+  let e = a4.length;
+  for (; e > 0; ) {
+    let n = a4.charCodeAt(e - 1);
+    if (n !== 32 && n !== 9 && n !== 10) break;
+    e--;
+  }
+  return a4.slice(0, e);
+}
+function ot(a4) {
+  let e = a4.split(`
+`), n = e.length - 1;
+  for (; n >= 0 && O.blankLine.test(e[n]); ) n--;
+  return e.length - n <= 2 ? a4 : e.slice(0, n + 1).join(`
+`);
+}
+function xe(a4, e = false) {
+  let n = e ? O.multipleSpaceGlobal : O.multipleSpaceTabGlobal, t = a4.trim().replace(n, " ").toLowerCase();
+  return t.includes("\u0131") ? t.split("\u0131").map((s) => s.toUpperCase().toLowerCase()).join("\u0131") : t.toUpperCase().toLowerCase();
+}
+function at(a4, e) {
+  if (a4.indexOf(e[0]) === -1 && a4.indexOf(e[1]) === -1) return -1;
+  let n = 0;
+  for (let t = 0; t < a4.length; t++) if (a4[t] === "\\") t++;
+  else if (a4[t] === e[0]) n++;
+  else if (a4[t] === e[1] && (n--, n < 0)) return t;
+  return n > 0 ? -2 : -1;
+}
+var ur = `?!.,:*_'"~`;
+function cr(a4) {
+  return a4 >= 48 && a4 <= 57 || a4 >= 65 && a4 <= 90 || a4 >= 97 && a4 <= 122;
+}
+function Ut(a4) {
+  let e = a4.length, n;
+  for (; e > 0; ) {
+    let t = a4[e - 1];
+    if (t === ")") {
+      if (n === void 0) {
+        n = 0;
+        for (let s = 0; s < e; s++) a4[s] === "(" ? n-- : a4[s] === ")" && n++;
+      }
+      if (n <= 0) break;
+      n--, e--;
+    } else if (t === ";") {
+      let s = e - 2;
+      for (; s >= 0 && cr(a4.charCodeAt(s)); ) s--;
+      e = s >= 0 && s < e - 2 && a4[s] === "&" ? s : e - 1;
+    } else if (ur.includes(t)) e--;
+    else break;
+  }
+  return e;
+}
+var te = /* @__PURE__ */ new WeakMap();
+function lt(a4) {
+  let e = { "*": -1, _: -1 }, n = -1, t = a4.length;
+  for (let s = 0; s < t; s++) {
+    let r = a4[s];
+    if (r !== "*" && r !== "_" && r !== "~") continue;
+    let i = s === 0 ? `
+` : a4[s - 1], o = s + 1;
+    for (; o < t && a4[o] === r; ) o++;
+    i !== " " && i !== "	" && i !== `
+` && i !== "\r" && i !== "\f" && (r === "~" ? n = s : e[r] = s), s = o - 1;
+  }
+  return { maskedSrc: a4, lastPossibleEmStrongCloserIndex: e, lastPossibleDelCloserIndex: n };
+}
+function Gt(a4) {
+  let e = { "*": [], _: [] }, n = { "*": [], _: [] }, t = a4.length;
+  for (let r = 0; r < t; r++) {
+    let i = a4[r];
+    if (i !== "*" && i !== "_") continue;
+    let o = r === 0 ? `
+` : a4[r - 1], u = r + 1;
+    for (; u < t && a4[u] === i; ) u++;
+    o !== " " && o !== "	" && o !== `
+` && o !== "\r" && o !== "\f" && (e[i].push(r), n[i].push(u - r)), r = u - 1;
+  }
+  let s = { "*": [], _: [] };
+  for (let r of ["*", "_"]) {
+    let i = n[r], o = new Array(i.length), u = 0;
+    for (let c2 = i.length - 1; c2 >= 0; c2--) u += i[c2], o[c2] = u;
+    s[r] = o;
+  }
+  return { closerRunStarts: e, closerCharSuffix: s };
+}
+function Qt(a4, e, n) {
+  let t = e === void 0 ? {} : lt(e);
+  n && (t.tag = n);
+  let s = te.get(a4);
+  s ? s.push(t) : te.set(a4, [t]);
+}
+function Kt(a4) {
+  let e = te.get(a4);
+  e && (e.pop(), e.length === 0 && te.delete(a4));
+}
+function Me(a4, e, n) {
+  let t = te.get(a4)?.at(-1);
+  return t?.maskedSrc === e ? t.lastPossibleEmStrongCloserIndex[n] : lt(e).lastPossibleEmStrongCloserIndex[n];
+}
+function Xt(a4, e, n, t) {
+  let s = te.get(a4)?.at(-1), r;
+  s && s.maskedSrc === e ? (s.closerRunIndex || (s.closerRunIndex = Gt(e)), r = s.closerRunIndex) : r = Gt(e);
+  let i = r.closerRunStarts[n], o = 0, u = i.length;
+  for (; o < u; ) {
+    let c2 = o + u >>> 1;
+    i[c2] < t ? o = c2 + 1 : u = c2;
+  }
+  return o < i.length ? r.closerCharSuffix[n][o] : 0;
+}
+function Be(a4, e) {
+  let n = te.get(a4)?.at(-1);
+  return n?.maskedSrc === e ? n.lastPossibleDelCloserIndex : lt(e).lastPossibleDelCloserIndex;
+}
+function ut(a4, e) {
+  let n = te.get(a4)?.at(-1)?.tag;
+  return n && n.currentSrc === e ? n : void 0;
+}
+function we(a4, e) {
+  let n = a4.lastGt ??= a4.src.lastIndexOf(">");
+  if (n <= e) return false;
+  let t = a4.src, s = t.charCodeAt(e + 1);
+  return s === 63 ? (a4.lastPiEnd ??= t.lastIndexOf("?>")) >= e + 2 : s === 33 ? t.charCodeAt(e + 2) === 45 && t.charCodeAt(e + 3) === 45 ? (a4.lastCommentEnd ??= t.lastIndexOf("-->")) >= e + 2 : t.startsWith("<![CDATA[", e) ? (a4.lastCdataEnd ??= t.lastIndexOf("]]>")) >= e + 9 : n >= e + 3 : true;
+}
+function De(a4, e = 0) {
+  let n = e, t = "";
+  for (let s of a4) if (s === "	") {
+    let r = 4 - n % 4;
+    t += " ".repeat(r), n += r;
+  } else t += s, n++;
+  return t;
+}
+function ct(a4, e, n) {
+  let t = n.blockquoteFenceClose.exec(a4)?.[1];
+  return t && t[0] === e[0] && t.length >= e.length;
+}
+function Vt(a4, e) {
+  let n = 0, t = 0;
+  for (; a4[t] === " " || a4[t] === "	"; ) {
+    let s = a4[t] === "	" ? 4 - n % 4 : 1;
+    if (n + s > e) return n < e ? " ".repeat(n + s - e) + a4.slice(t + 1) : a4.slice(t);
+    n += s, t++;
+  }
+  return a4.slice(t);
+}
+function Jt(a4) {
+  let e = "", n = 0;
+  for (let t = 0; t < a4.length; t++) {
+    let s = a4[t], r = "", i = 0, o = 0, u = 0, c2 = 0, l = 0;
+    for (; l < s.length && u < c2 + 4; l++) if (s[l] === " " || s[l] === "	") u += s[l] === " " ? 1 : 4 - u % 4;
+    else if (s[l] === ">" && (!e || i < n)) r += " ".repeat(u - r.length) + ">", u++, i++, o = l + 1, c2 = u + +(s[o] === " " || s[o] === "	");
+    else break;
+    i !== n && (e = "");
+    let h = i ? r + " ".repeat(u - r.length) + s.slice(l) : s, p = h.slice(c2);
+    if (e) {
+      if (!ct(p, e, O)) {
+        s[o] === "	" && r.length % 4 !== 3 && (r += " ".repeat(4 - r.length % 4), o++), a4[t] = r + s.slice(o);
+        continue;
+      }
+      e = "";
+    } else {
+      if (O.blockquoteListItemStart.test(p)) break;
+      e = O.blockquoteFenceOpen.exec(p)?.[1] ?? "", n = i;
+    }
+    a4[t] = h;
+  }
+}
+var Ne = J.normal.tag;
+var ht = J.normal.autolink;
+function pr(a4, e) {
+  let n = "";
+  for (let t = 0; t < a4.length; t++) {
+    if (a4[t] === "`") {
+      let s = e.inline.code.exec(a4.slice(t));
+      if (s) {
+        n += s[0], t += s[0].length - 1;
+        continue;
+      }
+    }
+    if (a4[t] === "\\" && (a4[t + 1] === "[" || a4[t + 1] === "]")) {
+      n += a4[t + 1], t++;
+      continue;
+    }
+    n += a4[t];
+  }
+  return n;
+}
+function Yt(a4, e, n, t, s) {
+  let r = e.href, i = e.title || null, o = pr(a4[1], s), u = a4[0].charAt(0) === "!", c2 = t.state.inLink, l = t.state.linkEmitted, h = t.state.inRawBlock;
+  t.state.inLink = true, t.state.linkEmitted = false;
+  let p = t.inlineTokens(a4[1]), f = t.state.linkEmitted;
+  if (t.state.linkEmitted = l, t.state.inLink = c2, !u) {
+    if (f) {
+      t.state.inRawBlock = h;
+      return;
+    }
+    t.state.linkEmitted = true;
+  }
+  return { type: u ? "image" : "link", raw: n, href: r, title: i, text: o, tokens: p };
+}
+function hr(a4, e, n, t) {
+  let s = n.other.indentCodeCompensation.exec(a4);
+  if (s === null) return e;
+  let r = s[1].length;
+  return e.split(`
+`).map((i) => {
+    let o = n.other.beginningSpace.exec(i);
+    if (o === null) return i;
+    let [u] = o, c2 = u.indexOf("	");
+    if (c2 !== -1 && c2 < r) {
+      if (t) return " ".repeat(4 - r) + i.slice(c2 + 1);
+      if (a4[r] === "~") return i;
+    }
+    return i.slice(Math.min(u.length, r));
+  }).join(`
+`);
+}
+function qe(a4, e, n) {
+  return a4.includes("	") ? a4.replace(n.leadingSpaceTab, (t) => De(t, e)) : a4;
+}
+function He(a4) {
+  let e = a4.indexOf(`
+`);
+  return e < 0 ? a4 : a4.slice(0, e);
+}
+function en(a4, e, n) {
+  let t = e.listTextInterrupt.exec(a4);
+  return !t || n && t[0] === "|";
+}
+function tn(a4, e, { other: n }) {
+  if (a4 === "?") return a4;
+  if (a4) return ct(e, a4, n) ? "" : a4;
+  let t = 0;
+  for (; t < 3 && e[t] === " "; ) t++;
+  return e[t] === "<" || e[t] === ">" || n.blockquoteListItemStart.test(e) ? "?" : e[t] !== "`" && e[t] !== "~" ? "" : n.blockquoteFenceOpen.exec(e)?.[1] ?? "";
+}
+function dr(a4, e, n, t, s) {
+  let r = n.split(`
+`), i = 0, o = 0;
+  for (let u of a4) {
+    if (!e.startsWith(u.raw, i)) return;
+    let c2 = o, l = u.raw.split(`
+`);
+    if (i += u.raw.length, o += l.length - 1, u.type !== "code" || u.codeBlockStyle === "indented") continue;
+    let h = l.at(-1) ? l : l.slice(0, -1), p = s.blockquoteFenceOpen.exec(h[0])?.[1], f = s.blockquoteFenceClose.exec(h.at(-1))?.[1];
+    if (!p) continue;
+    let d = s.indentCodeCompensation.exec(u.raw)?.[1].length ?? 0, P = r.slice(c2 + 1, c2 + h.length - (f?.[0] === p[0] && f.length >= p.length ? 1 : 0));
+    if (!P.some((L2) => L2.includes("	"))) continue;
+    let x2 = P.map((L2) => Vt(L2, t + d)).join(`
+`);
+    u.text = !x2 || x2.endsWith(`
+`) ? x2 + `
+` : x2;
+  }
+}
+function nn(a4, e, n) {
+  let t = a4, s;
+  for (; !e.test(t) && (s = n.other.nestedBlockMarker.exec(t)); ) t = t.slice(s[0].length);
+  return t;
+}
+function rn(a4, e, n, t, s) {
+  if (!e.includes("<")) return false;
+  let r = t.inline.tag === Ne, i = t.inline.autolink === ht, o = r || i ? ut(s, a4) ?? { src: a4, currentSrc: a4 } : void 0, u = o ? o.src.length - a4.length : 0, c2 = o ? o.lastGt ??= o.src.lastIndexOf(">") : 0;
+  if (r && i && c2 <= u + n) return false;
+  for (let l = 0; l < e.length; l++) {
+    if (e[l] === "\\") {
+      l++;
+      continue;
+    }
+    if (e[l] === "`") {
+      let d = t.inline.code.exec(e.slice(l));
+      if (d) {
+        l += d[0].length - 1;
+        continue;
+      }
+    }
+    if (e[l] !== "<") continue;
+    let h = u + n + l;
+    if (r && i && c2 <= h) return false;
+    let p = a4.slice(n + l), f = (!r || we(o, h) ? t.inline.tag.exec(p) : null) || (!i || c2 > h ? t.inline.autolink.exec(p) : null);
+    if (f) {
+      if (f[0].length > e.length - l) return true;
+      l += f[0].length - 1;
+    }
+  }
+  return false;
+}
+function pt(a4) {
+  if (!a4) return false;
+  let e = a4.length - 1;
+  for (; e >= 0 && a4[e].type === "space"; ) {
+    if (a4[e].raw.includes(`
+`)) return false;
+    e--;
+  }
+  let n = a4[e];
+  return !n || n.raw.endsWith(`
+`) ? false : n.type === "paragraph" || n.type === "text" || n.type === "def" ? true : n.type === "list" ? pt(n.items.at(-1)?.tokens) : n.type === "blockquote" ? pt(n.tokens) : false;
+}
+function je(a4, e) {
+  return e?.lineColumn?.(a4.length - a4.indexOf(`
+`) - 1) === -1;
+}
+function Fe(a4, e) {
+  if (!a4 || !e.other.tableDelimiter.test(a4[2])) return;
+  let n = $e(a4[1]), t = $e(a4[2]);
+  if (n.length === t.length) return [n, t];
+}
+var fr = /* @__PURE__ */ new Set(["code", "heading", "hr", "html", "table"]);
+var w = class a {
+  options;
+  rules;
+  lexer;
+  constructor(e) {
+    this.options = e || j2;
+  }
+  space(e) {
+    let n = this.rules.block.newline.exec(e);
+    if (n && n[0].length > 0) return { type: "space", raw: n[0] };
+  }
+  code(e) {
+    let n = this.lexer?.state.lastToken?.type;
+    if (!this.options.pedantic && (n === "def" || this.options.gfm && (n === "paragraph" || n === "text"))) return;
+    let t = this.rules.block.code.exec(e);
+    if (t) {
+      let s = this.options.pedantic ? t[0] : ot(t[0]), r = s.replace(this.rules.other.codeRemoveIndent, "");
+      return { type: "code", raw: s, codeBlockStyle: "indented", text: r };
+    }
+  }
+  fences(e) {
+    let n = this.rules.block.fences.exec(e);
+    if (n) {
+      let t = n[0], s = hr(t, n[3] || "", this.rules, this.lexer.state.top && !this.lexer.state.inBlockquote);
+      n[3] !== void 0 && (s === "" || s.endsWith(`
+`)) && (s += `
+`);
+      let r = n[2];
+      if (r) {
+        let i = 0, o = r.length;
+        for (; i < o && (r[i] === " " || r[i] === "	"); ) i++;
+        for (; o > i && (r[o - 1] === " " || r[o - 1] === "	"); ) o--;
+        r = r.slice(i, o).replace(this.rules.inline.anyPunctuation, "$1");
+      }
+      return { type: "code", raw: t, lang: r, text: s };
+    }
+  }
+  heading(e) {
+    let n = this.rules.block.heading.exec(e);
+    if (n) {
+      let t = n[2].trim();
+      if (this.rules.other.endingHash.test(t)) {
+        let s = Q(t, "#");
+        (this.options.pedantic || !s || this.rules.other.endingSpaceTabChar.test(s)) && (t = s.trim());
+      }
+      return { type: "heading", raw: Q(n[0], `
+`), depth: n[1].length, text: t, tokens: this.lexer.inline(t) };
+    }
+  }
+  hr(e) {
+    let n = this.rules.block.hr.exec(e);
+    if (n) return { type: "hr", raw: Q(n[0], `
+`) };
+  }
+  blockquote(e) {
+    let n = this.rules.block.blockquote.exec(e);
+    if (n) {
+      let t = Q(n[0], `
+`).split(`
+`), s = t.length, r = [], i = [], { pedantic: o, gfm: u } = this.options, c2 = u && !o, { state: l } = this.lexer, { other: h } = this.rules, { top: p, lineColumn: f, inBlockquote: d, lastToken: P } = l, x2 = n[0].includes("	"), L2 = f && x2 ? /* @__PURE__ */ new Map() : void 0, $ = 0, k = 0, E = 0, m, z2 = "";
+      l.inBlockquote = true, l.lineColumn = L2 && ((b) => L2.get($ - 1 - b) ?? 0);
+      try {
+        for (; k < s; ) {
+          let b = m ? s : k;
+          for (; b < s && !h.blockquoteStart.test(t[b]) && !(b > k && c2 && h.tableDelimiterRow.test(t[b])); ) b++;
+          for (; b < s && h.blockquoteStart.test(t[b]); ) b++;
+          let R = t.slice(k, b);
+          x2 && !m && p && !d && Jt(R);
+          let S = E;
+          for (let I = 0; I < R.length; I++) {
+            let y2 = R[I];
+            if (y2[0] === ">" || h.blockquoteStart.test(y2)) {
+              let T = y2.indexOf(">") + 1;
+              y2 = y2.slice(T);
+              let F = y2[0] === " " || y2[0] === "	";
+              if (x2) {
+                let A = (f?.(e.length - S) ?? 0) + T;
+                y2[0] === "	" && m?.type !== "blockquote" && (y2 = qe(y2, A, h)), L2?.set($, A + Number(F));
+              }
+              F && (y2 = y2.slice(1));
+            } else !m && I && h.listSetextUnderline.test(y2) ? y2 = "    " + y2.trimStart() : m?.type === "list" && c2 && h.tableDelimiterRow.test(y2) && (y2 = y2.trimStart());
+            S += t[k + I].length + 1, $ += y2.length + 1, R[I] = y2;
+          }
+          let M = R.join(`
+`);
+          if (m) {
+            let I = m.raw + z2, y2 = I + `
+` + M;
+            l.lastToken = i.at(-1), l.top = p;
+            let T = this[m.type](y2);
+            i.push(T);
+            let F = T.raw.slice(I.length).split(`
+`).length - 1;
+            if (m.type === "blockquote") {
+              y2.slice(T.raw.length) === `
+` && (F = R.length);
+              let A = r.pop();
+              r.push(A.slice(0, Math.max(0, A.length - z2.length - m.text.length)) + T.text);
+            }
+            for (let A = 0; A < F; A++) {
+              let pe = t[k++];
+              E += pe.length + 1, m.type === "list" && r.push(h.blockquoteStart.test(pe) ? R[A] : pe);
+            }
+            if (m = void 0, k === s || !h.blockquoteStart.test(t[k])) break;
+            continue;
+          }
+          if (k = b, E = S, r.push(M), l.top = true, l.lastToken = P, this.lexer.blockTokens(M, i, true), b === s) break;
+          let C = i.length - 1;
+          if (z2 = "", !o) for (; i[C]?.type === "space"; ) z2 = i[C--].raw + z2;
+          let G2 = i[C]?.type;
+          if (fr.has(G2) || G2 === "list" && !o && !pt(i[C].items.at(-1)?.tokens)) break;
+          (G2 === "blockquote" || G2 === "list") && (m = i[C], i.length = C);
+        }
+      } finally {
+        l.lineColumn = f, l.top = p, l.inBlockquote = d, l.lastToken = P;
+      }
+      return { type: "blockquote", raw: e.slice(0, E - 1), tokens: i, text: r.join(`
+`) };
+    }
+  }
+  list(e) {
+    let { block: n, other: t } = this.rules, s = n.list.exec(e);
+    if (s) {
+      let { state: r, inlineQueue: i } = this.lexer, { pedantic: o, gfm: u } = this.options, c2 = u && !o;
+      if (!o && r.lastToken?.type === "text" && !t.listInterruptsParagraph.test(e)) return;
+      let l = e, h = s[1].trim(), p = h.length > 1, f = { type: "list", raw: "", ordered: p, start: p ? +h.slice(0, -1) : "", loose: false, items: [] }, d = t.listItemRegex(p ? "\\d{1,9}\\" + h.slice(-1) : o ? "[*+-]" : "\\" + h), { lineColumn: P, top: x2 } = r, L2 = [], $ = false, k = !this.options.pedantic && this.fences === a.prototype.fences && !this.options.extensions?.block?.length, E = [];
+      for (; e && (s = d.exec(e)) && !n.hr.test(e); ) {
+        let b = "", R, S = P?.(e.length) ?? 0, M = e;
+        e = e.slice(s[0].length);
+        let C = He(s[2]), G2 = s[1].length, I = o ? De(C, G2) : qe(C, S + G2, t), y2 = t.blankLine.test(I), T = y2 ? He(e) : "", F = y2 ? 1 : I.search(t.nonSpaceChar);
+        F > 4 && (F = 1);
+        let A = o ? 2 : G2 + F;
+        if (o ? b = I.replace(t.leadingSpaceTab, "") : y2 || (I = I.slice(F), b = I), y2 && t.blankLine.test(T)) do
+          e = e.slice(T.length + 1), T = He(e);
+        while (e && t.blankLine.test(T));
+        else if (e) {
+          let he = t.nextBulletRegex(A), de = t.hrRegex(A), gt = t.fencesBeginRegex(A), kt = (o ? t.pedanticHeadingBeginRegex : t.headingBeginRegex)(A), mt = t.htmlBeginRegex(A), sn = t.blockquoteBeginRegex(A), re = false, B = o ? -2 : -1, be = 0, ye = 0, Se = "";
+          for (; e; ) {
+            let ve = He(e);
+            if (T = o ? ve.replace(t.listReplaceNesting, "  ") : ve, he.test(T) || sn.test(T) || gt.test(T) || kt.test(T) || mt.test(T) || de.test(T)) break;
+            let se = o ? T : qe(T, 0, t);
+            if (se.search(t.nonSpaceChar) >= A || t.blankLine.test(T)) b += `
+` + se.slice(A), re = false;
+            else {
+              if (y2) break;
+              let ee = c2 && t.tableDelimiterRow.test(T);
+              if (!o && !re) {
+                let N = false, W = "";
+                for (let v of b.slice(ye).split(`
+`)) {
+                  if (Se = tn(Se, v, this.rules), B === -2) continue;
+                  let oe = v.search(t.nonSpaceChar);
+                  if (ye += v.length + 1, W && (oe < 0 || oe >= B)) {
+                    W = tn(W, v.slice(B), this.rules);
+                    continue;
+                  }
+                  if (W = "", ee && oe < 0 && B > 0 && !be) {
+                    N = true;
+                    continue;
+                  }
+                  if (N && oe >= B + 4) continue;
+                  if (N = false, B >= 0 && oe >= 0) {
+                    let U = v.slice(oe);
+                    if (oe >= B + 4 || en(U, t, ee) || ee && t.blockquoteListItemStart.test(U) && !t.listInterruptsParagraph.test(U)) continue;
+                  }
+                  B = -1;
+                  let X = ee ? De(v, S + A) : v, ae = X.includes("	") ? X : nn(X, de, this.rules), Ce = ae.search(t.nonSpaceChar);
+                  if (Ce < 0) continue;
+                  let Ie = ae.slice(Ce);
+                  if (Ce < 4 && en(Ie, t, ee)) {
+                    B = X.length - Ie.length;
+                    let U = X.indexOf(">");
+                    ee && U >= 0 && U < B && (B = U), be = ae === X ? B + 4 : 0;
+                  } else if (ee && ae !== X && !t.blockquoteStart.test(X)) {
+                    if (Ie[0] === "<") {
+                      let U = ae + b.slice(ye - 1);
+                      n.html.exec(U)?.[0] === U && (W = "?");
+                    } else W = t.blockquoteFenceOpen.exec(ae)?.[1] ?? "";
+                    B = X.length - ae.length, be = 0, N = true;
+                  } else Ce < 4 && "`~<".includes(Ie[0]) && (B = -2);
+                }
+                if (W || Se && Se !== "?") break;
+                N && (B = -1);
+              }
+              let ie = I;
+              if (!o && !b.includes(`
+`) && !I.includes("	") && (ie = nn(I, de, this.rules), t.blankLine.test(ie))) break;
+              let Ze = !re && ie.replace(t.tabCharGlobal, "    ").search(t.nonSpaceChar) >= 4;
+              if (!re) {
+                if (Ze && B < 0 || gt.test(ie) || kt.test(ie) || mt.test(ie) || de.test(ie)) break;
+                if (!o) {
+                  let N = I.replace(t.nestedContainerMarkers, "");
+                  if (n.fences.test(N) || n.heading.test(N) || n.hr.test(N)) break;
+                }
+              }
+              let Ge = !o && t.listSetextUnderline.test(T) && (Ze || re || !T.includes("	") && n.lheading.test(`${I}
+${T}`)) ? " ".repeat(Ze ? be : B >= 0 && !be ? 0 : 4) + T.trimStart() : T;
+              ee && ((R ??= /* @__PURE__ */ new Set()).add(b.length + 1), Ge = T.trimStart());
+              let We = !o && !re && se.startsWith("    ") ? n.list.exec(I) : null;
+              if (We?.[2]) {
+                let N = We[1].length, W = qe(We[2], N, t), v = W.search(t.nonSpaceChar);
+                v > 0 && v <= 4 && !t.nestedBlockMarker.test(W.slice(v)) && se.search(t.nonSpaceChar) >= N + v && t.listInterruptsParagraph.test(se.slice(N + v)) && (Ge = `    ${se}`);
+              }
+              b += `
+` + Ge, ye = b.length + 1, re = true;
+            }
+            y2 = t.blankLine.test(T), e = e.slice(ve.length + 1), I = se.slice(A);
+          }
+        }
+        let pe = M.slice(0, M.length - e.length);
+        if (f.loose || (f.loose = $, $ = t.doubleBlankLine.test(pe)), R || c2 && b.includes("	") && b.split(`
+`).some((he) => t.tableDelimiterRow.test(he.trimStart().replace(t.nestedContainerMarkers, "")))) {
+          let he = f.items.length;
+          L2[he] = (de) => R?.has(f.items[he].text.length - de) ? -1 : S + A;
+        }
+        f.items.push({ type: "list_item", raw: pe, task: !!u && t.listIsTask.test(b), loose: false, text: b, tokens: [] }), k && E.push(A);
+      }
+      let m = f.items.at(-1);
+      if (m) m.raw = ze(m.raw), m.text = ze(m.text);
+      else return;
+      f.raw = ze(l.slice(0, l.length - e.length));
+      let z2 = [];
+      for (let b = 0; b < f.items.length; b++) {
+        let R = f.items[b];
+        r.top = false, z2.push(i.length), r.lineColumn = L2[b];
+        try {
+          R.tokens = this.lexer.blockTokens(R.text, []);
+        } finally {
+          r.lineColumn = P, r.top = x2;
+        }
+        if (k && R.raw.includes("	") && R.tokens.some((S) => S.type === "code") && dr(R.tokens, R.text, R.raw, E[b], t), !f.loose) {
+          for (let S of R.tokens) if (S.type === "space" && t.anyLine.test(S.raw)) {
+            f.loose = true;
+            break;
+          }
+        }
+      }
+      for (let b = 0; b < f.items.length; b++) {
+        let R = f.items[b], S = R.tokens[0];
+        if (R.task && (S?.type === "text" || S?.type === "paragraph")) {
+          R.text = R.text.replace(t.listReplaceTask, ""), S.raw = S.raw.replace(t.listReplaceTask, ""), S.text = S.text.replace(t.listReplaceTask, "");
+          for (let C = z2[b]; C < i.length; C++) if (i[C].tokens === S.tokens) {
+            i[C].src = i[C].src.replace(t.listReplaceTask, "");
+            break;
+          }
+          let M = t.listTaskCheckbox.exec(R.raw);
+          if (M) {
+            let C = { type: "checkbox", raw: M[0] + " ", checked: M[0][1] === "x" || M[0][1] === "X" };
+            R.checked = C.checked, f.loose ? S.tokens ? (S.raw = C.raw + S.raw, S.text = C.raw + S.text, S.tokens.unshift(C)) : R.tokens.unshift({ type: "paragraph", raw: C.raw, text: C.raw, tokens: [C] }) : R.tokens.unshift(C);
+          }
+        } else R.task && (R.task = false);
+        if (f.loose) {
+          R.loose = true;
+          for (let M of R.tokens) M.type === "text" && (M.type = "paragraph");
+        }
+      }
+      return f;
+    }
+  }
+  html(e) {
+    let n = this.rules.block.html.exec(e);
+    if (n) {
+      let t = this.lexer.state.lastToken?.type;
+      if (!this.options.pedantic && (t === "paragraph" || t === "text") && !this.rules.other.htmlBeginRegex(4).test(e)) return;
+      let s = ot(n[0]);
+      return { type: "html", block: true, raw: s, pre: n[1] === "pre" || n[1] === "script" || n[1] === "style", text: s };
+    }
+  }
+  def(e) {
+    let n = this.rules.block.def.exec(e);
+    if (n) {
+      if (!this.rules.other.startAngleBracket.test(n[2]) && at(n[2], "()") !== -1) return;
+      let t = xe(n[1], this.options.pedantic), s = n[2] ? n[2].replace(this.rules.other.hrefBrackets, "$1").replace(this.rules.inline.anyPunctuation, "$1") : "", r = n[3] ? n[3].substring(1, n[3].length - 1).replace(this.rules.inline.anyPunctuation, "$1") : n[3];
+      return { type: "def", tag: t, raw: Q(n[0], `
+`), href: s, title: r };
+    }
+  }
+  table(e) {
+    let { block: n, other: t } = this.rules, s;
+    if (this.options.gfm && !this.options.pedantic) {
+      let h = e.includes(`
+`) && t.tableHeader.exec(e);
+      if (!h) return;
+      if (s = Fe(h, this.rules), !s || je(e, this.lexer?.state)) {
+        this.lexer && (this.lexer.state.rejectedTable = h[0]);
+        return;
+      }
+    }
+    let r = n.table.exec(e);
+    if (!r || (s ??= Fe(r, this.rules), !s)) return;
+    let [i, o] = s, u = r[3] && t.tableContent.test(r[3]) ? r[3].replace(t.tableRowBlankLine, "").split(`
+`) : [], c2 = o.map((h) => t.tableAlignRight.test(h) ? "right" : t.tableAlignCenter.test(h) ? "center" : t.tableAlignLeft.test(h) ? "left" : null), l = (h, p) => h.map((f, d) => ({ text: f, tokens: this.lexer.inline(f), header: p, align: c2[d] }));
+    return { type: "table", raw: Q(r[0], `
+`), header: l(i, true), align: c2, rows: u.map((h) => l($e(h, i.length), false)) };
+  }
+  lheading(e) {
+    let { block: n, other: t } = this.rules, r = (!this.options.pedantic && this.lexer?.state.lastToken?.type === "def" ? n.lheadingAfterDef : n.lheading).exec(e);
+    if (r) {
+      if (this.options.gfm && !this.options.pedantic && t.tableDelimiter.test(r[1])) for (let o = 0, u; (u = r[1].indexOf(`
+`, o)) >= 0; o = u + 1) {
+        let c2 = t.tableHeader.exec(r[1].slice(o));
+        if (c2 && !je(e.slice(o), this.lexer?.state)) {
+          if (Fe(c2, this.rules)) {
+            this.lexer && (this.lexer.state.lheadingTableStop = e.length - o);
+            return;
+          }
+          break;
+        }
+      }
+      let i = r[1].trim();
+      return !this.options.pedantic && i.includes(`
+`) && (i = i.replace(t.setextContinuationIndent, `
+`)), { type: "heading", raw: Q(r[0], `
+`), depth: r[2].charAt(0) === "=" ? 1 : 2, text: i, tokens: this.lexer.inline(i) };
+    }
+  }
+  paragraph(e) {
+    let { block: n, other: t } = this.rules, s = this.lexer.state.rejectedTable, i = (s && e.startsWith(s) ? Lt(n.paragraph) : n.paragraph).exec(e);
+    if (i) {
+      let o = i[1].endsWith(`
+`) ? i[1].slice(0, -1) : i[1], u = o.indexOf(`
+`) === -1 && o.charCodeAt(0) > 32 ? o : o.replace(t.leadingSpaceTabGlobal, "");
+      return { type: "paragraph", raw: i[0], text: u, tokens: this.lexer.inline(u) };
+    }
+  }
+  text(e) {
+    let { block: n, other: t } = this.rules, s = n.text.exec(e);
+    if (s) {
+      let r = this.lexer?.state, i = this.options.gfm && !this.options.pedantic, o = t.textIndentedContinuation.exec(e.slice(s[0].length))?.[0] ?? "", u = s[0] + o;
+      if (o && i) {
+        let l = u.lastIndexOf(`
+`), h = e.slice(l + 1);
+        Fe(t.tableHeader.exec(h), this.rules) && !je(h, r) && (u = u.slice(0, l));
+      }
+      let c2 = u;
+      return i && (o || je(e, r) || r?.inBlockquote && r.lastToken?.type === "text") ? c2 = u.replace(t.leadingSpaceTabGlobal, "") : o && (c2 = s[0] + o.replace(t.codeRemoveIndent, "")), { type: "text", raw: u, text: c2, tokens: this.lexer.inline(c2) };
+    }
+  }
+  escape(e) {
+    if (e.charCodeAt(0) !== 92) return;
+    let n = this.rules.inline.escape.exec(e);
+    if (n) return { type: "escape", raw: n[0], text: n[1] };
+  }
+  tag(e) {
+    if (e.charCodeAt(0) !== 60) return;
+    if (this.rules.inline.tag === Ne) {
+      let t = ut(this, e);
+      if (t && !we(t, t.src.length - e.length)) return;
+    }
+    let n = this.rules.inline.tag.exec(e);
+    if (n) return !this.lexer.state.inLink && this.rules.other.startATag.test(n[0]) ? this.lexer.state.inLink = true : this.lexer.state.inLink && this.rules.other.endATag.test(n[0]) && (this.lexer.state.inLink = false), !this.lexer.state.inRawBlock && this.rules.other.startPreScriptTag.test(n[0]) ? this.lexer.state.inRawBlock = true : this.lexer.state.inRawBlock && this.rules.other.endPreScriptTag.test(n[0]) && (this.lexer.state.inRawBlock = false), { type: "html", raw: n[0], inLink: this.lexer.state.inLink, inRawBlock: this.lexer.state.inRawBlock, block: false, text: n[0] };
+  }
+  link(e) {
+    if (this.lexer.state.linkParenPossible === false) return;
+    let n = e.charCodeAt(0);
+    if (n !== 91 && n !== 33) return;
+    let t = this.rules.inline.link.exec(e);
+    if (t) {
+      let s = t[0].charAt(0) === "!" ? 2 : 1;
+      if (!this.options.pedantic && rn(e, t[1], s, this.rules, this)) return;
+      let r = t[2].trim();
+      if (!this.options.pedantic && this.rules.other.startAngleBracket.test(r)) {
+        if (!this.rules.other.endAngleBracket.test(r)) return;
+        let c2 = Q(r.slice(0, -1), "\\");
+        if ((r.length - c2.length) % 2 === 0) return;
+      } else {
+        let c2 = at(t[2], "()");
+        if (c2 === -2) return;
+        if (c2 > -1) {
+          let h = (t[0].charAt(0) === "!" ? 5 : 4) + t[1].length + c2;
+          t[2] = t[2].substring(0, c2), t[0] = t[0].substring(0, h).trim(), t[3] = "";
+        }
+      }
+      let i = Q(t[0].slice(0, -1), "\\");
+      if ((t[0].length - i.length) % 2 === 0) return;
+      let o = t[2], u = "";
+      if (this.options.pedantic) {
+        let c2 = this.rules.other.pedanticHrefTitle.exec(o);
+        c2 && (o = c2[1], u = c2[3]);
+      } else u = t[3] ? t[3].slice(1, -1) : "";
+      return this.options.pedantic && (o = o.trim()), this.rules.other.startAngleBracket.test(o) && (this.options.pedantic && !this.rules.other.endAngleBracket.test(r) ? o = o.slice(1) : o = o.slice(1, -1)), Yt(t, { href: o && o.replace(this.rules.inline.anyPunctuation, "$1"), title: u && u.replace(this.rules.inline.anyPunctuation, "$1") }, t[0], this.lexer, this.rules);
+    }
+  }
+  reflink(e, n) {
+    let t = e.charCodeAt(0);
+    if (t !== 91 && t !== 33) return;
+    let s;
+    if ((s = this.rules.inline.reflink.exec(e)) || (s = this.rules.inline.nolink.exec(e))) {
+      let r = s[0].charAt(0) === "!" ? 2 : 1;
+      if (!this.options.pedantic && rn(e, s[1], r, this.rules, this)) return;
+      let i = n[xe(s[2] || s[1], this.options.pedantic)];
+      if (!i) {
+        let o = s[0].charAt(0);
+        return { type: "text", raw: o, text: o };
+      }
+      return Yt(s, i, s[0], this.lexer, this.rules);
+    }
+  }
+  emStrong(e, n, t = "") {
+    let s = e[0];
+    if (s !== "*" && s !== "_") return;
+    let r = n.length - e.length, i = Me(this, n, s);
+    if (i <= r) return;
+    let o = this.rules.inline.emStrongLDelim.exec(e);
+    if (!o || !o[1] && !o[2] && !o[3] && !o[4]) return;
+    let u = t === s, c2 = r;
+    for (; !this.options.pedantic && c2 > 0 && n[c2 - 1] === s; ) c2--;
+    let l = [...n.slice(Math.max(0, c2 - 2), c2)].at(-1) ?? "", h = l === "*" || l === "_" || this.rules.inline.punctuation.test(l);
+    c2 < r && (t = l);
+    let p = c2 < r ? h : t === "*" || t === "_" || this.rules.inline.punctuation.test(t);
+    if (o[4] && this.rules.other.unicodeAlphaNumeric.test(t)) return;
+    let f = o[1] || o[3] || "";
+    if (!f || !t || p) {
+      let d = [...o[0]].length - 1, P, x2, L2 = d, $ = 0, k = 0, E = 0, m = 0, z2 = s === "*" ? "_" : "*", b = r - c2 + d, R = !this.options.pedantic && !!l.trim() && (!!f || s === "*" && !h), S = s === "*" ? this.rules.inline.emStrongRDelimAst : this.rules.inline.emStrongRDelimUnd, M = r + d;
+      if (i < M) return;
+      n = n.slice(-1 * e.length + d);
+      let C = i - M;
+      for (S.lastIndex = 0; (o = S.exec(n)) !== null && !(o.index > C); ) {
+        if (P = o[1] || o[2] || o[3] || o[4] || o[5] || o[6], !P) continue;
+        x2 = [...P].length;
+        let G2 = x2 > L2 - d, I = x2 <= k && !!((E + x2) % 3 || !(E % 3 || x2 % 3));
+        if (I) {
+          for (; m < o.index && n[m] !== z2; ) m++;
+          I = m >= o.index;
+        }
+        if (o[3] || o[4]) {
+          L2 += x2;
+          continue;
+        } else if ((o[5] || o[6] || R && G2) && b % 3 && !((b + x2) % 3)) {
+          if (u && (o[5] || o[6])) break;
+          I ? ($ -= x2, k -= x2) : ($ += x2, !this.options.pedantic && (o[5] || o[6]) && (k += x2, E = x2));
+          continue;
+        }
+        if (I && L2 <= x2) {
+          if (x2 !== k || S.lastIndex > C) break;
+          k = 0, $ -= x2, C = n.indexOf(s, S.lastIndex);
+          continue;
+        }
+        if (L2 -= x2, G2 && (k = 0), L2 > 0) continue;
+        x2 = Math.min(x2, x2 + L2 + $);
+        let y2 = [...o[0]][0].length, T = e.slice(0, d + o.index + y2 + x2);
+        if (Math.min(d, x2) % 2) {
+          let A = T.slice(1, -1);
+          return { type: "em", raw: T, text: A, tokens: this.lexer.inlineTokens(A) };
+        }
+        let F = T.slice(2, -2);
+        return { type: "strong", raw: T, text: F, tokens: this.lexer.inlineTokens(F) };
+      }
+    }
+  }
+  codespan(e) {
+    if (e.charCodeAt(0) !== 96) return;
+    let n = this.rules.inline.code.exec(e);
+    if (n) {
+      let t = n[2].replace(this.rules.other.newLineCharGlobal, " "), s = this.rules.other.nonSpaceChar.test(t), r = this.rules.other.startingSpaceChar.test(t) && this.rules.other.endingSpaceChar.test(t);
+      return s && r && (t = t.substring(1, t.length - 1)), { type: "codespan", raw: n[0], text: t };
+    }
+  }
+  br(e) {
+    let n = e.charCodeAt(0);
+    if (n !== 32 && n !== 92 && n !== 10) return;
+    let t = this.rules.inline.br.exec(e);
+    if (t) return { type: "br", raw: t[0] };
+  }
+  del(e, n, t = "") {
+    if (e.charCodeAt(0) !== 126) return;
+    let s = n.length - e.length, r = Be(this, n);
+    if (r <= s) return;
+    let i = this.rules.inline.delLDelim.exec(e);
+    if (!i) return;
+    if (!(i[1] || "") || !t || t === "*" || t === "_" || s > 0 && n[s - 1] === "_" || this.rules.inline.punctuation.test(t)) {
+      let u = [...i[0]].length - 1, c2, l, h = u, p = this.rules.inline.delRDelim, f = s + u;
+      if (r < f) return;
+      n = n.slice(-1 * e.length + u);
+      let d = r - f;
+      for (p.lastIndex = 0; (i = p.exec(n)) !== null && !(i.index > d); ) {
+        if (c2 = i[1] || i[2] || i[3] || i[4] || i[5] || i[6], !c2 || (l = [...c2].length, l !== u)) continue;
+        if (i[3] || i[4]) {
+          h += l;
+          continue;
+        }
+        if (h -= l, h > 0) continue;
+        l = Math.min(l, l + h);
+        let P = [...i[0]][0].length, x2 = e.slice(0, u + i.index + P + l), L2 = x2.slice(u, -u);
+        return { type: "del", raw: x2, text: L2, tokens: this.lexer.inlineTokens(L2) };
+      }
+    }
+  }
+  autolink(e) {
+    if (e.charCodeAt(0) !== 60) return;
+    let n = this.rules.inline.autolink.exec(e);
+    if (n) {
+      let t, s;
+      return n[2] === "@" ? (t = n[1], s = "mailto:" + t) : (t = n[1], s = t), { type: "link", raw: n[0], text: t, href: s, autolink: true, tokens: [{ type: "text", raw: t, text: t }] };
+    }
+  }
+  url(e) {
+    let n;
+    if (n = this.rules.inline.url.exec(e)) {
+      let t, s;
+      return n[2] === "@" ? (t = n[0], s = "mailto:" + t) : (t = n[0].slice(0, Ut(n[0])), n[1] === "www." ? s = "http://" + t : s = t), { type: "link", raw: t, text: t, href: s, autolink: true, tokens: [{ type: "text", raw: t, text: t }] };
+    }
+  }
+  inlineText(e) {
+    return dt(e, this.rules.inline.text, this.lexer.state.inRawBlock);
+  }
+};
+function dt(a4, e, n) {
+  let t = e.exec(a4);
+  if (t) return { type: "text", raw: t[0], text: n ? t[0] : Wt(t[0]), escaped: n };
+}
+var q = class a2 {
+  tokens;
+  options;
+  state;
+  inlineQueue;
+  tokenizer;
+  #e;
+  #t;
+  #n = false;
+  constructor(e) {
+    this.tokens = [], this.tokens.links = /* @__PURE__ */ Object.create(null), this.options = e || j2, this.options.tokenizer = this.options.tokenizer || new w(), this.tokenizer = this.options.tokenizer, this.tokenizer.options = this.options, this.tokenizer.lexer = this, this.inlineQueue = [], this.state = { inLink: false, inRawBlock: false, linkEmitted: false, linkParenPossible: true, top: true, inBlockquote: false };
+    let n = { other: O, block: Te.normal, inline: J.normal };
+    this.options.pedantic ? (n.block = Te.pedantic, n.inline = J.pedantic) : this.options.gfm && (n.block = Te.gfm, this.options.breaks ? n.inline = J.breaks : n.inline = J.gfm), this.tokenizer.rules = n;
+  }
+  #r(e, n) {
+    let t = e === this.#t ? this.#n : e.raw.endsWith(`
+`);
+    e.raw += (t ? "" : `
+`) + n, this.#t = e, this.#n = n.length > 0 ? n.endsWith(`
+`) : true;
+  }
+  static get rules() {
+    return { block: Te, inline: J };
+  }
+  static lex(e, n) {
+    return new a2(n).lex(e);
+  }
+  static lexInline(e, n) {
+    let t = new a2(n);
+    return e.includes("\r") && (e = e.replace(O.carriageReturn, `
+`)), t.inlineTokens(e);
+  }
+  lex(e) {
+    e = e.replace(O.carriageReturn, `
+`), this.blockTokens(e, this.tokens);
+    for (let n = 0; n < this.inlineQueue.length; n++) {
+      let t = this.inlineQueue[n];
+      this.state.inRawBlock = false, this.inlineTokens(t.src, t.tokens);
+    }
+    return this.inlineQueue = [], this.tokens;
+  }
+  blockTokens(e, n = [], t = false) {
+    this.tokenizer.lexer = this;
+    let s = this.state.lastToken;
+    this.options.pedantic && (e = e.replace(O.tabCharGlobal, "    ").replace(O.spaceLine, ""));
+    let r = false, i = 0, o = 1 / 0, u, c2 = this.options.gfm && !this.options.pedantic && this.tokenizer.paragraph === w.prototype.paragraph;
+    for (; e; ) {
+      if (e.length < o) o = e.length;
+      else {
+        this.#s(e.charCodeAt(0));
+        break;
+      }
+      this.state.lastToken = n.at(-1);
+      let l;
+      if (this.options.extensions?.block?.some((p) => (l = p.call({ lexer: this }, e, n)) ? (e = e.substring(l.raw.length), n.push(l), r = false, true) : false)) continue;
+      if (l = this.tokenizer.space(e)) {
+        e = e.substring(l.raw.length);
+        let p = n.at(-1);
+        l.raw.length === 1 && p !== void 0 ? (p.raw += l.raw, p === this.#t && (this.#n = l.raw === `
+`)) : (n.push(l), r = false);
+        continue;
+      }
+      if (l = this.tokenizer.code(e)) {
+        e = e.substring(l.raw.length);
+        let p = n.at(-1);
+        p?.type === "paragraph" || p?.type === "text" ? (this.#r(p, l.raw), p.text += `
+` + l.text, this.inlineQueue.at(-1).src = p.text, r && l.raw.includes(`
+`) && O.lheadingContInterrupt.test(l.raw) && (r = false)) : (n.push(l), r = false);
+        continue;
+      }
+      if (l = this.tokenizer.fences(e)) {
+        e = e.substring(l.raw.length), n.push(l), r = false;
+        continue;
+      }
+      if (l = this.tokenizer.heading(e)) {
+        e = e.substring(l.raw.length), n.push(l), r = false;
+        continue;
+      }
+      if (l = this.tokenizer.hr(e)) {
+        e = e.substring(l.raw.length), n.push(l), r = false;
+        continue;
+      }
+      if (l = this.tokenizer.blockquote(e)) {
+        e = e.substring(l.raw.length), n.push(l), r = false;
+        continue;
+      }
+      if (l = this.tokenizer.list(e)) {
+        e = e.substring(l.raw.length), n.push(l), r = false;
+        continue;
+      }
+      if (l = this.tokenizer.html(e)) {
+        e = e.substring(l.raw.length), n.push(l), r = false;
+        continue;
+      }
+      if (l = this.tokenizer.def(e)) {
+        e = e.substring(l.raw.length);
+        let p = n.at(-1);
+        p?.type === "paragraph" || p?.type === "text" ? (this.#r(p, l.raw), p.text += `
+` + l.raw, this.inlineQueue.at(-1).src = p.text, r && l.raw.includes(`
+`) && O.lheadingContInterrupt.test(l.raw) && (r = false)) : (this.tokens.links[l.tag] || (this.tokens.links[l.tag] = { href: l.href, title: l.title }), n.push(l), r = false);
+        continue;
+      }
+      if (l = this.tokenizer.table(e)) {
+        e = e.substring(l.raw.length), n.push(l), r = false;
+        continue;
+      }
+      if (r && e.length < i && (r = false, i = 0), !r) {
+        if (l = this.tokenizer.lheading(e)) {
+          e = e.substring(l.raw.length), n.push(l), i = 0;
+          continue;
+        }
+        this.state.lheadingTableStop ? (i = this.state.lheadingTableStop, this.state.lheadingTableStop = void 0) : i = 0;
+      }
+      let h = e;
+      if (this.options.extensions?.startBlock) {
+        let p = 1 / 0, f = e.slice(1), d;
+        this.options.extensions.startBlock.forEach((P) => {
+          d = P.call({ lexer: this }, f), typeof d == "number" && d >= 0 && (p = Math.min(p, d));
+        }), p < 1 / 0 && p >= 0 && (h = e.substring(0, p + 1));
+      }
+      if (this.state.top && (l = this.tokenizer.paragraph(h))) {
+        let p = n.at(-1);
+        (t || p === u && c2) && p?.type === "paragraph" ? (this.#r(p, l.raw), p.text += `
+` + l.text, this.inlineQueue.pop(), this.inlineQueue.at(-1).src = p.text, u = p) : (n.push(l), u = l), t = h.length !== e.length, e = e.substring(l.raw.length), r = false;
+        continue;
+      }
+      if (l = this.tokenizer.text(e)) {
+        e = e.substring(l.raw.length), e.indexOf(`
+`, 1) !== -1 && (this.#e ??= !this.options.pedantic && this.tokenizer.lheading === w.prototype.lheading && this.tokenizer.space === w.prototype.space && this.tokenizer.code === w.prototype.code && this.tokenizer.hr === w.prototype.hr && this.tokenizer.list === w.prototype.list && this.tokenizer.html === w.prototype.html && this.tokenizer.def === w.prototype.def && this.tokenizer.table === w.prototype.table && this.tokenizer.text === w.prototype.text, this.#e && (r ? O.lheadingLineInterrupt.test(l.raw) && (r = false) : !O.lheadingStartBlocker.test(l.raw) && !O.lheadingLineInterrupt.test(l.raw) && (r = true)));
+        let p = n.at(-1);
+        p?.type === "text" ? (this.#r(p, l.raw), p.text += `
+` + l.text, this.inlineQueue.pop(), this.inlineQueue.at(-1).src = p.text) : n.push(l);
+        continue;
+      }
+      if (e) {
+        this.#s(e.charCodeAt(0));
+        break;
+      }
+    }
+    return this.state.top = true, this.state.rejectedTable = void 0, this.state.lastToken = s, n;
+  }
+  inline(e, n = []) {
+    return this.inlineQueue.push({ src: e, tokens: n }), n;
+  }
+  #o(e) {
+    if (!e.includes("[")) return false;
+    let n = this.tokenizer.rules.inline.link;
+    for (let t of e.matchAll(this.tokenizer.rules.inline.blockSkip)) if (n.test(t[0]) && e.charAt(t.index - 1) !== "!") return true;
+    for (let t of e.matchAll(this.tokenizer.rules.inline.reflinkSearch)) {
+      let s = t[0], r = s.lastIndexOf("[");
+      if (!(s.charAt(0) === "!" || !Object.hasOwn(this.tokens.links, xe(s.slice(r + 1, -1), this.options.pedantic))) && !(r > 1 && this.#o(s.slice(1, r - 1)))) return true;
+    }
+    return false;
+  }
+  inlineTokens(e, n = []) {
+    this.tokenizer.lexer = this;
+    let t = this.state.linkParenPossible;
+    this.state.linkParenPossible = e.includes(")");
+    try {
+      return this.#l(e, n);
+    } finally {
+      this.state.linkParenPossible = t;
+    }
+  }
+  #l(e, n) {
+    let t = e.includes("*") || e.includes("_") || e.includes("~"), s = e.indexOf("<"), r = s !== -1 && e.indexOf("<", s + 1) !== -1 ? { src: e, currentSrc: e } : void 0, i = this.tokenizer.emStrong === w.prototype.emStrong && this.tokenizer.del === w.prototype.del, o = t || this.options.hooks?.emStrongMask || !i ? this.#c(e, r) : e;
+    if (!t && !r) return this.#a(e, o, n, false);
+    let u = t && i && !this.options.extensions?.inline?.length && this.tokenizer.escape === w.prototype.escape && this.tokenizer.tag === w.prototype.tag && this.tokenizer.link === w.prototype.link && this.tokenizer.reflink === w.prototype.reflink && this.tokenizer.codespan === w.prototype.codespan && this.tokenizer.br === w.prototype.br && this.tokenizer.autolink === w.prototype.autolink && this.tokenizer.url === w.prototype.url && this.tokenizer.inlineText === w.prototype.inlineText, c2 = this.tokenizer;
+    Qt(c2, t ? o : void 0, r);
+    try {
+      return this.#a(e, o, n, u, r);
+    } finally {
+      Kt(c2);
+    }
+  }
+  #i(e, n) {
+    let t = e.at(-1);
+    t?.type === "text" && !!t.escaped === this.state.inRawBlock ? (t.raw += n, t.text += n) : e.push({ type: "text", raw: n, text: n, escaped: this.state.inRawBlock });
+  }
+  #a(e, n, t, s, r) {
+    let i = this.tokenizer.url === w.prototype.url && this.tokenizer.inlineText === w.prototype.inlineText && vt(this.tokenizer.rules.inline), o = e.length, u = i && e.includes("@") ? e.matchAll(i.bare) : void 0, c2 = u?.next().value, l = false, h = "", p = 1 / 0, f = -1;
+    for (; e; ) {
+      if (r && (r.currentSrc = e), e.length < p) p = e.length;
+      else {
+        this.#s(e.charCodeAt(0));
+        break;
+      }
+      l || (h = ""), l = false;
+      let d;
+      if (this.options.extensions?.inline?.some((k) => (d = k.call({ lexer: this }, e, t)) ? (e = e.substring(d.raw.length), t.push(d), true) : false)) continue;
+      if (d = this.tokenizer.escape(e)) {
+        e = e.substring(d.raw.length), t.push(d);
+        continue;
+      }
+      if (d = this.tokenizer.tag(e)) {
+        e = e.substring(d.raw.length), t.push(d);
+        continue;
+      }
+      if (d = this.tokenizer.link(e)) {
+        e = e.substring(d.raw.length), t.push(d);
+        continue;
+      }
+      if (d = this.tokenizer.reflink(e, this.tokens.links)) {
+        e = e.substring(d.raw.length);
+        let k = t.at(-1);
+        d.type === "text" && k?.type === "text" ? (k.raw += d.raw, k.text += d.text) : t.push(d);
+        continue;
+      }
+      let P = s ? e[0] : "";
+      if (P === "*" || P === "_") {
+        let k = n.length - e.length;
+        if (Me(this.tokenizer, n, P) <= k) {
+          let m = 1;
+          for (; m < e.length && e.charCodeAt(m) === P.charCodeAt(0); ) m++;
+          this.#i(t, e.substring(0, m)), e = e.substring(m), h = P, l = true;
+          continue;
+        } else if (k >= f) {
+          let m = false;
+          if (P === "_" && u && !this.state.inLink) {
+            for (; c2 && c2.index + c2[0].length <= k; ) c2 = u.next().value;
+            m = !!c2 && c2.index + c2[1].length <= k;
+          }
+          if (!m) {
+            let z2 = 1;
+            for (; z2 < e.length && e.charCodeAt(z2) === P.charCodeAt(0); ) z2++;
+            if (f = k + z2, z2 > 2) {
+              let b = Xt(this.tokenizer, n, P, k + z2), R = z2 - b;
+              if (R > 0) {
+                this.#i(t, e.slice(0, R)), e = e.slice(R), P !== "_" && (h = P), l = true;
+                continue;
+              }
+            }
+          }
+        }
+      } else if (P === "~") {
+        let k = n.length - e.length;
+        if (Be(this.tokenizer, n) <= k) {
+          let m = 1;
+          for (; m < e.length && e.charCodeAt(m) === 126; ) m++;
+          this.#i(t, e.substring(0, m)), e = e.substring(m), h = P, l = true;
+          continue;
+        }
+      }
+      if (d = this.tokenizer.emStrong(e, n, h)) {
+        e = e.substring(d.raw.length), t.push(d);
+        continue;
+      }
+      if (d = this.tokenizer.codespan(e)) {
+        e = e.substring(d.raw.length), t.push(d);
+        continue;
+      }
+      if (d = this.tokenizer.br(e)) {
+        e = e.substring(d.raw.length), t.push(d);
+        continue;
+      }
+      if (d = this.tokenizer.del(e, n, h)) {
+        e = e.substring(d.raw.length), t.push(d);
+        continue;
+      }
+      if (d = this.tokenizer.autolink(e)) {
+        e = e.substring(d.raw.length), t.push(d);
+        continue;
+      }
+      let x2 = 1 / 0, L2 = 1 / 0;
+      if (u && !this.state.inLink) {
+        let k = o - e.length;
+        for (; c2 && c2.index + c2[0].length <= k; ) c2 = u.next().value;
+        c2 && (x2 = c2.index + c2[1].length - k, L2 = c2.index + c2[0].length - k);
+      }
+      if (!this.state.inLink && (!i || x2 <= 0 || i.urlStart.test(e)) && (d = this.tokenizer.url(e))) {
+        e = e.substring(d.raw.length), t.push(d);
+        continue;
+      }
+      let $ = e;
+      if (this.options.extensions?.startInline) {
+        let k = 1 / 0, E = e.slice(1), m;
+        this.options.extensions.startInline.forEach((z2) => {
+          m = z2.call({ lexer: this }, E), typeof m == "number" && m >= 0 && (k = Math.min(k, m));
+        }), k < 1 / 0 && k >= 0 && ($ = e.substring(0, k + 1));
+      }
+      if (x2 > 0 && L2 < $.length && ($ = $.slice(0, x2)), d = i ? dt($, i.text, this.state.inRawBlock) : this.tokenizer.inlineText($), d) {
+        if (e = e.substring(d.raw.length), d.raw.slice(-1) !== "_") {
+          let E = d.raw, m = E.charCodeAt(E.length - 1);
+          h = m >= 56320 && m <= 57343 && E.length >= 2 && E.charCodeAt(E.length - 2) >= 55296 && E.charCodeAt(E.length - 2) <= 56319 ? E.slice(-2) : E.slice(-1);
+        }
+        l = true;
+        let k = t.at(-1);
+        k?.type === "text" ? (k.raw += d.raw, k.text += d.text) : t.push(d);
+        continue;
+      }
+      if (e) {
+        this.#s(e.charCodeAt(0));
+        break;
+      }
+    }
+    return t;
+  }
+  #u(e, n, t) {
+    let { blockSkip: s, tag: r, autolink: i } = this.tokenizer.rules.inline, o = r === Ne, u = i === ht, c2 = t && e !== n, l = "", h = 0, p;
+    for (s.lastIndex = 0; p = s.exec(e); ) {
+      let f = p.index + (p[2] ? p[2].length : 0), d = p.index + p[0].length;
+      if (e.charAt(f) === "<") {
+        let P = !o || !t || we(t, f), x2 = !u || !t || p[0] !== "<" || c2 && (t.lastGt ??= n.lastIndexOf(">")) > f;
+        if (!P && !x2) {
+          s.lastIndex = f + 1;
+          continue;
+        }
+        let L2 = n.slice(f), $ = P && r.exec(L2) || x2 && i.exec(L2);
+        if (!$) {
+          s.lastIndex = f + 1;
+          continue;
+        }
+        d = f + $[0].length, s.lastIndex = d;
+      }
+      l += e.slice(h, f) + "[" + "a".repeat(d - f - 2) + "]", h = d;
+    }
+    return l + e.slice(h);
+  }
+  #c(e, n) {
+    let t = e;
+    if (this.tokens.links && e.includes("[")) {
+      let s = this.tokenizer.rules.inline.reflinkSearch, r = (i) => {
+        let o = i.lastIndexOf("[");
+        if (!Object.hasOwn(this.tokens.links, xe(i.slice(o + 1, -1), this.options.pedantic))) return i;
+        if (o > 1 && i.charAt(0) !== "!") {
+          let u = i.slice(1, o - 1);
+          if (this.#o(u)) return "[" + u.replace(s, r) + "][" + "a".repeat(i.length - o - 2) + "]";
+        }
+        return "[" + "a".repeat(i.length - 2) + "]";
+      };
+      t = t.replace(s, r);
+    }
+    return t = t.replace(this.tokenizer.rules.inline.anyPunctuationOutsideCode, (s, r, i) => i ? "+".repeat(s.length) : r ? r + s.slice(r.length, -r.length).replaceAll("`", "+") + r : s), t = this.#u(t, e, n), t = this.options.hooks?.emStrongMask?.call({ lexer: this }, t) ?? t, t;
+  }
+  #s(e) {
+    let n = "Infinite loop on byte: " + e;
+    if (this.options.silent) console.error(n);
+    else throw new Error(n);
+  }
+};
+function ft(a4, e = false) {
+  let n;
+  for (let t = 0; t < a4.length; t++) {
+    let s = a4[t], r = s;
+    if (s.type === "codespan" || s.type === "escape" || e && s.type === "text") {
+      let i = D2(s.text, true);
+      i !== s.text && (r = { ...s, text: i });
+    } else if (s.type === "link" && s.autolink) {
+      let i = D2(s.text, true), o = s.tokens, u = o && (o.length === 1 && o[0].type === "text" && o[0].text === s.text ? i !== s.text ? [{ ...o[0], text: i }] : o : ft(o, true));
+      (i !== s.text || u !== o) && (r = u !== o ? { ...s, text: i, tokens: u } : { ...s, text: i });
+    } else if ("tokens" in s && s.tokens) {
+      let i = ft(s.tokens, e);
+      i !== s.tokens && (r = { ...s, tokens: i });
+    }
+    r !== s ? (n || (n = a4.slice(0, t)), n.push(r)) : n && n.push(s);
+  }
+  return n || a4;
+}
+var K = class {
+  options;
+  parser;
+  constructor(e) {
+    this.options = e || j2;
+  }
+  space(e) {
+    return "";
+  }
+  code({ text: e, lang: n, escaped: t }) {
+    let s = (n || "").trim().match(O.notSpaceStart)?.[0], r = e ? e.replace(O.endingNewline, "") + `
+` : "";
+    return s ? '<pre><code class="language-' + D2(s) + '">' + (t ? r : D2(r, true)) + `</code></pre>
+` : "<pre><code>" + (t ? r : D2(r, true)) + `</code></pre>
+`;
+  }
+  blockquote({ tokens: e }) {
+    return `<blockquote>
+${this.parser.parse(e)}</blockquote>
+`;
+  }
+  html({ text: e }) {
+    return e;
+  }
+  def(e) {
+    return "";
+  }
+  heading({ tokens: e, depth: n }) {
+    return `<h${n}>${this.parser.parseInline(e)}</h${n}>
+`;
+  }
+  hr(e) {
+    return `<hr>
+`;
+  }
+  list(e) {
+    let n = e.ordered, t = e.start, s = "";
+    for (let o = 0; o < e.items.length; o++) {
+      let u = e.items[o];
+      s += this.listitem(u);
+    }
+    let r = n ? "ol" : "ul", i = n && t !== 1 ? ' start="' + t + '"' : "";
+    return "<" + r + i + `>
+` + s + "</" + r + `>
+`;
+  }
+  listitem(e) {
+    return `<li>${this.parser.parse(e.tokens)}</li>
+`;
+  }
+  checkbox({ checked: e }) {
+    return "<input " + (e ? 'checked="" ' : "") + 'disabled="" type="checkbox"> ';
+  }
+  paragraph({ tokens: e }) {
+    return `<p>${this.parser.parseInline(e)}</p>
+`;
+  }
+  table(e) {
+    let n = "", t = "";
+    for (let r = 0; r < e.header.length; r++) t += this.tablecell(e.header[r]);
+    n += this.tablerow({ text: t });
+    let s = "";
+    for (let r = 0; r < e.rows.length; r++) {
+      let i = e.rows[r];
+      t = "";
+      for (let o = 0; o < i.length; o++) t += this.tablecell(i[o]);
+      s += this.tablerow({ text: t });
+    }
+    return s && (s = `<tbody>${s}</tbody>`), `<table>
+<thead>
+` + n + `</thead>
+` + s + `</table>
+`;
+  }
+  tablerow({ text: e }) {
+    return `<tr>
+${e}</tr>
+`;
+  }
+  tablecell(e) {
+    let n = this.parser.parseInline(e.tokens), t = e.header ? "th" : "td";
+    return (e.align ? `<${t} align="${e.align}">` : `<${t}>`) + n + `</${t}>
+`;
+  }
+  strong({ tokens: e }) {
+    return `<strong>${this.parser.parseInline(e)}</strong>`;
+  }
+  em({ tokens: e }) {
+    return `<em>${this.parser.parseInline(e)}</em>`;
+  }
+  codespan({ text: e }) {
+    return `<code>${D2(e, true)}</code>`;
+  }
+  br(e) {
+    return "<br>";
+  }
+  del({ tokens: e }) {
+    return `<del>${this.parser.parseInline(e)}</del>`;
+  }
+  link({ href: e, title: n, text: t, tokens: s, autolink: r }) {
+    let i = r ? D2(t, true) : this.parser.parseInline(s), o = it(e);
+    if (o === null) return i;
+    e = D2(o, r);
+    let u = '<a href="' + e + '"';
+    return n && (u += ' title="' + D2(n) + '"'), u += ">" + i + "</a>", u;
+  }
+  image({ href: e, title: n, text: t, tokens: s }) {
+    s && (t = this.parser.parseInline(ft(s), this.parser.textRenderer));
+    let r = it(e);
+    if (r === null) return D2(t);
+    e = r;
+    let i = `<img src="${D2(e)}" alt="${D2(t)}"`;
+    return n && (i += ` title="${D2(n)}"`), i += ">", i;
+  }
+  text(e) {
+    return "tokens" in e && e.tokens ? this.parser.parseInline(e.tokens) : "escaped" in e && e.escaped ? e.text : D2(e.text);
+  }
+};
+var Y = class {
+  parser;
+  strong({ text: e, tokens: n }) {
+    return n ? this.parser.parseInline(n, this) : e;
+  }
+  em({ text: e, tokens: n }) {
+    return n ? this.parser.parseInline(n, this) : e;
+  }
+  codespan({ text: e }) {
+    return e;
+  }
+  del({ text: e, tokens: n }) {
+    return n ? this.parser.parseInline(n, this) : e;
+  }
+  html({ text: e }) {
+    return e;
+  }
+  text({ text: e }) {
+    return e;
+  }
+  link({ text: e, tokens: n }) {
+    return n ? this.parser.parseInline(n, this) : e;
+  }
+  image({ text: e, tokens: n }) {
+    return n ? this.parser.parseInline(n, this) : e;
+  }
+  br() {
+    return `
+`;
+  }
+  checkbox({ raw: e }) {
+    return e;
+  }
+};
+var H = class a3 {
+  options;
+  renderer;
+  textRenderer;
+  constructor(e) {
+    this.options = e || j2, this.options.renderer = this.options.renderer || new K(), this.renderer = this.options.renderer, this.renderer.options = this.options, this.renderer.parser = this, this.textRenderer = new Y(), this.textRenderer.parser = this;
+  }
+  static parse(e, n) {
+    return new a3(n).parse(e);
+  }
+  static parseInline(e, n) {
+    return new a3(n).parseInline(e);
+  }
+  parse(e) {
+    this.renderer.parser = this;
+    let n = "";
+    for (let t = 0; t < e.length; t++) {
+      let s = e[t], r = this.options.extensions?.renderers;
+      if (r && Object.hasOwn(r, s.type) && r[s.type]) {
+        let o = s, u = r[o.type].call({ parser: this }, o);
+        if (u !== false || !["space", "hr", "heading", "code", "table", "blockquote", "list", "checkbox", "html", "def", "paragraph", "text"].includes(o.type)) {
+          n += u === false ? "" : u ?? "";
+          continue;
+        }
+      }
+      let i = s;
+      switch (i.type) {
+        case "space": {
+          n += this.renderer.space(i);
+          break;
+        }
+        case "hr": {
+          n += this.renderer.hr(i);
+          break;
+        }
+        case "heading": {
+          n += this.renderer.heading(i);
+          break;
+        }
+        case "code": {
+          n += this.renderer.code(i);
+          break;
+        }
+        case "table": {
+          n += this.renderer.table(i);
+          break;
+        }
+        case "blockquote": {
+          n += this.renderer.blockquote(i);
+          break;
+        }
+        case "list": {
+          n += this.renderer.list(i);
+          break;
+        }
+        case "checkbox": {
+          n += this.renderer.checkbox(i);
+          break;
+        }
+        case "html": {
+          n += this.renderer.html(i);
+          break;
+        }
+        case "def": {
+          n += this.renderer.def(i);
+          break;
+        }
+        case "paragraph": {
+          n += this.renderer.paragraph(i);
+          break;
+        }
+        case "text": {
+          n += this.renderer.text(i);
+          break;
+        }
+        default: {
+          let o = 'Token with "' + i.type + '" type was not found.';
+          if (this.options.silent) return console.error(o), "";
+          throw new Error(o);
+        }
+      }
+    }
+    return n;
+  }
+  parseInline(e, n = this.renderer) {
+    n.parser = this;
+    let t = "";
+    for (let s = 0; s < e.length; s++) {
+      let r = e[s], i = this.options.extensions?.renderers;
+      if (i && Object.hasOwn(i, r.type) && i[r.type]) {
+        let u = i[r.type].call({ parser: this }, r);
+        if (u !== false || !["escape", "html", "link", "image", "checkbox", "strong", "em", "codespan", "br", "del", "text"].includes(r.type)) {
+          t += u === false ? "" : u ?? "";
+          continue;
+        }
+      }
+      let o = r;
+      switch (o.type) {
+        case "escape": {
+          t += n.text(o);
+          break;
+        }
+        case "html": {
+          t += n.html(o);
+          break;
+        }
+        case "link": {
+          t += n.link(o);
+          break;
+        }
+        case "image": {
+          t += n.image(o);
+          break;
+        }
+        case "checkbox": {
+          t += n.checkbox(o);
+          break;
+        }
+        case "strong": {
+          t += n.strong(o);
+          break;
+        }
+        case "em": {
+          t += n.em(o);
+          break;
+        }
+        case "codespan": {
+          t += n.codespan(o);
+          break;
+        }
+        case "br": {
+          t += n.br(o);
+          break;
+        }
+        case "del": {
+          t += n.del(o);
+          break;
+        }
+        case "text": {
+          t += n.text(o);
+          break;
+        }
+        default: {
+          let u = 'Token with "' + o.type + '" type was not found.';
+          if (this.options.silent) return console.error(u), "";
+          throw new Error(u);
+        }
+      }
+    }
+    return t;
+  }
+};
+var Z = class {
+  options;
+  block;
+  constructor(e) {
+    this.options = e || j2;
+  }
+  static passThroughHooks = /* @__PURE__ */ new Set(["preprocess", "postprocess", "processAllTokens", "emStrongMask"]);
+  static passThroughHooksRespectAsync = /* @__PURE__ */ new Set(["preprocess", "postprocess", "processAllTokens"]);
+  preprocess(e) {
+    return e;
+  }
+  postprocess(e) {
+    return e;
+  }
+  processAllTokens(e) {
+    return e;
+  }
+  emStrongMask(e) {
+    return e;
+  }
+  provideLexer(e = this.block) {
+    return e ? q.lex : q.lexInline;
+  }
+  provideParser(e = this.block) {
+    return e ? H.parse : H.parseInline;
+  }
+};
+var gr = /* @__PURE__ */ new Set(["options", "parser"]);
+var kr = /* @__PURE__ */ new Set(["options", "rules", "lexer"]);
+var mr = /* @__PURE__ */ new Set(["options", "block"]);
+function ne(a4, e) {
+  if (Array.isArray(e)) for (let n = 0; n < e.length; n++) a4.push(e[n]);
+  else a4.push(e);
+}
+var Pe = class {
+  #e = 0;
+  defaults = fe();
+  options = this.setOptions;
+  parse = this.#t(true);
+  parseInline = this.#t(false);
+  Parser = H;
+  Renderer = K;
+  TextRenderer = Y;
+  Lexer = q;
+  Tokenizer = w;
+  Hooks = Z;
+  constructor(...e) {
+    this.use(...e);
+  }
+  walkTokens(e, n) {
+    return this.walkTokensWithExtensions(e, n, this.defaults.extensions);
+  }
+  walkTokensWithExtensions(e, n, t) {
+    let s = [];
+    for (let r of e) switch (ne(s, n.call(this, r)), r.type) {
+      case "table": {
+        let i = r;
+        for (let o of i.header) ne(s, this.walkTokensWithExtensions(o.tokens, n, t));
+        for (let o of i.rows) for (let u of o) ne(s, this.walkTokensWithExtensions(u.tokens, n, t));
+        break;
+      }
+      case "list": {
+        let i = r;
+        ne(s, this.walkTokensWithExtensions(i.items, n, t));
+        break;
+      }
+      default: {
+        let i = r, o = t?.childTokens && Object.hasOwn(t.childTokens, i.type) ? t.childTokens[i.type] : void 0;
+        o ? o.forEach((u) => {
+          if (i[u]) {
+            let c2 = i[u].flat(1 / 0);
+            ne(s, this.walkTokensWithExtensions(c2, n, t));
+          }
+        }) : i.tokens && ne(s, this.walkTokensWithExtensions(i.tokens, n, t));
+      }
+    }
+    return s;
+  }
+  use(...e) {
+    let n = this.defaults.extensions || { renderers: /* @__PURE__ */ Object.create(null), childTokens: /* @__PURE__ */ Object.create(null) };
+    return e.forEach((t) => {
+      let s = { ...t };
+      if (s.async = this.defaults.async || s.async || false, t.extensions && (t.extensions.forEach((r) => {
+        if (!r.name) throw new Error("extension name required");
+        if ("renderer" in r && r.renderer) {
+          let i = r.renderer, o = n.renderers[r.name];
+          o ? n.renderers[r.name] = function(...u) {
+            let c2 = i.apply(this, u);
+            return c2 === false && (c2 = o.apply(this, u)), c2;
+          } : n.renderers[r.name] = i;
+        }
+        if ("tokenizer" in r && r.tokenizer) {
+          if (!r.level || r.level !== "block" && r.level !== "inline") throw new Error("extension level must be 'block' or 'inline'");
+          let i = n[r.level];
+          i ? i.unshift(r.tokenizer) : n[r.level] = [r.tokenizer], r.start && (r.level === "block" ? n.startBlock ? n.startBlock.push(r.start) : n.startBlock = [r.start] : r.level === "inline" && (n.startInline ? n.startInline.push(r.start) : n.startInline = [r.start]));
+        }
+        "childTokens" in r && r.childTokens && (n.childTokens[r.name] = r.childTokens);
+      }), s.extensions = n), t.renderer) {
+        let r = this.defaults.renderer || new K(this.defaults);
+        for (let i in t.renderer) {
+          if (!(i in r) || i in Object.prototype) throw new Error(`renderer '${i}' does not exist`);
+          if (gr.has(i)) continue;
+          let o = i, u = t.renderer[o];
+          if (u === void 0) continue;
+          let c2 = r[o];
+          r[o] = (...l) => {
+            let h = u.apply(r, l);
+            return h === false && (h = c2.apply(r, l)), h === false ? "" : h ?? "";
+          };
+        }
+        s.renderer = r;
+      }
+      if (t.tokenizer) {
+        let r = this.defaults.tokenizer || new w(this.defaults);
+        for (let i in t.tokenizer) {
+          if (!(i in r) || i in Object.prototype) throw new Error(`tokenizer '${i}' does not exist`);
+          if (kr.has(i)) continue;
+          let o = i, u = t.tokenizer[o];
+          if (u === void 0) continue;
+          let c2 = r[o];
+          r[o] = (...l) => {
+            let h = u.apply(r, l);
+            return h === false && (h = c2.apply(r, l)), h;
+          };
+        }
+        s.tokenizer = r;
+      }
+      if (t.hooks) {
+        let r = this.defaults.hooks || new Z();
+        for (let i in t.hooks) {
+          if (!(i in r) || i in Object.prototype) throw new Error(`hook '${i}' does not exist`);
+          if (mr.has(i)) continue;
+          let o = i, u = t.hooks[o];
+          if (u === void 0) continue;
+          let c2 = r[o];
+          if (Z.passThroughHooks.has(i)) {
+            let l = Z.passThroughHooksRespectAsync.has(i);
+            r[o] = function(h) {
+              let p = (this && typeof this == "object" ? "options" in this && this.options ? this : "lexer" in this ? this.lexer?.options?.hooks : void 0 : void 0) ?? r;
+              if (l && p.options.async) return (async () => {
+                let d = await u.call(p, h);
+                return c2.call(p, d);
+              })();
+              let f = u.call(p, h);
+              return c2.call(p, f);
+            };
+          } else r[o] = function(...l) {
+            let h = this && typeof this == "object" && this.options ? this : r;
+            if (h.options.async) return (async () => {
+              let f = await u.apply(h, l);
+              return f === false && (f = await c2.apply(h, l)), f;
+            })();
+            let p = u.apply(h, l);
+            return p === false && (p = c2.apply(h, l)), p;
+          };
+        }
+        s.hooks = r;
+      }
+      if (t.walkTokens) {
+        let r = this.defaults.walkTokens, i = t.walkTokens;
+        s.walkTokens = function(o) {
+          let u = [];
+          return ne(u, i.call(this, o)), r && ne(u, r.call(this, o)), u;
+        };
+      }
+      this.defaults = { ...this.defaults, ...s };
+    }), this;
+  }
+  setOptions(e) {
+    return this.defaults = { ...this.defaults, ...e }, this;
+  }
+  lexer(e, n) {
+    return q.lex(e, n ?? this.defaults);
+  }
+  parser(e, n) {
+    return H.parse(e, n ?? this.defaults);
+  }
+  #t(e) {
+    return (t, s) => {
+      let r = { ...s }, i = { ...this.defaults, ...r }, o = this.#n(!!i.silent, !!i.async);
+      if (this.defaults.async === true && r.async === false) return o(new Error("marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise."));
+      if (typeof t > "u" || t === null) return o(new Error("marked(): input parameter is undefined or null"));
+      if (typeof t != "string") return o(new Error("marked(): input parameter is of type " + Object.prototype.toString.call(t) + ", string expected"));
+      if (i.hooks && ((i.async || this.#e || i.hooks !== this.defaults.hooks) && Object.getPrototypeOf(i.hooks) === Z.prototype && (i.hooks = Object.assign(Object.create(Z.prototype), i.hooks)), i.hooks.options = i, i.hooks.block = e), i.async) return (async () => {
+        let c2 = i.hooks ? await i.hooks.preprocess(t) : t, h = await (i.hooks ? await i.hooks.provideLexer(e) : e ? q.lex : q.lexInline)(c2, i), p = i.hooks ? await i.hooks.processAllTokens(h) : h;
+        i.walkTokens && await Promise.all(this.walkTokensWithExtensions(p, i.walkTokens, i.extensions));
+        let d = await (i.hooks ? await i.hooks.provideParser(e) : e ? H.parse : H.parseInline)(p, i);
+        return i.hooks ? await i.hooks.postprocess(d) : d;
+      })().catch(o);
+      let u = i.hooks;
+      try {
+        u && (this.#e++, t = u.preprocess(t));
+        let l = (i.hooks ? i.hooks.provideLexer(e) : e ? q.lex : q.lexInline)(t, i);
+        i.hooks && (l = i.hooks.processAllTokens(l)), i.walkTokens && this.walkTokensWithExtensions(l, i.walkTokens, i.extensions);
+        let p = (i.hooks ? i.hooks.provideParser(e) : e ? H.parse : H.parseInline)(l, i);
+        return i.hooks && (p = i.hooks.postprocess(p)), p;
+      } catch (c2) {
+        return o(c2);
+      } finally {
+        u && this.#e--;
+      }
+    };
+  }
+  #n(e, n) {
+    return (t) => {
+      let s = t instanceof Error ? t : new Error(String(t)), r = s.message + `
+Please report this to https://github.com/markedjs/marked.`;
+      if (e) {
+        let i = "<p>An error occurred:</p><pre>" + D2(r, true) + "</pre>";
+        return n ? Promise.resolve(i) : i;
+      }
+      try {
+        s.message = r;
+      } catch {
+      }
+      if (n) return Promise.reject(s);
+      throw s;
+    };
+  }
+};
+var ce = new Pe();
+function _(a4, e) {
+  return ce.parse(a4, e);
+}
+function xr(a4, e) {
+  return ce.parseInline(a4, e);
+}
+_.options = _.setOptions = function(a4) {
+  return ce.setOptions(a4), _.defaults = ce.defaults, Ue(_.defaults), _;
+};
+_.getDefaults = fe;
+_.defaults = j2;
+function br(...a4) {
+  return ce.use(...a4), _.defaults = ce.defaults, Ue(_.defaults), _;
+}
+_.use = br;
+_.walkTokens = function(a4, e) {
+  return ce.walkTokens(a4, e);
+};
+_.parseInline = xr;
+_.Parser = H;
+_.parser = H.parse;
+_.Renderer = K;
+_.TextRenderer = Y;
+_.Lexer = q;
+_.lexer = q.lex;
+_.Tokenizer = w;
+_.Hooks = Z;
+_.parse = _;
+var cs = _.options;
+var ps = _.setOptions;
+var hs = _.walkTokens;
+var ds = _.parseInline;
+var gs = H.parse;
+var ks = q.lex;
+
+// src/server/exporters.ts
 var REPORT_TYPE_LABELS = {
   weekly: "\u5468\u5EA6\u590D\u76D8\u62A5\u544A",
   monthly: "\u6708\u5EA6\u8BCA\u65AD\u62A5\u544A",
@@ -73047,87 +74980,26 @@ var QUESTION_TYPE_LABELS = {
   subjective: "\u89E3\u7B54\u9898",
   code: "\u7F16\u7A0B\u9898"
 };
-function renderSimpleMarkdownToHtml(md) {
-  const lines = md.replace(/\r\n/g, "\n").split("\n");
-  const out = [];
-  let inCode = false;
-  let codeLines = [];
-  let inList = false;
-  const inline = (text) => {
-    let s = escapeHtml(text);
-    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
-    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-    return s;
-  };
-  for (const line of lines) {
-    if (line.trim().startsWith("```")) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      if (!inCode) {
-        inCode = true;
-        codeLines = [];
-      } else {
-        inCode = false;
-        out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
-      }
-      continue;
-    }
-    if (inCode) {
-      codeLines.push(line);
-      continue;
-    }
-    const trimmed = line.trim();
-    if (!trimmed) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      continue;
-    }
-    if (trimmed.startsWith("### ")) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      out.push(`<h4>${inline(trimmed.slice(4))}</h4>`);
-    } else if (trimmed.startsWith("## ")) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      out.push(`<h3>${inline(trimmed.slice(3))}</h3>`);
-    } else if (trimmed.startsWith("# ")) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      out.push(`<h2>${inline(trimmed.slice(2))}</h2>`);
-    } else if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
-      if (!inList) {
-        out.push("<ul>");
-        inList = true;
-      }
-      out.push(`<li>${inline(trimmed.slice(2))}</li>`);
-    } else if (trimmed.startsWith("> ")) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      out.push(`<blockquote>${inline(trimmed.slice(2))}</blockquote>`);
-    } else {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      out.push(`<p>${inline(trimmed)}</p>`);
+var exporterMarked = new Pe({ gfm: true, breaks: true });
+exporterMarked.use({
+  renderer: {
+    html({ text }) {
+      return escapeHtml(text);
+    },
+    table(token) {
+      const head = token.header.map((c2) => `<th>${this.parser.parseInline(c2.tokens)}</th>`).join("");
+      const body = token.rows.map(
+        (row) => `<tr>${row.map((c2) => `<td>${this.parser.parseInline(c2.tokens)}</td>`).join("")}</tr>`
+      ).join("");
+      return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+`;
     }
   }
-  if (inList) out.push("</ul>");
-  if (inCode) out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
-  return out.join("\n");
+});
+function renderSimpleMarkdownToHtml(md) {
+  if (!md) return "";
+  const parsed = exporterMarked.parse(md.replace(/\r\n/g, "\n"), { async: false });
+  return typeof parsed === "string" ? parsed : escapeHtml(md);
 }
 function buildMasterySvgBar(stats) {
   const total = Math.max(1, stats.totalMistakes);
@@ -73140,9 +75012,9 @@ function buildMasterySvgBar(stats) {
   let x2 = 0;
   const width = 560;
   const rects = segs.filter((s) => s.count > 0).map((s) => {
-    const w = s.count / total * width;
-    const r = `<rect x="${x2.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="18" fill="${s.color}" />`;
-    x2 += w;
+    const w2 = s.count / total * width;
+    const r = `<rect x="${x2.toFixed(1)}" y="0" width="${w2.toFixed(1)}" height="18" fill="${s.color}" />`;
+    x2 += w2;
     return r;
   }).join("");
   const legend = segs.map(
@@ -73182,7 +75054,7 @@ function exportReportFiles(report, vaultDir) {
     "## \u6838\u5FC3\u8584\u5F31\u77E5\u8BC6\u70B9",
     "",
     ...report.weakPoints.length ? report.weakPoints.map(
-      (w, i) => `${i + 1}. **${w.topic}**\uFF08${w.subject} \xB7 ${w.mistakeCount} \u9898\uFF09${w.reason ? `\uFF1A${w.reason}` : ""}`
+      (w2, i) => `${i + 1}. **${w2.topic}**\uFF08${w2.subject} \xB7 ${w2.mistakeCount} \u9898\uFF09${w2.reason ? `\uFF1A${w2.reason}` : ""}`
     ) : ["- \u6682\u65E0\u660E\u663E\u8584\u5F31\u77E5\u8BC6\u70B9"],
     "",
     "## \u590D\u4E60\u4E0E\u63D0\u5206\u5EFA\u8BAE",
@@ -73192,13 +75064,13 @@ function exportReportFiles(report, vaultDir) {
   ];
   atomicWriteFile(mdPath, mdLines.join("\n"));
   const weakHtml = report.weakPoints.length ? report.weakPoints.map(
-    (w) => `
+    (w2) => `
       <div class="weak-card">
         <div class="weak-head">
-          <strong>${escapeHtml(w.topic)}</strong>
-          <span class="badge">${escapeHtml(w.subject)} \xB7 ${w.mistakeCount} \u9898</span>
+          <strong>${escapeHtml(w2.topic)}</strong>
+          <span class="badge">${escapeHtml(w2.subject)} \xB7 ${w2.mistakeCount} \u9898</span>
         </div>
-        ${w.reason ? `<p class="muted">${escapeHtml(w.reason)}</p>` : ""}
+        ${w2.reason ? `<p class="muted">${escapeHtml(w2.reason)}</p>` : ""}
       </div>`
   ).join("\n") : `<p class="muted">\u6682\u65E0\u660E\u663E\u8584\u5F31\u77E5\u8BC6\u70B9</p>`;
   const html = `<!DOCTYPE html>
@@ -73305,24 +75177,24 @@ function exportPracticePaperFiles(practiceSet, vaultDir) {
     "## \u7B2C\u4E00\u90E8\u5206\uFF1A\u9898\u76EE\u9875",
     ""
   ];
-  for (const q of practiceSet.questions) {
+  for (const q2 of practiceSet.questions) {
     mdLines.push(
-      `### \u7B2C ${q.index} \u9898\uFF08${QUESTION_TYPE_LABELS[q.type]}\uFF0C${q.maxScore} \u5206\uFF09`,
+      `### \u7B2C ${q2.index} \u9898\uFF08${QUESTION_TYPE_LABELS[q2.type]}\uFF0C${q2.maxScore} \u5206\uFF09`,
       "",
-      q.promptMd.trim(),
+      q2.promptMd.trim(),
       ""
     );
-    if (q.options && q.options.length > 0) {
-      for (const opt of q.options) {
+    if (q2.options && q2.options.length > 0) {
+      for (const opt of q2.options) {
         mdLines.push(`- **${opt.key}.** ${opt.text}`);
       }
       mdLines.push("");
     }
-    if (q.type === "fill_blank") {
+    if (q2.type === "fill_blank") {
       mdLines.push("\u7B54\uFF1A____________________", "");
-    } else if (q.type === "true_false") {
+    } else if (q2.type === "true_false") {
       mdLines.push("\u5224\u65AD\uFF1A\uFF08  \uFF09\u5BF9   \uFF08  \uFF09\u9519", "");
-    } else if (q.type === "subjective" || q.type === "code") {
+    } else if (q2.type === "subjective" || q2.type === "code") {
       mdLines.push("\u4F5C\u7B54\u533A\uFF1A", "", "", "", "");
     }
   }
@@ -73334,31 +75206,31 @@ function exportPracticePaperFiles(practiceSet, vaultDir) {
     "## \u7B2C\u4E8C\u90E8\u5206\uFF1A\u53C2\u8003\u7B54\u6848\u4E0E\u89E3\u6790",
     ""
   );
-  for (const q of practiceSet.questions) {
-    mdLines.push(`### \u7B2C ${q.index} \u9898\u53C2\u8003\u7B54\u6848\uFF08${QUESTION_TYPE_LABELS[q.type]}\uFF09`, "");
-    if (q.correctAnswer) {
-      mdLines.push(`- **\u53C2\u8003\u7B54\u6848**\uFF1A${q.correctAnswer}`);
+  for (const q2 of practiceSet.questions) {
+    mdLines.push(`### \u7B2C ${q2.index} \u9898\u53C2\u8003\u7B54\u6848\uFF08${QUESTION_TYPE_LABELS[q2.type]}\uFF09`, "");
+    if (q2.correctAnswer) {
+      mdLines.push(`- **\u53C2\u8003\u7B54\u6848**\uFF1A${q2.correctAnswer}`);
     }
-    if (q.acceptedAnswers && q.acceptedAnswers.length > 0) {
-      mdLines.push(`- **\u53EF\u63A5\u53D7\u7B54\u6848**\uFF1A${q.acceptedAnswers.join(" / ")}`);
+    if (q2.acceptedAnswers && q2.acceptedAnswers.length > 0) {
+      mdLines.push(`- **\u53EF\u63A5\u53D7\u7B54\u6848**\uFF1A${q2.acceptedAnswers.join(" / ")}`);
     }
-    if (q.rubricMd.trim()) {
-      mdLines.push(`- **\u8BC4\u5206\u8981\u70B9**\uFF1A${q.rubricMd.trim()}`);
+    if (q2.rubricMd.trim()) {
+      mdLines.push(`- **\u8BC4\u5206\u8981\u70B9**\uFF1A${q2.rubricMd.trim()}`);
     }
-    if (q.explanationMd.trim()) {
-      mdLines.push("", q.explanationMd.trim());
+    if (q2.explanationMd.trim()) {
+      mdLines.push("", q2.explanationMd.trim());
     }
     mdLines.push("");
   }
   atomicWriteFile(mdPath, mdLines.join("\n"));
-  const questionsHtml = practiceSet.questions.map((q) => {
-    const optionsHtml = q.options && q.options.length > 0 ? `<ul class="options">${q.options.map((o) => `<li><strong>${escapeHtml(o.key)}.</strong> ${escapeHtml(o.text)}</li>`).join("")}</ul>` : "";
+  const questionsHtml = practiceSet.questions.map((q2) => {
+    const optionsHtml = q2.options && q2.options.length > 0 ? `<ul class="options">${q2.options.map((o) => `<li><strong>${escapeHtml(o.key)}.</strong> ${escapeHtml(o.text)}</li>`).join("")}</ul>` : "";
     let answerBox = "";
-    if (q.type === "fill_blank") {
+    if (q2.type === "fill_blank") {
       answerBox = `<div class="blank-line">\u7B54\uFF1A____________________________</div>`;
-    } else if (q.type === "true_false") {
+    } else if (q2.type === "true_false") {
       answerBox = `<div class="blank-line">\u5224\u65AD\uFF1A(&nbsp;&nbsp;) \u6B63\u786E &nbsp;&nbsp;&nbsp; (&nbsp;&nbsp;) \u9519\u8BEF</div>`;
-    } else if (q.type === "subjective" || q.type === "code") {
+    } else if (q2.type === "subjective" || q2.type === "code") {
       answerBox = `<div class="answer-box">\u4F5C\u7B54\u533A</div>`;
     } else {
       answerBox = `<div class="blank-line">\u7B54\u6848\uFF1A(&nbsp;&nbsp;&nbsp;&nbsp;)</div>`;
@@ -73366,25 +75238,25 @@ function exportPracticePaperFiles(practiceSet, vaultDir) {
     return `
         <article class="q-item">
           <div class="q-head">
-            <span class="q-num">\u7B2C ${q.index} \u9898</span>
-            <span class="q-tag">${QUESTION_TYPE_LABELS[q.type]} \xB7 ${q.maxScore} \u5206</span>
+            <span class="q-num">\u7B2C ${q2.index} \u9898</span>
+            <span class="q-tag">${QUESTION_TYPE_LABELS[q2.type]} \xB7 ${q2.maxScore} \u5206</span>
           </div>
-          <div class="q-prompt">${renderSimpleMarkdownToHtml(q.promptMd)}</div>
+          <div class="q-prompt">${renderSimpleMarkdownToHtml(q2.promptMd)}</div>
           ${optionsHtml}
           ${answerBox}
         </article>
       `;
   }).join("\n");
   const answersHtml = practiceSet.questions.map(
-    (q) => `
+    (q2) => `
       <article class="a-item">
         <div class="q-head">
-          <span class="q-num">\u7B2C ${q.index} \u9898</span>
-          <span class="q-tag">${QUESTION_TYPE_LABELS[q.type]} \xB7 ${q.maxScore} \u5206</span>
+          <span class="q-num">\u7B2C ${q2.index} \u9898</span>
+          <span class="q-tag">${QUESTION_TYPE_LABELS[q2.type]} \xB7 ${q2.maxScore} \u5206</span>
         </div>
-        ${q.correctAnswer ? `<p><strong>\u53C2\u8003\u7B54\u6848\uFF1A</strong>${escapeHtml(q.correctAnswer)}</p>` : ""}
-        ${q.rubricMd.trim() ? `<p><strong>\u8BC4\u5206\u8981\u70B9\uFF1A</strong>${escapeHtml(q.rubricMd.trim())}</p>` : ""}
-        ${q.explanationMd.trim() ? `<div class="exp">${renderSimpleMarkdownToHtml(q.explanationMd)}</div>` : ""}
+        ${q2.correctAnswer ? `<p><strong>\u53C2\u8003\u7B54\u6848\uFF1A</strong>${escapeHtml(q2.correctAnswer)}</p>` : ""}
+        ${q2.rubricMd.trim() ? `<p><strong>\u8BC4\u5206\u8981\u70B9\uFF1A</strong>${escapeHtml(q2.rubricMd.trim())}</p>` : ""}
+        ${q2.explanationMd.trim() ? `<div class="exp">${renderSimpleMarkdownToHtml(q2.explanationMd)}</div>` : ""}
       </article>
     `
   ).join("\n");
@@ -73826,10 +75698,10 @@ var BmpDecoder = class {
       x2++;
     };
     while (line >= 0 && line < this.height && this.pos + 1 < this.buffer.length) {
-      const a = this.buffer.readUInt8(this.pos++);
+      const a4 = this.buffer.readUInt8(this.pos++);
       const b = this.buffer.readUInt8(this.pos++);
-      if (a !== 0) {
-        for (let i = 0; i < a; i++) {
+      if (a4 !== 0) {
+        for (let i = 0; i < a4; i++) {
           setPixel(pixel(b, i));
         }
       } else if (b === 0) {
@@ -74060,9 +75932,9 @@ var BmpEncoder = class {
       let i = index;
       i++;
       const b = this.buffer[i++];
-      const g = this.buffer[i++];
+      const g2 = this.buffer[i++];
       const r = this.buffer[i++];
-      lineArr.push(getIndex(r, g, b));
+      lineArr.push(getIndex(r, g2, b));
       if ((x2 + 1) % 8 === 0) {
         this.data[p - 1] = createInteger(lineArr);
         lineArr = [];
@@ -74101,9 +75973,9 @@ var BmpEncoder = class {
     this.writeImage((p, index) => {
       let i = index + 1;
       const b = this.buffer[i++] / 8;
-      const g = this.buffer[i++] / 8;
+      const g2 = this.buffer[i++] / 8;
       const r = this.buffer[i++] / 8;
-      const color2 = r << 10 | g << 5 | b;
+      const color2 = r << 10 | g2 << 5 | b;
       this.data[p] = color2 & 255;
       this.data[p + 1] = (color2 & 65280) >> 8;
       return i;
@@ -74164,13 +76036,13 @@ function encode3(imgData) {
 }
 
 // node_modules/@jimp/image-q/dist/esm/constants/bt709.js
-var Y;
-(function(Y2) {
-  Y2[Y2["RED"] = 0.2126] = "RED";
-  Y2[Y2["GREEN"] = 0.7152] = "GREEN";
-  Y2[Y2["BLUE"] = 0.0722] = "BLUE";
-  Y2[Y2["WHITE"] = 1] = "WHITE";
-})(Y || (Y = {}));
+var Y2;
+(function(Y3) {
+  Y3[Y3["RED"] = 0.2126] = "RED";
+  Y3[Y3["GREEN"] = 0.7152] = "GREEN";
+  Y3[Y3["BLUE"] = 0.0722] = "BLUE";
+  Y3[Y3["WHITE"] = 1] = "WHITE";
+})(Y2 || (Y2 = {}));
 var x;
 (function(x2) {
   x2[x2["RED"] = 0.64] = "RED";
@@ -74190,14 +76062,14 @@ var y;
 function correctGamma(n) {
   return n > 0.04045 ? ((n + 0.055) / 1.055) ** 2.4 : n / 12.92;
 }
-function rgb2xyz(r, g, b) {
+function rgb2xyz(r, g2, b) {
   r = correctGamma(r / 255);
-  g = correctGamma(g / 255);
+  g2 = correctGamma(g2 / 255);
   b = correctGamma(b / 255);
   return {
-    x: r * 0.4124 + g * 0.3576 + b * 0.1805,
-    y: r * 0.2126 + g * 0.7152 + b * 0.0722,
-    z: r * 0.0193 + g * 0.1192 + b * 0.9505
+    x: r * 0.4124 + g2 * 0.3576 + b * 0.1805,
+    y: r * 0.2126 + g2 * 0.7152 + b * 0.0722,
+    z: r * 0.0193 + g2 * 0.1192 + b * 0.9505
   };
 }
 
@@ -74215,16 +76087,16 @@ __export(arithmetic_exports, {
 function degrees2radians(n) {
   return n * (Math.PI / 180);
 }
-function max3(a, b, c2) {
-  let m = a;
+function max3(a4, b, c2) {
+  let m = a4;
   if (m < b)
     m = b;
   if (m < c2)
     m = c2;
   return m;
 }
-function min3(a, b, c2) {
-  let m = a;
+function min3(a4, b, c2) {
+  let m = a4;
   if (m > b)
     m = b;
   if (m > c2)
@@ -74264,18 +76136,18 @@ function stableSort(arrayToSort, callback) {
         continue;
       ord[val] = i;
     }
-    sorted = arrayToSort.sort((a, b) => callback(a, b) || ord[a] - ord[b]);
+    sorted = arrayToSort.sort((a4, b) => callback(a4, b) || ord[a4] - ord[b]);
   } else {
     const ord2 = arrayToSort.slice(0);
-    sorted = arrayToSort.sort((a, b) => callback(a, b) || ord2.indexOf(a) - ord2.indexOf(b));
+    sorted = arrayToSort.sort((a4, b) => callback(a4, b) || ord2.indexOf(a4) - ord2.indexOf(b));
   }
   return sorted;
 }
 
 // node_modules/@jimp/image-q/dist/esm/conversion/rgb2hsl.js
-function rgb2hsl(r, g, b) {
-  const min = min3(r, g, b);
-  const max = max3(r, g, b);
+function rgb2hsl(r, g2, b) {
+  const min = min3(r, g2, b);
+  const max = max3(r, g2, b);
   const delta = max - min;
   const l = (min + max) / 510;
   let s = 0;
@@ -74284,11 +76156,11 @@ function rgb2hsl(r, g, b) {
   let h = 0;
   if (delta > 0) {
     if (max === r) {
-      h = (g - b) / delta;
-    } else if (max === g) {
+      h = (g2 - b) / delta;
+    } else if (max === g2) {
       h = 2 + (b - r) / delta;
     } else {
-      h = 4 + (r - g) / delta;
+      h = 4 + (r - g2) / delta;
     }
     h *= 60;
     if (h < 0)
@@ -74318,8 +76190,8 @@ function xyz2lab(x2, y2, z2) {
 }
 
 // node_modules/@jimp/image-q/dist/esm/conversion/rgb2lab.js
-function rgb2lab(r, g, b) {
-  const xyz = rgb2xyz(r, g, b);
+function rgb2lab(r, g2, b) {
+  const xyz = rgb2xyz(r, g2, b);
   return xyz2lab(xyz.x, xyz.y, xyz.z);
 }
 
@@ -74348,14 +76220,14 @@ var AbstractDistanceCalculator = class {
     this._setDefaults();
     this.setWhitePoint(255, 255, 255, 255);
   }
-  setWhitePoint(r, g, b, a) {
+  setWhitePoint(r, g2, b, a4) {
     this._whitePoint = {
       r: r > 0 ? 255 / r : 0,
-      g: g > 0 ? 255 / g : 0,
+      g: g2 > 0 ? 255 / g2 : 0,
       b: b > 0 ? 255 / b : 0,
-      a: a > 0 ? 255 / a : 0
+      a: a4 > 0 ? 255 / a4 : 0
     };
-    this._maxDistance = this.calculateRaw(r, g, b, a, 0, 0, 0, 0);
+    this._maxDistance = this.calculateRaw(r, g2, b, a4, 0, 0, 0, 0);
   }
   calculateNormalized(colorA, colorB) {
     return this.calculateRaw(colorA.r, colorA.g, colorA.b, colorA.a, colorB.r, colorB.g, colorB.b, colorB.a) / this._maxDistance;
@@ -74364,7 +76236,7 @@ var AbstractDistanceCalculator = class {
 
 // node_modules/@jimp/image-q/dist/esm/distance/cie94.js
 var AbstractCIE94 = class extends AbstractDistanceCalculator {
-  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a2) {
+  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a22) {
     const lab1 = rgb2lab(inRange0to255(r1 * this._whitePoint.r), inRange0to255(g1 * this._whitePoint.g), inRange0to255(b1 * this._whitePoint.b));
     const lab2 = rgb2lab(inRange0to255(r2 * this._whitePoint.r), inRange0to255(g2 * this._whitePoint.g), inRange0to255(b2 * this._whitePoint.b));
     const dL = lab1.L - lab2.L;
@@ -74375,7 +76247,7 @@ var AbstractCIE94 = class extends AbstractDistanceCalculator {
     const dC = c1 - c2;
     let deltaH = dA * dA + dB * dB - dC * dC;
     deltaH = deltaH < 0 ? 0 : Math.sqrt(deltaH);
-    const dAlpha = (a2 - a1) * this._whitePoint.a * this._kA;
+    const dAlpha = (a22 - a1) * this._whitePoint.a * this._kA;
     return Math.sqrt((dL / this._Kl) ** 2 + (dC / (1 + this._K1 * c1)) ** 2 + (deltaH / (1 + this._K2 * c1)) ** 2 + dAlpha ** 2);
   }
 };
@@ -74466,10 +76338,10 @@ var CIEDE2000 = class _CIEDE2000 extends AbstractDistanceCalculator {
     }
     return 2 * Math.sqrt(C1pC2p) * Math.sin(dhp / 2);
   }
-  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a2) {
+  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a22) {
     const lab1 = rgb2lab(inRange0to255(r1 * this._whitePoint.r), inRange0to255(g1 * this._whitePoint.g), inRange0to255(b1 * this._whitePoint.b));
     const lab2 = rgb2lab(inRange0to255(r2 * this._whitePoint.r), inRange0to255(g2 * this._whitePoint.g), inRange0to255(b2 * this._whitePoint.b));
-    const dA = (a2 - a1) * this._whitePoint.a * _CIEDE2000._kA;
+    const dA = (a22 - a1) * this._whitePoint.a * _CIEDE2000._kA;
     const dE2 = this.calculateRawInLab(lab1, lab2);
     return Math.sqrt(dE2 + dA * dA);
   }
@@ -74478,14 +76350,14 @@ var CIEDE2000 = class _CIEDE2000 extends AbstractDistanceCalculator {
     const a1 = Lab1.a;
     const b1 = Lab1.b;
     const L2 = Lab2.L;
-    const a2 = Lab2.a;
+    const a22 = Lab2.a;
     const b2 = Lab2.b;
     const C1 = Math.sqrt(a1 * a1 + b1 * b1);
-    const C2 = Math.sqrt(a2 * a2 + b2 * b2);
+    const C2 = Math.sqrt(a22 * a22 + b2 * b2);
     const pow_a_C1_C2_to_7 = ((C1 + C2) / 2) ** 7;
     const G2 = 0.5 * (1 - Math.sqrt(pow_a_C1_C2_to_7 / (pow_a_C1_C2_to_7 + _CIEDE2000._pow25to7)));
     const a1p = (1 + G2) * a1;
-    const a2p = (1 + G2) * a2;
+    const a2p = (1 + G2) * a22;
     const C1p = Math.sqrt(a1p * a1p + b1 * b1);
     const C2p = Math.sqrt(a2p * a2p + b2 * b2);
     const C1pC2p = C1p * C2p;
@@ -74512,13 +76384,13 @@ var CIEDE2000 = class _CIEDE2000 extends AbstractDistanceCalculator {
 
 // node_modules/@jimp/image-q/dist/esm/distance/cmetric.js
 var CMetric = class extends AbstractDistanceCalculator {
-  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a2) {
+  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a22) {
     const rmean = (r1 + r2) / 2 * this._whitePoint.r;
     const r = (r1 - r2) * this._whitePoint.r;
-    const g = (g1 - g2) * this._whitePoint.g;
+    const g3 = (g1 - g2) * this._whitePoint.g;
     const b = (b1 - b2) * this._whitePoint.b;
-    const dE = ((512 + rmean) * r * r >> 8) + 4 * g * g + ((767 - rmean) * b * b >> 8);
-    const dA = (a2 - a1) * this._whitePoint.a;
+    const dE = ((512 + rmean) * r * r >> 8) + 4 * g3 * g3 + ((767 - rmean) * b * b >> 8);
+    const dA = (a22 - a1) * this._whitePoint.a;
     return Math.sqrt(dE + dA * dA);
   }
   _setDefaults() {
@@ -74527,11 +76399,11 @@ var CMetric = class extends AbstractDistanceCalculator {
 
 // node_modules/@jimp/image-q/dist/esm/distance/euclidean.js
 var AbstractEuclidean = class extends AbstractDistanceCalculator {
-  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a2) {
+  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a22) {
     const dR = r2 - r1;
     const dG = g2 - g1;
     const dB = b2 - b1;
-    const dA = a2 - a1;
+    const dA = a22 - a1;
     return Math.sqrt(this._kR * dR * dR + this._kG * dG * dG + this._kB * dB * dB + this._kA * dA * dA);
   }
 };
@@ -74545,28 +76417,28 @@ var Euclidean = class extends AbstractEuclidean {
 };
 var EuclideanBT709 = class extends AbstractEuclidean {
   _setDefaults() {
-    this._kR = Y.RED;
-    this._kG = Y.GREEN;
-    this._kB = Y.BLUE;
+    this._kR = Y2.RED;
+    this._kG = Y2.GREEN;
+    this._kB = Y2.BLUE;
     this._kA = 1;
   }
 };
 var EuclideanBT709NoAlpha = class extends AbstractEuclidean {
   _setDefaults() {
-    this._kR = Y.RED;
-    this._kG = Y.GREEN;
-    this._kB = Y.BLUE;
+    this._kR = Y2.RED;
+    this._kG = Y2.GREEN;
+    this._kB = Y2.BLUE;
     this._kA = 0;
   }
 };
 
 // node_modules/@jimp/image-q/dist/esm/distance/manhattan.js
 var AbstractManhattan = class extends AbstractDistanceCalculator {
-  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a2) {
+  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a22) {
     let dR = r2 - r1;
     let dG = g2 - g1;
     let dB = b2 - b1;
-    let dA = a2 - a1;
+    let dA = a22 - a1;
     if (dR < 0)
       dR = 0 - dR;
     if (dG < 0)
@@ -74596,9 +76468,9 @@ var ManhattanNommyde = class extends AbstractManhattan {
 };
 var ManhattanBT709 = class extends AbstractManhattan {
   _setDefaults() {
-    this._kR = Y.RED;
-    this._kG = Y.GREEN;
-    this._kB = Y.BLUE;
+    this._kR = Y2.RED;
+    this._kG = Y2.GREEN;
+    this._kB = Y2.BLUE;
     this._kA = 1;
   }
 };
@@ -74621,8 +76493,8 @@ var PNGQuant = class extends AbstractDistanceCalculator {
    * (px.rgb - py.rgb) + (py.a - px.a)
    *
    */
-  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a2) {
-    const alphas = (a2 - a1) * this._whitePoint.a;
+  calculateRaw(r1, g1, b1, a1, r2, g2, b2, a22) {
+    const alphas = (a22 - a1) * this._whitePoint.a;
     return this._colordifferenceCh(r1 * this._whitePoint.r, r2 * this._whitePoint.r, alphas) + this._colordifferenceCh(g1 * this._whitePoint.g, g2 * this._whitePoint.g, alphas) + this._colordifferenceCh(b1 * this._whitePoint.b, b2 * this._whitePoint.b, alphas);
   }
   _colordifferenceCh(x2, y2, alphas) {
@@ -74718,14 +76590,14 @@ var Point = class _Point {
      */
   getLuminosity(useAlphaChannel) {
     let r = this.r;
-    let g = this.g;
+    let g2 = this.g;
     let b = this.b;
     if (useAlphaChannel) {
       r = Math.min(255, 255 - this.a + this.a * r / 255);
-      g = Math.min(255, 255 - this.a + this.a * g / 255);
+      g2 = Math.min(255, 255 - this.a + this.a * g2 / 255);
       b = Math.min(255, 255 - this.a + this.a * b / 255);
     }
-    return r * Y.RED + g * Y.GREEN + b * Y.BLUE;
+    return r * Y2.RED + g2 * Y2.GREEN + b * Y2.BLUE;
   }
   _loadUINT32() {
     this.uint32 = (this.a << 24 | this.b << 16 | this.g << 8 | this.r) >>> 0;
@@ -74973,15 +76845,15 @@ var Palette = class {
   // TODO: sort criteria function should be placed to HueStats class
   sort() {
     this._i32idx = {};
-    this._pointArray.sort((a, b) => {
-      const hslA = rgb2hsl(a.r, a.g, a.b);
+    this._pointArray.sort((a4, b) => {
+      const hslA = rgb2hsl(a4.r, a4.g, a4.b);
       const hslB = rgb2hsl(b.r, b.g, b.b);
-      const hueA = a.r === a.g && a.g === a.b ? 0 : 1 + hueGroup(hslA.h, hueGroups);
+      const hueA = a4.r === a4.g && a4.g === a4.b ? 0 : 1 + hueGroup(hslA.h, hueGroups);
       const hueB = b.r === b.g && b.g === b.b ? 0 : 1 + hueGroup(hslB.h, hueGroups);
       const hueDiff = hueB - hueA;
       if (hueDiff)
         return -hueDiff;
-      const lA = a.getLuminosity(true);
+      const lA = a4.getLuminosity(true);
       const lB = b.getLuminosity(true);
       if (lB - lA !== 0)
         return lB - lA;
@@ -75027,19 +76899,19 @@ var HueStatistics = class {
       };
     }
     const r = i32 & 255;
-    const g = i32 >>> 8 & 255;
+    const g2 = i32 >>> 8 & 255;
     const b = i32 >>> 16 & 255;
-    const hg = r === g && g === b ? 0 : 1 + hueGroup(rgb2hsl(r, g, b).h, this._numGroups);
-    const gr = this._stats[hg];
+    const hg = r === g2 && g2 === b ? 0 : 1 + hueGroup(rgb2hsl(r, g2, b).h, this._numGroups);
+    const gr2 = this._stats[hg];
     const min = this._minCols;
-    gr.num++;
-    if (gr.num > min) {
+    gr2.num++;
+    if (gr2.num > min) {
       return;
     }
-    if (gr.num === min) {
+    if (gr2.num === min) {
       this._groupsFull++;
     }
-    if (gr.num <= min) {
+    if (gr2.num <= min) {
       this._stats[hg].cols.push(i32);
     }
   }
@@ -75105,11 +76977,11 @@ var Neuron = class {
   toPoint() {
     return Point.createByRGBA(this.r >> networkBiasShift, this.g >> networkBiasShift, this.b >> networkBiasShift, this.a >> networkBiasShift);
   }
-  subtract(r, g, b, a) {
+  subtract(r, g2, b, a4) {
     this.r -= r | 0;
-    this.g -= g | 0;
+    this.g -= g2 | 0;
     this.b -= b | 0;
-    this.a -= a | 0;
+    this.a -= a4 | 0;
   }
 };
 var NeuQuant = class _NeuQuant extends AbstractPaletteQuantizer {
@@ -75246,13 +77118,13 @@ var NeuQuant = class _NeuQuant extends AbstractPaletteQuantizer {
       }
       const point = this._pointArray[pointIndex];
       const b = point.b << networkBiasShift;
-      const g = point.g << networkBiasShift;
+      const g2 = point.g << networkBiasShift;
       const r = point.r << networkBiasShift;
-      const a = point.a << networkBiasShift;
-      const neuronIndex = this._contest(b, g, r, a);
-      this._alterSingle(alpha, neuronIndex, b, g, r, a);
+      const a4 = point.a << networkBiasShift;
+      const neuronIndex = this._contest(b, g2, r, a4);
+      this._alterSingle(alpha, neuronIndex, b, g2, r, a4);
       if (rad !== 0)
-        this._alterNeighbour(rad, neuronIndex, b, g, r, a);
+        this._alterNeighbour(rad, neuronIndex, b, g2, r, a4);
       pointIndex += step;
       if (pointIndex >= pointsNumber)
         pointIndex -= pointsNumber;
@@ -75265,8 +77137,8 @@ var NeuQuant = class _NeuQuant extends AbstractPaletteQuantizer {
         rad = radius >> _NeuQuant._radiusBiasShift;
         if (rad <= 1)
           rad = 0;
-        for (let j2 = 0; j2 < rad; j2++) {
-          this._radPower[j2] = alpha * ((rad * rad - j2 * j2) * _NeuQuant._radBias / (rad * rad)) >>> 0;
+        for (let j3 = 0; j3 < rad; j3++) {
+          this._radPower[j3] = alpha * ((rad * rad - j3 * j3) * _NeuQuant._radBias / (rad * rad)) >>> 0;
         }
       }
     }
@@ -75282,35 +77154,35 @@ var NeuQuant = class _NeuQuant extends AbstractPaletteQuantizer {
   /**
    * Move adjacent neurons by precomputed alpha*(1-((i-j)^2/[r]^2)) in radpower[|i-j|]
    */
-  _alterNeighbour(rad, i, b, g, r, al) {
+  _alterNeighbour(rad, i, b, g2, r, al) {
     let lo = i - rad;
     if (lo < -1)
       lo = -1;
     let hi = i + rad;
     if (hi > this._networkSize)
       hi = this._networkSize;
-    let j2 = i + 1;
+    let j3 = i + 1;
     let k = i - 1;
     let m = 1;
-    while (j2 < hi || k > lo) {
-      const a = this._radPower[m++] / _NeuQuant._alphaRadBias;
-      if (j2 < hi) {
-        const p = this._network[j2++];
-        p.subtract(a * (p.r - r), a * (p.g - g), a * (p.b - b), a * (p.a - al));
+    while (j3 < hi || k > lo) {
+      const a4 = this._radPower[m++] / _NeuQuant._alphaRadBias;
+      if (j3 < hi) {
+        const p = this._network[j3++];
+        p.subtract(a4 * (p.r - r), a4 * (p.g - g2), a4 * (p.b - b), a4 * (p.a - al));
       }
       if (k > lo) {
         const p = this._network[k--];
-        p.subtract(a * (p.r - r), a * (p.g - g), a * (p.b - b), a * (p.a - al));
+        p.subtract(a4 * (p.r - r), a4 * (p.g - g2), a4 * (p.b - b), a4 * (p.a - al));
       }
     }
   }
   /**
    * Move neuron i towards biased (b,g,r) by factor alpha
    */
-  _alterSingle(alpha, i, b, g, r, a) {
+  _alterSingle(alpha, i, b, g2, r, a4) {
     alpha /= _NeuQuant._initAlpha;
     const n = this._network[i];
-    n.subtract(alpha * (n.r - r), alpha * (n.g - g), alpha * (n.b - b), alpha * (n.a - a));
+    n.subtract(alpha * (n.r - r), alpha * (n.g - g2), alpha * (n.b - b), alpha * (n.a - a4));
   }
   /**
    * Search for biased BGR values
@@ -75323,7 +77195,7 @@ var NeuQuant = class _NeuQuant extends AbstractPaletteQuantizer {
    * Original distance equation:
    *        dist = abs(dR) + abs(dG) + abs(dB)
    */
-  _contest(b, g, r, a) {
+  _contest(b, g2, r, a4) {
     const multiplier = 255 * 4 << networkBiasShift;
     let bestd = ~(1 << 31);
     let bestbiasd = bestd;
@@ -75331,7 +77203,7 @@ var NeuQuant = class _NeuQuant extends AbstractPaletteQuantizer {
     let bestbiaspos = bestpos;
     for (let i = 0; i < this._networkSize; i++) {
       const n = this._network[i];
-      const dist = this._distance.calculateNormalized(n, { r, g, b, a }) * multiplier | 0;
+      const dist = this._distance.calculateNormalized(n, { r, g: g2, b, a: a4 }) * multiplier | 0;
       if (dist < bestd) {
         bestd = dist;
         bestpos = i;
@@ -75365,11 +77237,11 @@ var NeuronFloat = class {
   toPoint() {
     return Point.createByRGBA(this.r >> networkBiasShift2, this.g >> networkBiasShift2, this.b >> networkBiasShift2, this.a >> networkBiasShift2);
   }
-  subtract(r, g, b, a) {
+  subtract(r, g2, b, a4) {
     this.r -= r;
-    this.g -= g;
+    this.g -= g2;
     this.b -= b;
-    this.a -= a;
+    this.a -= a4;
   }
 };
 var NeuQuantFloat = class _NeuQuantFloat extends AbstractPaletteQuantizer {
@@ -75506,13 +77378,13 @@ var NeuQuantFloat = class _NeuQuantFloat extends AbstractPaletteQuantizer {
       }
       const point = this._pointArray[pointIndex];
       const b = point.b << networkBiasShift2;
-      const g = point.g << networkBiasShift2;
+      const g2 = point.g << networkBiasShift2;
       const r = point.r << networkBiasShift2;
-      const a = point.a << networkBiasShift2;
-      const neuronIndex = this._contest(b, g, r, a);
-      this._alterSingle(alpha, neuronIndex, b, g, r, a);
+      const a4 = point.a << networkBiasShift2;
+      const neuronIndex = this._contest(b, g2, r, a4);
+      this._alterSingle(alpha, neuronIndex, b, g2, r, a4);
       if (rad !== 0)
-        this._alterNeighbour(rad, neuronIndex, b, g, r, a);
+        this._alterNeighbour(rad, neuronIndex, b, g2, r, a4);
       pointIndex += step;
       if (pointIndex >= pointsNumber)
         pointIndex -= pointsNumber;
@@ -75525,8 +77397,8 @@ var NeuQuantFloat = class _NeuQuantFloat extends AbstractPaletteQuantizer {
         rad = radius >> _NeuQuantFloat._radiusBiasShift;
         if (rad <= 1)
           rad = 0;
-        for (let j2 = 0; j2 < rad; j2++) {
-          this._radPower[j2] = alpha * ((rad * rad - j2 * j2) * _NeuQuantFloat._radBias / (rad * rad));
+        for (let j3 = 0; j3 < rad; j3++) {
+          this._radPower[j3] = alpha * ((rad * rad - j3 * j3) * _NeuQuantFloat._radBias / (rad * rad));
         }
       }
     }
@@ -75542,35 +77414,35 @@ var NeuQuantFloat = class _NeuQuantFloat extends AbstractPaletteQuantizer {
   /**
    * Move adjacent neurons by precomputed alpha*(1-((i-j)^2/[r]^2)) in radpower[|i-j|]
    */
-  _alterNeighbour(rad, i, b, g, r, al) {
+  _alterNeighbour(rad, i, b, g2, r, al) {
     let lo = i - rad;
     if (lo < -1)
       lo = -1;
     let hi = i + rad;
     if (hi > this._networkSize)
       hi = this._networkSize;
-    let j2 = i + 1;
+    let j3 = i + 1;
     let k = i - 1;
     let m = 1;
-    while (j2 < hi || k > lo) {
-      const a = this._radPower[m++] / _NeuQuantFloat._alphaRadBias;
-      if (j2 < hi) {
-        const p = this._network[j2++];
-        p.subtract(a * (p.r - r), a * (p.g - g), a * (p.b - b), a * (p.a - al));
+    while (j3 < hi || k > lo) {
+      const a4 = this._radPower[m++] / _NeuQuantFloat._alphaRadBias;
+      if (j3 < hi) {
+        const p = this._network[j3++];
+        p.subtract(a4 * (p.r - r), a4 * (p.g - g2), a4 * (p.b - b), a4 * (p.a - al));
       }
       if (k > lo) {
         const p = this._network[k--];
-        p.subtract(a * (p.r - r), a * (p.g - g), a * (p.b - b), a * (p.a - al));
+        p.subtract(a4 * (p.r - r), a4 * (p.g - g2), a4 * (p.b - b), a4 * (p.a - al));
       }
     }
   }
   /**
    * Move neuron i towards biased (b,g,r) by factor alpha
    */
-  _alterSingle(alpha, i, b, g, r, a) {
+  _alterSingle(alpha, i, b, g2, r, a4) {
     alpha /= _NeuQuantFloat._initAlpha;
     const n = this._network[i];
-    n.subtract(alpha * (n.r - r), alpha * (n.g - g), alpha * (n.b - b), alpha * (n.a - a));
+    n.subtract(alpha * (n.r - r), alpha * (n.g - g2), alpha * (n.b - b), alpha * (n.a - a4));
   }
   /**
    * Search for biased BGR values
@@ -75583,7 +77455,7 @@ var NeuQuantFloat = class _NeuQuantFloat extends AbstractPaletteQuantizer {
    * Original distance equation:
    *        dist = abs(dR) + abs(dG) + abs(dB)
    */
-  _contest(b, g, r, al) {
+  _contest(b, g2, r, al) {
     const multiplier = 255 * 4 << networkBiasShift2;
     let bestd = ~(1 << 31);
     let bestbiasd = bestd;
@@ -75591,7 +77463,7 @@ var NeuQuantFloat = class _NeuQuantFloat extends AbstractPaletteQuantizer {
     let bestbiaspos = bestpos;
     for (let i = 0; i < this._networkSize; i++) {
       const n = this._network[i];
-      const dist = this._distance.calculateNormalized(n, { r, g, b, a: al }) * multiplier;
+      const dist = this._distance.calculateNormalized(n, { r, g: g2, b, a: al }) * multiplier;
       if (dist < bestd) {
         bestd = dist;
         bestpos = i;
@@ -75640,7 +77512,7 @@ var ColorHistogram = class _ColorHistogram {
     }
   }
   getImportanceSortedColorsIDXI32() {
-    const sorted = stableSort(Object.keys(this._histogram), (a, b) => this._histogram[b] - this._histogram[a]);
+    const sorted = stableSort(Object.keys(this._histogram), (a4, b) => this._histogram[b] - this._histogram[a4]);
     if (sorted.length === 0) {
       return [];
     }
@@ -75715,7 +77587,7 @@ var ColorHistogram = class _ColorHistogram {
     this._hueStats.injectIntoDictionary(histG);
   }
   // iterates @bbox within a parent rect of width @wid; calls @fn, passing index within parent
-  _iterateBox(bbox, wid, fn) {
+  _iterateBox(bbox, wid, fn2) {
     const b = bbox;
     const i0 = b.y * wid + b.x;
     const i1 = (b.y + b.h - 1) * wid + (b.x + b.w - 1);
@@ -75723,7 +77595,7 @@ var ColorHistogram = class _ColorHistogram {
     let cnt = 0;
     let i = i0;
     do {
-      fn.call(this, i);
+      fn2.call(this, i);
       i += ++cnt % b.w === 0 ? incr : 1;
     } while (i <= i1);
   }
@@ -75805,14 +77677,14 @@ var RGBQuant = class extends AbstractPaletteQuantizer {
         if (usageArray[i] === 0)
           continue;
         const pxi = colorArray[i];
-        for (let j2 = i + 1; j2 < len; j2++) {
-          if (usageArray[j2] === 0)
+        for (let j3 = i + 1; j3 < len; j3++) {
+          if (usageArray[j3] === 0)
             continue;
-          const pxj = colorArray[j2];
+          const pxj = colorArray[j3];
           const dist = this._distance.calculateNormalized(pxi, pxj);
           if (dist < thold) {
-            memDist.push(new RemovedColor(j2, pxj, dist));
-            usageArray[j2] = 0;
+            memDist.push(new RemovedColor(j3, pxj, dist));
+            usageArray[j3] = 0;
             palLen--;
           }
         }
@@ -75820,7 +77692,7 @@ var RGBQuant = class extends AbstractPaletteQuantizer {
       thold += palLen > this._colors * 3 ? this._initialDistance : this._distanceIncrement;
     }
     if (palLen < this._colors) {
-      stableSort(memDist, (a, b) => b.distance - a.distance);
+      stableSort(memDist, (a4, b) => b.distance - a4.distance);
       let k = 0;
       while (palLen < this._colors && k < memDist.length) {
         const removedColor = memDist[k];
@@ -75849,55 +77721,55 @@ var RGBQuant = class extends AbstractPaletteQuantizer {
 
 // node_modules/@jimp/image-q/dist/esm/palette/wu/wuQuant.js
 function createArray1D(dimension1) {
-  const a = [];
+  const a4 = [];
   for (let k = 0; k < dimension1; k++) {
-    a[k] = 0;
+    a4[k] = 0;
   }
-  return a;
+  return a4;
 }
 function createArray4D(dimension1, dimension2, dimension3, dimension4) {
-  const a = new Array(dimension1);
+  const a4 = new Array(dimension1);
   for (let i = 0; i < dimension1; i++) {
-    a[i] = new Array(dimension2);
-    for (let j2 = 0; j2 < dimension2; j2++) {
-      a[i][j2] = new Array(dimension3);
+    a4[i] = new Array(dimension2);
+    for (let j3 = 0; j3 < dimension2; j3++) {
+      a4[i][j3] = new Array(dimension3);
       for (let k = 0; k < dimension3; k++) {
-        a[i][j2][k] = new Array(dimension4);
+        a4[i][j3][k] = new Array(dimension4);
         for (let l = 0; l < dimension4; l++) {
-          a[i][j2][k][l] = 0;
+          a4[i][j3][k][l] = 0;
         }
       }
     }
   }
-  return a;
+  return a4;
 }
 function createArray3D(dimension1, dimension2, dimension3) {
-  const a = new Array(dimension1);
+  const a4 = new Array(dimension1);
   for (let i = 0; i < dimension1; i++) {
-    a[i] = new Array(dimension2);
-    for (let j2 = 0; j2 < dimension2; j2++) {
-      a[i][j2] = new Array(dimension3);
+    a4[i] = new Array(dimension2);
+    for (let j3 = 0; j3 < dimension2; j3++) {
+      a4[i][j3] = new Array(dimension3);
       for (let k = 0; k < dimension3; k++) {
-        a[i][j2][k] = 0;
+        a4[i][j3][k] = 0;
       }
     }
   }
-  return a;
+  return a4;
 }
-function fillArray3D(a, dimension1, dimension2, dimension3, value) {
+function fillArray3D(a4, dimension1, dimension2, dimension3, value) {
   for (let i = 0; i < dimension1; i++) {
-    a[i] = [];
-    for (let j2 = 0; j2 < dimension2; j2++) {
-      a[i][j2] = [];
+    a4[i] = [];
+    for (let j3 = 0; j3 < dimension2; j3++) {
+      a4[i][j3] = [];
       for (let k = 0; k < dimension3; k++) {
-        a[i][j2][k] = value;
+        a4[i][j3][k] = value;
       }
     }
   }
 }
-function fillArray1D(a, dimension1, value) {
+function fillArray1D(a4, dimension1, value) {
   for (let i = 0; i < dimension1; i++) {
-    a[i] = value;
+    a4[i] = value;
   }
 }
 var WuColorCube = class {
@@ -75935,10 +77807,10 @@ var WuQuant = class _WuQuant extends AbstractPaletteQuantizer {
       if (this._sums[paletteIndex] > 0) {
         const sum = this._sums[paletteIndex];
         const r = this._reds[paletteIndex] / sum;
-        const g = this._greens[paletteIndex] / sum;
+        const g2 = this._greens[paletteIndex] / sum;
         const b = this._blues[paletteIndex] / sum;
-        const a = this._alphas[paletteIndex] / sum;
-        const color2 = Point.createByRGBA(r | 0, g | 0, b | 0, a | 0);
+        const a4 = this._alphas[paletteIndex] / sum;
+        const color2 = Point.createByRGBA(r | 0, g2 | 0, b | 0, a4 | 0);
         palette.add(color2);
       }
     }
@@ -76414,17 +78286,17 @@ var ErrorDiffusionArray = class extends AbstractImageQuantizer {
           if (dist < this._minColorDistance)
             continue;
         }
-        let er;
+        let er2;
         let eg;
         let eb;
         let ea;
         if (this._calculateErrorLikeGIMP) {
-          er = correctedPoint.r - palettePoint.r;
+          er2 = correctedPoint.r - palettePoint.r;
           eg = correctedPoint.g - palettePoint.g;
           eb = correctedPoint.b - palettePoint.b;
           ea = correctedPoint.a - palettePoint.a;
         } else {
-          er = originalPoint.r - palettePoint.r;
+          er2 = originalPoint.r - palettePoint.r;
           eg = originalPoint.g - palettePoint.g;
           eb = originalPoint.b - palettePoint.b;
           ea = originalPoint.a - palettePoint.a;
@@ -76437,7 +78309,7 @@ var ErrorDiffusionArray = class extends AbstractImageQuantizer {
           if (x1 + x2 >= 0 && x1 + x2 < width && y1 + y2 >= 0 && y1 + y2 < height) {
             const d = this._kernel[i][0];
             const e = errorLines[y1][x1 + x2];
-            e[0] += er * d;
+            e[0] += er2 * d;
             e[1] += eg * d;
             e[2] += eb * d;
             e[3] += ea * d;
@@ -76690,16 +78562,16 @@ var ErrorDiffusionRiemersma = class _ErrorDiffusionRiemersma extends AbstractIma
     }
     yield* hilbertCurve(width, height, (x2, y2) => {
       const p = pointArray[x2 + y2 * width];
-      let { r, g, b, a } = p;
+      let { r, g: g2, b, a: a4 } = p;
       for (let i = 0; i < this._errorQueueSize; i++) {
         const weight = this._weights[i];
         const e = errorQueue[(i + head) % this._errorQueueSize];
         r += e.r * weight;
-        g += e.g * weight;
+        g2 += e.g * weight;
         b += e.b * weight;
-        a += e.a * weight;
+        a4 += e.a * weight;
       }
-      const correctedPoint = Point.createByRGBA(inRange0to255Rounded(r), inRange0to255Rounded(g), inRange0to255Rounded(b), inRange0to255Rounded(a));
+      const correctedPoint = Point.createByRGBA(inRange0to255Rounded(r), inRange0to255Rounded(g2), inRange0to255Rounded(b), inRange0to255Rounded(a4));
       const quantizedPoint = palette.getNearestColor(this._distance, correctedPoint);
       head = (head + 1) % this._errorQueueSize;
       const tail = (head + this._errorQueueSize - 1) % this._errorQueueSize;
@@ -77006,8 +78878,8 @@ tinycolor.prototype = {
   clone: function clone2() {
     return tinycolor(this.toString());
   },
-  _applyModification: function _applyModification(fn, args) {
-    var color2 = fn.apply(null, [this].concat([].slice.call(args)));
+  _applyModification: function _applyModification(fn2, args) {
+    var color2 = fn2.apply(null, [this].concat([].slice.call(args)));
     this._r = color2._r;
     this._g = color2._g;
     this._b = color2._b;
@@ -77035,8 +78907,8 @@ tinycolor.prototype = {
   spin: function spin() {
     return this._applyModification(_spin, arguments);
   },
-  _applyCombination: function _applyCombination(fn, args) {
-    return fn.apply(null, [this].concat([].slice.call(args)));
+  _applyCombination: function _applyCombination(fn2, args) {
+    return fn2.apply(null, [this].concat([].slice.call(args)));
   },
   analogous: function analogous() {
     return this._applyCombination(_analogous, arguments);
@@ -77083,7 +78955,7 @@ function inputToRGB(color2) {
     g: 0,
     b: 0
   };
-  var a = 1;
+  var a4 = 1;
   var s = null;
   var v = null;
   var l = null;
@@ -77111,31 +78983,31 @@ function inputToRGB(color2) {
       format = "hsl";
     }
     if (color2.hasOwnProperty("a")) {
-      a = color2.a;
+      a4 = color2.a;
     }
   }
-  a = boundAlpha(a);
+  a4 = boundAlpha(a4);
   return {
     ok,
     format: color2.format || format,
     r: Math.min(255, Math.max(rgb2.r, 0)),
     g: Math.min(255, Math.max(rgb2.g, 0)),
     b: Math.min(255, Math.max(rgb2.b, 0)),
-    a
+    a: a4
   };
 }
-function rgbToRgb(r, g, b) {
+function rgbToRgb(r, g2, b) {
   return {
     r: bound01(r, 255) * 255,
-    g: bound01(g, 255) * 255,
+    g: bound01(g2, 255) * 255,
     b: bound01(b, 255) * 255
   };
 }
-function rgbToHsl(r, g, b) {
+function rgbToHsl(r, g2, b) {
   r = bound01(r, 255);
-  g = bound01(g, 255);
+  g2 = bound01(g2, 255);
   b = bound01(b, 255);
-  var max = Math.max(r, g, b), min = Math.min(r, g, b);
+  var max = Math.max(r, g2, b), min = Math.min(r, g2, b);
   var h, s, l = (max + min) / 2;
   if (max == min) {
     h = s = 0;
@@ -77144,13 +79016,13 @@ function rgbToHsl(r, g, b) {
     s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
     switch (max) {
       case r:
-        h = (g - b) / d + (g < b ? 6 : 0);
+        h = (g2 - b) / d + (g2 < b ? 6 : 0);
         break;
-      case g:
+      case g2:
         h = (b - r) / d + 2;
         break;
       case b:
-        h = (r - g) / d + 4;
+        h = (r - g2) / d + 4;
         break;
     }
     h /= 6;
@@ -77162,38 +79034,38 @@ function rgbToHsl(r, g, b) {
   };
 }
 function hslToRgb(h, s, l) {
-  var r, g, b;
+  var r, g2, b;
   h = bound01(h, 360);
   s = bound01(s, 100);
   l = bound01(l, 100);
-  function hue2rgb(p2, q2, t) {
+  function hue2rgb(p2, q3, t) {
     if (t < 0) t += 1;
     if (t > 1) t -= 1;
-    if (t < 1 / 6) return p2 + (q2 - p2) * 6 * t;
-    if (t < 1 / 2) return q2;
-    if (t < 2 / 3) return p2 + (q2 - p2) * (2 / 3 - t) * 6;
+    if (t < 1 / 6) return p2 + (q3 - p2) * 6 * t;
+    if (t < 1 / 2) return q3;
+    if (t < 2 / 3) return p2 + (q3 - p2) * (2 / 3 - t) * 6;
     return p2;
   }
   if (s === 0) {
-    r = g = b = l;
+    r = g2 = b = l;
   } else {
-    var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-    var p = 2 * l - q;
-    r = hue2rgb(p, q, h + 1 / 3);
-    g = hue2rgb(p, q, h);
-    b = hue2rgb(p, q, h - 1 / 3);
+    var q2 = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    var p = 2 * l - q2;
+    r = hue2rgb(p, q2, h + 1 / 3);
+    g2 = hue2rgb(p, q2, h);
+    b = hue2rgb(p, q2, h - 1 / 3);
   }
   return {
     r: r * 255,
-    g: g * 255,
+    g: g2 * 255,
     b: b * 255
   };
 }
-function rgbToHsv(r, g, b) {
+function rgbToHsv(r, g2, b) {
   r = bound01(r, 255);
-  g = bound01(g, 255);
+  g2 = bound01(g2, 255);
   b = bound01(b, 255);
-  var max = Math.max(r, g, b), min = Math.min(r, g, b);
+  var max = Math.max(r, g2, b), min = Math.min(r, g2, b);
   var h, s, v = max;
   var d = max - min;
   s = max === 0 ? 0 : d / max;
@@ -77202,13 +79074,13 @@ function rgbToHsv(r, g, b) {
   } else {
     switch (max) {
       case r:
-        h = (g - b) / d + (g < b ? 6 : 0);
+        h = (g2 - b) / d + (g2 < b ? 6 : 0);
         break;
-      case g:
+      case g2:
         h = (b - r) / d + 2;
         break;
       case b:
-        h = (r - g) / d + 4;
+        h = (r - g2) / d + 4;
         break;
     }
     h /= 6;
@@ -77223,29 +79095,29 @@ function hsvToRgb(h, s, v) {
   h = bound01(h, 360) * 6;
   s = bound01(s, 100);
   v = bound01(v, 100);
-  var i = Math.floor(h), f = h - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s), mod = i % 6, r = [v, q, p, p, t, v][mod], g = [t, v, v, q, p, p][mod], b = [p, p, t, v, v, q][mod];
+  var i = Math.floor(h), f = h - i, p = v * (1 - s), q2 = v * (1 - f * s), t = v * (1 - (1 - f) * s), mod = i % 6, r = [v, q2, p, p, t, v][mod], g2 = [t, v, v, q2, p, p][mod], b = [p, p, t, v, v, q2][mod];
   return {
     r: r * 255,
-    g: g * 255,
+    g: g2 * 255,
     b: b * 255
   };
 }
-function rgbToHex(r, g, b, allow3Char) {
-  var hex4 = [pad2(Math.round(r).toString(16)), pad2(Math.round(g).toString(16)), pad2(Math.round(b).toString(16))];
+function rgbToHex(r, g2, b, allow3Char) {
+  var hex4 = [pad2(Math.round(r).toString(16)), pad2(Math.round(g2).toString(16)), pad2(Math.round(b).toString(16))];
   if (allow3Char && hex4[0].charAt(0) == hex4[0].charAt(1) && hex4[1].charAt(0) == hex4[1].charAt(1) && hex4[2].charAt(0) == hex4[2].charAt(1)) {
     return hex4[0].charAt(0) + hex4[1].charAt(0) + hex4[2].charAt(0);
   }
   return hex4.join("");
 }
-function rgbaToHex(r, g, b, a, allow4Char) {
-  var hex4 = [pad2(Math.round(r).toString(16)), pad2(Math.round(g).toString(16)), pad2(Math.round(b).toString(16)), pad2(convertDecimalToHex(a))];
+function rgbaToHex(r, g2, b, a4, allow4Char) {
+  var hex4 = [pad2(Math.round(r).toString(16)), pad2(Math.round(g2).toString(16)), pad2(Math.round(b).toString(16)), pad2(convertDecimalToHex(a4))];
   if (allow4Char && hex4[0].charAt(0) == hex4[0].charAt(1) && hex4[1].charAt(0) == hex4[1].charAt(1) && hex4[2].charAt(0) == hex4[2].charAt(1) && hex4[3].charAt(0) == hex4[3].charAt(1)) {
     return hex4[0].charAt(0) + hex4[1].charAt(0) + hex4[2].charAt(0) + hex4[3].charAt(0);
   }
   return hex4.join("");
 }
-function rgbaToArgbHex(r, g, b, a) {
-  var hex4 = [pad2(convertDecimalToHex(a)), pad2(Math.round(r).toString(16)), pad2(Math.round(g).toString(16)), pad2(Math.round(b).toString(16))];
+function rgbaToArgbHex(r, g2, b, a4) {
+  var hex4 = [pad2(convertDecimalToHex(a4)), pad2(Math.round(r).toString(16)), pad2(Math.round(g2).toString(16)), pad2(Math.round(b).toString(16))];
   return hex4.join("");
 }
 tinycolor.equals = function(color1, color2) {
@@ -77590,12 +79462,12 @@ function flip(o) {
   }
   return flipped;
 }
-function boundAlpha(a) {
-  a = parseFloat(a);
-  if (isNaN(a) || a < 0 || a > 1) {
-    a = 1;
+function boundAlpha(a4) {
+  a4 = parseFloat(a4);
+  if (isNaN(a4) || a4 < 0 || a4 > 1) {
+    a4 = 1;
   }
-  return a;
+  return a4;
 }
 function bound01(n, max) {
   if (isOnePointZero(n)) n = "100%";
@@ -77778,20 +79650,20 @@ function validateWCAG2Parms(parms) {
 
 // node_modules/@jimp/utils/dist/esm/color-space.js
 import { Buffer as Buffer2 } from "buffer";
-function multiply(a, b) {
+function multiply(a4, b) {
   const [b0, b1, b2] = b;
-  return a.map(([x2, y2, z2]) => b0.map((_, j2) => x2 * b0[j2] + y2 * b1[j2] + z2 * b2[j2]));
+  return a4.map(([x2, y2, z2]) => b0.map((_2, j3) => x2 * b0[j3] + y2 * b1[j3] + z2 * b2[j3]));
 }
 function transform2(m, [x2, y2, z2]) {
   return m.map((row) => row[0] * x2 + row[1] * y2 + row[2] * z2);
 }
 function invert(m) {
-  const [[a, b, c2], [d, e, f], [g, h, i]] = m;
-  const det = a * (e * i - f * h) - b * (d * i - f * g) + c2 * (d * h - e * g);
+  const [[a4, b, c2], [d, e, f], [g2, h, i]] = m;
+  const det = a4 * (e * i - f * h) - b * (d * i - f * g2) + c2 * (d * h - e * g2);
   return [
     [e * i - f * h, c2 * h - b * i, b * f - c2 * e],
-    [f * g - d * i, a * i - c2 * g, c2 * d - a * f],
-    [d * h - e * g, b * g - a * h, a * e - b * d]
+    [f * g2 - d * i, a4 * i - c2 * g2, c2 * d - a4 * f],
+    [d * h - e * g2, b * g2 - a4 * h, a4 * e - b * d]
   ].map((row) => row.map((v) => v / det));
 }
 var diagonal = ([x2, y2, z2]) => [
@@ -77810,7 +79682,7 @@ function rgbToXyzD50(primaries, whitePoint) {
   const white = xyz(whitePoint);
   const unscaled = [0, 1, 2].map((r) => primaries.map((p) => xyz(p)[r]));
   const scale = transform2(invert(unscaled), white);
-  const toXyz = unscaled.map((row) => row.map((v, j2) => v * scale[j2]));
+  const toXyz = unscaled.map((row) => row.map((v, j3) => v * scale[j3]));
   const from = transform2(BRADFORD, white);
   const to = transform2(BRADFORD, D50);
   const adapt = multiply(invert(BRADFORD), multiply(diagonal(to.map((v, i) => v / from[i])), BRADFORD));
@@ -77854,7 +79726,7 @@ function readCurve(tag) {
       const gamma = tag.readUInt16BE(12) / 256;
       return (v) => Math.pow(v, gamma);
     }
-    const table3 = Array.from({ length: count }, (_, i) => tag.readUInt16BE(12 + i * 2) / 65535);
+    const table3 = Array.from({ length: count }, (_2, i) => tag.readUInt16BE(12 + i * 2) / 65535);
     return (v) => {
       const x2 = clamp012(v) * (count - 1);
       const i = Math.min(Math.floor(x2), count - 2);
@@ -77862,20 +79734,20 @@ function readCurve(tag) {
     };
   }
   if (tag && type === "para") {
-    const fn = tag.readUInt16BE(8);
-    const count = [1, 3, 4, 5, 7][fn];
+    const fn2 = tag.readUInt16BE(8);
+    const count = [1, 3, 4, 5, 7][fn2];
     if (!count) {
-      throw new Error(`Unknown parametric curve type ${fn}`);
+      throw new Error(`Unknown parametric curve type ${fn2}`);
     }
-    const [g = 1, a = 1, b = 0, c2 = 0, d = 0, e = 0, f = 0] = Array.from({ length: count }, (_, i) => tag.readInt32BE(12 + i * 4) / 65536);
-    const power = (v) => Math.pow(Math.max(a * v + b, 0), g);
-    switch (fn) {
+    const [g2 = 1, a4 = 1, b = 0, c2 = 0, d = 0, e = 0, f = 0] = Array.from({ length: count }, (_2, i) => tag.readInt32BE(12 + i * 4) / 65536);
+    const power = (v) => Math.pow(Math.max(a4 * v + b, 0), g2);
+    switch (fn2) {
       case 0:
-        return (v) => Math.pow(v, g);
+        return (v) => Math.pow(v, g2);
       case 1:
-        return (v) => v >= -b / a ? power(v) : 0;
+        return (v) => v >= -b / a4 ? power(v) : 0;
       case 2:
-        return (v) => v >= -b / a ? power(v) + c2 : c2;
+        return (v) => v >= -b / a4 ? power(v) + c2 : c2;
       case 3:
         return (v) => v >= d ? power(v) : c2 * v;
       default:
@@ -77884,9 +79756,9 @@ function readCurve(tag) {
   }
   throw new Error("Unsupported tone curve");
 }
-var SAMPLES = Array.from({ length: 17 }, (_, i) => i / 16);
+var SAMPLES = Array.from({ length: 17 }, (_2, i) => i / 16);
 function describes(space, toXyz, curves) {
-  return toXyz.every((row, i) => row.every((v, j2) => Math.abs(v - space.toXyz[i][j2]) < 2e-3)) && curves.every((curve, i) => SAMPLES.every((v) => Math.abs(curve(v) - space.curves[i](v)) < 2e-3));
+  return toXyz.every((row, i) => row.every((v, j3) => Math.abs(v - space.toXyz[i][j3]) < 2e-3)) && curves.every((curve, i) => SAMPLES.every((v) => Math.abs(curve(v) - space.curves[i](v)) < 2e-3));
 }
 function parseProfile(profile) {
   try {
@@ -77963,7 +79835,7 @@ function convertColor(rgb2, from, to) {
 var ENCODE_STEPS = 65536;
 function encodeTable(curve) {
   const table3 = new Uint8Array(ENCODE_STEPS);
-  const thresholds = Array.from({ length: 255 }, (_, k) => curve((k + 0.5) / 255));
+  const thresholds = Array.from({ length: 255 }, (_2, k) => curve((k + 0.5) / 255));
   let value = 0;
   for (let i = 0; i < ENCODE_STEPS; i++) {
     const linear = i / (ENCODE_STEPS - 1);
@@ -77979,18 +79851,18 @@ function createColorConverter(from, to) {
     return void 0;
   }
   const [m0, m1, m2] = multiply(invert(to.toXyz), from.toXyz);
-  const [d0, d1, d2] = from.curves.map((curve) => Float32Array.from({ length: 256 }, (_, i) => curve(i / 255)));
+  const [d0, d1, d2] = from.curves.map((curve) => Float32Array.from({ length: 256 }, (_2, i) => curve(i / 255)));
   const [e0, e1, e2] = to.curves.map(encodeTable);
   const max = ENCODE_STEPS - 1;
   const index = (v) => v <= 0 ? 0 : v >= 1 ? max : v * max + 0.5 | 0;
   return (data) => {
     for (let i = 0; i < data.length; i += 4) {
       const r = d0[data[i]];
-      const g = d1[data[i + 1]];
+      const g2 = d1[data[i + 1]];
       const b = d2[data[i + 2]];
-      data[i] = e0[index(m0[0] * r + m0[1] * g + m0[2] * b)];
-      data[i + 1] = e1[index(m1[0] * r + m1[1] * g + m1[2] * b)];
-      data[i + 2] = e2[index(m2[0] * r + m2[1] * g + m2[2] * b)];
+      data[i] = e0[index(m0[0] * r + m0[1] * g2 + m0[2] * b)];
+      data[i + 1] = e1[index(m1[0] * r + m1[1] * g2 + m1[2] * b)];
+      data[i + 2] = e2[index(m2[0] * r + m2[1] * g2 + m2[2] * b)];
     }
   };
 }
@@ -78019,10 +79891,10 @@ function parseColorFunction(css) {
   if (!match) {
     return void 0;
   }
-  const [, space, r, g, b, alpha] = match;
+  const [, space, r, g2, b, alpha] = match;
   return {
     colorSpace: COLOR_SPACES[space.toLowerCase()],
-    rgb: [r, g, b].map((v) => parseChannel(v, css)),
+    rgb: [r, g2, b].map((v) => parseChannel(v, css)),
     alpha: alpha === void 0 ? 1 : parseChannel(alpha, css)
   };
 }
@@ -78063,17 +79935,17 @@ function resolveColor(color2, colorSpace) {
       channel(color2.a ?? 255)
     ];
   }
-  const { r, g, b, a } = intToRGBA(cssColorToHex(color2, colorSpace));
-  return [r, g, b, a];
+  const { r, g: g2, b, a: a4 } = intToRGBA(cssColorToHex(color2, colorSpace));
+  return [r, g2, b, a4];
 }
 function gradientTable(stops, colorSpace, size = 1024) {
   let previous = 0;
   const resolved = stops.map(({ offset, color: color2 }) => {
-    const [r, g, b, a] = resolveColor(color2, colorSpace);
+    const [r, g2, b, a4] = resolveColor(color2, colorSpace);
     const position = Math.max(previous, clamp(offset, 0, 1));
-    const alpha = a / 255;
+    const alpha = a4 / 255;
     previous = position;
-    return { position, color: [r * alpha, g * alpha, b * alpha, a] };
+    return { position, color: [r * alpha, g2 * alpha, b * alpha, a4] };
   });
   const lut = new Float32Array(size * 4);
   let stop = 0;
@@ -78087,12 +79959,12 @@ function gradientTable(stops, colorSpace, size = 1024) {
     const span = after.position - before.position;
     const mix = span > 0 ? clamp((t - before.position) / span, 0, 1) : 0;
     const premultiplied2 = before.color.map((c2, channel) => c2 + (after.color[channel] - c2) * mix);
-    const a = premultiplied2[3];
-    const alpha = a / 255;
+    const a4 = premultiplied2[3];
+    const alpha = a4 / 255;
     for (let channel = 0; channel < 3; channel++) {
       lut[i * 4 + channel] = alpha > 0 ? premultiplied2[channel] / alpha : 0;
     }
-    lut[i * 4 + 3] = a;
+    lut[i * 4 + 3] = a4;
   }
   return lut;
 }
@@ -78117,29 +79989,29 @@ function clone3(image) {
   copy.iccProfile = image.iccProfile;
   return copy;
 }
-function clampRegion(image, x2, y2, w, h) {
+function clampRegion(image, x2, y2, w2, h) {
   const { width, height } = image.bitmap;
   x2 = Math.round(x2);
   y2 = Math.round(y2);
-  w = Math.round(w);
+  w2 = Math.round(w2);
   h = Math.round(h);
   const x0 = Math.min(Math.max(x2, 0), width);
   const y0 = Math.min(Math.max(y2, 0), height);
-  const x1 = Math.min(Math.max(x2 + w, x0), width);
+  const x1 = Math.min(Math.max(x2 + w2, x0), width);
   const y1 = Math.min(Math.max(y2 + h, y0), height);
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 function scan(image, xArg, yArg, wArg, hArg, cbArg) {
   let x2;
   let y2;
-  let w;
+  let w2;
   let h;
   let cb;
   if (typeof xArg === "function") {
     cb = xArg;
     x2 = 0;
     y2 = 0;
-    w = image.bitmap.width;
+    w2 = image.bitmap.width;
     h = image.bitmap.height;
   } else {
     x2 = xArg;
@@ -78148,7 +80020,7 @@ function scan(image, xArg, yArg, wArg, hArg, cbArg) {
     y2 = yArg;
     if (typeof wArg !== "number")
       throw new Error("w must be a number");
-    w = wArg;
+    w2 = wArg;
     if (typeof hArg !== "number")
       throw new Error("h must be a number");
     h = hArg;
@@ -78156,20 +80028,20 @@ function scan(image, xArg, yArg, wArg, hArg, cbArg) {
       throw new Error("cb must be a function");
     cb = cbArg;
   }
-  ({ x: x2, y: y2, w, h } = clampRegion(image, x2, y2, w, h));
+  ({ x: x2, y: y2, w: w2, h } = clampRegion(image, x2, y2, w2, h));
   const bound = cb.bind(image);
   for (let _y = y2; _y < y2 + h; _y++) {
-    for (let _x = x2; _x < x2 + w; _x++) {
+    for (let _x = x2; _x < x2 + w2; _x++) {
       const idx = image.bitmap.width * _y + _x << 2;
       bound(_x, _y, idx);
     }
   }
   return image;
 }
-function* scanIterator(image, x2, y2, w, h) {
-  ({ x: x2, y: y2, w, h } = clampRegion(image, x2, y2, w, h));
+function* scanIterator(image, x2, y2, w2, h) {
+  ({ x: x2, y: y2, w: w2, h } = clampRegion(image, x2, y2, w2, h));
   for (let _y = y2; _y < y2 + h; _y++) {
-    for (let _x = x2; _x < x2 + w; _x++) {
+    for (let _x = x2; _x < x2 + w2; _x++) {
       const idx = image.bitmap.width * _y + _x << 2;
       yield { x: _x, y: _y, idx, image };
     }
@@ -78222,12 +80094,12 @@ function cssColorToHex(cssColor, colorSpace = SRGB) {
     if (colorSpace === SRGB) {
       return parseInt(color2.toHex8(), 16);
     }
-    const { r: r2, g: g2, b: b2, a } = color2.toRgb();
-    rgb2 = convertColor([r2 / 255, g2 / 255, b2 / 255], SRGB, colorSpace);
-    alpha = a;
+    const { r: r2, g: g3, b: b2, a: a4 } = color2.toRgb();
+    rgb2 = convertColor([r2 / 255, g3 / 255, b2 / 255], SRGB, colorSpace);
+    alpha = a4;
   }
-  const [r, g, b] = rgb2.map((v) => Math.round(v * 255));
-  return (r << 24 | g << 16 | b << 8 | Math.round(alpha * 255)) >>> 0;
+  const [r, g2, b] = rgb2.map((v) => Math.round(v * 255));
+  return (r << 24 | g2 << 16 | b << 8 | Math.round(alpha * 255)) >>> 0;
 }
 
 // node_modules/@jimp/js-bmp/dist/esm/index.js
@@ -78253,21 +80125,21 @@ function getPalette(image, bitPP, palette) {
     colors.add(image.data[i] << 16 | image.data[i + 1] << 8 | image.data[i + 2]);
   }
   if (colors.size <= maxColors) {
-    return [...colors].sort((a, b) => a - b);
+    return [...colors].sort((a4, b) => a4 - b);
   }
   if (bitPP === 1) {
     return void 0;
   }
   const points = utils_exports.PointContainer.fromUint8Array(new Uint8Array(image.data), image.width, image.height);
-  return buildPaletteSync([points], { colors: maxColors }).getPointContainer().getPointArray().map(({ r, g, b }) => r << 16 | g << 8 | b);
+  return buildPaletteSync([points], { colors: maxColors }).getPointContainer().getPointArray().map(({ r, g: g2, b }) => r << 16 | g2 << 8 | b);
 }
-function encode5(image, { bitPP = 24, palette, hr, vr, reserved1, reserved2 } = {}) {
+function encode5(image, { bitPP = 24, palette, hr: hr2, vr, reserved1, reserved2 } = {}) {
   if (!BIT_DEPTHS.includes(bitPP)) {
     throw new Error(`Unsupported BMP bit depth ${bitPP}, use ${BIT_DEPTHS.join(", ")}`);
   }
   const colors = bitPP <= 8 ? getPalette(image, bitPP, palette) : void 0;
   const blackAndWhite = bitPP === 1 && !colors;
-  scan({ bitmap: image }, 0, 0, image.width, image.height, function(_, __, index) {
+  scan({ bitmap: image }, 0, 0, image.width, image.height, function(_2, __, index) {
     let red = image.data[index + 0];
     let green = image.data[index + 1];
     let blue = image.data[index + 2];
@@ -78287,7 +80159,7 @@ function encode5(image, { bitPP = 24, palette, hr, vr, reserved1, reserved2 } = 
     height: image.height,
     bitPP,
     palette: (blackAndWhite ? [0, 16777215] : colors)?.map(toBmpColor),
-    hr,
+    hr: hr2,
     vr,
     reserved1,
     reserved2
@@ -78296,7 +80168,7 @@ function encode5(image, { bitPP = 24, palette, hr, vr, reserved1, reserved2 } = 
 function decode4(data, options) {
   const result = decode3(data, options);
   const hasAlpha = result.bitPP === 16 || result.bitPP === 32;
-  scan({ bitmap: result }, 0, 0, result.width, result.height, function(_, __, index) {
+  scan({ bitmap: result }, 0, 0, result.width, result.height, function(_2, __, index) {
     const alpha = result.data[index + 0];
     const blue = result.data[index + 1];
     const green = result.data[index + 2];
@@ -78380,9 +80252,9 @@ function indexImage(data, width, height) {
   let transparentIndex = null;
   if (usesTransparency) {
     transparentIndex = colors.length;
-    for (let i = 3, j2 = 0; i < length; i += 4, j2++) {
+    for (let i = 3, j3 = 0; i < length; i += 4, j3++) {
       if (data[i] === 0) {
-        indexes[j2] = transparentIndex;
+        indexes[j3] = transparentIndex;
       }
     }
   }
@@ -78405,15 +80277,15 @@ function padPalette(colors, usesTransparency) {
   return palette;
 }
 function mapExact(data, length, keys2, indexes) {
-  const colors = Array.from(keys2.filter((key) => key !== EMPTY)).sort((a, b) => a - b);
+  const colors = Array.from(keys2.filter((key) => key !== EMPTY)).sort((a4, b) => a4 - b);
   const values = new Uint8Array(COLOR_SET_SIZE);
   for (let i = 0; i < colors.length; i++) {
     values[colorSlot(keys2, colors[i])] = i;
   }
-  for (let i = 0, j2 = 0; i < length; i += 4, j2++) {
+  for (let i = 0, j3 = 0; i < length; i += 4, j3++) {
     if (data[i + 3] !== 0) {
       const rgb2 = data[i] << 16 | data[i + 1] << 8 | data[i + 2];
-      indexes[j2] = values[colorSlot(keys2, rgb2)];
+      indexes[j3] = values[colorSlot(keys2, rgb2)];
     }
   }
   return colors;
@@ -78422,8 +80294,8 @@ var RED = 0;
 var GREEN = 1;
 var BLUE = 2;
 function buildPalette2(data, length, maxColors) {
-  const wt = new Float64Array(HIST_SIZE);
-  const mr = new Float64Array(HIST_SIZE);
+  const wt2 = new Float64Array(HIST_SIZE);
+  const mr2 = new Float64Array(HIST_SIZE);
   const mg = new Float64Array(HIST_SIZE);
   const mb = new Float64Array(HIST_SIZE);
   const m2 = new Float64Array(HIST_SIZE);
@@ -78432,16 +80304,16 @@ function buildPalette2(data, length, maxColors) {
       continue;
     }
     const r = data[i];
-    const g = data[i + 1];
+    const g2 = data[i + 1];
     const b = data[i + 2];
-    const index = ((r >> HIST_SHIFT) + 1) * SIDE2 + ((g >> HIST_SHIFT) + 1) * SIDE + (b >> HIST_SHIFT) + 1;
-    wt[index] = wt[index] + 1;
-    mr[index] = mr[index] + r;
-    mg[index] = mg[index] + g;
+    const index = ((r >> HIST_SHIFT) + 1) * SIDE2 + ((g2 >> HIST_SHIFT) + 1) * SIDE + (b >> HIST_SHIFT) + 1;
+    wt2[index] = wt2[index] + 1;
+    mr2[index] = mr2[index] + r;
+    mg[index] = mg[index] + g2;
     mb[index] = mb[index] + b;
-    m2[index] = m2[index] + r * r + g * g + b * b;
+    m2[index] = m2[index] + r * r + g2 * g2 + b * b;
   }
-  computeMoments(wt, mr, mg, mb, m2);
+  computeMoments(wt2, mr2, mg, mb, m2);
   const top2 = SIDE - 1;
   const boxes = [
     { r0: 0, r1: top2, g0: 0, g1: top2, b0: 0, b1: top2, vol: top2 ** 3 }
@@ -78451,15 +80323,15 @@ function buildPalette2(data, length, maxColors) {
     if (box.vol <= 1) {
       return 0;
     }
-    const r = volume(box, mr);
-    const g = volume(box, mg);
+    const r = volume(box, mr2);
+    const g2 = volume(box, mg);
     const b = volume(box, mb);
-    return volume(box, m2) - (r * r + g * g + b * b) / volume(box, wt);
+    return volume(box, m2) - (r * r + g2 * g2 + b * b) / volume(box, wt2);
   };
   let next = 0;
   for (let i = 1; i < maxColors; i++) {
     const box = { r0: 0, r1: 0, g0: 0, g1: 0, b0: 0, b1: 0, vol: 0 };
-    if (cut(boxes[next], box, wt, mr, mg, mb)) {
+    if (cut(boxes[next], box, wt2, mr2, mg, mb)) {
       boxes[i] = box;
       variances[next] = variance(boxes[next]);
       variances[i] = variance(box);
@@ -78479,23 +80351,23 @@ function buildPalette2(data, length, maxColors) {
   }
   const colors = /* @__PURE__ */ new Set();
   for (const box of boxes) {
-    const weight = volume(box, wt);
+    const weight = volume(box, wt2);
     if (weight > 0) {
-      const r = Math.round(volume(box, mr) / weight);
-      const g = Math.round(volume(box, mg) / weight);
+      const r = Math.round(volume(box, mr2) / weight);
+      const g2 = Math.round(volume(box, mg) / weight);
       const b = Math.round(volume(box, mb) / weight);
-      colors.add(r << 16 | g << 8 | b);
+      colors.add(r << 16 | g2 << 8 | b);
     }
   }
-  return Array.from(colors).sort((a, b) => a - b);
+  return Array.from(colors).sort((a4, b) => a4 - b);
 }
 function refinePalette(data, length, count, indexes) {
   const sums = new Float64Array(count * 4);
-  for (let i = 0, j2 = 0; i < length; i += 4, j2++) {
+  for (let i = 0, j3 = 0; i < length; i += 4, j3++) {
     if (data[i + 3] === 0) {
       continue;
     }
-    const sum = indexes[j2] * 4;
+    const sum = indexes[j3] * 4;
     sums[sum] = sums[sum] + 1;
     sums[sum + 1] = sums[sum + 1] + data[i];
     sums[sum + 2] = sums[sum + 2] + data[i + 1];
@@ -78506,14 +80378,14 @@ function refinePalette(data, length, count, indexes) {
     const weight = sums[sum];
     if (weight > 0) {
       const r = Math.round(sums[sum + 1] / weight);
-      const g = Math.round(sums[sum + 2] / weight);
+      const g2 = Math.round(sums[sum + 2] / weight);
       const b = Math.round(sums[sum + 3] / weight);
-      colors.add(r << 16 | g << 8 | b);
+      colors.add(r << 16 | g2 << 8 | b);
     }
   }
-  return Array.from(colors).sort((a, b) => a - b);
+  return Array.from(colors).sort((a4, b) => a4 - b);
 }
-function computeMoments(wt, mr, mg, mb, m2) {
+function computeMoments(wt2, mr2, mg, mb, m2) {
   const areaW = new Float64Array(SIDE);
   const areaR = new Float64Array(SIDE);
   const areaG = new Float64Array(SIDE);
@@ -78525,17 +80397,17 @@ function computeMoments(wt, mr, mg, mb, m2) {
     areaG.fill(0);
     areaB.fill(0);
     area2.fill(0);
-    for (let g = 1; g < SIDE; g++) {
+    for (let g2 = 1; g2 < SIDE; g2++) {
       let lineW = 0;
       let lineR = 0;
       let lineG = 0;
       let lineB = 0;
       let line2 = 0;
       for (let b = 1; b < SIDE; b++) {
-        const index = r * SIDE2 + g * SIDE + b;
+        const index = r * SIDE2 + g2 * SIDE + b;
         const prev = index - SIDE2;
-        lineW += wt[index];
-        lineR += mr[index];
+        lineW += wt2[index];
+        lineR += mr2[index];
         lineG += mg[index];
         lineB += mb[index];
         line2 += m2[index];
@@ -78544,8 +80416,8 @@ function computeMoments(wt, mr, mg, mb, m2) {
         areaG[b] = areaG[b] + lineG;
         areaB[b] = areaB[b] + lineB;
         area2[b] = area2[b] + line2;
-        wt[index] = wt[prev] + areaW[b];
-        mr[index] = mr[prev] + areaR[b];
+        wt2[index] = wt2[prev] + areaW[b];
+        mr2[index] = mr2[prev] + areaR[b];
         mg[index] = mg[prev] + areaG[b];
         mb[index] = mb[prev] + areaB[b];
         m2[index] = m2[prev] + area2[b];
@@ -78553,46 +80425,46 @@ function computeMoments(wt, mr, mg, mb, m2) {
     }
   }
 }
-function at(r, g, b) {
-  return r * SIDE2 + g * SIDE + b;
+function at2(r, g2, b) {
+  return r * SIDE2 + g2 * SIDE + b;
 }
 function volume({ r0, r1, g0, g1, b0, b1 }, m) {
-  return m[at(r1, g1, b1)] - m[at(r1, g1, b0)] - m[at(r1, g0, b1)] + m[at(r1, g0, b0)] - m[at(r0, g1, b1)] + m[at(r0, g1, b0)] + m[at(r0, g0, b1)] - m[at(r0, g0, b0)];
+  return m[at2(r1, g1, b1)] - m[at2(r1, g1, b0)] - m[at2(r1, g0, b1)] + m[at2(r1, g0, b0)] - m[at2(r0, g1, b1)] + m[at2(r0, g1, b0)] + m[at2(r0, g0, b1)] - m[at2(r0, g0, b0)];
 }
 function bottom({ r0, r1, g0, g1, b0, b1 }, direction, m) {
   switch (direction) {
     case RED:
-      return -m[at(r0, g1, b1)] + m[at(r0, g1, b0)] + m[at(r0, g0, b1)] - m[at(r0, g0, b0)];
+      return -m[at2(r0, g1, b1)] + m[at2(r0, g1, b0)] + m[at2(r0, g0, b1)] - m[at2(r0, g0, b0)];
     case GREEN:
-      return -m[at(r1, g0, b1)] + m[at(r1, g0, b0)] + m[at(r0, g0, b1)] - m[at(r0, g0, b0)];
+      return -m[at2(r1, g0, b1)] + m[at2(r1, g0, b0)] + m[at2(r0, g0, b1)] - m[at2(r0, g0, b0)];
     default:
-      return -m[at(r1, g1, b0)] + m[at(r1, g0, b0)] + m[at(r0, g1, b0)] - m[at(r0, g0, b0)];
+      return -m[at2(r1, g1, b0)] + m[at2(r1, g0, b0)] + m[at2(r0, g1, b0)] - m[at2(r0, g0, b0)];
   }
 }
 function top({ r0, r1, g0, g1, b0, b1 }, direction, position, m) {
   switch (direction) {
     case RED:
-      return m[at(position, g1, b1)] - m[at(position, g1, b0)] - m[at(position, g0, b1)] + m[at(position, g0, b0)];
+      return m[at2(position, g1, b1)] - m[at2(position, g1, b0)] - m[at2(position, g0, b1)] + m[at2(position, g0, b0)];
     case GREEN:
-      return m[at(r1, position, b1)] - m[at(r1, position, b0)] - m[at(r0, position, b1)] + m[at(r0, position, b0)];
+      return m[at2(r1, position, b1)] - m[at2(r1, position, b0)] - m[at2(r0, position, b1)] + m[at2(r0, position, b0)];
     default:
-      return m[at(r1, g1, position)] - m[at(r1, g0, position)] - m[at(r0, g1, position)] + m[at(r0, g0, position)];
+      return m[at2(r1, g1, position)] - m[at2(r1, g0, position)] - m[at2(r0, g1, position)] + m[at2(r0, g0, position)];
   }
 }
-function maximize(box, direction, first, last, whole, wt, mr, mg, mb) {
+function maximize(box, direction, first, last, whole, wt2, mr2, mg, mb) {
   const [wholeW, wholeR, wholeG, wholeB] = whole;
-  const baseW = bottom(box, direction, wt);
-  const baseR = bottom(box, direction, mr);
+  const baseW = bottom(box, direction, wt2);
+  const baseR = bottom(box, direction, mr2);
   const baseG = bottom(box, direction, mg);
   const baseB = bottom(box, direction, mb);
   let max = 0;
   let position = -1;
   for (let i = first; i < last; i++) {
-    let halfW = baseW + top(box, direction, i, wt);
+    let halfW = baseW + top(box, direction, i, wt2);
     if (halfW === 0) {
       continue;
     }
-    let halfR = baseR + top(box, direction, i, mr);
+    let halfR = baseR + top(box, direction, i, mr2);
     let halfG = baseG + top(box, direction, i, mg);
     let halfB = baseB + top(box, direction, i, mb);
     let score = (halfR * halfR + halfG * halfG + halfB * halfB) / halfW;
@@ -78611,16 +80483,16 @@ function maximize(box, direction, first, last, whole, wt, mr, mg, mb) {
   }
   return { max, position };
 }
-function cut(box, other, wt, mr, mg, mb) {
+function cut(box, other, wt2, mr2, mg, mb) {
   const whole = [
-    volume(box, wt),
-    volume(box, mr),
+    volume(box, wt2),
+    volume(box, mr2),
     volume(box, mg),
     volume(box, mb)
   ];
-  const red = maximize(box, RED, box.r0 + 1, box.r1, whole, wt, mr, mg, mb);
-  const green = maximize(box, GREEN, box.g0 + 1, box.g1, whole, wt, mr, mg, mb);
-  const blue = maximize(box, BLUE, box.b0 + 1, box.b1, whole, wt, mr, mg, mb);
+  const red = maximize(box, RED, box.r0 + 1, box.r1, whole, wt2, mr2, mg, mb);
+  const green = maximize(box, GREEN, box.g0 + 1, box.g1, whole, wt2, mr2, mg, mb);
+  const blue = maximize(box, BLUE, box.b0 + 1, box.b1, whole, wt2, mr2, mg, mb);
   other.r1 = box.r1;
   other.g1 = box.g1;
   other.b1 = box.b1;
@@ -78646,11 +80518,11 @@ function cut(box, other, wt, mr, mg, mb) {
 }
 function mapNearest(data, length, colors, indexes) {
   const count = colors.length;
-  const pr = new Int32Array(count);
+  const pr2 = new Int32Array(count);
   const pg = new Int32Array(count);
   const pb = new Int32Array(count);
   for (let i = 0; i < count; i++) {
-    pr[i] = colors[i] >> 16 & 255;
+    pr2[i] = colors[i] >> 16 & 255;
     pg[i] = colors[i] >> 8 & 255;
     pb[i] = colors[i] & 255;
   }
@@ -78660,23 +80532,23 @@ function mapNearest(data, length, colors, indexes) {
   const minDistances = new Float64Array(count);
   let candidates = new Uint8Array(4096);
   let candidateCount = 0;
-  const addCandidates = (cell, r, g, b) => {
+  const addCandidates = (cell, r, g2, b) => {
     const r0 = r & ~(cellSize - 1);
-    const g0 = g & ~(cellSize - 1);
+    const g0 = g2 & ~(cellSize - 1);
     const b0 = b & ~(cellSize - 1);
     const r1 = r0 + cellSize - 1;
     const g1 = g0 + cellSize - 1;
     const b1 = b0 + cellSize - 1;
     let bound = Infinity;
     for (let i = 0; i < count; i++) {
-      const dr = pr[i] < r0 ? r0 - pr[i] : pr[i] > r1 ? pr[i] - r1 : 0;
+      const dr2 = pr2[i] < r0 ? r0 - pr2[i] : pr2[i] > r1 ? pr2[i] - r1 : 0;
       const dg = pg[i] < g0 ? g0 - pg[i] : pg[i] > g1 ? pg[i] - g1 : 0;
       const db = pb[i] < b0 ? b0 - pb[i] : pb[i] > b1 ? pb[i] - b1 : 0;
-      const fr = Math.max(pr[i] - r0, r1 - pr[i]);
+      const fr2 = Math.max(pr2[i] - r0, r1 - pr2[i]);
       const fg = Math.max(pg[i] - g0, g1 - pg[i]);
       const fb = Math.max(pb[i] - b0, b1 - pb[i]);
-      minDistances[i] = dr * dr + dg * dg + db * db;
-      bound = Math.min(bound, fr * fr + fg * fg + fb * fb);
+      minDistances[i] = dr2 * dr2 + dg * dg + db * db;
+      bound = Math.min(bound, fr2 * fr2 + fg * fg + fb * fb);
     }
     if (candidateCount + count > candidates.length) {
       const grown = new Uint8Array(candidates.length * 2);
@@ -78693,28 +80565,28 @@ function mapNearest(data, length, colors, indexes) {
   };
   let lastRgb = -1;
   let lastIndex = 0;
-  for (let i = 0, j2 = 0; i < length; i += 4, j2++) {
+  for (let i = 0, j3 = 0; i < length; i += 4, j3++) {
     if (data[i + 3] === 0) {
       continue;
     }
     const r = data[i];
-    const g = data[i + 1];
+    const g2 = data[i + 1];
     const b = data[i + 2];
-    const rgb2 = r << 16 | g << 8 | b;
+    const rgb2 = r << 16 | g2 << 8 | b;
     if (rgb2 !== lastRgb) {
-      const cell = r >> CELL_SHIFT << CELL_BITS * 2 | g >> CELL_SHIFT << CELL_BITS | b >> CELL_SHIFT;
+      const cell = r >> CELL_SHIFT << CELL_BITS * 2 | g2 >> CELL_SHIFT << CELL_BITS | b >> CELL_SHIFT;
       if (cellStart[cell] === -1) {
-        addCandidates(cell, r, g, b);
+        addCandidates(cell, r, g2, b);
       }
       const start = cellStart[cell];
       const end = start + cellLength[cell];
       let best = Infinity;
       for (let k = start; k < end; k++) {
         const candidate = candidates[k];
-        const dr = r - pr[candidate];
-        const dg = g - pg[candidate];
+        const dr2 = r - pr2[candidate];
+        const dg = g2 - pg[candidate];
         const db = b - pb[candidate];
-        const distance2 = dr * dr + dg * dg + db * db;
+        const distance2 = dr2 * dr2 + dg * dg + db * db;
         if (distance2 < best) {
           best = distance2;
           lastIndex = candidate;
@@ -78722,7 +80594,7 @@ function mapNearest(data, length, colors, indexes) {
       }
       lastRgb = rgb2;
     }
-    indexes[j2] = lastIndex;
+    indexes[j3] = lastIndex;
   }
 }
 
@@ -78802,13 +80674,13 @@ function readGif(data, maxFrames = Infinity) {
       }
       const flags = data[p + 8];
       let palette = globalPalette;
-      let q = p + 9;
+      let q2 = p + 9;
       if (flags & 128) {
         const size = 3 << (flags & 7) + 1;
-        palette = data.subarray(q, q + size);
-        q += size;
+        palette = data.subarray(q2, q2 + size);
+        q2 += size;
       }
-      const isCutOff = q >= length;
+      const isCutOff = q2 >= length;
       if (isCutOff && frames.length === 0) {
         break;
       }
@@ -78820,11 +80692,11 @@ function readGif(data, maxFrames = Infinity) {
         interlaced: (flags & 64) !== 0,
         palette,
         ...hasControl ? control : { delay: 0, disposal: 0, transparentIndex: null },
-        minCodeSize: isCutOff ? 0 : data[q],
-        dataStart: q + 1,
+        minCodeSize: isCutOff ? 0 : data[q2],
+        dataStart: q2 + 1,
         dataLength: 0
       };
-      p = q + 1;
+      p = q2 + 1;
       hasControl = false;
       const dataLength = skipSubBlocks();
       if (frames.length < maxFrames) {
@@ -79123,8 +80995,8 @@ function paletteBitsFor(palette) {
   }
   return paletteBits;
 }
-function samePalette(a, b) {
-  return a.length === b.length && a.every((color2, i) => color2 === b[i]);
+function samePalette(a4, b) {
+  return a4.length === b.length && a4.every((color2, i) => color2 === b[i]);
 }
 function writeGif(width, height, frames, loop) {
   const chunks = [];
@@ -79644,7 +81516,7 @@ function getTable() {
     table = new Uint32Array(256);
     for (let i = 0; i < 256; i++) {
       let crc = i;
-      for (let j2 = 0; j2 < 8; j2++) {
+      for (let j3 = 0; j3 < 8; j3++) {
         crc = crc & 1 ? 3988292384 ^ crc >>> 1 : crc >>> 1;
       }
       table[i] = crc;
@@ -79836,16 +81708,16 @@ function getLineConverter(info2, mode) {
         };
       }
       case ColorType.COLOR: {
-        const [tr = -1, tg = -1, tb = -1] = trns ?? [];
+        const [tr2 = -1, tg = -1, tb = -1] = trns ?? [];
         return (line, start, out, pos, step, count) => {
           for (let x2 = 0, i = start; x2 < count; x2++, i += 6, pos += step) {
             const r = line[i] << 8 | line[i + 1];
-            const g = line[i + 2] << 8 | line[i + 3];
+            const g2 = line[i + 2] << 8 | line[i + 3];
             const b = line[i + 4] << 8 | line[i + 5];
             out[pos] = scale16(r, mode);
-            out[pos + 1] = scale16(g, mode);
+            out[pos + 1] = scale16(g2, mode);
             out[pos + 2] = scale16(b, mode);
-            out[pos + 3] = r === tr && g === tg && b === tb ? 0 : opaque2;
+            out[pos + 3] = r === tr2 && g2 === tg && b === tb ? 0 : opaque2;
           }
         };
       }
@@ -79902,16 +81774,16 @@ function getLineConverter(info2, mode) {
       };
     }
     case ColorType.COLOR: {
-      const [tr = -1, tg = -1, tb = -1] = trns ?? [];
+      const [tr2 = -1, tg = -1, tb = -1] = trns ?? [];
       return (line, start, out, pos, step, count) => {
         for (let x2 = 0, i = start; x2 < count; x2++, i += 3, pos += step) {
           const r = line[i];
-          const g = line[i + 1];
+          const g2 = line[i + 1];
           const b = line[i + 2];
           out[pos] = table3[r];
-          out[pos + 1] = table3[g];
+          out[pos + 1] = table3[g2];
           out[pos + 2] = table3[b];
-          out[pos + 3] = r === tr && g === tg && b === tb ? 0 : opaque;
+          out[pos + 3] = r === tr2 && g2 === tg && b === tb ? 0 : opaque;
         }
       };
     }
@@ -80426,14 +82298,14 @@ function getPixelStats(source) {
   }
   for (let i = 0; i < length; i += 4) {
     const r = data[i];
-    const g = data[i + 1];
+    const g2 = data[i + 1];
     const b = data[i + 2];
-    const a = data[i + 3];
-    if (a !== max) {
+    const a4 = data[i + 3];
+    if (a4 !== max) {
       opaque = false;
     }
     if (gray) {
-      if (r !== g || r !== b) {
+      if (r !== g2 || r !== b) {
         gray = false;
       } else if (grayDepths && depth === 8) {
         if (r % 17 !== 0) {
@@ -80446,7 +82318,7 @@ function getPixelStats(source) {
       }
     }
     if (colors) {
-      const key = (r >> shift << 24 | g >> shift << 16 | b >> shift << 8 | a >> shift) >>> 0;
+      const key = (r >> shift << 24 | g2 >> shift << 16 | b >> shift << 8 | a4 >> shift) >>> 0;
       if (key !== lastKey) {
         lastKey = key;
         if (!colors.has(key)) {
@@ -80557,8 +82429,8 @@ function buildPalette3(colors) {
     indices
   };
 }
-function defaultGray(r, g, b) {
-  return Math.round((r + g + b) / 3);
+function defaultGray(r, g2, b) {
+  return Math.round((r + g2 + b) / 3);
 }
 function packPass(source, header, pass, options) {
   const { data, width } = source;
@@ -80604,25 +82476,25 @@ function packPass(source, header, pass, options) {
         continue;
       }
       let r = data[i];
-      let g = data[i + 1];
+      let g2 = data[i + 1];
       let b = data[i + 2];
-      let a = data[i + 3];
+      let a4 = data[i + 3];
       if (fromSource) {
         r = fromSource(r);
-        g = fromSource(g);
+        g2 = fromSource(g2);
         b = fromSource(b);
-        a = fromSource(a);
+        a4 = fromSource(a4);
       }
-      if (!hasAlpha && a !== max) {
-        const f = a / max;
+      if (!hasAlpha && a4 !== max) {
+        const f = a4 / max;
         r = Math.round((1 - f) * bg.red + f * r);
-        g = Math.round((1 - f) * bg.green + f * g);
+        g2 = Math.round((1 - f) * bg.green + f * g2);
         b = Math.round((1 - f) * bg.blue + f * b);
       }
       switch (colorType) {
         case ColorType.GRAYSCALE:
         case ColorType.GRAYSCALE_ALPHA: {
-          let v = r === g && r === b ? r : toGray(r, g, b);
+          let v = r === g2 && r === b ? r : toGray(r, g2, b);
           if (v < 0) {
             v = 0;
           } else if (v > max) {
@@ -80639,14 +82511,14 @@ function packPass(source, header, pass, options) {
           } else if (depth === 8) {
             out[o++] = v;
             if (hasAlpha) {
-              out[o++] = a;
+              out[o++] = a4;
             }
           } else {
             out[o++] = v >> 8;
             out[o++] = v & 255;
             if (hasAlpha) {
-              out[o++] = a >> 8;
-              out[o++] = a & 255;
+              out[o++] = a4 >> 8;
+              out[o++] = a4 & 255;
             }
           }
           break;
@@ -80654,21 +82526,21 @@ function packPass(source, header, pass, options) {
         default:
           if (depth === 8) {
             out[o++] = r;
-            out[o++] = g;
+            out[o++] = g2;
             out[o++] = b;
             if (hasAlpha) {
-              out[o++] = a;
+              out[o++] = a4;
             }
           } else {
             out[o++] = r >> 8;
             out[o++] = r & 255;
-            out[o++] = g >> 8;
-            out[o++] = g & 255;
+            out[o++] = g2 >> 8;
+            out[o++] = g2 & 255;
             out[o++] = b >> 8;
             out[o++] = b & 255;
             if (hasAlpha) {
-              out[o++] = a >> 8;
-              out[o++] = a & 255;
+              out[o++] = a4 >> 8;
+              out[o++] = a4 & 255;
             }
           }
       }
@@ -80921,11 +82793,11 @@ function blendOver(frame, canvas, canvasWidth, control, max) {
         canvas[o + 3] = max;
       } else if (sa > 0) {
         const da = canvas[o + 3] * (max - sa) / max;
-        const a = sa + da;
-        canvas[o] = Math.round((frame[i] * sa + canvas[o] * da) / a);
-        canvas[o + 1] = Math.round((frame[i + 1] * sa + canvas[o + 1] * da) / a);
-        canvas[o + 2] = Math.round((frame[i + 2] * sa + canvas[o + 2] * da) / a);
-        canvas[o + 3] = Math.round(a);
+        const a4 = sa + da;
+        canvas[o] = Math.round((frame[i] * sa + canvas[o] * da) / a4);
+        canvas[o + 1] = Math.round((frame[i + 1] * sa + canvas[o + 1] * da) / a4);
+        canvas[o + 2] = Math.round((frame[i + 2] * sa + canvas[o + 2] * da) / a4);
+        canvas[o + 3] = Math.round(a4);
       }
     }
   }
@@ -81696,24 +83568,24 @@ Resize.prototype._resizeWidthRGBChannels = function(buffer, fourthChannel) {
   for (let lineOffset = 0, finalOffset = 0; finalOffset < this.widthPassResultSize; lineOffset += this.originalWidthMultipliedByChannels) {
     for (let column2 = 0, n = 0; column2 < columnEnds.length; column2++) {
       let r = 0;
-      let g = 0;
+      let g2 = 0;
       let b = 0;
-      let a = 0;
+      let a4 = 0;
       for (; n < columnEnds[column2]; n++) {
         const pixelOffset = lineOffset + pixelOffsets[n];
         const multiplier = multipliers[n];
         r = Math.fround(r + buffer[pixelOffset] * multiplier);
-        g = Math.fround(g + buffer[pixelOffset + 1] * multiplier);
+        g2 = Math.fround(g2 + buffer[pixelOffset + 1] * multiplier);
         b = Math.fround(b + buffer[pixelOffset + 2] * multiplier);
         if (fourthChannel) {
-          a = Math.fround(a + buffer[pixelOffset + 3] * multiplier);
+          a4 = Math.fround(a4 + buffer[pixelOffset + 3] * multiplier);
         }
       }
       outputBuffer[finalOffset++] = r * ratioWeightDivisor;
-      outputBuffer[finalOffset++] = g * ratioWeightDivisor;
+      outputBuffer[finalOffset++] = g2 * ratioWeightDivisor;
       outputBuffer[finalOffset++] = b * ratioWeightDivisor;
       if (fourthChannel)
-        outputBuffer[finalOffset++] = a * ratioWeightDivisor;
+        outputBuffer[finalOffset++] = a4 * ratioWeightDivisor;
     }
   }
   return outputBuffer;
@@ -81732,9 +83604,9 @@ Resize.prototype._resizeHeightRGBChannels = function(buffer, fourthChannel) {
   let caret = 0;
   let multiplier = 1;
   let r = 0;
-  let g = 0;
+  let g2 = 0;
   let b = 0;
-  let a = 0;
+  let a4 = 0;
   do {
     for (pixelOffset = 0; pixelOffset < this.targetWidthMultipliedByChannels; ) {
       output2[pixelOffset++] = 0;
@@ -81751,14 +83623,14 @@ Resize.prototype._resizeHeightRGBChannels = function(buffer, fourthChannel) {
       caret = actualPosition;
       for (pixelOffset = 0; pixelOffset < this.targetWidthMultipliedByChannels; ) {
         r = buffer[caret++];
-        g = buffer[caret++];
+        g2 = buffer[caret++];
         b = buffer[caret++];
         output2[pixelOffset++] += r * multiplier;
-        output2[pixelOffset++] += g * multiplier;
+        output2[pixelOffset++] += g2 * multiplier;
         output2[pixelOffset++] += b * multiplier;
         if (fourthChannel) {
-          a = buffer[caret++];
-          output2[pixelOffset++] += a * multiplier;
+          a4 = buffer[caret++];
+          output2[pixelOffset++] += a4 * multiplier;
         }
       }
       if (weight >= amountToNext) {
@@ -81882,21 +83754,21 @@ function readRow(buf, start, length, premultiply, row) {
     return;
   }
   for (let i = 0; i < length; i += 4) {
-    const a = buf[start + i + 3];
-    row[i] = buf[start + i] * a / 255;
-    row[i + 1] = buf[start + i + 1] * a / 255;
-    row[i + 2] = buf[start + i + 2] * a / 255;
-    row[i + 3] = a;
+    const a4 = buf[start + i + 3];
+    row[i] = buf[start + i] * a4 / 255;
+    row[i + 1] = buf[start + i + 1] * a4 / 255;
+    row[i + 2] = buf[start + i + 2] * a4 / 255;
+    row[i + 3] = a4;
   }
 }
 function unpremultiply(buf) {
   for (let i = 0; i < buf.length; i += 4) {
-    const a = buf[i + 3];
-    if (a === 255) {
+    const a4 = buf[i + 3];
+    if (a4 === 255) {
       continue;
     }
     for (let k = 0; k < 3; k++) {
-      buf[i + k] = a ? Math.min(255, Math.round(buf[i + k] * 255 / a)) : 0;
+      buf[i + k] = a4 ? Math.min(255, Math.round(buf[i + k] * 255 / a4)) : 0;
     }
   }
 }
@@ -81907,10 +83779,10 @@ function sinc(x2) {
   x2 *= Math.PI;
   return Math.sin(x2) / x2;
 }
-function lanczos(a) {
+function lanczos(a4) {
   return {
-    support: a,
-    kernel: (x2) => x2 > -a && x2 < a ? sinc(x2) * sinc(x2 / a) : 0
+    support: a4,
+    kernel: (x2) => x2 > -a4 && x2 < a4 ? sinc(x2) * sinc(x2 / a4) : 0
   };
 }
 var mitchell = {
@@ -81941,14 +83813,14 @@ function filterWeights(srcSize, dstSize, filter2) {
     const first = Math.max(0, Math.floor(center - support + 0.5));
     const last = Math.min(srcSize, Math.floor(center + support + 0.5));
     let sum = 0;
-    for (let j2 = first; j2 < last; j2++) {
-      const weight = filter2.kernel((j2 + 0.5 - center) / filterScale);
-      weights[i * taps + j2 - first] = weight;
+    for (let j3 = first; j3 < last; j3++) {
+      const weight = filter2.kernel((j3 + 0.5 - center) / filterScale);
+      weights[i * taps + j3 - first] = weight;
       sum += weight;
     }
     if (sum !== 0) {
-      for (let j2 = 0; j2 < last - first; j2++) {
-        weights[i * taps + j2] /= sum;
+      for (let j3 = 0; j3 < last - first; j3++) {
+        weights[i * taps + j3] /= sum;
       }
     }
     start[i] = first;
@@ -81972,43 +83844,43 @@ function convolve(src, dst, filter2, premultiply) {
     }
   } else {
     const { start: start2, count: count2, taps: taps2, weights: weights2 } = filterWeights(wSrc, wDst, filter2);
-    for (let j2 = 0; j2 < wDst; j2++) {
-      let a = 0;
-      for (let n = 0; n < count2[j2]; n++) {
-        a += weights2[j2 * taps2 + n] * 255;
+    for (let j3 = 0; j3 < wDst; j3++) {
+      let a4 = 0;
+      for (let n = 0; n < count2[j3]; n++) {
+        a4 += weights2[j3 * taps2 + n] * 255;
       }
-      opaque1[j2] = a;
+      opaque1[j3] = a4;
     }
     for (let i = 0; i < hSrc; i++) {
-      for (let j2 = 0; j2 < wDst; j2++) {
+      for (let j3 = 0; j3 < wDst; j3++) {
         let r = 0;
-        let g = 0;
+        let g2 = 0;
         let b = 0;
-        let a = 0;
-        let srcPos = (i * wSrc + start2[j2]) * 4;
-        for (let n = 0; n < count2[j2]; n++, srcPos += 4) {
-          const weight = weights2[j2 * taps2 + n];
+        let a4 = 0;
+        let srcPos = (i * wSrc + start2[j3]) * 4;
+        for (let n = 0; n < count2[j3]; n++, srcPos += 4) {
+          const weight = weights2[j3 * taps2 + n];
           const alpha = bufSrc[srcPos + 3];
           const wa = weight * (premultiply ? alpha : 255);
           r += wa * bufSrc[srcPos];
-          g += wa * bufSrc[srcPos + 1];
+          g2 += wa * bufSrc[srcPos + 1];
           b += wa * bufSrc[srcPos + 2];
-          a += weight * alpha;
+          a4 += weight * alpha;
         }
-        const buf1Pos = (i * wDst + j2) * 4;
+        const buf1Pos = (i * wDst + j3) * 4;
         buf1[buf1Pos] = r / 255;
-        buf1[buf1Pos + 1] = g / 255;
+        buf1[buf1Pos + 1] = g2 / 255;
         buf1[buf1Pos + 2] = b / 255;
-        buf1[buf1Pos + 3] = a;
+        buf1[buf1Pos + 3] = a4;
       }
     }
   }
-  const store = (pos, r, g, b, a, opaque) => {
-    const alpha = Math.max(0, Math.min(255, Math.round(a)));
+  const store = (pos, r, g2, b, a4, opaque) => {
+    const alpha = Math.max(0, Math.min(255, Math.round(a4)));
     bufDst[pos + 3] = alpha;
-    const f = premultiply ? alpha ? 255 / a : 0 : 255 / opaque;
+    const f = premultiply ? alpha ? 255 / a4 : 0 : 255 / opaque;
     bufDst[pos] = Math.max(0, Math.min(255, Math.round(r * f)));
-    bufDst[pos + 1] = Math.max(0, Math.min(255, Math.round(g * f)));
+    bufDst[pos + 1] = Math.max(0, Math.min(255, Math.round(g2 * f)));
     bufDst[pos + 2] = Math.max(0, Math.min(255, Math.round(b * f)));
   };
   if (hDst === hSrc) {
@@ -82021,22 +83893,22 @@ function convolve(src, dst, filter2, premultiply) {
   const { start, count, taps, weights } = filterWeights(hSrc, hDst, filter2);
   const stride = wDst * 4;
   for (let i = 0; i < hDst; i++) {
-    for (let j2 = 0; j2 < wDst; j2++) {
+    for (let j3 = 0; j3 < wDst; j3++) {
       let r = 0;
-      let g = 0;
+      let g2 = 0;
       let b = 0;
-      let a = 0;
+      let a4 = 0;
       let opaque = 0;
-      let buf1Pos = start[i] * stride + j2 * 4;
+      let buf1Pos = start[i] * stride + j3 * 4;
       for (let n = 0; n < count[i]; n++, buf1Pos += stride) {
         const weight = weights[i * taps + n];
         r += weight * buf1[buf1Pos];
-        g += weight * buf1[buf1Pos + 1];
+        g2 += weight * buf1[buf1Pos + 1];
         b += weight * buf1[buf1Pos + 2];
-        a += weight * buf1[buf1Pos + 3];
-        opaque += weight * opaque1[j2];
+        a4 += weight * buf1[buf1Pos + 3];
+        opaque += weight * opaque1[j3];
       }
-      store((i * wDst + j2) * 4, r, g, b, a, opaque);
+      store((i * wDst + j3) * 4, r, g2, b, a4, opaque);
     }
   }
 }
@@ -82061,9 +83933,9 @@ function bilinearAxis(srcSize, dstSize) {
 function cubic(x0, x1, x2, x3, t) {
   const a0 = x3 - x2 - x0 + x1;
   const a1 = x0 - x1 - a0;
-  const a2 = x2 - x0;
-  const a3 = x1;
-  return Math.max(0, Math.min(255, a0 * (t * t * t) + a1 * (t * t) + a2 * t + a3));
+  const a22 = x2 - x0;
+  const a32 = x1;
+  return Math.max(0, Math.min(255, a0 * (t * t * t) + a1 * (t * t) + a22 * t + a32));
 }
 function hermite(x0, x1, x2, x3, t) {
   const c0 = x1;
@@ -82075,10 +83947,10 @@ function hermite(x0, x1, x2, x3, t) {
 function bezier(x0, x1, x2, x3, t) {
   const cp1 = x1 + (x2 - x0) / 4;
   const cp2 = x2 - (x3 - x1) / 4;
-  const nt = 1 - t;
-  const c0 = x1 * nt * nt * nt;
-  const c1 = 3 * cp1 * nt * nt * t;
-  const c2 = 3 * cp2 * nt * t * t;
+  const nt2 = 1 - t;
+  const c0 = x1 * nt2 * nt2 * nt2;
+  const c1 = 3 * cp1 * nt2 * nt2 * t;
+  const c2 = 3 * cp2 * nt2 * t * t;
   const c3 = x2 * t * t * t;
   return Math.max(0, Math.min(255, Math.round(c0 + c1 + c2 + c3)));
 }
@@ -82093,9 +83965,9 @@ function interpolate(kernel, x0, x1, x2, x3, t) {
 }
 function interpolateRow(kernel, row, wSrc, xPos, xT, out, outPos) {
   const round = kernel !== "cubic";
-  for (let j2 = 0; j2 < xPos.length; j2++, outPos += 4) {
-    const t = xT[j2];
-    const p = xPos[j2] * 4;
+  for (let j3 = 0; j3 < xPos.length; j3++, outPos += 4) {
+    const t = xT[j3];
+    const p = xPos[j3] * 4;
     if (t === 0) {
       for (let k = 0; k < 4; k++) {
         out[outPos + k] = round ? Math.round(row[p + k]) : row[p + k];
@@ -82137,19 +84009,19 @@ function averageBlocks(buf, pos, stride, wM, hM, premultiply, sums, out, outPos)
   }
   for (let n = 0; n < sums.length; n += 4, outPos += 4) {
     const r = sums[n];
-    const g = sums[n + 1];
+    const g2 = sums[n + 1];
     const b = sums[n + 2];
-    const a = sums[n + 3];
+    const a4 = sums[n + 3];
     if (premultiply) {
-      out[outPos] = a ? Math.min(255, Math.round(r * 255 / a)) : 0;
-      out[outPos + 1] = a ? Math.min(255, Math.round(g * 255 / a)) : 0;
-      out[outPos + 2] = a ? Math.min(255, Math.round(b * 255 / a)) : 0;
+      out[outPos] = a4 ? Math.min(255, Math.round(r * 255 / a4)) : 0;
+      out[outPos + 1] = a4 ? Math.min(255, Math.round(g2 * 255 / a4)) : 0;
+      out[outPos + 2] = a4 ? Math.min(255, Math.round(b * 255 / a4)) : 0;
     } else {
       out[outPos] = Math.round(r / m);
-      out[outPos + 1] = Math.round(g / m);
+      out[outPos + 1] = Math.round(g2 / m);
       out[outPos + 2] = Math.round(b / m);
     }
-    out[outPos + 3] = Math.round(a / m);
+    out[outPos + 3] = Math.round(a4 / m);
   }
 }
 function interpolate2D(src, dst, premultiply, kernel) {
@@ -82167,10 +84039,10 @@ function interpolate2D(src, dst, premultiply, kernel) {
   const row = new Float64Array(wSrc * 4);
   const xPos = new Int32Array(wDst2);
   const xT = new Float64Array(wDst2);
-  for (let j2 = 0; j2 < wDst2; j2++) {
-    const x2 = Math.min(j2 * wSrc / wDst2, wSrc - 1);
-    xPos[j2] = Math.floor(x2);
-    xT[j2] = x2 - xPos[j2];
+  for (let j3 = 0; j3 < wDst2; j3++) {
+    const x2 = Math.min(j3 * wSrc / wDst2, wSrc - 1);
+    xPos[j3] = Math.floor(x2);
+    xT[j3] = x2 - xPos[j3];
   }
   for (let i = 0; i < hSrc; i++) {
     readRow(bufSrc, i * wSrc * 4, wSrc * 4, premultiply, row);
@@ -82211,10 +84083,10 @@ var operations = {
     const bufSrc = src.data;
     const bufDst = dst.data;
     for (let i = 0; i < hDst; i++) {
-      for (let j2 = 0; j2 < wDst; j2++) {
-        let posDst = (i * wDst + j2) * 4;
+      for (let j3 = 0; j3 < wDst; j3++) {
+        let posDst = (i * wDst + j3) * 4;
         const iSrc = Math.floor(i * hSrc / hDst);
-        const jSrc = Math.floor(j2 * wSrc / wDst);
+        const jSrc = Math.floor(j3 * wSrc / wDst);
         let posSrc = (iSrc * wSrc + jSrc) * 4;
         bufDst[posDst++] = bufSrc[posSrc++];
         bufDst[posDst++] = bufSrc[posSrc++];
@@ -82234,13 +84106,13 @@ var operations = {
     const row = new Float64Array(wSrc * 4);
     const interpolateRow2 = (y2, out) => {
       readRow(bufSrc, y2 * wSrc * 4, wSrc * 4, premultiply, row);
-      for (let j2 = 0; j2 < wDst; j2++) {
-        const posMin = xs.min[j2] * 4;
-        const posMax = xs.max[j2] * 4;
-        const toMin = xs.toMin[j2];
-        const toMax = xs.toMax[j2];
+      for (let j3 = 0; j3 < wDst; j3++) {
+        const posMin = xs.min[j3] * 4;
+        const posMax = xs.max[j3] * 4;
+        const toMin = xs.toMin[j3];
+        const toMax = xs.toMax[j3];
         for (let k = 0; k < 4; k++) {
-          out[j2 * 4 + k] = posMin === posMax ? Math.round(row[posMin + k]) : Math.round(toMin * row[posMax + k] + toMax * row[posMin + k]);
+          out[j3 * 4 + k] = posMin === posMax ? Math.round(row[posMin + k]) : Math.round(toMin * row[posMax + k] + toMax * row[posMin + k]);
         }
       }
     };
@@ -82367,11 +84239,11 @@ function hasTransparency(data) {
 function toPremultiplied(data) {
   const result = new Float32Array(data.length);
   for (let i = 0; i < data.length; i += 4) {
-    const a = data[i + 3];
-    result[i] = data[i] * a / 255;
-    result[i + 1] = data[i + 1] * a / 255;
-    result[i + 2] = data[i + 2] * a / 255;
-    result[i + 3] = a;
+    const a4 = data[i + 3];
+    result[i] = data[i] * a4 / 255;
+    result[i + 1] = data[i + 1] * a4 / 255;
+    result[i + 2] = data[i + 2] * a4 / 255;
+    result[i + 3] = a4;
   }
   return result;
 }
@@ -82388,9 +84260,9 @@ function roundToBytes(data) {
 function unpremultiplyAlpha(data) {
   const result = Buffer7.alloc(data.length);
   for (let i = 0; i < data.length; i += 4) {
-    const a = Math.min(255, Math.max(0, Math.round(data[i + 3])));
-    result[i + 3] = a;
-    if (a === 0) {
+    const a4 = Math.min(255, Math.max(0, Math.round(data[i + 3])));
+    result[i + 3] = a4;
+    if (a4 === 0) {
       continue;
     }
     for (let k = 0; k < 3; k++) {
@@ -82427,23 +84299,23 @@ var methods = {
    */
   resize(image, options) {
     const { mode, premultiplyAlpha: premultiplyAlpha2 = true } = ResizeOptionsSchema.parse(options);
-    let w;
+    let w2;
     let h;
     if (typeof options.w === "number") {
-      w = options.w;
-      h = options.h ?? image.bitmap.height * (w / image.bitmap.width);
+      w2 = options.w;
+      h = options.h ?? image.bitmap.height * (w2 / image.bitmap.width);
     } else if (typeof options.h === "number") {
       h = options.h;
-      w = options.w ?? image.bitmap.width * (h / image.bitmap.height);
+      w2 = options.w ?? image.bitmap.width * (h / image.bitmap.height);
     } else {
       throw new Error("w must be a number");
     }
-    w = Math.round(w) || 1;
+    w2 = Math.round(w2) || 1;
     h = Math.round(h) || 1;
     if (mode && typeof operations[mode] === "function") {
       const dst = {
-        data: Buffer7.alloc(w * h * 4),
-        width: w,
+        data: Buffer7.alloc(w2 * h * 4),
+        width: w2,
         height: h
       };
       operations[mode](image.bitmap, dst, premultiplyAlpha2);
@@ -82451,9 +84323,9 @@ var methods = {
     } else {
       const { data } = image.bitmap;
       const premultiply = premultiplyAlpha2 && hasTransparency(data);
-      const resize = new resize_default(image.bitmap.width, image.bitmap.height, w, h, true, true, (buffer) => {
+      const resize = new resize_default(image.bitmap.width, image.bitmap.height, w2, h, true, true, (buffer) => {
         image.bitmap.data = premultiply ? unpremultiplyAlpha(buffer) : roundToBytes(buffer);
-        image.bitmap.width = w;
+        image.bitmap.width = w2;
         image.bitmap.height = h;
       });
       resize.resize(premultiply ? toPremultiplied(data) : data);
@@ -82480,9 +84352,9 @@ var methods = {
    */
   scale(image, options) {
     const { f, mode, premultiplyAlpha: premultiplyAlpha2 } = typeof options === "number" ? { f: options } : ScaleComplexOptionsSchema.parse(options);
-    const w = image.bitmap.width * f;
+    const w2 = image.bitmap.width * f;
     const h = image.bitmap.height * f;
-    return this.resize(image, { w, h, mode, premultiplyAlpha: premultiplyAlpha2 });
+    return this.resize(image, { w: w2, h, mode, premultiplyAlpha: premultiplyAlpha2 });
   },
   /**
    * Scale the image to the largest size that fits inside the rectangle that has the given width and height.
@@ -82501,8 +84373,8 @@ var methods = {
    * ```
    */
   scaleToFit(image, options) {
-    const { h, w, mode, premultiplyAlpha: premultiplyAlpha2 } = ScaleToFitOptionsSchema.parse(options);
-    const f = w / h > image.bitmap.width / image.bitmap.height ? h / image.bitmap.height : w / image.bitmap.width;
+    const { h, w: w2, mode, premultiplyAlpha: premultiplyAlpha2 } = ScaleToFitOptionsSchema.parse(options);
+    const f = w2 / h > image.bitmap.width / image.bitmap.height ? h / image.bitmap.height : w2 / image.bitmap.width;
     return this.scale(image, { f, mode, premultiplyAlpha: premultiplyAlpha2 });
   }
 };
@@ -82541,7 +84413,7 @@ function readEntries(data) {
   if (DIRECTORY_SIZE + count * ENTRY_SIZE > data.length) {
     throw new Error(`Invalid ICO file: the directory of ${count} images is truncated`);
   }
-  return Array.from({ length: count }, (_, index) => {
+  return Array.from({ length: count }, (_2, index) => {
     const entry = DIRECTORY_SIZE + index * ENTRY_SIZE;
     const size = data.readUInt32LE(entry + 8);
     const offset = data.readUInt32LE(entry + 12);
@@ -82576,9 +84448,9 @@ function readEntries(data) {
     };
   });
 }
-function isLarger(a, b) {
-  const pixels = a.width * a.height - b.width * b.height;
-  return pixels > 0 || pixels === 0 && a.bitDepth > b.bitDepth;
+function isLarger(a4, b) {
+  const pixels = a4.width * a4.height - b.width * b.height;
+  return pixels > 0 || pixels === 0 && a4.bitDepth > b.bitDepth;
 }
 function pickEntry(entries, { index, size }) {
   if (index !== void 0) {
@@ -82591,7 +84463,7 @@ function pickEntry(entries, { index, size }) {
   const side = (entry) => Math.max(entry.width, entry.height);
   const largeEnough = size === void 0 ? [] : entries.filter((entry) => side(entry) >= size);
   if (largeEnough.length === 0) {
-    return entries.reduce((a, b) => isLarger(b, a) ? b : a);
+    return entries.reduce((a4, b) => isLarger(b, a4) ? b : a4);
   }
   return largeEnough.reduce((best, entry) => {
     const difference2 = side(entry) - side(best);
@@ -83022,7 +84894,7 @@ var NATURAL_ORDER = new Uint8Array([
 
 // node_modules/@jimp/jpeg-js/dist/esm/decoder/arithmetic.js
 var PROBABILITIES = (() => {
-  const v = (qe, lps, mps, swap) => qe * 65536 + (mps << 8) + (swap << 7) + lps;
+  const v = (qe2, lps, mps, swap) => qe2 * 65536 + (mps << 8) + (swap << 7) + lps;
   return Int32Array.from([
     v(23069, 1, 1, 1),
     v(9606, 14, 2, 0),
@@ -83196,26 +85068,26 @@ var ArithmeticReader = class extends BitReader {
       this.a *= 2;
     }
     const sv = stats[bin];
-    let qe = PROBABILITIES[sv & 127];
-    const nextLps = qe & 255;
-    const nextMps = qe >> 8 & 255;
-    qe = qe >>> 16;
-    const temp = this.a - qe;
+    let qe2 = PROBABILITIES[sv & 127];
+    const nextLps = qe2 & 255;
+    const nextMps = qe2 >> 8 & 255;
+    qe2 = qe2 >>> 16;
+    const temp = this.a - qe2;
     this.a = temp;
     const shifted = temp * 2 ** this.ct;
     let symbol2 = sv >> 7;
     if (this.c >= shifted) {
       this.c -= shifted;
-      if (this.a < qe) {
-        this.a = qe;
+      if (this.a < qe2) {
+        this.a = qe2;
         stats[bin] = sv & 128 ^ nextMps;
       } else {
-        this.a = qe;
+        this.a = qe2;
         stats[bin] = sv & 128 ^ nextLps;
         symbol2 ^= 1;
       }
     } else if (this.a < 32768) {
-      if (this.a < qe) {
+      if (this.a < qe2) {
         stats[bin] = sv & 128 ^ nextLps;
         symbol2 ^= 1;
       } else {
@@ -83791,16 +85663,16 @@ function convertToRgb(components, colorSpace, width, height, precision, channels
       prepareRow(s2, y2, width);
       const a0 = s0.array;
       const a1 = s1.array;
-      const a2 = s2.array;
+      const a22 = s2.array;
       let i0 = s0.offset;
       let i1 = s1.offset;
       let i2 = s2.offset;
       for (let x2 = 0; x2 < width; x2++) {
         const luma = a0[i0++] + base2;
         const cb = a1[i1++];
-        const cr = a2[i2++];
-        output2[o++] = clamp5[luma + crR2[cr]];
-        output2[o++] = clamp5[luma + (cbG2[cb] + crG2[cr] >> 16)];
+        const cr2 = a22[i2++];
+        output2[o++] = clamp5[luma + crR2[cr2]];
+        output2[o++] = clamp5[luma + (cbG2[cb] + crG2[cr2] >> 16)];
         output2[o++] = clamp5[luma + cbB2[cb]];
         if (alpha) {
           output2[o++] = 255;
@@ -83816,7 +85688,7 @@ function convertToRgb(components, colorSpace, width, height, precision, channels
       prepareRow(s2, y2, width);
       const a0 = s0.array;
       const a1 = s1.array;
-      const a2 = s2.array;
+      const a22 = s2.array;
       let i0 = s0.offset;
       let i1 = s1.offset;
       let i2 = s2.offset;
@@ -83824,11 +85696,11 @@ function convertToRgb(components, colorSpace, width, height, precision, channels
         if (to8) {
           output2[o++] = to8[a0[i0++]];
           output2[o++] = to8[a1[i1++]];
-          output2[o++] = to8[a2[i2++]];
+          output2[o++] = to8[a22[i2++]];
         } else {
           output2[o++] = a0[i0++];
           output2[o++] = a1[i1++];
-          output2[o++] = a2[i2++];
+          output2[o++] = a22[i2++];
         }
         if (alpha) {
           output2[o++] = 255;
@@ -83848,8 +85720,8 @@ function convertToRgb(components, colorSpace, width, height, precision, channels
     prepareRow(s3, y2, width);
     const a0 = s0.array;
     const a1 = s1.array;
-    const a2 = s2.array;
-    const a3 = s3.array;
+    const a22 = s2.array;
+    const a32 = s3.array;
     let i0 = s0.offset;
     let i1 = s1.offset;
     let i2 = s2.offset;
@@ -83857,26 +85729,26 @@ function convertToRgb(components, colorSpace, width, height, precision, channels
     for (let x2 = 0; x2 < width; x2++) {
       let c2 = a0[i0++];
       let m = a1[i1++];
-      let ye = a2[i2++];
-      const k = a3[i3++];
+      let ye = a22[i2++];
+      const k = a32[i3++];
       if (ycck) {
         const luma = c2;
         const cb = m;
-        const cr = ye;
-        c2 = clamp4[base + max - (luma + crR[cr])];
-        m = clamp4[base + max - (luma + (cbG[cb] + crG[cr] >> 16))];
+        const cr2 = ye;
+        c2 = clamp4[base + max - (luma + crR[cr2])];
+        m = clamp4[base + max - (luma + (cbG[cb] + crG[cr2] >> 16))];
         ye = clamp4[base + max - (luma + cbB[cb])];
       }
       let r = Math.floor((c2 * k * 2 + max) / twiceMax);
-      let g = Math.floor((m * k * 2 + max) / twiceMax);
+      let g2 = Math.floor((m * k * 2 + max) / twiceMax);
       let b = Math.floor((ye * k * 2 + max) / twiceMax);
       if (to8) {
         r = to8[r];
-        g = to8[g];
+        g2 = to8[g2];
         b = to8[b];
       }
       output2[o++] = r;
-      output2[o++] = g;
+      output2[o++] = g2;
       output2[o++] = b;
       if (alpha) {
         output2[o++] = 255;
@@ -84152,8 +86024,8 @@ function decodeScan(data, offset, scan3, options) {
         for (let c2 = 0; c2 < components.length; c2++) {
           const component = components[c2];
           const { h, v, blocksPerLineMcu } = component;
-          for (let j2 = 0; j2 < v; j2++) {
-            const row = rowBase * v + j2;
+          for (let j3 = 0; j3 < v; j3++) {
+            const row = rowBase * v + j3;
             for (let i = 0; i < h; i++) {
               decodeBlock(component, (row * blocksPerLineMcu + mcuCol * h + i) * 64);
             }
@@ -84215,8 +86087,8 @@ var Q21 = 17;
 var Q30 = 24;
 function smoothingUseful(components) {
   let useful = false;
-  for (const { quantTable: q, coefBits } of components) {
-    if (!q[0] || !q[Q01] || !q[Q10] || !q[Q20] || !q[Q11] || !q[Q02] || !q[Q03] || !q[Q12] || !q[Q21] || !q[Q30]) {
+  for (const { quantTable: q2, coefBits } of components) {
+    if (!q2[0] || !q2[Q01] || !q2[Q10] || !q2[Q20] || !q2[Q11] || !q2[Q02] || !q2[Q03] || !q2[Q12] || !q2[Q21] || !q2[Q30]) {
       return false;
     }
     if (coefBits[0] < 0) {
@@ -84238,7 +86110,7 @@ function estimate(num, quant, al) {
   return num >= 0 ? pred : -pred;
 }
 function smoothAndTransform(idct, component, plane, scans, lastGoodRow, mcuRows) {
-  const { v, blocksPerLine, blocksPerColumn, blocksPerLineMcu, coefficients, quantTable: q } = component;
+  const { v, blocksPerLine, blocksPerColumn, blocksPerLineMcu, coefficients, quantTable: q2 } = component;
   const stride = blocksPerLine * 8;
   const workspace = new Int16Array(64);
   const lastColumn = blocksPerLine - 1;
@@ -84247,16 +86119,16 @@ function smoothAndTransform(idct, component, plane, scans, lastGoodRow, mcuRows)
   for (let i = 1; i < SAVED_COEFS; i++) {
     previousLatch[i] = scans > 1 ? component.previousCoefBits[i] : -1;
   }
-  const q00 = q[0];
-  const q01 = q[Q01];
-  const q10 = q[Q10];
-  const q20 = q[Q20];
-  const q11 = q[Q11];
-  const q02 = q[Q02];
-  const q03 = q[Q03];
-  const q12 = q[Q12];
-  const q21 = q[Q21];
-  const q30 = q[Q30];
+  const q00 = q2[0];
+  const q01 = q2[Q01];
+  const q10 = q2[Q10];
+  const q20 = q2[Q20];
+  const q11 = q2[Q11];
+  const q02 = q2[Q02];
+  const q03 = q2[Q03];
+  const q12 = q2[Q12];
+  const q21 = q2[Q21];
+  const q30 = q2[Q30];
   const dc = (row, col) => coefficients[(row * blocksPerLineMcu + col) * 64];
   for (let mcuRow = 0; mcuRow < mcuRows; mcuRow++) {
     let blockRows = v;
@@ -84347,7 +86219,7 @@ function smoothAndTransform(idct, component, plane, scans, lastGoodRow, mcuRows)
           workspace[0] = estimate(num, q00, 0);
         }
         if (row < blocksPerColumn) {
-          idctBlock(idct, workspace, 0, q, plane, row * 8 * stride + col * 8, stride);
+          idctBlock(idct, workspace, 0, q2, plane, row * 8 * stride + col * 8, stride);
         }
         dc01 = dc02;
         dc02 = dc03;
@@ -85352,13 +87224,13 @@ var JpegDecoder = class {
         const plane = component.plane;
         const stride = blocksPerLine * 8;
         const quantTable2 = component.quantTable;
-        for (let j2 = 0; j2 < rows; j2++) {
-          const blockRow = mcuRow * rows + j2;
+        for (let j3 = 0; j3 < rows; j3++) {
+          const blockRow = mcuRow * rows + j3;
           if (blockRow >= blocksPerColumn) {
             break;
           }
           for (let col = 0; col < blocksPerLine; col++) {
-            idctBlock(idct, coefficients, (j2 * blocksPerLineMcu + col) * 64, quantTable2, plane, blockRow * 8 * stride + col * 8, stride);
+            idctBlock(idct, coefficients, (j3 * blocksPerLineMcu + col) * 64, quantTable2, plane, blockRow * 8 * stride + col * 8, stride);
           }
         }
         coefficients.fill(0);
@@ -85442,8 +87314,8 @@ var JpegDecoder = class {
       if (this.adobe) {
         return this.adobe.transformCode === 0 ? "rgb" : "ycbcr";
       }
-      const [a, b, c2] = frame.components;
-      return a.id === 82 && b.id === 71 && c2.id === 66 ? "rgb" : "ycbcr";
+      const [a4, b, c2] = frame.components;
+      return a4.id === 82 && b.id === 71 && c2.id === 66 ? "rgb" : "ycbcr";
     }
     if (transform3 !== void 0) {
       return transform3 ? "ycck" : "cmyk";
@@ -85605,14 +87477,14 @@ function optimalTable(frequencies) {
   }
   for (let i = MAX_CODE_LENGTH; i > 16; i--) {
     while (bits[i] > 0) {
-      let j2 = i - 2;
-      while (bits[j2] === 0) {
-        j2--;
+      let j3 = i - 2;
+      while (bits[j3] === 0) {
+        j3--;
       }
       bits[i] -= 2;
       bits[i - 1]++;
-      bits[j2 + 1] += 2;
-      bits[j2]--;
+      bits[j3 + 1] += 2;
+      bits[j3]--;
     }
   }
   let longest = 16;
@@ -85854,9 +87726,9 @@ var ScanEncoder = class {
         for (let mcuCol = 0; mcuCol < frame.mcusPerLine; mcuCol++) {
           components.forEach((component, index) => {
             const { h, v, blocksPerLineMcu } = component;
-            for (let j2 = 0; j2 < v; j2++) {
+            for (let j3 = 0; j3 < v; j3++) {
               for (let i = 0; i < h; i++) {
-                encodeBlock(component, index, ((mcuRow * v + j2) * blocksPerLineMcu + mcuCol * h + i) * 64);
+                encodeBlock(component, index, ((mcuRow * v + j3) * blocksPerLineMcu + mcuCol * h + i) * 64);
               }
             }
           });
@@ -86501,13 +88373,13 @@ var CR_B = -0.081312411;
 function loadSamples(input2, frame, mcuRow) {
   const { width, height, data, channels } = input2;
   const { components, maxH, maxV } = frame;
-  const [y2, cb, cr] = components;
+  const [y2, cb, cr2] = components;
   const rows = 8 * maxV;
   const top2 = mcuRow * rows;
   const fullWidth = y2.samplesWidth;
   const rowBytes = width * channels;
   const ySamples = y2.samples;
-  if (!cb || !cr) {
+  if (!cb || !cr2) {
     for (let row = 0; row < rows; row++) {
       const p = Math.min(top2 + row, height - 1) * rowBytes;
       const o = row * fullWidth;
@@ -86521,7 +88393,7 @@ function loadSamples(input2, frame, mcuRow) {
   }
   const chromaWidth = cb.samplesWidth;
   const cbSamples = cb.samples;
-  const crSamples = cr.samples;
+  const crSamples = cr2.samples;
   const subsampled = maxH > 1 || maxV > 1;
   if (subsampled) {
     cbSamples.fill(0);
@@ -86534,18 +88406,18 @@ function loadSamples(input2, frame, mcuRow) {
     const o = row * fullWidth;
     const co = (row / maxV | 0) * chromaWidth;
     let r = 0;
-    let g = 0;
+    let g2 = 0;
     let b = 0;
     for (let x2 = 0, i = p; x2 < fullWidth; x2++) {
       if (x2 < width) {
         r = data[i];
-        g = data[i + 1];
+        g2 = data[i + 1];
         b = data[i + 2];
         i += channels;
       }
-      ySamples[o + x2] = Y_R * r + Y_G * g + Y_B * b - 128;
-      const cbValue = CB_R * r + CB_G * g + 0.5 * b;
-      const crValue = 0.5 * r + CR_G * g + CR_B * b;
+      ySamples[o + x2] = Y_R * r + Y_G * g2 + Y_B * b - 128;
+      const cbValue = CB_R * r + CB_G * g2 + 0.5 * b;
+      const crValue = 0.5 * r + CR_G * g2 + CR_B * b;
       if (subsampled) {
         const c2 = co + (x2 >> hShift);
         cbSamples[c2] += cbValue * scale;
@@ -86566,8 +88438,8 @@ function transformRow(frame, mcuRow, blockOffset, out, emit) {
       const component = components[c2];
       const { h, v, samples: samples2, samplesWidth } = component;
       const target = out(component);
-      for (let j2 = 0; j2 < v; j2++) {
-        const row = mcuRow * v + j2;
+      for (let j3 = 0; j3 < v; j3++) {
+        const row = mcuRow * v + j3;
         for (let i = 0; i < h; i++) {
           const col = mcuCol * h + i;
           const offset = blockOffset(component, row, col);
@@ -86575,7 +88447,7 @@ function transformRow(frame, mcuRow, blockOffset, out, emit) {
             target.fill(0, offset, offset + 64);
             target[offset] = previous[c2];
           } else {
-            let s = j2 * 8 * samplesWidth + col * 8;
+            let s = j3 * 8 * samplesWidth + col * 8;
             for (let k = 0; k < 64; k += 8, s += samplesWidth) {
               block[k] = samples2[s];
               block[k + 1] = samples2[s + 1];
@@ -86691,7 +88563,7 @@ function encodeImage(input2, options) {
     }
     for (let mcuRow = 0; mcuRow < mcusPerColumn; mcuRow++) {
       loadSamples(input2, frame, mcuRow);
-      transformRow(frame, mcuRow, () => 0, () => block, (component, _, c2) => {
+      transformRow(frame, mcuRow, () => 0, () => block, (component, _2, c2) => {
         if (encoder) {
           encoder.encode(block, 0, previous[c2], component.table);
         } else {
@@ -86881,19 +88753,19 @@ function writeTiff(pages) {
       view.setUint16(p, tag, true);
       view.setUint16(p + 2, type, true);
       view.setUint32(p + 4, type === RATIONAL ? values.length / 2 : values.length, true);
-      let at2 = p + 8;
+      let at3 = p + 8;
       if (bytes > 4) {
         view.setUint32(p + 8, valueOffset, true);
-        at2 = valueOffset;
+        at3 = valueOffset;
         valueOffset += bytes;
       }
       for (const value of values) {
         if (type === SHORT) {
-          view.setUint16(at2, value, true);
-          at2 += 2;
+          view.setUint16(at3, value, true);
+          at3 += 2;
         } else {
-          view.setUint32(at2, value, true);
-          at2 += 4;
+          view.setUint32(at3, value, true);
+          at3 += 4;
         }
       }
       p += 12;
@@ -86978,8 +88850,8 @@ function validateIfds(data) {
           throw new Error(`Invalid TIFF file: tag ${tag} has type ${type}`);
         }
         const bytes = Buffer9.alloc(4);
-        for (let j2 = 0; j2 < Math.min(4, valueCount); j2++) {
-          bytes[j2] = byte(valueOffset + j2);
+        for (let j3 = 0; j3 < Math.min(4, valueCount); j3++) {
+          bytes[j3] = byte(valueOffset + j3);
         }
         const ifdOffset = isLE ? bytes.readUInt32LE(0) : bytes.readUInt32BE(0);
         if (readUint162(ifdOffset) < 300) {
@@ -86989,8 +88861,8 @@ function validateIfds(data) {
         if (type !== 3 && type !== 4 && type !== 13) {
           throw new Error(`Invalid TIFF file: tag ${tag} has type ${type}`);
         }
-        for (let j2 = 0; j2 < valueCount; j2++) {
-          validateIfd(type === 3 ? readUint162(valueOffset + j2 * 2) : readUint322(valueOffset + j2 * 4), depth + 1);
+        for (let j3 = 0; j3 < valueCount; j3++) {
+          validateIfd(type === 3 ? readUint162(valueOffset + j3 * 2) : readUint322(valueOffset + j3 * 4), depth + 1);
         }
       }
     }
@@ -87868,7 +89740,7 @@ function bilateralFilter(image, radius, tolerance) {
       const g0 = green[center];
       const b0 = blue[center];
       let r = 0;
-      let g = 0;
+      let g2 = 0;
       let b = 0;
       let total = 0;
       for (let i = 0; i < count; i++) {
@@ -87876,17 +89748,17 @@ function bilateralFilter(image, radius, tolerance) {
         const rp = red[p];
         const gp = green[p];
         const bp = blue[p];
-        const dr = rp - r0;
+        const dr2 = rp - r0;
         const dg = gp - g0;
         const db = bp - b0;
-        const weight = distanceWeight[i] * colorWeight[dr * dr + dg * dg + db * db] * alpha[p];
+        const weight = distanceWeight[i] * colorWeight[dr2 * dr2 + dg * dg + db * db] * alpha[p];
         r += rp * weight;
-        g += gp * weight;
+        g2 += gp * weight;
         b += bp * weight;
         total += weight;
       }
       data[idx] = Math.round(r / total);
-      data[idx + 1] = Math.round(g / total);
+      data[idx + 1] = Math.round(g2 / total);
       data[idx + 2] = Math.round(b / total);
     }
   }
@@ -87922,20 +89794,20 @@ function medianFilter(image, radius) {
     for (let i = 0; i < size; i++) {
       const idx = rows[i] + x2 << 2;
       const r = source[idx];
-      const g = source[idx + 1];
+      const g2 = source[idx + 1];
       const b = source[idx + 2];
-      const a = source[idx + 3];
-      const weight = a * sign;
+      const a4 = source[idx + 3];
+      const weight = a4 * sign;
       counts[r] += weight;
-      counts[256 + g] += weight;
+      counts[256 + g2] += weight;
       counts[512 + b] += weight;
       total += weight;
       b0 += weight & r - m0 >> 31;
-      b1 += weight & g - m1 >> 31;
+      b1 += weight & g2 - m1 >> 31;
       b2 += weight & b - m2 >> 31;
       if (!opaque) {
-        counts[768 + a] += sign;
-        b3 += sign & a - m3 >> 31;
+        counts[768 + a4] += sign;
+        b3 += sign & a4 - m3 >> 31;
       }
     }
     below[0] += b0;
@@ -87977,8 +89849,8 @@ function medianFilter(image, radius) {
         updateColumn(x2 + radius, 1);
       }
       const idx = y2 * width + x2 << 2;
-      const a = opaque ? 255 : findMedian(3, size * size);
-      if (a === 0 || total === 0) {
+      const a4 = opaque ? 255 : findMedian(3, size * size);
+      if (a4 === 0 || total === 0) {
         data[idx] = 0;
         data[idx + 1] = 0;
         data[idx + 2] = 0;
@@ -87988,7 +89860,7 @@ function medianFilter(image, radius) {
       data[idx] = findMedian(0, total);
       data[idx + 1] = findMedian(1, total);
       data[idx + 2] = findMedian(2, total);
-      data[idx + 3] = a;
+      data[idx + 3] = a4;
     }
   }
 }
@@ -88024,30 +89896,30 @@ var BilateralOptionsSchema = external_exports.object({
 var MAX_BLUR_RADIUS = mulTable.length - 1;
 function premultiplyAlpha(data) {
   for (let idx = 0; idx < data.length; idx += 4) {
-    const a = data[idx + 3];
-    if (a === 255) {
+    const a4 = data[idx + 3];
+    if (a4 === 255) {
       continue;
     }
-    data[idx] = Math.round(data[idx] * a / 255);
-    data[idx + 1] = Math.round(data[idx + 1] * a / 255);
-    data[idx + 2] = Math.round(data[idx + 2] * a / 255);
+    data[idx] = Math.round(data[idx] * a4 / 255);
+    data[idx + 1] = Math.round(data[idx + 1] * a4 / 255);
+    data[idx + 2] = Math.round(data[idx + 2] * a4 / 255);
   }
 }
 function unpremultiplyAlpha2(data) {
   for (let idx = 0; idx < data.length; idx += 4) {
-    const a = data[idx + 3];
-    if (a === 255) {
+    const a4 = data[idx + 3];
+    if (a4 === 255) {
       continue;
     }
-    if (a === 0) {
+    if (a4 === 0) {
       data[idx] = 0;
       data[idx + 1] = 0;
       data[idx + 2] = 0;
       continue;
     }
-    data[idx] = limit255(Math.round(data[idx] * 255 / a));
-    data[idx + 1] = limit255(Math.round(data[idx + 1] * 255 / a));
-    data[idx + 2] = limit255(Math.round(data[idx + 2] * 255 / a));
+    data[idx] = limit255(Math.round(data[idx] * 255 / a4));
+    data[idx + 1] = limit255(Math.round(data[idx + 1] * 255 / a4));
+    data[idx + 2] = limit255(Math.round(data[idx + 2] * 255 / a4));
   }
 }
 function gaussianBlur(image, r, write) {
@@ -88074,11 +89946,11 @@ function gaussianBlur(image, r, write) {
       for (let i = 0; i < range; i++) {
         const x1 = Math.min(width - 1, Math.max(0, x2 + i - rs));
         const idx2 = y2 * width + x1 << 2;
-        const a = data[idx2 + 3] * weights[i];
-        red += data[idx2] * a;
-        green += data[idx2 + 1] * a;
-        blue += data[idx2 + 2] * a;
-        alpha += a;
+        const a4 = data[idx2 + 3] * weights[i];
+        red += data[idx2] * a4;
+        green += data[idx2 + 1] * a4;
+        blue += data[idx2 + 2] * a4;
+        alpha += a4;
       }
       const idx = y2 * width + x2 << 2;
       rows[idx] = red;
@@ -88248,9 +90120,9 @@ var methods3 = {
     }
     const { data } = image.bitmap;
     gaussianBlur(image, r, (idx, red, green, blue, alpha) => {
-      const a = limit255(Math.round(alpha));
-      data[idx + 3] = a;
-      if (a === 0) {
+      const a4 = limit255(Math.round(alpha));
+      data[idx + 3] = a4;
+      if (a4 === 0) {
         data[idx] = 0;
         data[idx + 1] = 0;
         data[idx + 2] = 0;
@@ -88433,10 +90305,10 @@ function toRadii(radius = 0) {
     radius.bottomLeft ?? 0
   ];
 }
-function fitRadii(radii, w, h) {
-  const [tl, tr, br, bl] = radii;
-  const f = Math.min(1, w / (tl + tr), w / (bl + br), h / (tl + bl), h / (tr + br));
-  return f < 1 ? [tl * f, tr * f, br * f, bl * f] : radii;
+function fitRadii(radii, w2, h) {
+  const [tl, tr2, br2, bl] = radii;
+  const f = Math.min(1, w2 / (tl + tr2), w2 / (bl + br2), h / (tl + bl), h / (tr2 + br2));
+  return f < 1 ? [tl * f, tr2 * f, br2 * f, bl * f] : radii;
 }
 function clamp013(n) {
   return n < 0 ? 0 : n > 1 ? 1 : n;
@@ -88445,20 +90317,20 @@ function arcCoverage(r, cx, cy, px, py) {
   return clamp013(r - Math.hypot(px - cx, py - cy) + 0.5);
 }
 function coverage(rect, px, py) {
-  const { x: x2, y: y2, w, h } = rect;
-  const [tl, tr, br, bl] = rect.radii;
-  let c2 = clamp013(Math.min(px - x2, x2 + w - px, py - y2, y2 + h - py) + 0.5);
+  const { x: x2, y: y2, w: w2, h } = rect;
+  const [tl, tr2, br2, bl] = rect.radii;
+  let c2 = clamp013(Math.min(px - x2, x2 + w2 - px, py - y2, y2 + h - py) + 0.5);
   if (c2 === 0) {
     return 0;
   }
   if (tl > 0 && px < x2 + tl && py < y2 + tl) {
     c2 = Math.min(c2, arcCoverage(tl, x2 + tl, y2 + tl, px, py));
   }
-  if (tr > 0 && px > x2 + w - tr && py < y2 + tr) {
-    c2 = Math.min(c2, arcCoverage(tr, x2 + w - tr, y2 + tr, px, py));
+  if (tr2 > 0 && px > x2 + w2 - tr2 && py < y2 + tr2) {
+    c2 = Math.min(c2, arcCoverage(tr2, x2 + w2 - tr2, y2 + tr2, px, py));
   }
-  if (br > 0 && px > x2 + w - br && py > y2 + h - br) {
-    c2 = Math.min(c2, arcCoverage(br, x2 + w - br, y2 + h - br, px, py));
+  if (br2 > 0 && px > x2 + w2 - br2 && py > y2 + h - br2) {
+    c2 = Math.min(c2, arcCoverage(br2, x2 + w2 - br2, y2 + h - br2, px, py));
   }
   if (bl > 0 && px < x2 + bl && py > y2 + h - bl) {
     c2 = Math.min(c2, arcCoverage(bl, x2 + bl, y2 + h - bl, px, py));
@@ -88474,7 +90346,7 @@ function boxSizesForGaussian(sigma) {
   }
   const mIdeal = (12 * sigma * sigma - n * wl * wl - 4 * n * wl - 3 * n) / (-4 * wl - 4);
   const m = Math.round(mIdeal);
-  return Array.from({ length: n }, (_, i) => i < m ? wl : wl + 2);
+  return Array.from({ length: n }, (_2, i) => i < m ? wl : wl + 2);
 }
 function boxBlur(src, dst, lines, length, lineStep, step, r) {
   const scale = 1 / (2 * r + 1);
@@ -88495,15 +90367,15 @@ function boxBlur(src, dst, lines, length, lineStep, step, r) {
     }
   }
 }
-function gaussianBlur2(mask, w, h, sigma) {
+function gaussianBlur2(mask, w2, h, sigma) {
   const tmp = new Float32Array(mask.length);
   for (const size of boxSizesForGaussian(sigma)) {
     const r = (size - 1) / 2;
     if (r < 1) {
       continue;
     }
-    boxBlur(mask, tmp, h, w, w, 1, r);
-    boxBlur(tmp, mask, w, h, 1, w, r);
+    boxBlur(mask, tmp, h, w2, w2, 1, r);
+    boxBlur(tmp, mask, w2, h, 1, w2, r);
   }
 }
 function setBitmap(image, data, width, height) {
@@ -88568,10 +90440,10 @@ var methods4 = {
   border(image, options) {
     const { width: borderWidth, color: color2 = 255, radius } = BorderOptionsSchema.parse(options);
     const { width, height, data: src } = image.bitmap;
-    const w = width + borderWidth * 2;
+    const w2 = width + borderWidth * 2;
     const h = height + borderWidth * 2;
-    const outerRadii = fitRadii(toRadii(radius), w, h);
-    const outer = { x: 0, y: 0, w, h, radii: outerRadii };
+    const outerRadii = fitRadii(toRadii(radius), w2, h);
+    const outer = { x: 0, y: 0, w: w2, h, radii: outerRadii };
     const inner = {
       x: borderWidth,
       y: borderWidth,
@@ -88580,15 +90452,15 @@ var methods4 = {
       radii: outerRadii.map((r) => Math.max(0, r - borderWidth))
     };
     const border = intToRGBA(cssColorToHex(color2, getColorSpace(image)));
-    const data = Buffer10.alloc(w * h * 4);
+    const data = Buffer10.alloc(w2 * h * 4);
     for (let y2 = 0; y2 < h; y2++) {
-      for (let x2 = 0; x2 < w; x2++) {
+      for (let x2 = 0; x2 < w2; x2++) {
         const outerCoverage = coverage(outer, x2 + 0.5, y2 + 0.5);
         if (outerCoverage === 0) {
           continue;
         }
         const innerCoverage = coverage(inner, x2 + 0.5, y2 + 0.5);
-        const idx = (y2 * w + x2) * 4;
+        const idx = (y2 * w2 + x2) * 4;
         const borderAlpha = border.a / 255 * Math.max(0, outerCoverage - innerCoverage);
         let imageAlpha = 0;
         let srcIdx = 0;
@@ -88606,7 +90478,7 @@ var methods4 = {
         data[idx + 3] = Math.round(Math.min(1, alpha) * 255);
       }
     }
-    setBitmap(image, data, w, h);
+    setBitmap(image, data, w2, h);
     return image;
   },
   /**
@@ -88639,9 +90511,9 @@ var methods4 = {
     const right = Math.max(0, Math.ceil(extent + offsetX));
     const top2 = Math.max(0, Math.ceil(extent - offsetY));
     const bottom2 = Math.max(0, Math.ceil(extent + offsetY));
-    const w = width + left + right;
+    const w2 = width + left + right;
     const h = height + top2 + bottom2;
-    const mask = new Float32Array(w * h);
+    const mask = new Float32Array(w2 * h);
     const shadowWidth = width + spread * 2;
     const shadowHeight = height + spread * 2;
     if (shadowWidth > 0 && shadowHeight > 0) {
@@ -88655,20 +90527,20 @@ var methods4 = {
         radii: fitRadii(boxRadii.map((r) => r > 0 ? Math.max(0, r + spread) : 0), shadowWidth, shadowHeight)
       };
       for (let y2 = 0; y2 < h; y2++) {
-        for (let x2 = 0; x2 < w; x2++) {
-          mask[y2 * w + x2] = coverage(shape, x2 + 0.5, y2 + 0.5);
+        for (let x2 = 0; x2 < w2; x2++) {
+          mask[y2 * w2 + x2] = coverage(shape, x2 + 0.5, y2 + 0.5);
         }
       }
       if (blur > 0) {
-        gaussianBlur2(mask, w, h, blur / 2);
+        gaussianBlur2(mask, w2, h, blur / 2);
       }
     }
     const shadow = intToRGBA(cssColorToHex(color2, getColorSpace(image)));
-    const data = Buffer10.alloc(w * h * 4);
+    const data = Buffer10.alloc(w2 * h * 4);
     for (let y2 = 0; y2 < h; y2++) {
-      for (let x2 = 0; x2 < w; x2++) {
-        const idx = (y2 * w + x2) * 4;
-        const shadowAlpha = shadow.a / 255 * clamp013(mask[y2 * w + x2]);
+      for (let x2 = 0; x2 < w2; x2++) {
+        const idx = (y2 * w2 + x2) * 4;
+        const shadowAlpha = shadow.a / 255 * clamp013(mask[y2 * w2 + x2]);
         const imageX = x2 - left;
         const imageY = y2 - top2;
         let imageAlpha = 0;
@@ -88688,7 +90560,7 @@ var methods4 = {
         data[idx + 3] = Math.round(alpha * 255);
       }
     }
-    setBitmap(image, data, w, h);
+    setBitmap(image, data, w2, h);
     return image;
   }
 };
@@ -88845,17 +90717,17 @@ function percentTo01(v) {
   const n = (x2 > 0 && x2 < 1e-6 ? parseInt(String(x2), 10) : Math.floor(x2)) / 100;
   return Math.abs(n - 100) < 1e-6 ? 1 : n / 100;
 }
-function hueToRgb(p, q, t) {
+function hueToRgb(p, q2, t) {
   if (t < 0)
     t += 1;
   if (t > 1)
     t -= 1;
   if (t < 1 / 6)
-    return p + (q - p) * 6 * t;
+    return p + (q2 - p) * 6 * t;
   if (t < 1 / 2)
-    return q;
+    return q2;
   if (t < 2 / 3)
-    return p + (q - p) * (2 / 3 - t) * 6;
+    return p + (q2 - p) * (2 / 3 - t) * 6;
   return p;
 }
 var hsl = new Float64Array(3);
@@ -88865,10 +90737,10 @@ function toHsl2(red, green, blue) {
   const g0 = tinyChannel(green);
   const b0 = tinyChannel(blue);
   const r = Math.abs(r0 - 255) < 1e-6 ? 1 : r0 / 255;
-  const g = Math.abs(g0 - 255) < 1e-6 ? 1 : g0 / 255;
+  const g2 = Math.abs(g0 - 255) < 1e-6 ? 1 : g0 / 255;
   const b = Math.abs(b0 - 255) < 1e-6 ? 1 : b0 / 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
+  const max = Math.max(r, g2, b);
+  const min = Math.min(r, g2, b);
   const l = (max + min) / 2;
   hsl[2] = l;
   if (max === min) {
@@ -88880,11 +90752,11 @@ function toHsl2(red, green, blue) {
   let h;
   hsl[1] = l > 0.5 ? d / (2 - max - min) : d / (max + min);
   if (max === r) {
-    h = (g - b) / d + (g < b ? 6 : 0);
-  } else if (max === g) {
+    h = (g2 - b) / d + (g2 < b ? 6 : 0);
+  } else if (max === g2) {
     h = (b - r) / d + 2;
   } else {
-    h = (r - g) / d + 4;
+    h = (r - g2) / d + 4;
   }
   hsl[0] = h / 6 * 360;
 }
@@ -88894,31 +90766,31 @@ function fromHsl(hue2, saturation2, lightness) {
   const s = percentTo01(saturation2);
   const l = percentTo01(lightness);
   let r;
-  let g;
+  let g2;
   let b;
   if (s === 0) {
-    r = g = b = l;
+    r = g2 = b = l;
   } else {
-    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-    const p = 2 * l - q;
-    r = hueToRgb(p, q, h + 1 / 3);
-    g = hueToRgb(p, q, h);
-    b = hueToRgb(p, q, h - 1 / 3);
+    const q2 = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q2;
+    r = hueToRgb(p, q2, h + 1 / 3);
+    g2 = hueToRgb(p, q2, h);
+    b = hueToRgb(p, q2, h - 1 / 3);
   }
   rgb[0] = Math.round(Math.min(255, Math.max(r * 255, 0)));
-  rgb[1] = Math.round(Math.min(255, Math.max(g * 255, 0)));
+  rgb[1] = Math.round(Math.min(255, Math.max(g2 * 255, 0)));
   rgb[2] = Math.round(Math.min(255, Math.max(b * 255, 0)));
 }
-function luminance(r, g, b) {
-  return Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
+function luminance(r, g2, b) {
+  return Math.round(0.2126 * r + 0.7152 * g2 + 0.0722 * b);
 }
 function brightenChannel(v, delta) {
   const c2 = Math.max(0, Math.min(255, Math.round(tinyChannel(v)) - delta));
   return Math.round(tinyChannel(c2));
 }
 function exposureTable(curve, factor) {
-  const thresholds = Array.from({ length: 255 }, (_, k) => curve((k + 0.5) / 255));
-  return Uint8Array.from({ length: 256 }, (_, v) => {
+  const thresholds = Array.from({ length: 255 }, (_2, k) => curve((k + 0.5) / 255));
+  return Uint8Array.from({ length: 256 }, (_2, v) => {
     const linear = curve(v / 255) * factor;
     let value = 0;
     while (value < 255 && linear > thresholds[value]) {
@@ -89073,13 +90945,13 @@ function compileColorAction(action, colorSpace) {
       return colorStep(ColorOp.Mix, (action.params[1] ?? 50) / 100, toRGBColor(action.params[0], colorSpace));
     case "multiply": {
       if (action.params.length === 3) {
-        const [r2, g2, b2] = action.params;
-        return colorStep(ColorOp.Multiply, 0, { r: r2, g: g2, b: b2 });
+        const [r2, g3, b2] = action.params;
+        return colorStep(ColorOp.Multiply, 0, { r: r2, g: g3, b: b2 });
       }
-      const { r, g, b } = toRGBColor(action.params[0], colorSpace);
+      const { r, g: g2, b } = toRGBColor(action.params[0], colorSpace);
       return colorStep(ColorOp.Multiply, 0, {
         r: r / 255,
-        g: g / 255,
+        g: g2 / 255,
         b: b / 255
       });
     }
@@ -89118,7 +90990,7 @@ function histogram(image) {
     g: new Array(256).fill(0),
     b: new Array(256).fill(0)
   };
-  image.scan((_, __, index) => {
+  image.scan((_2, __, index) => {
     histogram2.r[image.bitmap.data[index + 0]]++;
     histogram2.g[image.bitmap.data[index + 1]]++;
     histogram2.b[image.bitmap.data[index + 2]]++;
@@ -89177,9 +91049,9 @@ function grainField(width, height, size, seed) {
   for (let i = -radius; i <= radius; i++) {
     kernel.push(Math.exp(-(i * i) / (2 * sigma * sigma)));
   }
-  const total = kernel.reduce((sum, w) => sum + w, 0);
-  const weights = kernel.map((w) => w / total);
-  const gain = Math.SQRT2 / weights.reduce((sum, w) => sum + w * w, 0);
+  const total = kernel.reduce((sum, w2) => sum + w2, 0);
+  const weights = kernel.map((w2) => w2 / total);
+  const gain = Math.SQRT2 / weights.reduce((sum, w2) => sum + w2 * w2, 0);
   const paddedWidth = width + radius * 2;
   const paddedHeight = height + radius * 2;
   const noise = new Float32Array(paddedWidth * paddedHeight);
@@ -89231,12 +91103,12 @@ var methods6 = {
       g: getBounds(h.g),
       b: getBounds(h.b)
     };
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       const r = image.bitmap.data[idx + 0];
-      const g = image.bitmap.data[idx + 1];
+      const g2 = image.bitmap.data[idx + 1];
       const b = image.bitmap.data[idx + 2];
       image.bitmap.data[idx + 0] = normalizeValue(r, bounds.r[0], bounds.r[1]);
-      image.bitmap.data[idx + 1] = normalizeValue(g, bounds.g[0], bounds.g[1]);
+      image.bitmap.data[idx + 1] = normalizeValue(g2, bounds.g[0], bounds.g[1]);
       image.bitmap.data[idx + 2] = normalizeValue(b, bounds.b[0], bounds.b[1]);
     });
     return image;
@@ -89253,7 +91125,7 @@ var methods6 = {
    * ```
    */
   invert(image) {
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       image.bitmap.data[idx] = 255 - image.bitmap.data[idx];
       image.bitmap.data[idx + 1] = 255 - image.bitmap.data[idx + 1];
       image.bitmap.data[idx + 2] = 255 - image.bitmap.data[idx + 2];
@@ -89288,7 +91160,7 @@ var methods6 = {
     if (typeof val !== "number") {
       throw new Error("val must be numbers");
     }
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       image.bitmap.data[idx] = limit255(image.bitmap.data[idx] * val);
       image.bitmap.data[idx + 1] = limit255(image.bitmap.data[idx + 1] * val);
       image.bitmap.data[idx + 2] = limit255(image.bitmap.data[idx + 2] * val);
@@ -89324,7 +91196,7 @@ var methods6 = {
       const offset = factor * (value - 127.5);
       return limit255(offset < 0 ? 255 - Math.round(127.5 - offset) : Math.round(127.5 + offset));
     }
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       image.bitmap.data[idx] = adjust(image.bitmap.data[idx]);
       image.bitmap.data[idx + 1] = adjust(image.bitmap.data[idx + 1]);
       image.bitmap.data[idx + 2] = adjust(image.bitmap.data[idx + 2]);
@@ -89360,10 +91232,10 @@ var methods6 = {
   exposure(image, stops) {
     const factor = 2 ** external_exports.number().parse(stops);
     const curves = getColorSpace(image).curves ?? SRGB.curves;
-    const [r, g, b] = curves.map((curve) => exposureTable(curve, factor));
-    image.scan((_, __, idx) => {
+    const [r, g2, b] = curves.map((curve) => exposureTable(curve, factor));
+    image.scan((_2, __, idx) => {
       image.bitmap.data[idx] = r[image.bitmap.data[idx]];
-      image.bitmap.data[idx + 1] = g[image.bitmap.data[idx + 1]];
+      image.bitmap.data[idx + 1] = g2[image.bitmap.data[idx + 1]];
       image.bitmap.data[idx + 2] = b[image.bitmap.data[idx + 2]];
     });
     return image;
@@ -89398,12 +91270,12 @@ var methods6 = {
     if (amount === 0) {
       return image;
     }
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       const r = image.bitmap.data[idx];
-      const g = image.bitmap.data[idx + 1];
+      const g2 = image.bitmap.data[idx + 1];
       const b = image.bitmap.data[idx + 2];
-      const chroma = (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
-      toHsl2(r, g, b);
+      const chroma = (Math.max(r, g2, b) - Math.min(r, g2, b)) / 255;
+      toHsl2(r, g2, b);
       fromHsl(hsl[0], Math.min(1, hsl[1] * (1 + amount * (1 - chroma))), hsl[2]);
       image.bitmap.data[idx] = rgb[0];
       image.bitmap.data[idx + 1] = rgb[1];
@@ -89434,7 +91306,7 @@ var methods6 = {
     function level(value) {
       return Math.round(Math.round(value / step) * step);
     }
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       image.bitmap.data[idx] = level(image.bitmap.data[idx]);
       image.bitmap.data[idx + 1] = level(image.bitmap.data[idx + 1]);
       image.bitmap.data[idx + 2] = level(image.bitmap.data[idx + 2]);
@@ -89458,7 +91330,7 @@ var methods6 = {
    * ```
    */
   greyscale(image) {
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       const grey = luminance(image.bitmap.data[idx], image.bitmap.data[idx + 1], image.bitmap.data[idx + 2]);
       image.bitmap.data[idx] = grey;
       image.bitmap.data[idx + 1] = grey;
@@ -89485,7 +91357,7 @@ var methods6 = {
     if (f < 0 || f > 1) {
       throw new Error("f must be a number from 0 to 1");
     }
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       const v = image.bitmap.data[idx + 3] * f;
       image.bitmap.data[idx + 3] = v;
     });
@@ -89508,15 +91380,15 @@ var methods6 = {
    */
   sepia(image, amount = 1) {
     const t = Math.min(1, Math.max(0, external_exports.number().parse(amount)));
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       const r = image.bitmap.data[idx];
-      const g = image.bitmap.data[idx + 1];
+      const g2 = image.bitmap.data[idx + 1];
       const b = image.bitmap.data[idx + 2];
-      const red = r * 0.393 + g * 0.769 + b * 0.189;
-      const green = r * 0.349 + g * 0.686 + b * 0.168;
-      const blue = r * 0.272 + g * 0.534 + b * 0.131;
+      const red = r * 0.393 + g2 * 0.769 + b * 0.189;
+      const green = r * 0.349 + g2 * 0.686 + b * 0.168;
+      const blue = r * 0.272 + g2 * 0.534 + b * 0.131;
       image.bitmap.data[idx] = (red < 255 ? red : 255) * t + r * (1 - t);
-      image.bitmap.data[idx + 1] = (green < 255 ? green : 255) * t + g * (1 - t);
+      image.bitmap.data[idx + 1] = (green < 255 ? green : 255) * t + g2 * (1 - t);
       image.bitmap.data[idx + 2] = (blue < 255 ? blue : 255) * t + b * (1 - t);
     });
     return image;
@@ -89570,16 +91442,16 @@ var methods6 = {
     const t = Math.min(1, Math.max(0, amount));
     const lut = gradientTable(normalizeStops(stops), getColorSpace(image), 256);
     const data = image.bitmap.data;
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       const r = data[idx];
-      const g = data[idx + 1];
+      const g2 = data[idx + 1];
       const b = data[idx + 2];
-      const a = data[idx + 3];
-      const j2 = luminance(r, g, b) * 4;
-      data[idx] = Math.round(lut[j2] * t + r * (1 - t));
-      data[idx + 1] = Math.round(lut[j2 + 1] * t + g * (1 - t));
-      data[idx + 2] = Math.round(lut[j2 + 2] * t + b * (1 - t));
-      data[idx + 3] = Math.round(a * (1 - t + t * lut[j2 + 3] / 255));
+      const a4 = data[idx + 3];
+      const j3 = luminance(r, g2, b) * 4;
+      data[idx] = Math.round(lut[j3] * t + r * (1 - t));
+      data[idx + 1] = Math.round(lut[j3 + 1] * t + g2 * (1 - t));
+      data[idx + 2] = Math.round(lut[j3 + 2] * t + b * (1 - t));
+      data[idx + 3] = Math.round(a4 * (1 - t + t * lut[j3 + 3] / 255));
     });
     return image;
   },
@@ -89733,7 +91605,7 @@ var methods6 = {
    * ```
    */
   opaque(image) {
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       image.bitmap.data[idx + 3] = 255;
     });
     return image;
@@ -89756,14 +91628,14 @@ var methods6 = {
    */
   pixelate(image, options) {
     const parsed = PixelateOptionsSchema.parse(options);
-    const { size, x: x2 = 0, y: y2 = 0, w = image.bitmap.width - x2, h = image.bitmap.height - y2 } = typeof parsed === "number" ? { size: parsed } : parsed;
+    const { size, x: x2 = 0, y: y2 = 0, w: w2 = image.bitmap.width - x2, h = image.bitmap.height - y2 } = typeof parsed === "number" ? { size: parsed } : parsed;
     const kernel = [
       [1 / 16, 2 / 16, 1 / 16],
       [2 / 16, 4 / 16, 2 / 16],
       [1 / 16, 2 / 16, 1 / 16]
     ];
     const source = clone3(image);
-    scan(source, x2, y2, w, h, (xx, yx, idx) => {
+    scan(source, x2, y2, w2, h, (xx, yx, idx) => {
       xx = size * Math.floor(xx / size);
       yx = size * Math.floor(yx / size);
       const value = applyKernel(source, kernel, xx, yx);
@@ -89839,9 +91711,9 @@ var methods6 = {
    */
   convolute(image, options) {
     const parsed = ConvoluteOptionsSchema.parse(options);
-    const { kernel, x: x2 = 0, y: y2 = 0, w = image.bitmap.width - x2, h = image.bitmap.height - y2, divisor = 1, bias = 0, preserveAlpha = false } = "kernel" in parsed ? parsed : { kernel: parsed };
+    const { kernel, x: x2 = 0, y: y2 = 0, w: w2 = image.bitmap.width - x2, h = image.bitmap.height - y2, divisor = 1, bias = 0, preserveAlpha = false } = "kernel" in parsed ? parsed : { kernel: parsed };
     const source = clone3(image);
-    scan(source, x2, y2, w, h, (xx, yx, idx) => {
+    scan(source, x2, y2, w2, h, (xx, yx, idx) => {
       const value = applyKernel(source, kernel, xx, yx);
       image.bitmap.data[idx] = limit255(value[0] / divisor + bias);
       image.bitmap.data[idx + 1] = limit255(value[1] / divisor + bias);
@@ -89891,32 +91763,32 @@ var methods6 = {
     const end = image.bitmap.width * image.bitmap.height * 4;
     for (let idx = 0; idx < end; idx += 4) {
       let r = data[idx];
-      let g = data[idx + 1];
+      let g2 = data[idx + 1];
       let b = data[idx + 2];
       for (let i = 0; i < steps.length; i++) {
         const step = steps[i];
         switch (step.op) {
           case ColorOp.Mix: {
             r = (step.r - r) * step.amount + r;
-            g = (step.g - g) * step.amount + g;
+            g2 = (step.g - g2) * step.amount + g2;
             b = (step.b - b) * step.amount + b;
             break;
           }
           case ColorOp.MixRounded: {
             r = Math.round((step.r - r) * step.amount + r);
-            g = Math.round((step.g - g) * step.amount + g);
+            g2 = Math.round((step.g - g2) * step.amount + g2);
             b = Math.round((step.b - b) * step.amount + b);
             break;
           }
           case ColorOp.Multiply: {
             r = Math.round(limit255(r * step.r));
-            g = Math.round(limit255(g * step.g));
+            g2 = Math.round(limit255(g2 * step.g));
             b = Math.round(limit255(b * step.b));
             break;
           }
           case ColorOp.Xor: {
             r = r ^ step.r;
-            g = g ^ step.g;
+            g2 = g2 ^ step.g;
             b = b ^ step.b;
             break;
           }
@@ -89925,7 +91797,7 @@ var methods6 = {
             break;
           }
           case ColorOp.Green: {
-            g = limit255(g + step.amount);
+            g2 = limit255(g2 + step.amount);
             break;
           }
           case ColorOp.Blue: {
@@ -89933,36 +91805,36 @@ var methods6 = {
             break;
           }
           case ColorOp.ScaleSaturation: {
-            toHsl2(r, g, b);
+            toHsl2(r, g2, b);
             fromHsl(hsl[0], Math.min(1, hsl[1] * step.amount), hsl[2]);
             r = rgb[0];
-            g = rgb[1];
+            g2 = rgb[1];
             b = rgb[2];
             break;
           }
           case ColorOp.Greyscale: {
-            r = g = b = limit255(luminance(r, g, b));
+            r = g2 = b = limit255(luminance(r, g2, b));
             break;
           }
           case ColorOp.Spin: {
-            toHsl2(r, g, b);
+            toHsl2(r, g2, b);
             const hue2 = (hsl[0] + step.amount) % 360;
             fromHsl(hue2 < 0 ? 360 + hue2 : hue2, hsl[1], hsl[2]);
             r = rgb[0];
-            g = rgb[1];
+            g2 = rgb[1];
             b = rgb[2];
             break;
           }
           case ColorOp.Brighten: {
             r = brightenChannel(r, step.amount);
-            g = brightenChannel(g, step.amount);
+            g2 = brightenChannel(g2, step.amount);
             b = brightenChannel(b, step.amount);
             break;
           }
         }
       }
       data[idx] = r;
-      data[idx + 1] = g;
+      data[idx + 1] = g2;
       data[idx + 2] = b;
     }
     return image;
@@ -90082,222 +91954,222 @@ __export(composite_modes_exports, {
 });
 function srcOver(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
-  const r = (src.r * src.a + dst.r * dst.a * (1 - src.a)) / a;
-  const g = (src.g * src.a + dst.g * dst.a * (1 - src.a)) / a;
-  const b = (src.b * src.a + dst.b * dst.a * (1 - src.a)) / a;
-  return { r, g, b, a };
+  const a4 = dst.a + src.a - dst.a * src.a;
+  const r = (src.r * src.a + dst.r * dst.a * (1 - src.a)) / a4;
+  const g2 = (src.g * src.a + dst.g * dst.a * (1 - src.a)) / a4;
+  const b = (src.b * src.a + dst.b * dst.a * (1 - src.a)) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function dstOver(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
-  const r = (dst.r * dst.a + src.r * src.a * (1 - dst.a)) / a;
-  const g = (dst.g * dst.a + src.g * src.a * (1 - dst.a)) / a;
-  const b = (dst.b * dst.a + src.b * src.a * (1 - dst.a)) / a;
-  return { r, g, b, a };
+  const a4 = dst.a + src.a - dst.a * src.a;
+  const r = (dst.r * dst.a + src.r * src.a * (1 - dst.a)) / a4;
+  const g2 = (dst.g * dst.a + src.g * src.a * (1 - dst.a)) / a4;
+  const b = (dst.b * dst.a + src.b * src.a * (1 - dst.a)) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function multiply2(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
+  const a4 = dst.a + src.a - dst.a * src.a;
   const sra = src.r * src.a;
   const sga = src.g * src.a;
   const sba = src.b * src.a;
   const dra = dst.r * dst.a;
   const dga = dst.g * dst.a;
   const dba = dst.b * dst.a;
-  const r = (sra * dra + sra * (1 - dst.a) + dra * (1 - src.a)) / a;
-  const g = (sga * dga + sga * (1 - dst.a) + dga * (1 - src.a)) / a;
-  const b = (sba * dba + sba * (1 - dst.a) + dba * (1 - src.a)) / a;
-  return { r, g, b, a };
+  const r = (sra * dra + sra * (1 - dst.a) + dra * (1 - src.a)) / a4;
+  const g2 = (sga * dga + sga * (1 - dst.a) + dga * (1 - src.a)) / a4;
+  const b = (sba * dba + sba * (1 - dst.a) + dba * (1 - src.a)) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function add(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
+  const a4 = dst.a + src.a - dst.a * src.a;
   const sra = src.r * src.a;
   const sga = src.g * src.a;
   const sba = src.b * src.a;
   const dra = dst.r * dst.a;
   const dga = dst.g * dst.a;
   const dba = dst.b * dst.a;
-  const r = (sra + dra) / a;
-  const g = (sga + dga) / a;
-  const b = (sba + dba) / a;
-  return { r, g, b, a };
+  const r = (sra + dra) / a4;
+  const g2 = (sga + dga) / a4;
+  const b = (sba + dba) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function screen(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
+  const a4 = dst.a + src.a - dst.a * src.a;
   const sra = src.r * src.a;
   const sga = src.g * src.a;
   const sba = src.b * src.a;
   const dra = dst.r * dst.a;
   const dga = dst.g * dst.a;
   const dba = dst.b * dst.a;
-  const r = (sra * dst.a + dra * src.a - sra * dra + sra * (1 - dst.a) + dra * (1 - src.a)) / a;
-  const g = (sga * dst.a + dga * src.a - sga * dga + sga * (1 - dst.a) + dga * (1 - src.a)) / a;
-  const b = (sba * dst.a + dba * src.a - sba * dba + sba * (1 - dst.a) + dba * (1 - src.a)) / a;
-  return { r, g, b, a };
+  const r = (sra * dst.a + dra * src.a - sra * dra + sra * (1 - dst.a) + dra * (1 - src.a)) / a4;
+  const g2 = (sga * dst.a + dga * src.a - sga * dga + sga * (1 - dst.a) + dga * (1 - src.a)) / a4;
+  const b = (sba * dst.a + dba * src.a - sba * dba + sba * (1 - dst.a) + dba * (1 - src.a)) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function overlay(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
+  const a4 = dst.a + src.a - dst.a * src.a;
   const sra = src.r * src.a;
   const sga = src.g * src.a;
   const sba = src.b * src.a;
   const dra = dst.r * dst.a;
   const dga = dst.g * dst.a;
   const dba = dst.b * dst.a;
-  const r = (2 * dra <= dst.a ? 2 * sra * dra + sra * (1 - dst.a) + dra * (1 - src.a) : sra * (1 + dst.a) + dra * (1 + src.a) - 2 * dra * sra - dst.a * src.a) / a;
-  const g = (2 * dga <= dst.a ? 2 * sga * dga + sga * (1 - dst.a) + dga * (1 - src.a) : sga * (1 + dst.a) + dga * (1 + src.a) - 2 * dga * sga - dst.a * src.a) / a;
-  const b = (2 * dba <= dst.a ? 2 * sba * dba + sba * (1 - dst.a) + dba * (1 - src.a) : sba * (1 + dst.a) + dba * (1 + src.a) - 2 * dba * sba - dst.a * src.a) / a;
-  return { r, g, b, a };
+  const r = (2 * dra <= dst.a ? 2 * sra * dra + sra * (1 - dst.a) + dra * (1 - src.a) : sra * (1 + dst.a) + dra * (1 + src.a) - 2 * dra * sra - dst.a * src.a) / a4;
+  const g2 = (2 * dga <= dst.a ? 2 * sga * dga + sga * (1 - dst.a) + dga * (1 - src.a) : sga * (1 + dst.a) + dga * (1 + src.a) - 2 * dga * sga - dst.a * src.a) / a4;
+  const b = (2 * dba <= dst.a ? 2 * sba * dba + sba * (1 - dst.a) + dba * (1 - src.a) : sba * (1 + dst.a) + dba * (1 + src.a) - 2 * dba * sba - dst.a * src.a) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function darken2(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
+  const a4 = dst.a + src.a - dst.a * src.a;
   const sra = src.r * src.a;
   const sga = src.g * src.a;
   const sba = src.b * src.a;
   const dra = dst.r * dst.a;
   const dga = dst.g * dst.a;
   const dba = dst.b * dst.a;
-  const r = (Math.min(sra * dst.a, dra * src.a) + sra * (1 - dst.a) + dra * (1 - src.a)) / a;
-  const g = (Math.min(sga * dst.a, dga * src.a) + sga * (1 - dst.a) + dga * (1 - src.a)) / a;
-  const b = (Math.min(sba * dst.a, dba * src.a) + sba * (1 - dst.a) + dba * (1 - src.a)) / a;
-  return { r, g, b, a };
+  const r = (Math.min(sra * dst.a, dra * src.a) + sra * (1 - dst.a) + dra * (1 - src.a)) / a4;
+  const g2 = (Math.min(sga * dst.a, dga * src.a) + sga * (1 - dst.a) + dga * (1 - src.a)) / a4;
+  const b = (Math.min(sba * dst.a, dba * src.a) + sba * (1 - dst.a) + dba * (1 - src.a)) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function lighten2(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
+  const a4 = dst.a + src.a - dst.a * src.a;
   const sra = src.r * src.a;
   const sga = src.g * src.a;
   const sba = src.b * src.a;
   const dra = dst.r * dst.a;
   const dga = dst.g * dst.a;
   const dba = dst.b * dst.a;
-  const r = (Math.max(sra * dst.a, dra * src.a) + sra * (1 - dst.a) + dra * (1 - src.a)) / a;
-  const g = (Math.max(sga * dst.a, dga * src.a) + sga * (1 - dst.a) + dga * (1 - src.a)) / a;
-  const b = (Math.max(sba * dst.a, dba * src.a) + sba * (1 - dst.a) + dba * (1 - src.a)) / a;
-  return { r, g, b, a };
+  const r = (Math.max(sra * dst.a, dra * src.a) + sra * (1 - dst.a) + dra * (1 - src.a)) / a4;
+  const g2 = (Math.max(sga * dst.a, dga * src.a) + sga * (1 - dst.a) + dga * (1 - src.a)) / a4;
+  const b = (Math.max(sba * dst.a, dba * src.a) + sba * (1 - dst.a) + dba * (1 - src.a)) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function hardLight(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
+  const a4 = dst.a + src.a - dst.a * src.a;
   const sra = src.r * src.a;
   const sga = src.g * src.a;
   const sba = src.b * src.a;
   const dra = dst.r * dst.a;
   const dga = dst.g * dst.a;
   const dba = dst.b * dst.a;
-  const r = (2 * sra <= src.a ? 2 * sra * dra + sra * (1 - dst.a) + dra * (1 - src.a) : sra * (1 + dst.a) + dra * (1 + src.a) - 2 * dra * sra - dst.a * src.a) / a;
-  const g = (2 * sga <= src.a ? 2 * sga * dga + sga * (1 - dst.a) + dga * (1 - src.a) : sga * (1 + dst.a) + dga * (1 + src.a) - 2 * dga * sga - dst.a * src.a) / a;
-  const b = (2 * sba <= src.a ? 2 * sba * dba + sba * (1 - dst.a) + dba * (1 - src.a) : sba * (1 + dst.a) + dba * (1 + src.a) - 2 * dba * sba - dst.a * src.a) / a;
-  return { r, g, b, a };
+  const r = (2 * sra <= src.a ? 2 * sra * dra + sra * (1 - dst.a) + dra * (1 - src.a) : sra * (1 + dst.a) + dra * (1 + src.a) - 2 * dra * sra - dst.a * src.a) / a4;
+  const g2 = (2 * sga <= src.a ? 2 * sga * dga + sga * (1 - dst.a) + dga * (1 - src.a) : sga * (1 + dst.a) + dga * (1 + src.a) - 2 * dga * sga - dst.a * src.a) / a4;
+  const b = (2 * sba <= src.a ? 2 * sba * dba + sba * (1 - dst.a) + dba * (1 - src.a) : sba * (1 + dst.a) + dba * (1 + src.a) - 2 * dba * sba - dst.a * src.a) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function difference(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
+  const a4 = dst.a + src.a - dst.a * src.a;
   const sra = src.r * src.a;
   const sga = src.g * src.a;
   const sba = src.b * src.a;
   const dra = dst.r * dst.a;
   const dga = dst.g * dst.a;
   const dba = dst.b * dst.a;
-  const r = (sra + dra - 2 * Math.min(sra * dst.a, dra * src.a)) / a;
-  const g = (sga + dga - 2 * Math.min(sga * dst.a, dga * src.a)) / a;
-  const b = (sba + dba - 2 * Math.min(sba * dst.a, dba * src.a)) / a;
-  return { r, g, b, a };
+  const r = (sra + dra - 2 * Math.min(sra * dst.a, dra * src.a)) / a4;
+  const g2 = (sga + dga - 2 * Math.min(sga * dst.a, dga * src.a)) / a4;
+  const b = (sba + dba - 2 * Math.min(sba * dst.a, dba * src.a)) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function exclusion(src, dst, ops = 1) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
+  const a4 = dst.a + src.a - dst.a * src.a;
   const sra = src.r * src.a;
   const sga = src.g * src.a;
   const sba = src.b * src.a;
   const dra = dst.r * dst.a;
   const dga = dst.g * dst.a;
   const dba = dst.b * dst.a;
-  const r = (sra * dst.a + dra * src.a - 2 * sra * dra + sra * (1 - dst.a) + dra * (1 - src.a)) / a;
-  const g = (sga * dst.a + dga * src.a - 2 * sga * dga + sga * (1 - dst.a) + dga * (1 - src.a)) / a;
-  const b = (sba * dst.a + dba * src.a - 2 * sba * dba + sba * (1 - dst.a) + dba * (1 - src.a)) / a;
-  return { r, g, b, a };
+  const r = (sra * dst.a + dra * src.a - 2 * sra * dra + sra * (1 - dst.a) + dra * (1 - src.a)) / a4;
+  const g2 = (sga * dst.a + dga * src.a - 2 * sga * dga + sga * (1 - dst.a) + dga * (1 - src.a)) / a4;
+  const b = (sba * dst.a + dba * src.a - 2 * sba * dba + sba * (1 - dst.a) + dba * (1 - src.a)) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function blend(src, dst, ops, B) {
   src.a *= ops;
-  const a = dst.a + src.a - dst.a * src.a;
+  const a4 = dst.a + src.a - dst.a * src.a;
   const mixed = B(dst, src);
-  const r = (src.a * ((1 - dst.a) * src.r + dst.a * mixed.r) + dst.r * dst.a * (1 - src.a)) / a;
-  const g = (src.a * ((1 - dst.a) * src.g + dst.a * mixed.g) + dst.g * dst.a * (1 - src.a)) / a;
-  const b = (src.a * ((1 - dst.a) * src.b + dst.a * mixed.b) + dst.b * dst.a * (1 - src.a)) / a;
-  return { r, g, b, a };
+  const r = (src.a * ((1 - dst.a) * src.r + dst.a * mixed.r) + dst.r * dst.a * (1 - src.a)) / a4;
+  const g2 = (src.a * ((1 - dst.a) * src.g + dst.a * mixed.g) + dst.g * dst.a * (1 - src.a)) / a4;
+  const b = (src.a * ((1 - dst.a) * src.b + dst.a * mixed.b) + dst.b * dst.a * (1 - src.a)) / a4;
+  return { r, g: g2, b, a: a4 };
 }
 function separable(B) {
-  return (cb, cs) => ({
-    r: B(cb.r, cs.r),
-    g: B(cb.g, cs.g),
-    b: B(cb.b, cs.b)
+  return (cb, cs2) => ({
+    r: B(cb.r, cs2.r),
+    g: B(cb.g, cs2.g),
+    b: B(cb.b, cs2.b)
   });
 }
-var dodge = separable((cb, cs) => {
+var dodge = separable((cb, cs2) => {
   if (cb === 0) {
     return 0;
   }
-  if (cs === 1) {
+  if (cs2 === 1) {
     return 1;
   }
-  return Math.min(1, cb / (1 - cs));
+  return Math.min(1, cb / (1 - cs2));
 });
 function colorDodge(src, dst, ops = 1) {
   return blend(src, dst, ops, dodge);
 }
-var burn = separable((cb, cs) => {
+var burn = separable((cb, cs2) => {
   if (cb === 1) {
     return 1;
   }
-  if (cs === 0) {
+  if (cs2 === 0) {
     return 0;
   }
-  return 1 - Math.min(1, (1 - cb) / cs);
+  return 1 - Math.min(1, (1 - cb) / cs2);
 });
 function colorBurn(src, dst, ops = 1) {
   return blend(src, dst, ops, burn);
 }
-var soft = separable((cb, cs) => {
-  if (cs <= 0.5) {
-    return cb - (1 - 2 * cs) * cb * (1 - cb);
+var soft = separable((cb, cs2) => {
+  if (cs2 <= 0.5) {
+    return cb - (1 - 2 * cs2) * cb * (1 - cb);
   }
   const d = cb <= 0.25 ? ((16 * cb - 12) * cb + 4) * cb : Math.sqrt(cb);
-  return cb + (2 * cs - 1) * (d - cb);
+  return cb + (2 * cs2 - 1) * (d - cb);
 });
 function softLight(src, dst, ops = 1) {
   return blend(src, dst, ops, soft);
 }
-function lum({ r, g, b }) {
-  return 0.3 * r + 0.59 * g + 0.11 * b;
+function lum({ r, g: g2, b }) {
+  return 0.3 * r + 0.59 * g2 + 0.11 * b;
 }
 function clipColor(c2) {
   const l = lum(c2);
   const n = Math.min(c2.r, c2.g, c2.b);
   const x2 = Math.max(c2.r, c2.g, c2.b);
-  let { r, g, b } = c2;
+  let { r, g: g2, b } = c2;
   if (n < 0) {
     r = l + (r - l) * l / (l - n);
-    g = l + (g - l) * l / (l - n);
+    g2 = l + (g2 - l) * l / (l - n);
     b = l + (b - l) * l / (l - n);
   }
   if (x2 > 1) {
     r = l + (r - l) * (1 - l) / (x2 - l);
-    g = l + (g - l) * (1 - l) / (x2 - l);
+    g2 = l + (g2 - l) * (1 - l) / (x2 - l);
     b = l + (b - l) * (1 - l) / (x2 - l);
   }
-  return { r, g, b };
+  return { r, g: g2, b };
 }
 function setLum(c2, l) {
   const d = l - lum(c2);
   return clipColor({ r: c2.r + d, g: c2.g + d, b: c2.b + d });
 }
-function sat({ r, g, b }) {
-  return Math.max(r, g, b) - Math.min(r, g, b);
+function sat({ r, g: g2, b }) {
+  return Math.max(r, g2, b) - Math.min(r, g2, b);
 }
 function setSat(c2, s) {
   const channels = ["r", "g", "b"];
@@ -90310,16 +92182,16 @@ function setSat(c2, s) {
   return result;
 }
 function hue(src, dst, ops = 1) {
-  return blend(src, dst, ops, (cb, cs) => setLum(setSat(cs, sat(cb)), lum(cb)));
+  return blend(src, dst, ops, (cb, cs2) => setLum(setSat(cs2, sat(cb)), lum(cb)));
 }
 function saturation(src, dst, ops = 1) {
-  return blend(src, dst, ops, (cb, cs) => setLum(setSat(cb, sat(cs)), lum(cb)));
+  return blend(src, dst, ops, (cb, cs2) => setLum(setSat(cb, sat(cs2)), lum(cb)));
 }
 function color(src, dst, ops = 1) {
-  return blend(src, dst, ops, (cb, cs) => setLum(cs, lum(cb)));
+  return blend(src, dst, ops, (cb, cs2) => setLum(cs2, lum(cb)));
 }
 function luminosity(src, dst, ops = 1) {
-  return blend(src, dst, ops, (cb, cs) => setLum(cb, lum(cs)));
+  return blend(src, dst, ops, (cb, cs2) => setLum(cb, lum(cs2)));
 }
 var names2 = [
   srcOver,
@@ -90367,7 +92239,7 @@ function composite(baseImage, src, x2 = 0, y2 = 0, options = {}) {
   x2 = Math.round(x2);
   y2 = Math.round(y2);
   if (opacityDest !== 1) {
-    baseImage.scan((_, __, idx) => {
+    baseImage.scan((_2, __, idx) => {
       const v = baseImage.bitmap.data[idx + 3] * opacityDest;
       baseImage.bitmap.data[idx + 3] = Math.round(v);
     });
@@ -90463,12 +92335,12 @@ function tiffView(tiff2) {
   if (byteOrder !== "II" && byteOrder !== "MM") {
     throw new Error("EXIF data has an unknown byte order");
   }
-  const le = byteOrder === "II";
+  const le2 = byteOrder === "II";
   return {
-    u16: (o) => le ? tiff2.readUInt16LE(o) : tiff2.readUInt16BE(o),
-    u32: (o) => le ? tiff2.readUInt32LE(o) : tiff2.readUInt32BE(o),
-    w16: (o, v) => le ? tiff2.writeUInt16LE(v, o) : tiff2.writeUInt16BE(v, o),
-    w32: (o, v) => le ? tiff2.writeUInt32LE(v, o) : tiff2.writeUInt32BE(v, o)
+    u16: (o) => le2 ? tiff2.readUInt16LE(o) : tiff2.readUInt16BE(o),
+    u32: (o) => le2 ? tiff2.readUInt32LE(o) : tiff2.readUInt32BE(o),
+    w16: (o, v) => le2 ? tiff2.writeUInt16LE(v, o) : tiff2.writeUInt16BE(v, o),
+    w32: (o, v) => le2 ? tiff2.writeUInt32LE(v, o) : tiff2.writeUInt32BE(v, o)
   };
 }
 function readIfd(view, tiff2, offset) {
@@ -90642,18 +92514,18 @@ function getExifOrientation(img) {
   return _exif && _exif.tags && _exif.tags.Orientation || 1;
 }
 function getExifOrientationTransformation(img) {
-  const w = img.bitmap.width;
+  const w2 = img.bitmap.width;
   const h = img.bitmap.height;
   switch (getExifOrientation(img)) {
     case 1:
       return null;
     case 2:
       return function(x2, y2) {
-        return [w - x2 - 1, y2];
+        return [w2 - x2 - 1, y2];
       };
     case 3:
       return function(x2, y2) {
-        return [w - x2 - 1, h - y2 - 1];
+        return [w2 - x2 - 1, h - y2 - 1];
       };
     case 4:
       return function(x2, y2) {
@@ -90669,11 +92541,11 @@ function getExifOrientationTransformation(img) {
       };
     case 7:
       return function(x2, y2) {
-        return [w - y2 - 1, h - x2 - 1];
+        return [w2 - y2 - 1, h - x2 - 1];
       };
     case 8:
       return function(x2, y2) {
-        return [w - y2 - 1, x2];
+        return [w2 - y2 - 1, x2];
       };
     default:
       return null;
@@ -91914,8 +93786,8 @@ function createJimp({ plugins: pluginsArg, formats: formatsArg } = {}) {
       composite(this, src, x2, y2, options);
       return this;
     }
-    scan(x2, y2, w, h, f) {
-      return scan(this, x2, y2, w, h, f);
+    scan(x2, y2, w2, h, f) {
+      return scan(this, x2, y2, w2, h, f);
     }
     /**
      * Iterate scan through a region of the bitmap.
@@ -91936,14 +93808,14 @@ function createJimp({ plugins: pluginsArg, formats: formatsArg } = {}) {
      * }
      * ```
      */
-    scanIterator(x2 = 0, y2 = 0, w = this.bitmap.width - x2, h = this.bitmap.height - y2) {
+    scanIterator(x2 = 0, y2 = 0, w2 = this.bitmap.width - x2, h = this.bitmap.height - y2) {
       if (typeof x2 !== "number" || typeof y2 !== "number") {
         throw new Error("x and y must be numbers");
       }
-      if (typeof w !== "number" || typeof h !== "number") {
+      if (typeof w2 !== "number" || typeof h !== "number") {
         throw new Error("w and h must be numbers");
       }
-      return scanIterator(this, x2, y2, w, h);
+      return scanIterator(this, x2, y2, w2, h);
     }
   };
   return CustomJimp;
@@ -92012,12 +93884,12 @@ var methods7 = {
    * ```
    */
   contain(image, options) {
-    const { w, h, align = HorizontalAlign.CENTER | VerticalAlign.MIDDLE, mode, premultiplyAlpha: premultiplyAlpha2 } = ContainOptionsSchema.parse(options);
+    const { w: w2, h, align = HorizontalAlign.CENTER | VerticalAlign.MIDDLE, mode, premultiplyAlpha: premultiplyAlpha2 } = ContainOptionsSchema.parse(options);
     const { alignX, alignY } = parseAlign(align);
-    const f = w / h > image.bitmap.width / image.bitmap.height ? h / image.bitmap.height : w / image.bitmap.width;
+    const f = w2 / h > image.bitmap.width / image.bitmap.height ? h / image.bitmap.height : w2 / image.bitmap.width;
     const c2 = methods.scale(clone3(image), { f, mode, premultiplyAlpha: premultiplyAlpha2 });
-    image = methods.resize(image, { w, h, mode });
-    image.scan((_, __, idx) => {
+    image = methods.resize(image, { w: w2, h, mode });
+    image.scan((_2, __, idx) => {
       image.bitmap.data.writeUInt32BE(image.background, idx);
     });
     const x2 = Math.round((image.bitmap.width - c2.bitmap.width) * alignX);
@@ -92072,7 +93944,7 @@ function borderColorDiff(rgba1, rgba2) {
 }
 function getAutocropRect(image, options = {}) {
   const { tolerance = 2e-4, cropOnlyFrames = true, cropSymmetric = false, leaveBorder = 0, ignoreSides: ignoreSidesArg } = typeof options === "number" ? { tolerance: options } : AutocropComplexOptionsSchema.parse(options);
-  const w = image.bitmap.width;
+  const w2 = image.bitmap.width;
   const h = image.bitmap.height;
   const minPixelsPerSide = 1;
   const ignoreSides = {
@@ -92089,7 +93961,7 @@ function getAutocropRect(image, options = {}) {
   let westPixelsToCrop = 0;
   if (!ignoreSides.north) {
     north: for (let y2 = 0; y2 < h - minPixelsPerSide; y2++) {
-      for (let x2 = 0; x2 < w; x2++) {
+      for (let x2 = 0; x2 < w2; x2++) {
         const colorXY = image.getPixelColor(x2, y2);
         const rgba2 = intToRGBA(colorXY);
         if (borderColorDiff(rgba1, rgba2) > tolerance) {
@@ -92100,7 +93972,7 @@ function getAutocropRect(image, options = {}) {
     }
   }
   if (!ignoreSides.west) {
-    west: for (let x2 = 0; x2 < w - minPixelsPerSide; x2++) {
+    west: for (let x2 = 0; x2 < w2 - minPixelsPerSide; x2++) {
       for (let y2 = 0 + northPixelsToCrop; y2 < h; y2++) {
         const colorXY = image.getPixelColor(x2, y2);
         const rgba2 = intToRGBA(colorXY);
@@ -92113,7 +93985,7 @@ function getAutocropRect(image, options = {}) {
   }
   if (!ignoreSides.south) {
     south: for (let y2 = h - 1; y2 >= northPixelsToCrop + minPixelsPerSide; y2--) {
-      for (let x2 = w - eastPixelsToCrop - 1; x2 >= 0; x2--) {
+      for (let x2 = w2 - eastPixelsToCrop - 1; x2 >= 0; x2--) {
         const colorXY = image.getPixelColor(x2, y2);
         const rgba2 = intToRGBA(colorXY);
         if (borderColorDiff(rgba1, rgba2) > tolerance) {
@@ -92124,7 +93996,7 @@ function getAutocropRect(image, options = {}) {
     }
   }
   if (!ignoreSides.east) {
-    east: for (let x2 = w - 1; x2 >= 0 + westPixelsToCrop + minPixelsPerSide; x2--) {
+    east: for (let x2 = w2 - 1; x2 >= 0 + westPixelsToCrop + minPixelsPerSide; x2--) {
       for (let y2 = h - 1; y2 >= 0 + northPixelsToCrop; y2--) {
         const colorXY = image.getPixelColor(x2, y2);
         const rgba2 = intToRGBA(colorXY);
@@ -92152,13 +94024,13 @@ function getAutocropRect(image, options = {}) {
   eastPixelsToCrop = eastPixelsToCrop >= 0 ? eastPixelsToCrop : 0;
   northPixelsToCrop = northPixelsToCrop >= 0 ? northPixelsToCrop : 0;
   southPixelsToCrop = southPixelsToCrop >= 0 ? southPixelsToCrop : 0;
-  const widthOfRemainingPixels = w - (westPixelsToCrop + eastPixelsToCrop);
+  const widthOfRemainingPixels = w2 - (westPixelsToCrop + eastPixelsToCrop);
   const heightOfRemainingPixels = h - (southPixelsToCrop + northPixelsToCrop);
   if (cropOnlyFrames && !isFrame) {
     return {
       x: 0,
       y: 0,
-      w,
+      w: w2,
       h
     };
   }
@@ -92188,17 +94060,17 @@ var methods8 = {
    */
   crop(image, options) {
     const parsed = CropOptionsSchema.parse(options);
-    const { x: x2, y: y2, w, h } = clampRegion(image, parsed.x, parsed.y, parsed.w, parsed.h);
-    if (w === 0 || h === 0) {
+    const { x: x2, y: y2, w: w2, h } = clampRegion(image, parsed.x, parsed.y, parsed.w, parsed.h);
+    if (w2 === 0 || h === 0) {
       throw new Error(`The crop region (x: ${parsed.x}, y: ${parsed.y}, w: ${parsed.w}, h: ${parsed.h}) doesn't overlap the ${image.bitmap.width}x${image.bitmap.height} image, so the result would be empty`);
     }
-    if (x2 === 0 && w === image.bitmap.width) {
-      const start = w * y2 + x2 << 2;
-      const end = start + (h * w << 2);
+    if (x2 === 0 && w2 === image.bitmap.width) {
+      const start = w2 * y2 + x2 << 2;
+      const end = start + (h * w2 << 2);
       image.bitmap.data = image.bitmap.data.slice(start, end);
     } else {
       const { data, width } = image.bitmap;
-      const rowLength = w << 2;
+      const rowLength = w2 << 2;
       const bitmap = Buffer16.allocUnsafe(h * rowLength);
       for (let row = 0; row < h; row++) {
         const start = (y2 + row) * width + x2 << 2;
@@ -92206,7 +94078,7 @@ var methods8 = {
       }
       image.bitmap.data = bitmap;
     }
-    image.bitmap.width = w;
+    image.bitmap.width = w2;
     image.bitmap.height = h;
     return image;
   },
@@ -92285,28 +94157,28 @@ function downscale(bitmap) {
   for (let y2 = 0; y2 < ah; y2++) {
     for (let x2 = 0; x2 < aw; x2++) {
       let r = 0;
-      let g = 0;
+      let g2 = 0;
       let b = 0;
-      let a = 0;
+      let a4 = 0;
       let n = 0;
       for (const sy of rows[y2]) {
         for (const sx of cols[x2]) {
           const i = sy * width + sx << 2;
           const alpha = data[i + 3];
           r += data[i] * alpha;
-          g += data[i + 1] * alpha;
+          g2 += data[i + 1] * alpha;
           b += data[i + 2] * alpha;
-          a += alpha;
+          a4 += alpha;
           n++;
         }
       }
       const o = y2 * aw + x2 << 2;
-      if (a > 0) {
-        out[o] = r / a / 255;
-        out[o + 1] = g / a / 255;
-        out[o + 2] = b / a / 255;
+      if (a4 > 0) {
+        out[o] = r / a4 / 255;
+        out[o + 1] = g2 / a4 / 255;
+        out[o + 2] = b / a4 / 255;
       }
-      out[o + 3] = a / n / 255;
+      out[o + 3] = a4 / n / 255;
     }
   }
   return { width: aw, height: ah, data: out };
@@ -92319,7 +94191,7 @@ function saliency({ width, height, data }) {
   for (let i = 0; i < lum2.length; i++) {
     lum2[i] = luminance2(data, i << 2);
   }
-  const at2 = (x2, y2) => lum2[Math.min(height - 1, Math.max(0, y2)) * width + Math.min(width - 1, Math.max(0, x2))];
+  const at3 = (x2, y2) => lum2[Math.min(height - 1, Math.max(0, y2)) * width + Math.min(width - 1, Math.max(0, x2))];
   const map2 = new Float64Array(width * height);
   for (let y2 = 0; y2 < height; y2++) {
     for (let x2 = 0; x2 < width; x2++) {
@@ -92329,17 +94201,17 @@ function saliency({ width, height, data }) {
       if (alpha === 0) {
         continue;
       }
-      const gx = at2(x2 + 1, y2 - 1) + 2 * at2(x2 + 1, y2) + at2(x2 + 1, y2 + 1) - at2(x2 - 1, y2 - 1) - 2 * at2(x2 - 1, y2) - at2(x2 - 1, y2 + 1);
-      const gy = at2(x2 - 1, y2 + 1) + 2 * at2(x2, y2 + 1) + at2(x2 + 1, y2 + 1) - at2(x2 - 1, y2 - 1) - 2 * at2(x2, y2 - 1) - at2(x2 + 1, y2 - 1);
+      const gx = at3(x2 + 1, y2 - 1) + 2 * at3(x2 + 1, y2) + at3(x2 + 1, y2 + 1) - at3(x2 - 1, y2 - 1) - 2 * at3(x2 - 1, y2) - at3(x2 - 1, y2 + 1);
+      const gy = at3(x2 - 1, y2 + 1) + 2 * at3(x2, y2 + 1) + at3(x2 + 1, y2 + 1) - at3(x2 - 1, y2 - 1) - 2 * at3(x2, y2 - 1) - at3(x2 + 1, y2 - 1);
       const edge = Math.min(1, Math.sqrt(gx * gx + gy * gy) / 2);
       const r = data[o];
-      const g = data[o + 1];
+      const g2 = data[o + 1];
       const b = data[o + 2];
-      const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+      const chroma = Math.max(r, g2, b) - Math.min(r, g2, b);
       const saturation2 = Math.max(0, chroma - 0.25) / 0.75;
-      const cb = 128 + 255 * (-0.168736 * r - 0.331264 * g + 0.5 * b);
-      const cr = 128 + 255 * (0.5 * r - 0.418688 * g - 0.081312 * b);
-      const d = Math.hypot((cb - 102) / 25, (cr - 153) / 20);
+      const cb = 128 + 255 * (-0.168736 * r - 0.331264 * g2 + 0.5 * b);
+      const cr2 = 128 + 255 * (0.5 * r - 0.418688 * g2 - 0.081312 * b);
+      const d = Math.hypot((cb - 102) / 25, (cr2 - 153) / 20);
       const y8 = lum2[i];
       const skin = y8 > 0.2 && y8 < 0.95 ? Math.min(1, Math.max(0, (0.9 - d) / 0.4)) : 0;
       map2[i] = alpha * (edge + saturation2 + SKIN_WEIGHT * skin);
@@ -92368,8 +94240,8 @@ function entropyScores(analysed, horizontal, windowLength) {
   const across = horizontal ? height : width;
   const histograms = new Float64Array(lines * BINS);
   for (let line = 0; line < lines; line++) {
-    for (let j2 = 0; j2 < across; j2++) {
-      const o = (horizontal ? j2 * width + line : line * width + j2) << 2;
+    for (let j3 = 0; j3 < across; j3++) {
+      const o = (horizontal ? j3 * width + line : line * width + j3) << 2;
       const bin = Math.min(BINS - 1, Math.floor(luminance2(data, o) * BINS));
       const k = line * BINS + bin;
       histograms[k] = histograms[k] + data[o + 3];
@@ -92419,8 +94291,8 @@ function findSmartAlign(bitmap, keep, strategy) {
     const across = horizontal ? analysed.height : analysed.width;
     const profile = new Float64Array(lines);
     for (let line = 0; line < lines; line++) {
-      for (let j2 = 0; j2 < across; j2++) {
-        profile[line] = profile[line] + map2[horizontal ? j2 * analysed.width + line : line * analysed.width + j2];
+      for (let j3 = 0; j3 < across; j3++) {
+        profile[line] = profile[line] + map2[horizontal ? j3 * analysed.width + line : line * analysed.width + j3];
       }
     }
     const weights = new Float64Array(windowLength);
@@ -92495,8 +94367,8 @@ function parseAlign2(align, image, keep) {
     alignY: vbits ? (vbits >> 1) / 2 : 0.5
   };
 }
-function coverFactor(image, w, h) {
-  return w / h > image.bitmap.width / image.bitmap.height ? w / image.bitmap.width : h / image.bitmap.height;
+function coverFactor(image, w2, h) {
+  return w2 / h > image.bitmap.width / image.bitmap.height ? w2 / image.bitmap.width : h / image.bitmap.height;
 }
 var methods9 = {
   /**
@@ -92523,10 +94395,10 @@ var methods9 = {
    * ```
    */
   cover(image, options) {
-    const { w, h, align = HorizontalAlign.CENTER | VerticalAlign.MIDDLE, mode, premultiplyAlpha: premultiplyAlpha2 } = CoverOptionsSchema.parse(options);
-    const f = coverFactor(image, w, h);
+    const { w: w2, h, align = HorizontalAlign.CENTER | VerticalAlign.MIDDLE, mode, premultiplyAlpha: premultiplyAlpha2 } = CoverOptionsSchema.parse(options);
+    const f = coverFactor(image, w2, h);
     const { alignX, alignY } = parseAlign2(align, image, {
-      w: w / f,
+      w: w2 / f,
       h: h / f
     });
     image = methods.scale(image, {
@@ -92535,9 +94407,9 @@ var methods9 = {
       premultiplyAlpha: premultiplyAlpha2
     });
     image = methods8.crop(image, {
-      x: (image.bitmap.width - w) * alignX,
+      x: (image.bitmap.width - w2) * alignX,
       y: (image.bitmap.height - h) * alignY,
-      w,
+      w: w2,
       h
     });
     return image;
@@ -92564,14 +94436,14 @@ var methods9 = {
    * ```
    */
   coverRect(image, options) {
-    const { w, h, align = HorizontalAlign.CENTER | VerticalAlign.MIDDLE } = CoverRectOptionsSchema.parse(options);
+    const { w: w2, h, align = HorizontalAlign.CENTER | VerticalAlign.MIDDLE } = CoverRectOptionsSchema.parse(options);
     const { width, height } = image.bitmap;
-    const f = coverFactor(image, w, h);
+    const f = coverFactor(image, w2, h);
     const { alignX, alignY } = parseAlign2(align, image, {
-      w: w / f,
+      w: w2 / f,
       h: h / f
     });
-    const keepW = Math.min(width, Math.max(1, Math.round(w / f)));
+    const keepW = Math.min(width, Math.max(1, Math.round(w2 / f)));
     const keepH = Math.min(height, Math.max(1, Math.round(h / f)));
     return {
       x: Math.round((width - keepW) * alignX),
@@ -92696,13 +94568,13 @@ function bayerMatrix(size) {
     [0, 2],
     [3, 1]
   ];
-  return Array.from({ length: size }, (_, y2) => Array.from({ length: size }, (_2, x2) => 4 * half[y2 % (size / 2)][x2 % (size / 2)] + offsets[Math.floor(y2 / (size / 2))][Math.floor(x2 / (size / 2))]));
+  return Array.from({ length: size }, (_2, y2) => Array.from({ length: size }, (_3, x2) => 4 * half[y2 % (size / 2)][x2 % (size / 2)] + offsets[Math.floor(y2 / (size / 2))][Math.floor(x2 / (size / 2))]));
 }
 function evenLevels(count) {
-  return Array.from({ length: count }, (_, i) => Math.round(i * 255 / (count - 1)));
+  return Array.from({ length: count }, (_2, i) => Math.round(i * 255 / (count - 1)));
 }
 function bitLevels(bits) {
-  return Array.from({ length: 2 ** bits }, (_, i) => i << 8 - bits | i >> 2 * bits - 8);
+  return Array.from({ length: 2 ** bits }, (_2, i) => i << 8 - bits | i >> 2 * bits - 8);
 }
 function nearestLevel(value, levels) {
   const last = levels.length - 1;
@@ -92820,9 +94692,9 @@ var methods11 = {
           if (nx < 0 || nx >= width || ny >= height || !visible(nx, ny)) {
             continue;
           }
-          const j2 = (ny * width + nx) * channels;
+          const j3 = (ny * width + nx) * channels;
           for (let c2 = 0; c2 < channels; c2++) {
-            target[j2 + c2] += (target[i + c2] - values[c2]) * weight;
+            target[j3 + c2] += (target[i + c2] - values[c2]) * weight;
           }
         }
       }
@@ -92839,7 +94711,7 @@ function floodFillMask(bitmap, x2, y2, tolerance) {
   }
   const seed = (y2 * width + x2) * 4;
   const seedAlpha = data[seed + 3] / 255;
-  const sr = data[seed] * seedAlpha;
+  const sr2 = data[seed] * seedAlpha;
   const sg = data[seed + 1] * seedAlpha;
   const sb = data[seed + 2] * seedAlpha;
   const sa = data[seed + 3];
@@ -92850,9 +94722,9 @@ function floodFillMask(bitmap, x2, y2, tolerance) {
       return false;
     }
     const i = p * 4;
-    const a = data[i + 3];
-    const alpha = a / 255;
-    return Math.abs(a - sa) <= limit && Math.abs(data[i] * alpha - sr) <= limit && Math.abs(data[i + 1] * alpha - sg) <= limit && Math.abs(data[i + 2] * alpha - sb) <= limit;
+    const a4 = data[i + 3];
+    const alpha = a4 / 255;
+    return Math.abs(a4 - sa) <= limit && Math.abs(data[i] * alpha - sr2) <= limit && Math.abs(data[i + 1] * alpha - sg) <= limit && Math.abs(data[i + 2] * alpha - sb) <= limit;
   };
   const stack = [x2, y2];
   while (stack.length > 0) {
@@ -93184,11 +95056,11 @@ function cubicTo(out, x0, y0, x1, y1, x2, y2, x3, y3, tolerance) {
   for (let i = 1; i < n; i++) {
     const t = i / n;
     const mt = 1 - t;
-    const a = mt * mt * mt;
+    const a4 = mt * mt * mt;
     const b = 3 * mt * mt * t;
     const c2 = 3 * mt * t * t;
     const d = t * t * t;
-    out.lineTo(a * x0 + b * x1 + c2 * x2 + d * x3, a * y0 + b * y1 + c2 * y2 + d * y3);
+    out.lineTo(a4 * x0 + b * x1 + c2 * x2 + d * x3, a4 * y0 + b * y1 + c2 * y2 + d * y3);
   }
   out.lineTo(x3, y3);
 }
@@ -93212,8 +95084,8 @@ function arcTo(lineTo, cx, cy, rx, ry, start, sweep, tolerance) {
   if (n === 2) {
     k = theta / sin;
   } else if (n > 2) {
-    const a = (n - 2) * sin;
-    k = (-sin + Math.sqrt(sin * sin + a * n * theta)) / a;
+    const a4 = (n - 2) * sin;
+    k = (-sin + Math.sqrt(sin * sin + a4 * n * theta)) / a4;
   }
   for (let i = 1; i <= n; i++) {
     const angle = start + sweep * i / n;
@@ -93252,8 +95124,8 @@ function checkCommand(command, index) {
 function flattenPath(path7, options = {}) {
   const commands = typeof path7 === "string" ? parseSvgPath(path7) : path7;
   const tolerance = options.tolerance && options.tolerance > 0 ? options.tolerance : DEFAULT_TOLERANCE;
-  const [a, b, c2, d, e, f] = options.transform ?? [1, 0, 0, 1, 0, 0];
-  const tx = (x3, y3) => a * x3 + c2 * y3 + e;
+  const [a4, b, c2, d, e, f] = options.transform ?? [1, 0, 0, 1, 0, 0];
+  const tx = (x3, y3) => a4 * x3 + c2 * y3 + e;
   const ty = (x3, y3) => b * x3 + d * y3 + f;
   const out = new PolylineBuilder();
   let x2 = 0;
@@ -93387,10 +95259,10 @@ function resolvePaint(paint, image) {
   }
   return { lut, dither, at: (x2, y2) => Math.hypot(x2 - cx, y2 - cy) / r };
 }
-function blendPixel(data, i, r, g, b, alpha, dither = 0) {
+function blendPixel(data, i, r, g2, b, alpha, dither = 0) {
   if (alpha >= 1) {
     data[i] = Math.round(r + dither);
-    data[i + 1] = Math.round(g + dither);
+    data[i + 1] = Math.round(g2 + dither);
     data[i + 2] = Math.round(b + dither);
     data[i + 3] = 255;
     return;
@@ -93401,20 +95273,20 @@ function blendPixel(data, i, r, g, b, alpha, dither = 0) {
   const under = data[i + 3] / 255 * (1 - alpha);
   const out = alpha + under;
   data[i] = Math.round((r * alpha + data[i] * under) / out + dither);
-  data[i + 1] = Math.round((g * alpha + data[i + 1] * under) / out + dither);
+  data[i + 1] = Math.round((g2 * alpha + data[i + 1] * under) / out + dither);
   data[i + 2] = Math.round((b * alpha + data[i + 2] * under) / out + dither);
   data[i + 3] = Math.round(out * 255 + dither);
 }
 function paintRow(data, width, paint, y2, x0, x1, coverage2) {
-  const { color: color2, lut, at: at2, dither } = paint;
+  const { color: color2, lut, at: at3, dither } = paint;
   let i = (y2 * width + x0) * 4;
   if (color2) {
-    const [r, g, b, a] = color2;
-    const alpha = a / 255;
+    const [r, g2, b, a4] = color2;
+    const alpha = a4 / 255;
     for (let x2 = x0; x2 < x1; x2++, i += 4) {
       const c2 = coverage2[x2];
       if (c2 > 0) {
-        blendPixel(data, i, r, g, b, alpha * c2);
+        blendPixel(data, i, r, g2, b, alpha * c2);
       }
     }
     return;
@@ -93424,9 +95296,9 @@ function paintRow(data, width, paint, y2, x0, x1, coverage2) {
   for (let x2 = x0; x2 < x1; x2++, i += 4) {
     const c2 = coverage2[x2];
     if (c2 > 0) {
-      const t = at2(x2 + 0.5, py);
-      const j2 = Math.round((t < 0 ? 0 : t > 1 ? 1 : t) * last) * 4;
-      blendPixel(data, i, lut[j2], lut[j2 + 1], lut[j2 + 2], lut[j2 + 3] / 255 * c2, dither ? pixelNoise(x2, y2) - 0.5 : 0);
+      const t = at3(x2 + 0.5, py);
+      const j3 = Math.round((t < 0 ? 0 : t > 1 ? 1 : t) * last) * 4;
+      blendPixel(data, i, lut[j3], lut[j3 + 1], lut[j3 + 2], lut[j3 + 3] / 255 * c2, dither ? pixelNoise(x2, y2) - 0.5 : 0);
     }
   }
 }
@@ -93480,7 +95352,7 @@ var EdgeList = class {
         splits.push(yAt(border));
       }
     }
-    splits.sort((a, b) => a - b);
+    splits.sort((a4, b) => a4 - b);
     splits.push(y1);
     for (const yb of splits) {
       const xb = yb === y1 ? x1 : x0 + (yb - y0) * dxdy;
@@ -93548,7 +95420,7 @@ function rasterize(polylines, options, onRow) {
   for (let i = 0; i < order.length; i++) {
     order[i] = i;
   }
-  order.sort((a, b) => e[a * EDGE_SIZE + 1] - e[b * EDGE_SIZE + 1]);
+  order.sort((a4, b) => e[a4 * EDGE_SIZE + 1] - e[b * EDGE_SIZE + 1]);
   const acc = new Float64Array(width + 2);
   const add2 = (x2, area) => {
     acc[x2] = acc[x2] + area;
@@ -93605,8 +95477,8 @@ function rasterize(polylines, options, onRow) {
           for (let x2 = x0floor + 2; x2 < x1ceil - 1; x2++) {
             add2(x2, d * s);
           }
-          const a2 = a1 + (x1ceil - x0floor - 3) * s;
-          add2(x1ceil - 1, d * (1 - a2 - am));
+          const a22 = a1 + (x1ceil - x0floor - 3) * s;
+          add2(x1ceil - 1, d * (1 - a22 - am));
         }
         add2(x1ceil, d * am);
         minX = x0floor < minX ? x0floor : minX;
@@ -93653,16 +95525,16 @@ function rasterize(polylines, options, onRow) {
 }
 
 // node_modules/@jimp/plugin-draw/dist/esm/shapes.js
-function fitRadii2(radii, w, h) {
-  const [tl, tr, br, bl] = radii;
-  const f = Math.min(1, w / (tl + tr), w / (bl + br), h / (tl + bl), h / (tr + br));
-  return f < 1 ? [tl * f, tr * f, br * f, bl * f] : radii;
+function fitRadii2(radii, w2, h) {
+  const [tl, tr2, br2, bl] = radii;
+  const f = Math.min(1, w2 / (tl + tr2), w2 / (bl + br2), h / (tl + bl), h / (tr2 + br2));
+  return f < 1 ? [tl * f, tr2 * f, br2 * f, bl * f] : radii;
 }
-function rectPolyline(x2, y2, w, h, radii, tolerance) {
-  const [tl, tr, br, bl] = fitRadii2(radii, w, h);
+function rectPolyline(x2, y2, w2, h, radii, tolerance) {
+  const [tl, tr2, br2, bl] = fitRadii2(radii, w2, h);
   const out = new PolylineBuilder();
   const lineTo = (px, py) => out.lineTo(px, py);
-  const right = x2 + w;
+  const right = x2 + w2;
   const bottom2 = y2 + h;
   const corner = (r, cx, cy, start, px, py) => {
     if (r > 0) {
@@ -93673,8 +95545,8 @@ function rectPolyline(x2, y2, w, h, radii, tolerance) {
     }
   };
   out.moveTo(x2 + tl, y2);
-  corner(tr, right - tr, y2 + tr, -Math.PI / 2, right, y2);
-  corner(br, right - br, bottom2 - br, 0, right, bottom2);
+  corner(tr2, right - tr2, y2 + tr2, -Math.PI / 2, right, y2);
+  corner(br2, right - br2, bottom2 - br2, 0, right, bottom2);
   corner(bl, x2 + bl, bottom2 - bl, Math.PI / 2, x2, bottom2);
   corner(tl, x2 + tl, y2 + tl, Math.PI, x2, y2);
   out.end(true);
@@ -93810,20 +95682,20 @@ var Stroker = class {
     const segments = closed ? n : n - 1;
     const u = new Float64Array(segments * 2);
     for (let i = 0; i < segments; i++) {
-      const j2 = (i + 1) % n;
-      const dx = p[j2 * 2] - p[i * 2];
-      const dy = p[j2 * 2 + 1] - p[i * 2 + 1];
+      const j3 = (i + 1) % n;
+      const dx = p[j3 * 2] - p[i * 2];
+      const dy = p[j3 * 2 + 1] - p[i * 2 + 1];
       const length = Math.hypot(dx, dy);
       u[i * 2] = dx / length;
       u[i * 2 + 1] = dy / length;
     }
     const left = [];
     const right = [];
-    const addJoin = (vertex, a, b) => {
+    const addJoin = (vertex, a4, b) => {
       const px = p[vertex * 2];
       const py = p[vertex * 2 + 1];
-      const uax = u[a * 2];
-      const uay = u[a * 2 + 1];
+      const uax = u[a4 * 2];
+      const uay = u[a4 * 2 + 1];
       const ubx = u[b * 2];
       const uby = u[b * 2 + 1];
       const nax = -uay * hw;
@@ -94121,17 +95993,17 @@ var methods12 = {
    */
   drawRect(image, options) {
     const parsed = DrawRectOptionsSchema.parse(options);
-    let { x: x2, y: y2, w, h } = parsed;
-    if (w < 0) {
-      x2 += w;
-      w = -w;
+    let { x: x2, y: y2, w: w2, h } = parsed;
+    if (w2 < 0) {
+      x2 += w2;
+      w2 = -w2;
     }
     if (h < 0) {
       y2 += h;
       h = -h;
     }
-    const radii = fitRadii2(toRadii2(parsed.radius), w, h);
-    const shape = rectPolyline(x2, y2, w, h, radii, DEFAULT_TOLERANCE);
+    const radii = fitRadii2(toRadii2(parsed.radius), w2, h);
+    const shape = rectPolyline(x2, y2, w2, h, radii, DEFAULT_TOLERANCE);
     const { strokeAlign = "center", strokeWidth = 1 } = parsed;
     if (strokeAlign === "center") {
       return drawShape(image, [shape], parsed);
@@ -94140,11 +96012,11 @@ var methods12 = {
       if (strokeAlign === "outside") {
         const outer = radii.map((r) => r > 0 ? r + strokeWidth : 0);
         return [
-          rectPolyline(x2 - strokeWidth, y2 - strokeWidth, w + strokeWidth * 2, h + strokeWidth * 2, outer, DEFAULT_TOLERANCE),
+          rectPolyline(x2 - strokeWidth, y2 - strokeWidth, w2 + strokeWidth * 2, h + strokeWidth * 2, outer, DEFAULT_TOLERANCE),
           shape
         ];
       }
-      const innerW = w - strokeWidth * 2;
+      const innerW = w2 - strokeWidth * 2;
       const innerH = h - strokeWidth * 2;
       if (innerW <= 0 || innerH <= 0) {
         return [shape];
@@ -94307,11 +96179,11 @@ var methods13 = {
       if (rActual === 0) {
         return;
       }
-      const rn = 2 * Math.pow(rActual, radius);
+      const rn2 = 2 * Math.pow(rActual, radius);
       const cosA = (hx - 0.5) / rActual;
       const sinA = (hy - 0.5) / rActual;
-      const newX = Math.round((rn * cosA + 0.5) * width);
-      const newY = Math.round((rn * sinA + 0.5) * height);
+      const newX = Math.round((rn2 * cosA + 0.5) * width);
+      const newY = Math.round((rn2 * sinA + 0.5) * height);
       const color2 = source.getPixelColor(newX, newY);
       image.setPixelColor(color2, x2, y2);
     });
@@ -94374,7 +96246,7 @@ function encode83(value, length) {
 var srgbToLinearTable;
 function getSrgbToLinear() {
   if (!srgbToLinearTable) {
-    srgbToLinearTable = Float64Array.from({ length: 256 }, (_, i) => {
+    srgbToLinearTable = Float64Array.from({ length: 256 }, (_2, i) => {
       const v = i / 255;
       return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
     });
@@ -94390,9 +96262,9 @@ function signPow(value, exp) {
 }
 function cosines(count, size, componentFirst) {
   const table3 = new Float64Array(count * size);
-  for (let a = 0; a < count; a++) {
+  for (let a4 = 0; a4 < count; a4++) {
     for (let b = 0; b < size; b++) {
-      table3[a * size + b] = componentFirst ? Math.cos(Math.PI * a * b / size) : Math.cos(Math.PI * b * a / size);
+      table3[a4 * size + b] = componentFirst ? Math.cos(Math.PI * a4 * b / size) : Math.cos(Math.PI * b * a4 / size);
     }
   }
   return table3;
@@ -94407,7 +96279,7 @@ function encodeBlurhash(data, width, height, componentsX, componentsY) {
     for (let y2 = 0; y2 < height; y2++) {
       const i = 4 * (x2 + y2 * width);
       const r = toLinear[data[i]];
-      const g = toLinear[data[i + 1]];
+      const g2 = toLinear[data[i + 1]];
       const b = toLinear[data[i + 2]];
       for (let cy = 0; cy < componentsY; cy++) {
         const yCos = cosY[cy * height + y2];
@@ -94416,7 +96288,7 @@ function encodeBlurhash(data, width, height, componentsX, componentsY) {
           const basis = normalisation * cosX[cx * width + x2] * yCos;
           const k = (cx + cy * componentsX) * 3;
           factors[k] = factors[k] + basis * r;
-          factors[k + 1] = factors[k + 1] + basis * g;
+          factors[k + 1] = factors[k + 1] + basis * g2;
           factors[k + 2] = factors[k + 2] + basis * b;
         }
       }
@@ -94512,11 +96384,11 @@ var FLATTEN_BACKGROUND = 128;
 function flatten(img, background) {
   const data = img.bitmap.data;
   for (let i = 0; i < data.length; i += 4) {
-    const a = data[i + 3];
-    if (a === 255) {
+    const a4 = data[i + 3];
+    if (a4 === 255) {
       continue;
     }
-    const alpha = a / 255;
+    const alpha = a4 / 255;
     data[i] = Math.round(background + (data[i] - background) * alpha);
     data[i + 1] = Math.round(background + (data[i + 1] - background) * alpha);
     data[i + 2] = Math.round(background + (data[i + 2] - background) * alpha);
@@ -94543,8 +96415,8 @@ function applyDCT(f, size, count) {
     for (let v = 0; v < count; v++) {
       let sum = 0;
       for (let i = 0; i < N; i++) {
-        for (let j2 = 0; j2 < N; j2++) {
-          sum += cosines2[u][i] * cosines2[v][j2] * f[i][j2];
+        for (let j3 = 0; j3 < N; j3++) {
+          sum += cosines2[u][i] * cosines2[v][j3] * f[i][j3];
         }
       }
       sum *= 2 / N * c(u) * c(v);
@@ -94620,8 +96492,8 @@ function blurhashBitmap(image) {
     if (alpha === 1) {
       continue;
     }
-    const a = backgroundAlpha + alpha - backgroundAlpha * alpha;
-    const over = (value, backgroundValue) => a === 0 ? 0 : Math.round((value * alpha + backgroundValue * backgroundAlpha * (1 - alpha)) / a);
+    const a4 = backgroundAlpha + alpha - backgroundAlpha * alpha;
+    const over = (value, backgroundValue) => a4 === 0 ? 0 : Math.round((value * alpha + backgroundValue * backgroundAlpha * (1 - alpha)) / a4);
     data[i] = over(data[i], background.r);
     data[i + 1] = over(data[i + 1], background.g);
     data[i + 2] = over(data[i + 2], background.b);
@@ -94781,60 +96653,60 @@ function applyLutTable(image, table3, strength) {
   const red = axis(size, table3.domainMin[0], table3.domainMax[0]);
   const green = axis(size, table3.domainMin[1], table3.domainMax[1]);
   const blue = axis(size, table3.domainMin[2], table3.domainMax[2]);
-  const dr = channels;
+  const dr2 = channels;
   const dg = channels * size;
   const db = channels * size * size;
   const pixels = image.bitmap.data;
   const output2 = scale * 255;
   for (let idx = 0; idx < pixels.length; idx += 4) {
     const r = pixels[idx];
-    const g = pixels[idx + 1];
+    const g2 = pixels[idx + 1];
     const b = pixels[idx + 2];
-    const fr = red.fraction[r];
-    const fg = green.fraction[g];
+    const fr2 = red.fraction[r];
+    const fg = green.fraction[g2];
     const fb = blue.fraction[b];
-    const p0 = red.index[r] * dr + green.index[g] * dg + blue.index[b] * db;
+    const p0 = red.index[r] * dr2 + green.index[g2] * dg + blue.index[b] * db;
     let f1 = fb;
     let f2 = fg;
-    let f3 = fr;
+    let f3 = fr2;
     let s1 = db;
     let s2 = dg;
-    if (fr >= fg) {
+    if (fr2 >= fg) {
       if (fg >= fb) {
-        f1 = fr;
-        s1 = dr;
+        f1 = fr2;
+        s1 = dr2;
         f2 = fg;
         s2 = dg;
         f3 = fb;
-      } else if (fr >= fb) {
-        f1 = fr;
-        s1 = dr;
+      } else if (fr2 >= fb) {
+        f1 = fr2;
+        s1 = dr2;
         f2 = fb;
         s2 = db;
         f3 = fg;
       } else {
         f1 = fb;
         s1 = db;
-        f2 = fr;
-        s2 = dr;
+        f2 = fr2;
+        s2 = dr2;
         f3 = fg;
       }
-    } else if (fr >= fb) {
+    } else if (fr2 >= fb) {
       f1 = fg;
       s1 = dg;
-      f2 = fr;
-      s2 = dr;
+      f2 = fr2;
+      s2 = dr2;
       f3 = fb;
     } else if (fg >= fb) {
       f1 = fg;
       s1 = dg;
       f2 = fb;
       s2 = db;
-      f3 = fr;
+      f3 = fr2;
     }
     const p1 = p0 + s1;
     const p2 = p1 + s2;
-    const p3 = p0 + dr + dg + db;
+    const p3 = p0 + dr2 + dg + db;
     const w0 = 1 - f1;
     const w1 = f1 - f2;
     const w2 = f2 - f3;
@@ -94940,7 +96812,7 @@ var MaskOptionsSchema = external_exports.union([JimpClassSchema, MaskOptionsObje
 var LUMINANCE_RED = 0.2224879;
 var LUMINANCE_GREEN = 0.7169038;
 var LUMINANCE_BLUE = 0.0606083;
-var SRGB_TO_LINEAR = Array.from({ length: 256 }, (_, value) => {
+var SRGB_TO_LINEAR = Array.from({ length: 256 }, (_2, value) => {
   const v = value / 255;
   return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
 });
@@ -94948,11 +96820,11 @@ function linearToSrgb2(value) {
   const v = value <= 31308e-7 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - 0.055;
   return Math.min(255, Math.max(0, Math.round(v * 255)));
 }
-function maskGrey(r, g, b) {
-  if (r === g && g === b) {
+function maskGrey(r, g2, b) {
+  if (r === g2 && g2 === b) {
     return r;
   }
-  return linearToSrgb2(LUMINANCE_RED * SRGB_TO_LINEAR[r] + LUMINANCE_GREEN * SRGB_TO_LINEAR[g] + LUMINANCE_BLUE * SRGB_TO_LINEAR[b]);
+  return linearToSrgb2(LUMINANCE_RED * SRGB_TO_LINEAR[r] + LUMINANCE_GREEN * SRGB_TO_LINEAR[g2] + LUMINANCE_BLUE * SRGB_TO_LINEAR[b]);
 }
 var methods17 = {
   /**
@@ -95005,11 +96877,11 @@ var methods17 = {
     }
     x2 = Math.round(x2);
     y2 = Math.round(y2);
-    const w = image.bitmap.width;
+    const w2 = image.bitmap.width;
     const h = image.bitmap.height;
     const startX = Math.max(0, -x2);
     const startY = Math.max(0, -y2);
-    const endX = Math.min(src.bitmap.width, w - x2);
+    const endX = Math.min(src.bitmap.width, w2 - x2);
     const endY = Math.min(src.bitmap.height, h - y2);
     const { data } = src.bitmap;
     for (let sy = startY; sy < endY; sy++) {
@@ -95041,21 +96913,21 @@ var MorphologyOptionsSchema = external_exports.object({
    */
   shape: external_exports.enum(["square", "disk"]).optional()
 });
-function maxInto(dst, dstStart, a, aStart, b, bStart, size) {
+function maxInto(dst, dstStart, a4, aStart, b, bStart, size) {
   for (let i = 0; i < size; i++) {
-    const x2 = a[aStart + i];
+    const x2 = a4[aStart + i];
     const y2 = b[bStart + i];
     dst[dstStart + i] = x2 > y2 ? x2 : y2;
   }
 }
-function maxLine(src, dst, start, n, size, r, g, h) {
+function maxLine(src, dst, start, n, size, r, g2, h) {
   const k = 2 * r + 1;
   for (let e = 0, o = 0; e < n; e++, o += size) {
     const blockStart = e % k === 0;
     for (let i = o; i < o + size; i++) {
       const value = src[start + i];
-      const prev = blockStart ? 0 : g[i - size];
-      g[i] = value > prev ? value : prev;
+      const prev = blockStart ? 0 : g2[i - size];
+      g2[i] = value > prev ? value : prev;
     }
   }
   for (let e = n - 1, o = e * size; e >= 0; e--, o -= size) {
@@ -95075,18 +96947,18 @@ function maxLine(src, dst, start, n, size, r, g, h) {
     const loO = lo * size - o;
     const hiO = hi * size - o;
     for (let i = o; i < o + size; i++) {
-      const a = useH ? h[i + loO] : 0;
-      const b = useG ? g[i + hiO] : 0;
-      dst[start + i] = a > b ? a : b;
+      const a4 = useH ? h[i + loO] : 0;
+      const b = useG ? g2[i + hiO] : 0;
+      dst[start + i] = a4 > b ? a4 : b;
     }
   }
 }
 function maxRows(data, width, height, r) {
   const rowLength = width * 4;
-  const g = new Uint8Array(rowLength);
+  const g2 = new Uint8Array(rowLength);
   const h = new Uint8Array(rowLength);
   for (let y2 = 0; y2 < height; y2++) {
-    maxLine(data, data, y2 * rowLength, width, 4, r, g, h);
+    maxLine(data, data, y2 * rowLength, width, 4, r, g2, h);
   }
 }
 function dilateSquare(data, width, height, r) {
@@ -95099,11 +96971,11 @@ function dilateDisk(data, width, height, r) {
   const rows = new Uint8Array(data.length);
   let dilatedBy = -1;
   for (let dy = 0; dy <= Math.min(r, height - 1); dy++) {
-    const w = Math.floor(Math.sqrt(r * r - dy * dy));
-    if (w !== dilatedBy) {
+    const w2 = Math.floor(Math.sqrt(r * r - dy * dy));
+    if (w2 !== dilatedBy) {
       rows.set(data);
-      maxRows(rows, width, height, w);
-      dilatedBy = w;
+      maxRows(rows, width, height, w2);
+      dilatedBy = w2;
     }
     for (let y2 = 0; y2 < height; y2++) {
       const out = y2 * rowLength;
@@ -95771,22 +97643,22 @@ function sinc2(x2) {
   x2 *= Math.PI;
   return Math.sin(x2) / x2;
 }
-function lanczos4(a) {
+function lanczos4(a4) {
   return {
-    support: a,
-    weight: (x2) => x2 > -a && x2 < a ? sinc2(x2) * sinc2(x2 / a) : 0
+    support: a4,
+    weight: (x2) => x2 > -a4 && x2 < a4 ? sinc2(x2) * sinc2(x2 / a4) : 0
   };
 }
-function keys(a) {
+function keys(a4) {
   return {
     support: 2,
     weight(x2) {
       x2 = Math.abs(x2);
       if (x2 < 1) {
-        return (a + 2) * x2 * x2 * x2 - (a + 3) * x2 * x2 + 1;
+        return (a4 + 2) * x2 * x2 * x2 - (a4 + 3) * x2 * x2 + 1;
       }
       if (x2 < 2) {
-        return a * x2 * x2 * x2 - 5 * a * x2 * x2 + 8 * a * x2 - 4 * a;
+        return a4 * x2 * x2 * x2 - 5 * a4 * x2 * x2 + 8 * a4 * x2 - 4 * a4;
       }
       return 0;
     }
@@ -95844,7 +97716,7 @@ function snapToInteger(value, tolerance) {
 }
 function drawOverBackground(image) {
   const c2 = clone3(image);
-  image.scan((_, __, idx) => {
+  image.scan((_2, __, idx) => {
     image.bitmap.data.writeUInt32BE(image.background, idx);
   });
   composite(image, c2);
@@ -95860,9 +97732,9 @@ function writeInterpolated(src, srcW, srcH, sourceX, sourceY, kernel, background
     return false;
   }
   let r = 0;
-  let g = 0;
+  let g2 = 0;
   let b = 0;
-  let a = 0;
+  let a4 = 0;
   let total = 0;
   for (let y2 = y0; y2 <= y1; y2++) {
     const wy = kernel.weight(v - y2);
@@ -95877,24 +97749,24 @@ function writeInterpolated(src, srcW, srcH, sourceX, sourceY, kernel, background
       total += weight;
       if (x2 < 0 || y2 < 0 || x2 >= srcW || y2 >= srcH) {
         r += weight * background[0];
-        g += weight * background[1];
+        g2 += weight * background[1];
         b += weight * background[2];
-        a += weight * background[3];
+        a4 += weight * background[3];
         continue;
       }
       const idx = srcW * y2 + x2 << 2;
       const alpha2 = src[idx + 3];
-      const w = weight * alpha2 / 255;
-      r += w * src[idx];
-      g += w * src[idx + 1];
-      b += w * src[idx + 2];
-      a += weight * alpha2;
+      const w2 = weight * alpha2 / 255;
+      r += w2 * src[idx];
+      g2 += w2 * src[idx + 1];
+      b += w2 * src[idx + 2];
+      a4 += weight * alpha2;
     }
   }
-  const alpha = Math.min(255, Math.max(0, Math.round(a / total)));
-  const f = alpha ? 1 / a : 0;
+  const alpha = Math.min(255, Math.max(0, Math.round(a4 / total)));
+  const f = alpha ? 1 / a4 : 0;
   dst[dstIdx] = Math.min(255, Math.max(0, Math.round(r * f * 255)));
-  dst[dstIdx + 1] = Math.min(255, Math.max(0, Math.round(g * f * 255)));
+  dst[dstIdx + 1] = Math.min(255, Math.max(0, Math.round(g2 * f * 255)));
   dst[dstIdx + 2] = Math.min(255, Math.max(0, Math.round(b * f * 255)));
   dst[dstIdx + 3] = alpha;
   return true;
@@ -95927,8 +97799,8 @@ function createSampler(image, mode) {
 }
 
 // node_modules/@jimp/plugin-rotate/dist/esm/affine.js
-function isSingular([a, b, c2, d]) {
-  const ad = a * d;
+function isSingular([a4, b, c2, d]) {
+  const ad = a4 * d;
   const bc = b * c2;
   return Math.abs(ad - bc) <= Math.max(Math.abs(ad), Math.abs(bc)) * 8 * Number.EPSILON;
 }
@@ -95978,20 +97850,20 @@ var SkewOptionsSchema = external_exports.object({
 });
 function affine(image, options) {
   const { matrix, mode, fit = true } = AffineOptionsSchema.parse(options);
-  const [a, b, c2, d, e, f] = matrix;
-  if (a === 1 && b === 0 && c2 === 0 && d === 1 && (fit || !e && !f)) {
+  const [a4, b, c2, d, e, f] = matrix;
+  if (a4 === 1 && b === 0 && c2 === 0 && d === 1 && (fit || !e && !f)) {
     return image;
   }
   const srcW = image.bitmap.width;
   const srcH = image.bitmap.height;
-  const det = a * d - b * c2;
+  const det = a4 * d - b * c2;
   const ia = d / det;
   const ib = -b / det;
   const ic = -c2 / det;
-  const id = a / det;
-  const tolerance = (srcW + srcH + Math.abs(e) + Math.abs(f)) * Math.max(1, ...[a, b, c2, d, ia, ib, ic, id].map(Math.abs)) * Number.EPSILON * 8;
-  const sourceOrigin = (w2, h2, originX = 0, originY = 0) => {
-    const px = 0.5 - w2 / 2 + originX - e;
+  const id = a4 / det;
+  const tolerance = (srcW + srcH + Math.abs(e) + Math.abs(f)) * Math.max(1, ...[a4, b, c2, d, ia, ib, ic, id].map(Math.abs)) * Number.EPSILON * 8;
+  const sourceOrigin = (w3, h2, originX = 0, originY = 0) => {
+    const px = 0.5 - w3 / 2 + originX - e;
     const py = 0.5 - h2 / 2 + originY - f;
     return [
       ia * px + ic * py + srcW / 2,
@@ -96002,11 +97874,11 @@ function affine(image, options) {
     const t = snapToInteger(n, tolerance);
     return Math.abs(t - Math.round(t));
   };
-  let w = srcW;
+  let w2 = srcW;
   let h = srcH;
-  let [sourceX0, sourceY0] = sourceOrigin(w, h);
+  let [sourceX0, sourceY0] = sourceOrigin(w2, h);
   if (fit) {
-    const boxW = Math.max(1, Math.ceil(Math.abs(a) * srcW + Math.abs(c2) * srcH - tolerance));
+    const boxW = Math.max(1, Math.ceil(Math.abs(a4) * srcW + Math.abs(c2) * srcH - tolerance));
     const boxH = Math.max(1, Math.ceil(Math.abs(b) * srcW + Math.abs(d) * srcH - tolerance));
     let best = -1;
     for (const [cw, ch] of [
@@ -96024,7 +97896,7 @@ function affine(image, options) {
       }
       if (score > best + tolerance) {
         best = score;
-        w = cw;
+        w2 = cw;
         h = ch;
         sourceX0 = sx;
         sourceY0 = sy;
@@ -96036,17 +97908,17 @@ function affine(image, options) {
     const t = snapToInteger(n, tolerance);
     return t % 1 === 0 && Math.abs(t) <= 1;
   }) && fromWhole(sourceX0) === 0.5 && fromWhole(sourceY0) === 0.5;
-  const dstBuffer = Buffer18.alloc(w * h * 4);
+  const dstBuffer = Buffer18.alloc(w2 * h * 4);
   const sample = createSampler(image, exact ? void 0 : mode);
   for (let y2 = 0; y2 < h; y2++) {
-    for (let x2 = 0; x2 < w; x2++) {
+    for (let x2 = 0; x2 < w2; x2++) {
       const sourceX = snapToInteger(sourceX0 + ia * x2 + ic * y2, tolerance);
       const sourceY = snapToInteger(sourceY0 + ib * x2 + id * y2, tolerance);
-      sample(sourceX, sourceY, dstBuffer, w * y2 + x2 << 2);
+      sample(sourceX, sourceY, dstBuffer, w2 * y2 + x2 << 2);
     }
   }
   image.bitmap.data = dstBuffer;
-  image.bitmap.width = w;
+  image.bitmap.width = w2;
   image.bitmap.height = h;
   return image;
 }
@@ -96075,16 +97947,16 @@ var RotateOptionsSchema = external_exports.union([
     mode: external_exports.union([external_exports.boolean(), external_exports.nativeEnum(ResizeStrategy)]).optional()
   })
 ]);
-function createIdxTranslationFunction(w) {
+function createIdxTranslationFunction(w2) {
   return function(x2, y2) {
-    return y2 * w + x2 << 2;
+    return y2 * w2 + x2 << 2;
   };
 }
 function matrixRotate(image, deg) {
   if (Math.abs(deg) % 90 !== 0) {
     throw new Error("Unsupported matrix rotation degree");
   }
-  const w = image.bitmap.width;
+  const w2 = image.bitmap.width;
   const h = image.bitmap.height;
   let angle;
   switch (deg) {
@@ -96104,25 +97976,25 @@ function matrixRotate(image, deg) {
     default:
       throw new Error("Unsupported matrix rotation degree");
   }
-  const nW = angle === 180 ? w : h;
-  const nH = angle === 180 ? h : w;
+  const nW = angle === 180 ? w2 : h;
+  const nH = angle === 180 ? h : w2;
   const dstBuffer = Buffer19.alloc(image.bitmap.data.length);
-  const srcIdxFunction = createIdxTranslationFunction(w);
+  const srcIdxFunction = createIdxTranslationFunction(w2);
   const dstIdxFunction = createIdxTranslationFunction(nW);
-  for (let x2 = 0; x2 < w; x2++) {
+  for (let x2 = 0; x2 < w2; x2++) {
     for (let y2 = 0; y2 < h; y2++) {
       const srcIdx = srcIdxFunction(x2, y2);
       const pixelRGBA = image.bitmap.data.readUInt32BE(srcIdx);
       let dstIdx;
       switch (angle) {
         case 90:
-          dstIdx = dstIdxFunction(y2, w - x2 - 1);
+          dstIdx = dstIdxFunction(y2, w2 - x2 - 1);
           break;
         case -90:
           dstIdx = dstIdxFunction(h - y2 - 1, x2);
           break;
         case 180:
-          dstIdx = dstIdxFunction(w - x2 - 1, h - y2 - 1);
+          dstIdx = dstIdxFunction(w2 - x2 - 1, h - y2 - 1);
           break;
         default:
           throw new Error("Unsupported matrix rotation angle");
@@ -96145,28 +98017,28 @@ function advancedRotate(image, deg, mode) {
   const srcW = image.bitmap.width;
   const srcH = image.bitmap.height;
   const tolerance = (srcW + srcH) * Number.EPSILON * 4;
-  let w = srcW;
+  let w2 = srcW;
   let h = srcH;
   if (mode === true || typeof mode === "string") {
     const upright = Math.abs(cosine) >= Math.abs(sine);
-    w = rotatedSide(Math.abs(srcW * cosine) + Math.abs(srcH * sine), upright ? srcW : srcH, tolerance);
+    w2 = rotatedSide(Math.abs(srcW * cosine) + Math.abs(srcH * sine), upright ? srcW : srcH, tolerance);
     h = rotatedSide(Math.abs(srcW * sine) + Math.abs(srcH * cosine), upright ? srcH : srcW, tolerance);
     drawOverBackground(image);
   }
-  const dstBuffer = Buffer19.alloc(w * h * 4);
+  const dstBuffer = Buffer19.alloc(w2 * h * 4);
   const sample = createSampler(image, typeof mode === "string" ? mode : void 0);
   for (let y2 = 0; y2 < h; y2++) {
-    for (let x2 = 0; x2 < w; x2++) {
-      const cx = x2 + 0.5 - w / 2;
+    for (let x2 = 0; x2 < w2; x2++) {
+      const cx = x2 + 0.5 - w2 / 2;
       const cy = y2 + 0.5 - h / 2;
       const sourceX = snapToInteger(cosine * cx - sine * cy + srcW / 2, tolerance);
       const sourceY = snapToInteger(cosine * cy + sine * cx + srcH / 2, tolerance);
-      const dstIdx = w * y2 + x2 << 2;
+      const dstIdx = w2 * y2 + x2 << 2;
       sample(sourceX, sourceY, dstBuffer, dstIdx);
     }
   }
   image.bitmap.data = dstBuffer;
-  image.bitmap.width = w;
+  image.bitmap.width = w2;
   image.bitmap.height = h;
 }
 var methods20 = {
@@ -96277,7 +98149,7 @@ function otsuThreshold(image, options = {}) {
   const { autoGreyscale = true } = OtsuThresholdOptionsSchema.parse(options);
   const { data } = image.bitmap;
   const histogram2 = new Array(256).fill(0);
-  image.scan((_, __, idx) => {
+  image.scan((_2, __, idx) => {
     const alpha = data[idx + 3];
     if (alpha === 0) {
       return;
@@ -96341,7 +98213,7 @@ var methods21 = {
       methods6.greyscale(image);
     }
     const max = parsed.max === "otsu" ? otsuThreshold(image, { autoGreyscale: false }) : limit255(parsed.max);
-    image.scan((_, __, idx) => {
+    image.scan((_2, __, idx) => {
       for (let i = idx; i < idx + 3; i++) {
         if (image.bitmap.data[i] >= max) {
           image.bitmap.data[i] = replace;
@@ -96427,13 +98299,13 @@ function toClusterPoints(samples2) {
     length += copies(i) * 4;
   }
   const bytes = new Uint8Array(length);
-  let j2 = 0;
+  let j3 = 0;
   for (let i = 0; i < samples2.length; i += 4) {
     for (let n = copies(i); n > 0; n--) {
-      bytes[j2++] = samples2[i];
-      bytes[j2++] = samples2[i + 1];
-      bytes[j2++] = samples2[i + 2];
-      bytes[j2++] = 255;
+      bytes[j3++] = samples2[i];
+      bytes[j3++] = samples2[i + 1];
+      bytes[j3++] = samples2[i + 2];
+      bytes[j3++] = 255;
     }
   }
   return utils_exports.PointContainer.fromUint8Array(bytes, length / 4, 1);
@@ -96449,13 +98321,13 @@ function getPalette2(image, count, { sampleSize = DEFAULT_SAMPLE_SIZE }) {
   const sums = clusters.map(() => [0, 0, 0, 0]);
   for (let i = 0; i < samples2.length; i += 4) {
     const r = samples2[i];
-    const g = samples2[i + 1];
+    const g2 = samples2[i + 1];
     const b = samples2[i + 2];
     const alpha = samples2[i + 3] / 255;
     let nearest = 0;
     let nearestDistance = Infinity;
     clusters.forEach((cluster, c2) => {
-      const d = 0.2126 * (r - cluster.r) ** 2 + 0.7152 * (g - cluster.g) ** 2 + 0.0722 * (b - cluster.b) ** 2;
+      const d = 0.2126 * (r - cluster.r) ** 2 + 0.7152 * (g2 - cluster.g) ** 2 + 0.0722 * (b - cluster.b) ** 2;
       if (d < nearestDistance) {
         nearest = c2;
         nearestDistance = d;
@@ -96463,21 +98335,21 @@ function getPalette2(image, count, { sampleSize = DEFAULT_SAMPLE_SIZE }) {
     });
     const sum = sums[nearest];
     sum[0] += r * alpha;
-    sum[1] += g * alpha;
+    sum[1] += g2 * alpha;
     sum[2] += b * alpha;
     sum[3] += alpha;
   }
   let total = 0;
   const weights = /* @__PURE__ */ new Map();
-  for (const [r, g, b, weight] of sums) {
+  for (const [r, g2, b, weight] of sums) {
     if (weight === 0) {
       continue;
     }
-    const color2 = (Math.round(r / weight) << 24 | Math.round(g / weight) << 16 | Math.round(b / weight) << 8 | 255) >>> 0;
+    const color2 = (Math.round(r / weight) << 24 | Math.round(g2 / weight) << 16 | Math.round(b / weight) << 8 | 255) >>> 0;
     weights.set(color2, (weights.get(color2) ?? 0) + weight);
     total += weight;
   }
-  return [...weights].map(([color2, weight]) => ({ color: color2, weight: weight / total })).sort((a, b) => b.weight - a.weight);
+  return [...weights].map(([color2, weight]) => ({ color: color2, weight: weight / total })).sort((a4, b) => b.weight - a4.weight);
 }
 var methods22 = {
   /**
@@ -96689,9 +98561,9 @@ var __webpack_modules__ = {
   837(module) {
     var $TypeError = TypeError;
     var MAX_SAFE_INTEGER = 9007199254740991;
-    module.exports = function(it) {
-      if (it > MAX_SAFE_INTEGER) throw new $TypeError("Maximum allowed index exceeded");
-      return it;
+    module.exports = function(it2) {
+      if (it2 > MAX_SAFE_INTEGER) throw new $TypeError("Maximum allowed index exceeded");
+      return it2;
     };
   },
   /***/
@@ -96745,8 +98617,8 @@ var __webpack_modules__ = {
   },
   /***/
   117(module) {
-    module.exports = function(it) {
-      return it === null || it === void 0;
+    module.exports = function(it2) {
+      return it2 === null || it2 === void 0;
     };
   },
   /***/
@@ -96782,8 +98654,8 @@ var __webpack_modules__ = {
   /***/
   149(module) {
     var $RangeError = RangeError;
-    module.exports = function(it) {
-      if (it === it) return it;
+    module.exports = function(it2) {
+      if (it2 === it2) return it2;
       throw new $RangeError("NaN is not allowed");
     };
   },
@@ -96805,9 +98677,9 @@ var __webpack_modules__ = {
   750(module, __unused_webpack_exports, __webpack_require__2) {
     var isNullOrUndefined = __webpack_require__2(117);
     var $TypeError = TypeError;
-    module.exports = function(it) {
-      if (isNullOrUndefined(it)) throw new $TypeError("Can't call method on " + it);
-      return it;
+    module.exports = function(it2) {
+      if (isNullOrUndefined(it2)) throw new $TypeError("Can't call method on " + it2);
+      return it2;
     };
   },
   /***/
@@ -96868,8 +98740,8 @@ var __webpack_modules__ = {
   590(module, __unused_webpack_exports, __webpack_require__2) {
     var toIntegerOrInfinity = __webpack_require__2(291);
     var $RangeError = RangeError;
-    module.exports = function(it) {
-      var result = toIntegerOrInfinity(it);
+    module.exports = function(it2) {
+      var result = toIntegerOrInfinity(it2);
       if (result < 0) throw new $RangeError("The argument can't be less than 0");
       return result;
     };
@@ -96906,10 +98778,10 @@ __webpack_require__.cw = (body) => {
   var mod;
   return () => {
     if (body) {
-      var fn = body;
+      var fn2 = body;
       body = 0;
       mod = { exports: {} };
-      fn.call(mod.exports, mod, mod.exports);
+      fn2.call(mod.exports, mod, mod.exports);
     }
     return mod.exports;
   };
@@ -96942,9 +98814,9 @@ var a_possible_prototype_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((m
 });
 var a_set_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var has = set_helpers_namespaceFn().has;
-  module.exports = function(it) {
-    has(it);
-    return it;
+  module.exports = function(it2) {
+    has(it2);
+    return it2;
   };
 });
 var a_string_namespaceFn = () => {
@@ -96963,9 +98835,9 @@ var a_weak_key_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => 
 });
 var a_weak_map_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var has = weak_map_helpers_namespaceFn().has;
-  module.exports = function(it) {
-    has(it);
-    return it;
+  module.exports = function(it2) {
+    has(it2);
+    return it2;
   };
 });
 var add_to_unscopables_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -96987,8 +98859,8 @@ var add_to_unscopables_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((mod
 var an_instance_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var isPrototypeOf = object_is_prototype_of_namespaceFn();
   var $TypeError = TypeError;
-  module.exports = function(it, Prototype) {
-    if (isPrototypeOf(Prototype, it)) return it;
+  module.exports = function(it2, Prototype) {
+    if (isPrototypeOf(Prototype, it2)) return it2;
     throw new $TypeError("Incorrect invocation");
   };
 });
@@ -97027,9 +98899,9 @@ var array_buffer_byte_length_namespaceFn = /* @__PURE__ */ __webpack_require__.c
   var classof = classof_raw_namespaceFn();
   var ArrayBuffer2 = globalThis2.ArrayBuffer;
   var TypeError2 = globalThis2.TypeError;
-  module.exports = ArrayBuffer2 && uncurryThisAccessor(ArrayBuffer2.prototype, "byteLength", "get") || function(O) {
-    if (classof(O) !== "ArrayBuffer") throw new TypeError2("ArrayBuffer expected");
-    return O.byteLength;
+  module.exports = ArrayBuffer2 && uncurryThisAccessor(ArrayBuffer2.prototype, "byteLength", "get") || function(O2) {
+    if (classof(O2) !== "ArrayBuffer") throw new TypeError2("ArrayBuffer expected");
+    return O2.byteLength;
   };
 });
 var array_buffer_is_detached_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97037,10 +98909,10 @@ var array_buffer_is_detached_namespaceFn = /* @__PURE__ */ __webpack_require__.c
   var NATIVE_ARRAY_BUFFER = array_buffer_basic_detection_namespaceFn();
   var arrayBufferByteLength = array_buffer_byte_length_namespaceFn();
   var DataView2 = globalThis2.DataView;
-  module.exports = function(O) {
-    if (!NATIVE_ARRAY_BUFFER || arrayBufferByteLength(O) !== 0) return false;
+  module.exports = function(O2) {
+    if (!NATIVE_ARRAY_BUFFER || arrayBufferByteLength(O2) !== 0) return false;
     try {
-      new DataView2(O);
+      new DataView2(O2);
       return false;
     } catch (error62) {
       return true;
@@ -97050,9 +98922,9 @@ var array_buffer_is_detached_namespaceFn = /* @__PURE__ */ __webpack_require__.c
 var array_buffer_not_detached_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var isDetached = array_buffer_is_detached_namespaceFn();
   var $TypeError = TypeError;
-  module.exports = function(it) {
-    if (isDetached(it)) throw new $TypeError("ArrayBuffer is detached");
-    return it;
+  module.exports = function(it2) {
+    if (isDetached(it2)) throw new $TypeError("ArrayBuffer is detached");
+    return it2;
   };
 });
 var array_buffer_view_core_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97104,24 +98976,24 @@ var array_buffer_view_core_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(
     BigInt64Array: 8,
     BigUint64Array: 8
   };
-  var isView = function isView2(it) {
-    if (!isObject2(it)) return false;
-    var klass = classof(it);
+  var isView = function isView2(it2) {
+    if (!isObject2(it2)) return false;
+    var klass = classof(it2);
     return klass === "DataView" || hasOwn(TypedArrayConstructorsList, klass) || hasOwn(BigIntArrayConstructorsList, klass);
   };
-  var getTypedArrayConstructor = function(it) {
-    var proto = getPrototypeOf(it);
+  var getTypedArrayConstructor = function(it2) {
+    var proto = getPrototypeOf(it2);
     if (!isObject2(proto)) return;
     var state = getInternalState(proto);
     return state && hasOwn(state, TYPED_ARRAY_CONSTRUCTOR) ? state[TYPED_ARRAY_CONSTRUCTOR] : getTypedArrayConstructor(proto);
   };
-  var isTypedArray = function(it) {
-    if (!isObject2(it)) return false;
-    var klass = classof(it);
+  var isTypedArray = function(it2) {
+    if (!isObject2(it2)) return false;
+    var klass = classof(it2);
     return hasOwn(TypedArrayConstructorsList, klass) || hasOwn(BigIntArrayConstructorsList, klass);
   };
-  var aTypedArray = function(it) {
-    if (isTypedArray(it)) return it;
+  var aTypedArray = function(it2) {
+    if (isTypedArray(it2)) return it2;
     throw new TypeError2("Target is not a typed array");
   };
   var aTypedArrayConstructor = function(C) {
@@ -97240,17 +99112,17 @@ var array_includes_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
   var lengthOfArrayLike = length_of_array_like_namespaceFn();
   var createMethod = function(IS_INCLUDES) {
     return function($this, el, fromIndex) {
-      var O = toIndexedObject($this);
-      var length = lengthOfArrayLike(O);
+      var O2 = toIndexedObject($this);
+      var length = lengthOfArrayLike(O2);
       if (length === 0) return !IS_INCLUDES && -1;
       var index = toAbsoluteIndex(fromIndex, length);
       var value;
       if (IS_INCLUDES && el !== el) while (length > index) {
-        value = O[index++];
+        value = O2[index++];
         if (value !== value) return true;
       }
       else for (; length > index; index++) {
-        if ((IS_INCLUDES || index in O) && O[index] === el) return IS_INCLUDES || index || 0;
+        if ((IS_INCLUDES || index in O2) && O2[index] === el) return IS_INCLUDES || index || 0;
       }
       return !IS_INCLUDES && -1;
     };
@@ -97277,13 +99149,13 @@ var array_set_length_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((modul
       return error62 instanceof TypeError;
     }
   })();
-  module.exports = SILENT_ON_NON_WRITABLE_LENGTH_SET ? function(O, length) {
-    if (isArray(O) && !getOwnPropertyDescriptor(O, "length").writable) {
+  module.exports = SILENT_ON_NON_WRITABLE_LENGTH_SET ? function(O2, length) {
+    if (isArray(O2) && !getOwnPropertyDescriptor(O2, "length").writable) {
       throw new $TypeError("Cannot set read only .length");
     }
-    return O.length = length;
-  } : function(O, length) {
-    return O.length = length;
+    return O2.length = length;
+  } : function(O2, length) {
+    return O2.length = length;
   };
 });
 var array_slice_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97296,9 +99168,9 @@ var base64_map_namespaceFn = () => {
 var call_with_safe_iteration_closing_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var anObject = an_object_namespaceFn();
   var iteratorClose = iterator_close_namespaceFn();
-  module.exports = function(iterator, fn, value, ENTRIES) {
+  module.exports = function(iterator, fn2, value, ENTRIES) {
     try {
-      return ENTRIES ? fn(anObject(value)[0], value[1]) : fn(value);
+      return ENTRIES ? fn2(anObject(value)[0], value[1]) : fn2(value);
     } catch (error62) {
       iteratorClose(iterator, "throw", error62);
     }
@@ -97308,8 +99180,8 @@ var classof_raw_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) =>
   var uncurryThis = function_uncurry_this_namespaceFn();
   var toString2 = uncurryThis({}.toString);
   var stringSlice = uncurryThis("".slice);
-  module.exports = function(it) {
-    return stringSlice(toString2(it), 8, -1);
+  module.exports = function(it2) {
+    return stringSlice(toString2(it2), 8, -1);
   };
 });
 var classof_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97322,15 +99194,15 @@ var classof_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var CORRECT_ARGUMENTS = classofRaw(/* @__PURE__ */ (function() {
     return arguments;
   })()) === "Arguments";
-  var tryGet = function(it, key) {
+  var tryGet = function(it2, key) {
     try {
-      return it[key];
+      return it2[key];
     } catch (error62) {
     }
   };
-  module.exports = TO_STRING_TAG_SUPPORT ? classofRaw : function(it) {
-    var O, tag, result;
-    return it === void 0 ? "Undefined" : it === null ? "Null" : typeof (tag = tryGet(O = $Object(it), TO_STRING_TAG)) == "string" ? tag : CORRECT_ARGUMENTS ? classofRaw(O) : (result = classofRaw(O)) === "Object" && isCallable(O.callee) ? "Arguments" : result;
+  module.exports = TO_STRING_TAG_SUPPORT ? classofRaw : function(it2) {
+    var O2, tag, result;
+    return it2 === void 0 ? "Undefined" : it2 === null ? "Null" : typeof (tag = tryGet(O2 = $Object(it2), TO_STRING_TAG)) == "string" ? tag : CORRECT_ARGUMENTS ? classofRaw(O2) : (result = classofRaw(O2)) === "Object" && isCallable(O2.callee) ? "Arguments" : result;
   };
 });
 var copy_constructor_properties_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97406,29 +99278,29 @@ var define_built_in_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module
   var definePropertyModule = object_define_property_namespaceFn();
   var makeBuiltIn = make_built_in_namespaceFn();
   var defineGlobalProperty = define_global_property_namespaceFn();
-  module.exports = function(O, key, value, options) {
+  module.exports = function(O2, key, value, options) {
     if (!options) options = {};
     var simple = options.enumerable;
     var name = options.name !== void 0 ? options.name : key;
     if (isCallable(value)) makeBuiltIn(value, name, options);
     if (options.global) {
-      if (simple) O[key] = value;
+      if (simple) O2[key] = value;
       else defineGlobalProperty(key, value);
     } else {
       try {
-        if (!options.unsafe) delete O[key];
-        else if (O[key]) simple = true;
+        if (!options.unsafe) delete O2[key];
+        else if (O2[key]) simple = true;
       } catch (error62) {
       }
-      if (simple) O[key] = value;
-      else definePropertyModule.f(O, key, {
+      if (simple) O2[key] = value;
+      else definePropertyModule.f(O2, key, {
         value,
         enumerable: false,
         configurable: !options.nonConfigurable,
         writable: !options.nonWritable
       });
     }
-    return O;
+    return O2;
   };
 });
 var define_built_ins_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97463,8 +99335,8 @@ var document_create_element_namespaceFn = /* @__PURE__ */ __webpack_require__.cw
   var isObject2 = is_object_namespaceFn();
   var document2 = globalThis2.document;
   var EXISTS = isObject2(document2) && isObject2(document2.createElement);
-  module.exports = function(it) {
-    return EXISTS ? document2.createElement(it) : {};
+  module.exports = function(it2) {
+    return EXISTS ? document2.createElement(it2) : {};
   };
 });
 var does_not_exceed_safe_integer_namespaceFn = () => {
@@ -97588,10 +99460,10 @@ var function_bind_context_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((
   var aCallable = a_callable_namespaceFn();
   var NATIVE_BIND = function_bind_native_namespaceFn();
   var bind = uncurryThis(uncurryThis.bind);
-  module.exports = function(fn, that) {
-    aCallable(fn);
-    return that === void 0 ? fn : NATIVE_BIND ? bind(fn, that) : function() {
-      return fn.apply(that, arguments);
+  module.exports = function(fn2, that) {
+    aCallable(fn2);
+    return that === void 0 ? fn2 : NATIVE_BIND ? bind(fn2, that) : function() {
+      return fn2.apply(that, arguments);
     };
   };
 });
@@ -97640,8 +99512,8 @@ var function_uncurry_this_accessor_namespaceFn = /* @__PURE__ */ __webpack_requi
 var function_uncurry_this_clause_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var classofRaw = classof_raw_namespaceFn();
   var uncurryThis = function_uncurry_this_namespaceFn();
-  module.exports = function(fn) {
-    if (classofRaw(fn) === "Function") return uncurryThis(fn);
+  module.exports = function(fn2) {
+    if (classofRaw(fn2) === "Function") return uncurryThis(fn2);
   };
 });
 var function_uncurry_this_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97649,9 +99521,9 @@ var function_uncurry_this_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((
   var FunctionPrototype = Function.prototype;
   var call = FunctionPrototype.call;
   var uncurryThisWithBind = NATIVE_BIND && FunctionPrototype.bind.bind(call, call);
-  module.exports = NATIVE_BIND ? uncurryThisWithBind : function(fn) {
+  module.exports = NATIVE_BIND ? uncurryThisWithBind : function(fn2) {
     return function() {
-      return call.apply(fn, arguments);
+      return call.apply(fn2, arguments);
     };
   };
 });
@@ -97702,15 +99574,15 @@ var get_iterator_method_internal_namespaceFn = /* @__PURE__ */ __webpack_require
   var wellKnownSymbol = well_known_symbol_namespaceFn();
   var ITERATOR = wellKnownSymbol("iterator");
   var ArrayPrototype = Array.prototype;
-  module.exports = function(it) {
-    if (!isNullOrUndefined(it)) return getMethod(it, ITERATOR) || getMethod(it, "@@iterator") || (classof(it) === "Arguments" ? ArrayPrototype[ITERATOR] : void 0);
+  module.exports = function(it2) {
+    if (!isNullOrUndefined(it2)) return getMethod(it2, ITERATOR) || getMethod(it2, "@@iterator") || (classof(it2) === "Arguments" ? ArrayPrototype[ITERATOR] : void 0);
   };
 });
 var get_method_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var aCallable = a_callable_namespaceFn();
   var isNullOrUndefined = is_null_or_undefined_namespaceFn();
-  module.exports = function(V, P) {
-    var func = V[P];
+  module.exports = function(V2, P) {
+    var func = V2[P];
     return isNullOrUndefined(func) ? void 0 : aCallable(func);
   };
 });
@@ -97734,8 +99606,8 @@ var get_set_record_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
     getIterator: function() {
       return getIteratorDirect(anObject(call(this.keys, this.set)));
     },
-    includes: function(it) {
-      return call(this.has, this.set, it);
+    includes: function(it2) {
+      return call(this.has, this.set, it2);
     }
   };
   module.exports = function(obj) {
@@ -97748,8 +99620,8 @@ var get_set_record_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
   };
 });
 var global_this_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(function(module) {
-  var check2 = function(it) {
-    return it && it.Math === Math && it;
+  var check2 = function(it2) {
+    return it2 && it2.Math === Math && it2;
   };
   module.exports = // eslint-disable-next-line es/no-global-this -- safe
   check2(typeof globalThis == "object" && globalThis) || check2(typeof window == "object" && window) || // eslint-disable-next-line no-restricted-globals -- safe
@@ -97762,8 +99634,8 @@ var has_own_property_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((modul
   var uncurryThis = function_uncurry_this_namespaceFn();
   var toObject = to_object_namespaceFn();
   var hasOwnProperty = uncurryThis({}.hasOwnProperty);
-  module.exports = Object.hasOwn || function hasOwn(it, key) {
-    return hasOwnProperty(toObject(it), key);
+  module.exports = Object.hasOwn || function hasOwn(it2, key) {
+    return hasOwnProperty(toObject(it2), key);
   };
 });
 var hidden_keys_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97793,8 +99665,8 @@ var indexed_object_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
   var split = uncurryThis("".split);
   module.exports = fails(function() {
     return !$Object("z").propertyIsEnumerable(0);
-  }) ? function(it) {
-    return classof(it) === "String" ? split(it, "") : $Object(it);
+  }) ? function(it2) {
+    return classof(it2) === "String" ? split(it2, "") : $Object(it2);
   } : $Object;
 });
 var inherit_if_required_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97817,8 +99689,8 @@ var inspect_source_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
   var store = shared_store_namespaceFn();
   var functionToString = uncurryThis(Function.toString);
   if (!isCallable(store.inspectSource)) {
-    store.inspectSource = function(it) {
-      return functionToString(it);
+    store.inspectSource = function(it2) {
+      return functionToString(it2);
     };
   }
   module.exports = store.inspectSource;
@@ -97836,13 +99708,13 @@ var internal_state_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
   var TypeError2 = globalThis2.TypeError;
   var WeakMap2 = globalThis2.WeakMap;
   var set2, get, has;
-  var enforce = function(it) {
-    return has(it) ? get(it) : set2(it, {});
+  var enforce = function(it2) {
+    return has(it2) ? get(it2) : set2(it2, {});
   };
   var getterFor = function(TYPE) {
-    return function(it) {
+    return function(it2) {
       var state;
-      if (!isObject2(it) || (state = get(it)).type !== TYPE) {
+      if (!isObject2(it2) || (state = get(it2)).type !== TYPE) {
         throw new TypeError2("Incompatible receiver, " + TYPE + " required");
       }
       return state;
@@ -97853,32 +99725,32 @@ var internal_state_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
     store.get = store.get;
     store.has = store.has;
     store.set = store.set;
-    set2 = function(it, metadata) {
-      if (store.has(it)) throw new TypeError2(OBJECT_ALREADY_INITIALIZED);
-      metadata.facade = it;
-      store.set(it, metadata);
+    set2 = function(it2, metadata) {
+      if (store.has(it2)) throw new TypeError2(OBJECT_ALREADY_INITIALIZED);
+      metadata.facade = it2;
+      store.set(it2, metadata);
       return metadata;
     };
-    get = function(it) {
-      return store.get(it) || {};
+    get = function(it2) {
+      return store.get(it2) || {};
     };
-    has = function(it) {
-      return store.has(it);
+    has = function(it2) {
+      return store.has(it2);
     };
   } else {
     var STATE2 = sharedKey("state");
     hiddenKeys[STATE2] = true;
-    set2 = function(it, metadata) {
-      if (hasOwn(it, STATE2)) throw new TypeError2(OBJECT_ALREADY_INITIALIZED);
-      metadata.facade = it;
-      createNonEnumerableProperty(it, STATE2, metadata);
+    set2 = function(it2, metadata) {
+      if (hasOwn(it2, STATE2)) throw new TypeError2(OBJECT_ALREADY_INITIALIZED);
+      metadata.facade = it2;
+      createNonEnumerableProperty(it2, STATE2, metadata);
       return metadata;
     };
-    get = function(it) {
-      return hasOwn(it, STATE2) ? it[STATE2] : {};
+    get = function(it2) {
+      return hasOwn(it2, STATE2) ? it2[STATE2] : {};
     };
-    has = function(it) {
-      return hasOwn(it, STATE2);
+    has = function(it2) {
+      return hasOwn(it2, STATE2);
     };
   }
   module.exports = {
@@ -97894,8 +99766,8 @@ var is_array_iterator_method_namespaceFn = /* @__PURE__ */ __webpack_require__.c
   var Iterators = iterators_namespaceFn();
   var ITERATOR = wellKnownSymbol("iterator");
   var ArrayPrototype = Array.prototype;
-  module.exports = function(it) {
-    return it !== void 0 && (Iterators.Array === it || ArrayPrototype[ITERATOR] === it);
+  module.exports = function(it2) {
+    return it2 !== void 0 && (Iterators.Array === it2 || ArrayPrototype[ITERATOR] === it2);
   };
 });
 var is_array_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97906,8 +99778,8 @@ var is_array_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
 });
 var is_big_int_array_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var classof = classof_namespaceFn();
-  module.exports = function(it) {
-    var klass = classof(it);
+  module.exports = function(it2) {
+    var klass = classof(it2);
     return klass === "BigInt64Array" || klass === "BigUint64Array";
   };
 });
@@ -97940,8 +99812,8 @@ var is_null_or_undefined_namespaceFn = () => {
 };
 var is_object_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var isCallable = is_callable_namespaceFn();
-  module.exports = function(it) {
-    return typeof it == "object" ? it !== null : isCallable(it);
+  module.exports = function(it2) {
+    return typeof it2 == "object" ? it2 !== null : isCallable(it2);
   };
 });
 var is_possible_prototype_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -97956,9 +99828,9 @@ var is_pure_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
 var is_raw_json_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var isObject2 = is_object_namespaceFn();
   var getInternalState = internal_state_namespaceFn().get;
-  module.exports = function isRawJSON(O) {
-    if (!isObject2(O)) return false;
-    var state = getInternalState(O);
+  module.exports = function isRawJSON(O2) {
+    if (!isObject2(O2)) return false;
+    var state = getInternalState(O2);
     return !!state && state.type === "RawJSON";
   };
 });
@@ -97968,21 +99840,21 @@ var is_symbol_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var isPrototypeOf = object_is_prototype_of_namespaceFn();
   var USE_SYMBOL_AS_UID = use_symbol_as_uid_namespaceFn();
   var $Object = Object;
-  module.exports = USE_SYMBOL_AS_UID ? function(it) {
-    return typeof it == "symbol";
-  } : function(it) {
+  module.exports = USE_SYMBOL_AS_UID ? function(it2) {
+    return typeof it2 == "symbol";
+  } : function(it2) {
     var $Symbol = getBuiltIn("Symbol");
-    return isCallable($Symbol) && isPrototypeOf($Symbol.prototype, $Object(it));
+    return isCallable($Symbol) && isPrototypeOf($Symbol.prototype, $Object(it2));
   };
 });
 var iterate_simple_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var call = function_call_namespaceFn();
-  module.exports = function(record2, fn, ITERATOR_INSTEAD_OF_RECORD) {
+  module.exports = function(record2, fn2, ITERATOR_INSTEAD_OF_RECORD) {
     var iterator = ITERATOR_INSTEAD_OF_RECORD ? record2 : record2.iterator;
     var next = record2.next;
     var step, result;
     while (!(step = call(next, iterator)).done) {
-      result = fn(step.value);
+      result = fn2(step.value);
       if (result !== void 0) return result;
     }
   };
@@ -98010,7 +99882,7 @@ var iterate_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
     var IS_RECORD = !!(options && options.IS_RECORD);
     var IS_ITERATOR = !!(options && options.IS_ITERATOR);
     var INTERRUPTED = !!(options && options.INTERRUPTED);
-    var fn = bind(unboundFunction, that);
+    var fn2 = bind(unboundFunction, that);
     var iterator, iterFn, index, length, result, next, step;
     var stop = function(condition) {
       var $iterator = iterator;
@@ -98021,9 +99893,9 @@ var iterate_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
     var callFn = function(value2) {
       if (AS_ENTRIES) {
         anObject(value2);
-        return INTERRUPTED ? fn(value2[0], value2[1], stop) : fn(value2[0], value2[1]);
+        return INTERRUPTED ? fn2(value2[0], value2[1], stop) : fn2(value2[0], value2[1]);
       }
-      return INTERRUPTED ? fn(value2, stop) : fn(value2);
+      return INTERRUPTED ? fn2(value2, stop) : fn2(value2);
     };
     if (IS_RECORD) {
       iterator = iterable.iterator;
@@ -98401,13 +100273,13 @@ var object_create_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) 
     return NullProtoObject();
   };
   hiddenKeys[IE_PROTO] = true;
-  module.exports = Object.create || function create(O, Properties) {
+  module.exports = Object.create || function create(O2, Properties) {
     var result;
-    if (O !== null) {
-      EmptyConstructor[PROTOTYPE] = anObject(O);
+    if (O2 !== null) {
+      EmptyConstructor[PROTOTYPE] = anObject(O2);
       result = new EmptyConstructor();
       EmptyConstructor[PROTOTYPE] = null;
-      result[IE_PROTO] = O;
+      result[IE_PROTO] = O2;
     } else result = NullProtoObject();
     return Properties === void 0 ? result : definePropertiesModule.f(result, Properties);
   };
@@ -98419,15 +100291,15 @@ var object_define_properties_namespaceFn = /* @__PURE__ */ __webpack_require__.c
   var anObject = an_object_namespaceFn();
   var toIndexedObject = to_indexed_object_namespaceFn();
   var objectKeys = object_keys_namespaceFn();
-  exports.f = DESCRIPTORS && !V8_PROTOTYPE_DEFINE_BUG ? Object.defineProperties : function defineProperties(O, Properties) {
-    anObject(O);
+  exports.f = DESCRIPTORS && !V8_PROTOTYPE_DEFINE_BUG ? Object.defineProperties : function defineProperties(O2, Properties) {
+    anObject(O2);
     var props = toIndexedObject(Properties);
     var keys2 = objectKeys(Properties);
     var length = keys2.length;
     var index = 0;
     var key;
-    while (length > index) definePropertyModule.f(O, key = keys2[index++], props[key]);
-    return O;
+    while (length > index) definePropertyModule.f(O2, key = keys2[index++], props[key]);
+    return O2;
   };
 });
 var object_define_property_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((__unused_webpack_module, exports) => {
@@ -98442,14 +100314,14 @@ var object_define_property_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(
   var ENUMERABLE = "enumerable";
   var CONFIGURABLE = "configurable";
   var WRITABLE = "writable";
-  exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O, P, Attributes) {
-    anObject(O);
+  exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O2, P, Attributes) {
+    anObject(O2);
     P = toPropertyKey(P);
     anObject(Attributes);
-    if (typeof O === "function" && P === "prototype" && "value" in Attributes && WRITABLE in Attributes && !Attributes[WRITABLE]) {
-      var current = $getOwnPropertyDescriptor(O, P);
+    if (typeof O2 === "function" && P === "prototype" && "value" in Attributes && WRITABLE in Attributes && !Attributes[WRITABLE]) {
+      var current = $getOwnPropertyDescriptor(O2, P);
       if (current && current[WRITABLE]) {
-        O[P] = Attributes.value;
+        O2[P] = Attributes.value;
         Attributes = {
           configurable: CONFIGURABLE in Attributes ? Attributes[CONFIGURABLE] : current[CONFIGURABLE],
           enumerable: ENUMERABLE in Attributes ? Attributes[ENUMERABLE] : current[ENUMERABLE],
@@ -98457,18 +100329,18 @@ var object_define_property_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(
         };
       }
     }
-    return $defineProperty(O, P, Attributes);
-  } : $defineProperty : function defineProperty(O, P, Attributes) {
-    anObject(O);
+    return $defineProperty(O2, P, Attributes);
+  } : $defineProperty : function defineProperty(O2, P, Attributes) {
+    anObject(O2);
     P = toPropertyKey(P);
     anObject(Attributes);
     if (IE8_DOM_DEFINE) try {
-      return $defineProperty(O, P, Attributes);
+      return $defineProperty(O2, P, Attributes);
     } catch (error62) {
     }
     if ("get" in Attributes || "set" in Attributes) throw new $TypeError("Accessors not supported");
-    if ("value" in Attributes) O[P] = Attributes.value;
-    return O;
+    if ("value" in Attributes) O2[P] = Attributes.value;
+    return O2;
   };
 });
 var object_get_own_property_descriptor_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((__unused_webpack_module, exports) => {
@@ -98481,22 +100353,22 @@ var object_get_own_property_descriptor_namespaceFn = /* @__PURE__ */ __webpack_r
   var hasOwn = has_own_property_namespaceFn();
   var IE8_DOM_DEFINE = ie8_dom_define_namespaceFn();
   var $getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-  exports.f = DESCRIPTORS ? $getOwnPropertyDescriptor : function getOwnPropertyDescriptor(O, P) {
-    O = toIndexedObject(O);
+  exports.f = DESCRIPTORS ? $getOwnPropertyDescriptor : function getOwnPropertyDescriptor(O2, P) {
+    O2 = toIndexedObject(O2);
     P = toPropertyKey(P);
     if (IE8_DOM_DEFINE) try {
-      return $getOwnPropertyDescriptor(O, P);
+      return $getOwnPropertyDescriptor(O2, P);
     } catch (error62) {
     }
-    if (hasOwn(O, P)) return createPropertyDescriptor(!call(propertyIsEnumerableModule.f, O, P), O[P]);
+    if (hasOwn(O2, P)) return createPropertyDescriptor(!call(propertyIsEnumerableModule.f, O2, P), O2[P]);
   };
 });
 var object_get_own_property_names_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((__unused_webpack_module, exports) => {
   var internalObjectKeys = object_keys_internal_namespaceFn();
   var enumBugKeys = enum_bug_keys_namespaceFn();
   var hiddenKeys = enumBugKeys.concat("length", "prototype");
-  exports.f = Object.getOwnPropertyNames || function getOwnPropertyNames(O) {
-    return internalObjectKeys(O, hiddenKeys);
+  exports.f = Object.getOwnPropertyNames || function getOwnPropertyNames(O2) {
+    return internalObjectKeys(O2, hiddenKeys);
   };
 });
 var object_get_own_property_symbols_namespaceFn = () => {
@@ -98511,8 +100383,8 @@ var object_get_prototype_of_namespaceFn = /* @__PURE__ */ __webpack_require__.cw
   var IE_PROTO = sharedKey("IE_PROTO");
   var $Object = Object;
   var ObjectPrototype = $Object.prototype;
-  module.exports = CORRECT_PROTOTYPE_GETTER ? $Object.getPrototypeOf : function(O) {
-    var object3 = toObject(O);
+  module.exports = CORRECT_PROTOTYPE_GETTER ? $Object.getPrototypeOf : function(O2) {
+    var object3 = toObject(O2);
     if (hasOwn(object3, IE_PROTO)) return object3[IE_PROTO];
     var constructor = object3.constructor;
     if (isCallable(constructor) && object3 instanceof constructor) {
@@ -98533,12 +100405,12 @@ var object_keys_internal_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((m
   var hiddenKeys = hidden_keys_namespaceFn();
   var push = uncurryThis([].push);
   module.exports = function(object3, names3) {
-    var O = toIndexedObject(object3);
+    var O2 = toIndexedObject(object3);
     var i = 0;
     var result = [];
     var key;
-    for (key in O) !hasOwn(hiddenKeys, key) && hasOwn(O, key) && push(result, key);
-    while (names3.length > i) if (hasOwn(O, key = names3[i++])) {
+    for (key in O2) !hasOwn(hiddenKeys, key) && hasOwn(O2, key) && push(result, key);
+    while (names3.length > i) if (hasOwn(O2, key = names3[i++])) {
       ~indexOf(result, key) || push(result, key);
     }
     return result;
@@ -98547,16 +100419,16 @@ var object_keys_internal_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((m
 var object_keys_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var internalObjectKeys = object_keys_internal_namespaceFn();
   var enumBugKeys = enum_bug_keys_namespaceFn();
-  module.exports = Object.keys || function keys2(O) {
-    return internalObjectKeys(O, enumBugKeys);
+  module.exports = Object.keys || function keys2(O2) {
+    return internalObjectKeys(O2, enumBugKeys);
   };
 });
 var object_property_is_enumerable_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((__unused_webpack_module, exports) => {
   var $propertyIsEnumerable = {}.propertyIsEnumerable;
   var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
   var NASHORN_BUG = getOwnPropertyDescriptor && !$propertyIsEnumerable.call({ 1: 2 }, 1);
-  exports.f = NASHORN_BUG ? function propertyIsEnumerable(V) {
-    var descriptor = getOwnPropertyDescriptor(this, V);
+  exports.f = NASHORN_BUG ? function propertyIsEnumerable(V2) {
+    var descriptor = getOwnPropertyDescriptor(this, V2);
     return !!descriptor && descriptor.enumerable;
   } : $propertyIsEnumerable;
 });
@@ -98575,13 +100447,13 @@ var object_set_prototype_of_namespaceFn = /* @__PURE__ */ __webpack_require__.cw
       CORRECT_SETTER = test instanceof Array;
     } catch (error62) {
     }
-    return function setPrototypeOf(O, proto) {
-      requireObjectCoercible(O);
+    return function setPrototypeOf(O2, proto) {
+      requireObjectCoercible(O2);
       aPossiblePrototype(proto);
-      if (!isObject2(O)) return O;
-      if (CORRECT_SETTER) setter(O, proto);
-      else O.__proto__ = proto;
-      return O;
+      if (!isObject2(O2)) return O2;
+      if (CORRECT_SETTER) setter(O2, proto);
+      else O2.__proto__ = proto;
+      return O2;
     };
   })() : void 0);
 });
@@ -98591,10 +100463,10 @@ var ordinary_to_primitive_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((
   var isObject2 = is_object_namespaceFn();
   var $TypeError = TypeError;
   module.exports = function(input2, pref) {
-    var fn, val;
-    if (pref === "string" && isCallable(fn = input2.toString) && !isObject2(val = call(fn, input2))) return val;
-    if (isCallable(fn = input2.valueOf) && !isObject2(val = call(fn, input2))) return val;
-    if (pref !== "string" && isCallable(fn = input2.toString) && !isObject2(val = call(fn, input2))) return val;
+    var fn2, val;
+    if (pref === "string" && isCallable(fn2 = input2.toString) && !isObject2(val = call(fn2, input2))) return val;
+    if (isCallable(fn2 = input2.valueOf) && !isObject2(val = call(fn2, input2))) return val;
+    if (pref !== "string" && isCallable(fn2 = input2.toString) && !isObject2(val = call(fn2, input2))) return val;
     throw new $TypeError("Can't convert object to primitive value");
   };
 });
@@ -98605,10 +100477,10 @@ var own_keys_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var getOwnPropertySymbolsModule = object_get_own_property_symbols_namespaceFn();
   var anObject = an_object_namespaceFn();
   var concat3 = uncurryThis([].concat);
-  module.exports = getBuiltIn("Reflect", "ownKeys") || function ownKeys(it) {
-    var keys2 = getOwnPropertyNamesModule.f(anObject(it));
+  module.exports = getBuiltIn("Reflect", "ownKeys") || function ownKeys(it2) {
+    var keys2 = getOwnPropertyNamesModule.f(anObject(it2));
     var getOwnPropertySymbols = getOwnPropertySymbolsModule.f;
-    return getOwnPropertySymbols ? concat3(keys2, getOwnPropertySymbols(it)) : keys2;
+    return getOwnPropertySymbols ? concat3(keys2, getOwnPropertySymbols(it2)) : keys2;
   };
 });
 var parse_json_string_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -98617,7 +100489,7 @@ var parse_json_string_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((modu
   var $SyntaxError = SyntaxError;
   var $parseInt = parseInt;
   var fromCharCode = String.fromCharCode;
-  var at2 = uncurryThis("".charAt);
+  var at3 = uncurryThis("".charAt);
   var slice = uncurryThis("".slice);
   var exec = uncurryThis(/./.exec);
   var codePoints = {
@@ -98636,7 +100508,7 @@ var parse_json_string_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((modu
     var unterminated = true;
     var value = "";
     while (i < source.length) {
-      var chr = at2(source, i);
+      var chr = at3(source, i);
       if (chr === "\\") {
         var twoChars = slice(source, i, i + 2);
         if (hasOwn(codePoints, twoChars)) {
@@ -98689,8 +100561,8 @@ var set_clone_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var add2 = SetHelpers.add;
   module.exports = function(set2) {
     var result = new Set2();
-    iterate(set2, function(it) {
-      add2(result, it);
+    iterate(set2, function(it2) {
+      add2(result, it2);
     });
     return result;
   };
@@ -98706,9 +100578,9 @@ var set_difference_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module)
   var has = SetHelpers.has;
   var remove = SetHelpers.remove;
   module.exports = function difference2(other) {
-    var O = aSet(this);
+    var O2 = aSet(this);
     var otherRec = getSetRecord(other);
-    var result = clone4(O);
+    var result = clone4(O2);
     if (size(result) <= otherRec.size) iterateSet(result, function(e) {
       if (otherRec.includes(e)) remove(result, e);
     });
@@ -98741,15 +100613,15 @@ var set_intersection_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((modul
   var add2 = SetHelpers.add;
   var has = SetHelpers.has;
   module.exports = function intersection2(other) {
-    var O = aSet(this);
+    var O2 = aSet(this);
     var otherRec = getSetRecord(other);
     var result = new Set2();
-    if (size(O) > otherRec.size) {
+    if (size(O2) > otherRec.size) {
       iterateSimple(otherRec.getIterator(), function(e) {
-        if (has(O, e)) add2(result, e);
+        if (has(O2, e)) add2(result, e);
       });
     } else {
-      iterateSet(O, function(e) {
+      iterateSet(O2, function(e) {
         if (otherRec.includes(e)) add2(result, e);
       });
     }
@@ -98765,14 +100637,14 @@ var set_is_disjoint_from_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((m
   var iterateSimple = iterate_simple_namespaceFn();
   var iteratorClose = iterator_close_namespaceFn();
   module.exports = function isDisjointFrom(other) {
-    var O = aSet(this);
+    var O2 = aSet(this);
     var otherRec = getSetRecord(other);
-    if (size(O) <= otherRec.size) return iterateSet(O, function(e) {
+    if (size(O2) <= otherRec.size) return iterateSet(O2, function(e) {
       if (otherRec.includes(e)) return false;
     }, true) !== false;
     var iterator = otherRec.getIterator();
     return iterateSimple(iterator, function(e) {
-      if (has(O, e)) return iteratorClose(iterator.iterator, "normal", false);
+      if (has(O2, e)) return iteratorClose(iterator.iterator, "normal", false);
     }) !== false;
   };
 });
@@ -98782,10 +100654,10 @@ var set_is_subset_of_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((modul
   var iterate = set_iterate_namespaceFn();
   var getSetRecord = get_set_record_namespaceFn();
   module.exports = function isSubsetOf(other) {
-    var O = aSet(this);
+    var O2 = aSet(this);
     var otherRec = getSetRecord(other);
-    if (size(O) > otherRec.size) return false;
-    return iterate(O, function(e) {
+    if (size(O2) > otherRec.size) return false;
+    return iterate(O2, function(e) {
       if (!otherRec.includes(e)) return false;
     }, true) !== false;
   };
@@ -98798,12 +100670,12 @@ var set_is_superset_of_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((mod
   var iterateSimple = iterate_simple_namespaceFn();
   var iteratorClose = iterator_close_namespaceFn();
   module.exports = function isSupersetOf(other) {
-    var O = aSet(this);
+    var O2 = aSet(this);
     var otherRec = getSetRecord(other);
-    if (size(O) < otherRec.size) return false;
+    if (size(O2) < otherRec.size) return false;
     var iterator = otherRec.getIterator();
     return iterateSimple(iterator, function(e) {
-      if (!has(O, e)) return iteratorClose(iterator.iterator, "normal", false);
+      if (!has(O2, e)) return iteratorClose(iterator.iterator, "normal", false);
     }) !== false;
   };
 });
@@ -98816,8 +100688,8 @@ var set_iterate_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) =>
   var forEach = uncurryThis(SetPrototype.forEach);
   var keys2 = uncurryThis(SetPrototype.keys);
   var next = keys2(new Set2()).next;
-  module.exports = function(set2, fn, interruptible) {
-    return interruptible ? iterateSimple({ iterator: keys2(set2), next }, fn) : forEach(set2, fn);
+  module.exports = function(set2, fn2, interruptible) {
+    return interruptible ? iterateSimple({ iterator: keys2(set2), next }, fn2) : forEach(set2, fn2);
   };
 });
 var set_method_accept_set_like_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
@@ -98890,11 +100762,11 @@ var set_symmetric_difference_namespaceFn = /* @__PURE__ */ __webpack_require__.c
   var has = SetHelpers.has;
   var remove = SetHelpers.remove;
   module.exports = function symmetricDifference(other) {
-    var O = aSet(this);
+    var O2 = aSet(this);
     var keysIter = getSetRecord(other).getIterator();
-    var result = clone4(O);
+    var result = clone4(O2);
     iterateSimple(keysIter, function(e) {
-      if (has(O, e)) remove(result, e);
+      if (has(O2, e)) remove(result, e);
       else add2(result, e);
     });
     return result;
@@ -98907,11 +100779,11 @@ var set_union_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var getSetRecord = get_set_record_namespaceFn();
   var iterateSimple = iterate_simple_namespaceFn();
   module.exports = function union2(other) {
-    var O = aSet(this);
+    var O2 = aSet(this);
     var keysIter = getSetRecord(other).getIterator();
-    var result = clone4(O);
-    iterateSimple(keysIter, function(it) {
-      add2(result, it);
+    var result = clone4(O2);
+    iterateSimple(keysIter, function(it2) {
+      add2(result, it2);
     });
     return result;
   };
@@ -98981,8 +100853,8 @@ var to_big_int_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => 
 var to_indexed_object_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var IndexedObject = indexed_object_namespaceFn();
   var requireObjectCoercible = require_object_coercible_namespaceFn();
-  module.exports = function(it) {
-    return IndexedObject(requireObjectCoercible(it));
+  module.exports = function(it2) {
+    return IndexedObject(requireObjectCoercible(it2));
   };
 });
 var to_integer_or_infinity_namespaceFn = () => {
@@ -99076,12 +100948,12 @@ var uint8_from_base64_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((modu
   var SyntaxError2 = globalThis2.SyntaxError;
   var TypeError2 = globalThis2.TypeError;
   var $Array = globalThis2.Array;
-  var at2 = uncurryThis("".charAt);
+  var at3 = uncurryThis("".charAt);
   var floor = Math.floor;
   var skipAsciiWhitespace = function(string4, index) {
     var length = string4.length;
     for (; index < length; index++) {
-      var chr = at2(string4, index);
+      var chr = at3(string4, index);
       if (chr !== " " && chr !== "	" && chr !== "\n" && chr !== "\f" && chr !== "\r") break;
     }
     return index;
@@ -99091,7 +100963,7 @@ var uint8_from_base64_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((modu
     if (chunkLength < 4) {
       chunk += chunkLength === 2 ? "AA" : "A";
     }
-    var triplet = (alphabet2[at2(chunk, 0)] << 18) + (alphabet2[at2(chunk, 1)] << 12) + (alphabet2[at2(chunk, 2)] << 6) + alphabet2[at2(chunk, 3)];
+    var triplet = (alphabet2[at3(chunk, 0)] << 18) + (alphabet2[at3(chunk, 1)] << 12) + (alphabet2[at3(chunk, 2)] << 6) + alphabet2[at3(chunk, 3)];
     var chunkBytes = [
       triplet >> 16 & 255,
       triplet >> 8 & 255,
@@ -99153,7 +101025,7 @@ var uint8_from_base64_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((modu
         read2 = stringLength;
         break;
       }
-      var chr = at2(string4, index);
+      var chr = at3(string4, index);
       ++index;
       if (chr === "=") {
         if (chunk.length < 2) {
@@ -99167,7 +101039,7 @@ var uint8_from_base64_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((modu
             }
             throw new SyntaxError2("Malformed padding: only one =");
           }
-          if (at2(string4, index) === "=") {
+          if (at3(string4, index) === "=") {
             ++index;
             index = skipAsciiWhitespace(string4, index);
           }
@@ -99337,15 +101209,15 @@ var es_array_push_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() => {
   $({ target: "Array", proto: true, arity: 1, forced: FORCED }, {
     // eslint-disable-next-line no-unused-vars -- required for `.length`
     push: function push(item) {
-      var O = toObject(this);
-      var len = lengthOfArrayLike(O);
+      var O2 = toObject(this);
+      var len = lengthOfArrayLike(O2);
       var argCount = arguments.length;
       doesNotExceedSafeInteger(len + argCount);
       for (var i = 0; i < argCount; i++) {
-        O[len] = arguments[i];
+        O2[len] = arguments[i];
         len++;
       }
-      setArrayLength(O, len);
+      setArrayLength(O2, len);
       return len;
     }
   });
@@ -99632,18 +101504,18 @@ var es_iterator_for_each_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(()
   var iteratorHelperWithoutClosingOnEarlyError = iterator_helper_without_closing_on_early_error_namespaceFn();
   var forEachWithoutClosingOnEarlyError = iteratorHelperWithoutClosingOnEarlyError("forEach", TypeError);
   $({ target: "Iterator", proto: true, real: true, forced: forEachWithoutClosingOnEarlyError }, {
-    forEach: function forEach(fn) {
+    forEach: function forEach(fn2) {
       anObject(this);
       try {
-        aCallable(fn);
+        aCallable(fn2);
       } catch (error62) {
         iteratorClose(this, "throw", error62);
       }
-      if (forEachWithoutClosingOnEarlyError) return call(forEachWithoutClosingOnEarlyError, this, fn);
+      if (forEachWithoutClosingOnEarlyError) return call(forEachWithoutClosingOnEarlyError, this, fn2);
       var record2 = getIteratorDirect(this);
       var counter = 0;
       iterate(record2, function(value) {
-        fn(value, counter++);
+        fn2(value, counter++);
       }, { IS_RECORD: true });
     }
   });
@@ -99808,7 +101680,7 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() => {
   var nativeParse = JSON2 && JSON2.parse;
   var enumerableOwnProperties = getBuiltIn("Object", "keys");
   var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-  var at2 = uncurryThis("".charAt);
+  var at3 = uncurryThis("".charAt);
   var slice = uncurryThis("".slice);
   var exec = uncurryThis(/./.exec);
   var push = uncurryThis([].push);
@@ -99825,7 +101697,7 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() => {
     var value = root.value;
     var endIndex = context.skip(IS_WHITESPACE, root.end);
     if (endIndex < source.length) {
-      throw new SyntaxError2('Unexpected extra character: "' + at2(source, endIndex) + '" after the parsed data at: ' + endIndex);
+      throw new SyntaxError2('Unexpected extra character: "' + at3(source, endIndex) + '" after the parsed data at: ' + endIndex);
     }
     return isCallable(reviver) ? internalize({ "": value }, "", reviver, root) : value;
   };
@@ -99880,7 +101752,7 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() => {
       var source = this.source;
       var i = this.skip(IS_WHITESPACE, this.index);
       var fork = this.fork(i);
-      var chr = at2(source, i);
+      var chr = at3(source, i);
       if (exec(IS_NUMBER_START, chr)) return fork.number();
       switch (chr) {
         case "{":
@@ -99910,7 +101782,7 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() => {
       var closed = false;
       while (i < source.length) {
         i = this.until(['"', "}"], i);
-        if (at2(source, i) === "}" && !expectKeypair) {
+        if (at3(source, i) === "}" && !expectKeypair) {
           i++;
           closed = true;
           break;
@@ -99924,7 +101796,7 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() => {
         createProperty(nodes, key, result);
         createProperty(object3, key, result.value);
         i = this.until([",", "}"], result.end);
-        var chr = at2(source, i);
+        var chr = at3(source, i);
         if (chr === ",") {
           expectKeypair = true;
           i++;
@@ -99946,7 +101818,7 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() => {
       var closed = false;
       while (i < source.length) {
         i = this.skip(IS_WHITESPACE, i);
-        if (at2(source, i) === "]" && !expectElement) {
+        if (at3(source, i) === "]" && !expectElement) {
           i++;
           closed = true;
           break;
@@ -99955,10 +101827,10 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() => {
         push(nodes, result);
         push(array2, result.value);
         i = this.until([",", "]"], result.end);
-        if (at2(source, i) === ",") {
+        if (at3(source, i) === ",") {
           expectElement = true;
           i++;
-        } else if (at2(source, i) === "]") {
+        } else if (at3(source, i) === "]") {
           i++;
           closed = true;
           break;
@@ -99976,18 +101848,18 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() => {
       var source = this.source;
       var startIndex = this.index;
       var i = startIndex;
-      if (at2(source, i) === "-") i++;
-      if (at2(source, i) === "0") i++;
-      else if (exec(IS_NON_ZERO_DIGIT, at2(source, i))) i = this.skip(IS_DIGIT, i + 1);
+      if (at3(source, i) === "-") i++;
+      if (at3(source, i) === "0") i++;
+      else if (exec(IS_NON_ZERO_DIGIT, at3(source, i))) i = this.skip(IS_DIGIT, i + 1);
       else throw new SyntaxError2("Failed to parse number at: " + i);
-      if (at2(source, i) === ".") {
+      if (at3(source, i) === ".") {
         var fractionStartIndex = i + 1;
         i = this.skip(IS_DIGIT, fractionStartIndex);
         if (fractionStartIndex === i) throw new SyntaxError2("Failed to parse number's fraction at: " + i);
       }
-      if (at2(source, i) === "e" || at2(source, i) === "E") {
+      if (at3(source, i) === "e" || at3(source, i) === "E") {
         i++;
-        if (at2(source, i) === "+" || at2(source, i) === "-") i++;
+        if (at3(source, i) === "+" || at3(source, i) === "-") i++;
         var exponentStartIndex = i;
         i = this.skip(IS_DIGIT, i);
         if (exponentStartIndex === i) throw new SyntaxError2("Failed to parse number's exponent value at: " + i);
@@ -100003,13 +101875,13 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() => {
     },
     skip: function(regex, i) {
       var source = this.source;
-      for (; i < source.length; i++) if (!exec(regex, at2(source, i))) break;
+      for (; i < source.length; i++) if (!exec(regex, at3(source, i))) break;
       return i;
     },
     until: function(array2, i) {
       i = this.skip(IS_WHITESPACE, i);
-      var chr = at2(this.source, i);
-      for (var j2 = 0; j2 < array2.length; j2++) if (array2[j2] === chr) return i;
+      var chr = at3(this.source, i);
+      for (var j3 = 0; j3 < array2.length; j3++) if (array2[j3] === chr) return i;
       throw new SyntaxError2('Unexpected character: "' + chr + '" at: ' + i);
     }
   };
@@ -100083,8 +101955,8 @@ var es_json_stringify_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() =>
     return $stringify("\uDF06\uD834") !== '"\\udf06\\ud834"' || $stringify("\uDEAD") !== '"\\udead"';
   });
   var isRawJSONValue = NATIVE_RAW_JSON ? getBuiltIn("JSON", "isRawJSON") : isRawJSON;
-  var stringifyWithProperSymbolsConversion = WRONG_SYMBOLS_CONVERSION ? function(it, replacer, space) {
-    return $stringify(it, function(key, value) {
+  var stringifyWithProperSymbolsConversion = WRONG_SYMBOLS_CONVERSION ? function(it2, replacer, space) {
+    return $stringify(it2, function(key, value) {
       var replaced = call(replacer, this, key, value);
       if (!isSymbol(replaced)) return replaced;
     }, space);
@@ -100115,22 +101987,22 @@ var es_json_stringify_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() =>
     }
     return propertyList;
   };
-  var hasInternalSlot = function(valueOf, it) {
+  var hasInternalSlot = function(valueOf, it2) {
     try {
-      valueOf(it);
+      valueOf(it2);
       return true;
     } catch (error62) {
       return false;
     }
   };
-  var isBoxedPrimitive = function(it) {
-    var kind = classof(it);
-    return kind === "Number" && hasInternalSlot(thisNumberValue, it) || kind === "String" && hasInternalSlot(stringValueOf, it) || kind === "Boolean" && hasInternalSlot(booleanValueOf, it) || !!bigIntValueOf && kind === "BigInt" && hasInternalSlot(bigIntValueOf, it);
+  var isBoxedPrimitive = function(it2) {
+    var kind = classof(it2);
+    return kind === "Number" && hasInternalSlot(thisNumberValue, it2) || kind === "String" && hasInternalSlot(stringValueOf, it2) || kind === "Boolean" && hasInternalSlot(booleanValueOf, it2) || !!bigIntValueOf && kind === "BigInt" && hasInternalSlot(bigIntValueOf, it2);
   };
-  var isSerializedAsObject = function(it) {
-    if (!isObject2(it) || isCallable(it) || isArray(it)) return false;
+  var isSerializedAsObject = function(it2) {
+    if (!isObject2(it2) || isCallable(it2) || isArray(it2)) return false;
     try {
-      return !isBoxedPrimitive(it);
+      return !isBoxedPrimitive(it2);
     } catch (error62) {
       return true;
     }
@@ -100339,8 +102211,8 @@ var es_math_sum_precise_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() 
       for (var i = 0; i < numbers.length; i++) {
         x2 = numbers[i];
         var actuallyUsedPartials = 0;
-        for (var j2 = 0; j2 < partials.length; j2++) {
-          y2 = partials[j2];
+        for (var j3 = 0; j3 < partials.length; j3++) {
+          y2 = partials[j3];
           if (abs(x2) < abs(y2)) {
             tmp = x2;
             x2 = y2;
@@ -100567,15 +102439,15 @@ var es_typed_array_with_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(() 
     }
   })();
   exportTypedArrayMethod("with", { "with": function(index, value) {
-    var O = aTypedArray(this);
-    var len = lengthOfArrayLike(O);
+    var O2 = aTypedArray(this);
+    var len = lengthOfArrayLike(O2);
     var relativeIndex = toIntegerOrInfinity(index);
     var actualIndex = relativeIndex < 0 ? len + relativeIndex : relativeIndex;
-    var numericValue = isBigIntArray(O) ? toBigInt(value) : +value;
+    var numericValue = isBigIntArray(O2) ? toBigInt(value) : +value;
     if (actualIndex >= len || actualIndex < 0) throw new $RangeError("Incorrect index");
-    var A = new (getTypedArrayConstructor(O))(len);
+    var A = new (getTypedArrayConstructor(O2))(len);
     var k = 0;
-    for (; k < len; k++) A[k] = k === actualIndex ? numericValue : O[k];
+    for (; k < len; k++) A[k] = k === actualIndex ? numericValue : O2[k];
     return A;
   } }["with"], !PROPER_ORDER || THROW_ON_NEGATIVE_FRACTIONAL_INDEX);
 });
@@ -100698,26 +102570,26 @@ var es_uint8_array_to_base64_namespaceFn = /* @__PURE__ */ __webpack_require__.c
       var result = $Array(omitPadding ? $floor(length / 3) * 4 + (length % 3 ? length % 3 + 1 : 0) : $ceil(length / 3) * 4);
       var written = 0;
       var triplet;
-      var at2 = function(shift) {
+      var at3 = function(shift) {
         return charAt(alphabet2, triplet >> 6 * shift & 63);
       };
       for (; i + 2 < length; i += 3) {
         triplet = (array2[i] << 16) + (array2[i + 1] << 8) + array2[i + 2];
-        result[written++] = at2(3);
-        result[written++] = at2(2);
-        result[written++] = at2(1);
-        result[written++] = at2(0);
+        result[written++] = at3(3);
+        result[written++] = at3(2);
+        result[written++] = at3(1);
+        result[written++] = at3(0);
       }
       if (i + 2 === length) {
         triplet = (array2[i] << 16) + (array2[i + 1] << 8);
-        result[written++] = at2(3);
-        result[written++] = at2(2);
-        result[written++] = at2(1);
+        result[written++] = at3(3);
+        result[written++] = at3(2);
+        result[written++] = at3(1);
         if (!omitPadding) result[written++] = "=";
       } else if (i + 1 === length) {
         triplet = array2[i] << 16;
-        result[written++] = at2(3);
-        result[written++] = at2(2);
+        result[written++] = at3(3);
+        result[written++] = at3(2);
         if (!omitPadding) {
           result[written++] = "=";
           result[written++] = "=";
@@ -101336,15 +103208,15 @@ var Util = class {
   static get hexNums() {
     return util_shadow(this, "hexNums", Array.from({
       length: 256
-    }, (_, n) => n.toString(16).padStart(2, "0")));
+    }, (_2, n) => n.toString(16).padStart(2, "0")));
   }
-  static makeHexColor(r, g, b) {
-    return `#${this.hexNums[r]}${this.hexNums[g]}${this.hexNums[b]}`;
+  static makeHexColor(r, g2, b) {
+    return `#${this.hexNums[r]}${this.hexNums[g2]}${this.hexNums[b]}`;
   }
   static get identity0to256Map() {
     return util_shadow(this, "identity0to256Map", Uint8Array.from({
       length: 256
-    }, (_, i) => i));
+    }, (_2, i) => i));
   }
   static transform(m1, m2) {
     return [m1[0] * m2[0] + m1[2] * m2[1], m1[1] * m2[0] + m1[3] * m2[1], m1[0] * m2[2] + m1[2] * m2[3], m1[1] * m2[2] + m1[3] * m2[3], m1[0] * m2[4] + m1[2] * m2[5] + m1[4], m1[1] * m2[4] + m1[3] * m2[5] + m1[5]];
@@ -101391,9 +103263,9 @@ var Util = class {
     const r2 = rect[2];
     const r3 = rect[3];
     let a0 = m0 * r0 + m4;
-    let a2 = a0;
+    let a22 = a0;
     let a1 = m0 * r2 + m4;
-    let a3 = a1;
+    let a32 = a1;
     let b0 = m3 * r1 + m5;
     let b2 = b0;
     let b1 = m3 * r3 + m5;
@@ -101404,17 +103276,17 @@ var Util = class {
       const m2r1 = m2 * r1;
       const m2r3 = m2 * r3;
       a0 += m2r1;
-      a3 += m2r1;
+      a32 += m2r1;
       a1 += m2r3;
-      a2 += m2r3;
+      a22 += m2r3;
       b0 += m1r0;
       b3 += m1r0;
       b1 += m1r2;
       b2 += m1r2;
     }
-    output2[0] = Math.min(output2[0], a0, a1, Math.min(a2, a3));
+    output2[0] = Math.min(output2[0], a0, a1, Math.min(a22, a32));
     output2[1] = Math.min(output2[1], b0, b1, Math.min(b2, b3));
-    output2[2] = Math.max(output2[2], a0, a1, Math.max(a2, a3));
+    output2[2] = Math.max(output2[2], a0, a1, Math.max(a22, a32));
     output2[3] = Math.max(output2[3], b0, b1, Math.max(b2, b3));
   }
   static inverseTransform(m) {
@@ -101426,11 +103298,11 @@ var Util = class {
     const m1 = matrix[1];
     const m2 = matrix[2];
     const m3 = matrix[3];
-    const a = m0 ** 2 + m1 ** 2;
+    const a4 = m0 ** 2 + m1 ** 2;
     const b = m0 * m2 + m1 * m3;
     const c2 = m2 ** 2 + m3 ** 2;
-    const first = (a + c2) / 2;
-    const second = Math.sqrt(first ** 2 - (a * c2 - b ** 2));
+    const first = (a4 + c2) / 2;
+    const second = Math.sqrt(first ** 2 - (a4 * c2 - b ** 2));
     output2[0] = Math.sqrt(first + second || 1);
     output2[1] = Math.sqrt(first - second || 1);
   }
@@ -101473,30 +103345,30 @@ var Util = class {
       return;
     }
     const mt = 1 - t;
-    const tt = t * t;
-    const ttt = tt * t;
-    const x4 = mt * (mt * (mt * x0 + 3 * t * x1) + 3 * tt * x2) + ttt * x3;
-    const y4 = mt * (mt * (mt * y0 + 3 * t * y1) + 3 * tt * y2) + ttt * y3;
+    const tt2 = t * t;
+    const ttt = tt2 * t;
+    const x4 = mt * (mt * (mt * x0 + 3 * t * x1) + 3 * tt2 * x2) + ttt * x3;
+    const y4 = mt * (mt * (mt * y0 + 3 * t * y1) + 3 * tt2 * y2) + ttt * y3;
     minMax[0] = Math.min(minMax[0], x4);
     minMax[1] = Math.min(minMax[1], y4);
     minMax[2] = Math.max(minMax[2], x4);
     minMax[3] = Math.max(minMax[3], y4);
   }
-  static #getExtremum(x0, x1, x2, x3, y0, y1, y2, y3, a, b, c2, minMax) {
-    if (Math.abs(a) < 1e-12) {
+  static #getExtremum(x0, x1, x2, x3, y0, y1, y2, y3, a4, b, c2, minMax) {
+    if (Math.abs(a4) < 1e-12) {
       if (Math.abs(b) >= 1e-12) {
         this.#getExtremumOnCurve(x0, x1, x2, x3, y0, y1, y2, y3, -c2 / b, minMax);
       }
       return;
     }
-    const delta = b ** 2 - 4 * c2 * a;
+    const delta = b ** 2 - 4 * c2 * a4;
     if (delta < 0) {
       return;
     }
     const sqrtDelta = Math.sqrt(delta);
-    const a2 = 2 * a;
-    this.#getExtremumOnCurve(x0, x1, x2, x3, y0, y1, y2, y3, (-b + sqrtDelta) / a2, minMax);
-    this.#getExtremumOnCurve(x0, x1, x2, x3, y0, y1, y2, y3, (-b - sqrtDelta) / a2, minMax);
+    const a22 = 2 * a4;
+    this.#getExtremumOnCurve(x0, x1, x2, x3, y0, y1, y2, y3, (-b + sqrtDelta) / a22, minMax);
+    this.#getExtremumOnCurve(x0, x1, x2, x3, y0, y1, y2, y3, (-b - sqrtDelta) / a22, minMax);
   }
   static bezierBoundingBox(x0, y0, x1, y1, x2, y2, x3, y3, minMax) {
     minMax[0] = Math.min(minMax[0], x0, x3);
@@ -101517,7 +103389,7 @@ function normalizeUnicode(str) {
     NormalizeRegex = /([\u00a0\u00b5\u037e\u0eb3\u2000-\u200a\u202f\u2126\ufb00-\ufb04\ufb06\ufb20-\ufb36\ufb38-\ufb3c\ufb3e\ufb40\ufb41\ufb43\ufb44\ufb46-\ufba1\ufba4-\ufba9\ufbae-\ufbb1\ufbd3-\ufbdc\ufbde-\ufbe7\ufbea-\ufbf8\ufbfc\ufbfd\ufc00-\ufc5d\ufc64-\ufcf1\ufcf5-\ufd3d\ufd88\ufdf4\ufdfa\ufdfb\ufe71\ufe77\ufe79\ufe7b\ufe7d]+)|(\ufb05+)/gu;
     NormalizationMap = /* @__PURE__ */ new Map([["\uFB05", "\u017Ft"]]);
   }
-  return str.replaceAll(NormalizeRegex, (_, p1, p2) => p1 ? p1.normalize("NFKC") : NormalizationMap.get(p2));
+  return str.replaceAll(NormalizeRegex, (_2, p1, p2) => p1 ? p1.normalize("NFKC") : NormalizationMap.get(p2));
 }
 function getUuid() {
   if (typeof crypto.randomUUID === "function") {
@@ -101614,8 +103486,8 @@ function getRGBA(color2) {
     return [parseInt(hex4.slice(0, 2), 16), parseInt(hex4.slice(2, 4), 16), parseInt(hex4.slice(4, 6), 16), hex4.length >= 8 ? parseInt(hex4.slice(6, 8), 16) / 255 : 1];
   }
   if (color2.startsWith("rgb(")) {
-    const [r, g, b] = color2.slice(4, -1).split(",").map((x2) => parseInt(x2, 10));
-    return [r, g, b, 1];
+    const [r, g2, b] = color2.slice(4, -1).split(",").map((x2) => parseInt(x2, 10));
+    return [r, g2, b, 1];
   }
   if (color2.startsWith("rgba(")) {
     const parts = color2.slice(5, -1).split(",");
@@ -101637,25 +103509,25 @@ function getRGB(color2) {
 }
 function getCurrentTransform(ctx) {
   const {
-    a,
+    a: a4,
     b,
     c: c2,
     d,
     e,
     f
   } = ctx.getTransform();
-  return [a, b, c2, d, e, f];
+  return [a4, b, c2, d, e, f];
 }
 function getCurrentTransformInverse(ctx) {
   const {
-    a,
+    a: a4,
     b,
     c: c2,
     d,
     e,
     f
   } = ctx.getTransform().invertSelf();
-  return [a, b, c2, d, e, f];
+  return [a4, b, c2, d, e, f];
 }
 var OutputScale = class _OutputScale {
   constructor() {
@@ -101707,10 +103579,10 @@ function applyOpacity(color2, opacity) {
 }
 function RGBToHSL(rgb2, output2) {
   const r = rgb2[0] / 255;
-  const g = rgb2[1] / 255;
+  const g2 = rgb2[1] / 255;
   const b = rgb2[2] / 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
+  const max = Math.max(r, g2, b);
+  const min = Math.min(r, g2, b);
   const l = (max + min) / 2;
   if (max === min) {
     output2[0] = output2[1] = 0;
@@ -101719,13 +103591,13 @@ function RGBToHSL(rgb2, output2) {
     output2[1] = l < 0.5 ? d / (max + min) : d / (2 - max - min);
     switch (max) {
       case r:
-        output2[0] = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+        output2[0] = ((g2 - b) / d + (g2 < b ? 6 : 0)) * 60;
         break;
-      case g:
+      case g2:
         output2[0] = ((b - r) / d + 2) * 60;
         break;
       case b:
-        output2[0] = ((r - g) / d + 4) * 60;
+        output2[0] = ((r - g2) / d + 4) * 60;
         break;
     }
   }
@@ -104937,34 +106809,34 @@ var AnnotationEditorUIManager = class _AnnotationEditorUIManager {
     let rotator;
     switch (textLayer.getAttribute("data-main-rotation")) {
       case "90":
-        rotator = (x2, y2, w, h) => ({
+        rotator = (x2, y2, w2, h) => ({
           x: (y2 - layerY) / parentHeight,
-          y: 1 - (x2 + w - layerX) / parentWidth,
+          y: 1 - (x2 + w2 - layerX) / parentWidth,
           width: h / parentHeight,
-          height: w / parentWidth
+          height: w2 / parentWidth
         });
         break;
       case "180":
-        rotator = (x2, y2, w, h) => ({
-          x: 1 - (x2 + w - layerX) / parentWidth,
+        rotator = (x2, y2, w2, h) => ({
+          x: 1 - (x2 + w2 - layerX) / parentWidth,
           y: 1 - (y2 + h - layerY) / parentHeight,
-          width: w / parentWidth,
+          width: w2 / parentWidth,
           height: h / parentHeight
         });
         break;
       case "270":
-        rotator = (x2, y2, w, h) => ({
+        rotator = (x2, y2, w2, h) => ({
           x: 1 - (y2 + h - layerY) / parentHeight,
           y: (x2 - layerX) / parentWidth,
           width: h / parentHeight,
-          height: w / parentWidth
+          height: w2 / parentWidth
         });
         break;
       default:
-        rotator = (x2, y2, w, h) => ({
+        rotator = (x2, y2, w2, h) => ({
           x: (x2 - layerX) / parentWidth,
           y: (y2 - layerY) / parentHeight,
-          width: w / parentWidth,
+          width: w2 / parentWidth,
           height: h / parentHeight
         });
         break;
@@ -106459,41 +108331,41 @@ var AnnotationEditor = class _AnnotationEditor {
     switch (name) {
       case "topLeft":
         isDiagonal = true;
-        getPoint = (w, h) => [0, 0];
-        getOpposite = (w, h) => [w, h];
+        getPoint = (w2, h) => [0, 0];
+        getOpposite = (w2, h) => [w2, h];
         break;
       case "topMiddle":
-        getPoint = (w, h) => [w / 2, 0];
-        getOpposite = (w, h) => [w / 2, h];
+        getPoint = (w2, h) => [w2 / 2, 0];
+        getOpposite = (w2, h) => [w2 / 2, h];
         break;
       case "topRight":
         isDiagonal = true;
-        getPoint = (w, h) => [w, 0];
-        getOpposite = (w, h) => [0, h];
+        getPoint = (w2, h) => [w2, 0];
+        getOpposite = (w2, h) => [0, h];
         break;
       case "middleRight":
         isHorizontal = true;
-        getPoint = (w, h) => [w, h / 2];
-        getOpposite = (w, h) => [0, h / 2];
+        getPoint = (w2, h) => [w2, h / 2];
+        getOpposite = (w2, h) => [0, h / 2];
         break;
       case "bottomRight":
         isDiagonal = true;
-        getPoint = (w, h) => [w, h];
-        getOpposite = (w, h) => [0, 0];
+        getPoint = (w2, h) => [w2, h];
+        getOpposite = (w2, h) => [0, 0];
         break;
       case "bottomMiddle":
-        getPoint = (w, h) => [w / 2, h];
-        getOpposite = (w, h) => [w / 2, 0];
+        getPoint = (w2, h) => [w2 / 2, h];
+        getOpposite = (w2, h) => [w2 / 2, 0];
         break;
       case "bottomLeft":
         isDiagonal = true;
-        getPoint = (w, h) => [0, h];
-        getOpposite = (w, h) => [w, 0];
+        getPoint = (w2, h) => [0, h];
+        getOpposite = (w2, h) => [w2, 0];
         break;
       case "middleLeft":
         isHorizontal = true;
-        getPoint = (w, h) => [0, h / 2];
-        getOpposite = (w, h) => [w, h / 2];
+        getPoint = (w2, h) => [0, h / 2];
+        getOpposite = (w2, h) => [w2, h / 2];
         break;
     }
     const point = getPoint(savedWidth, savedHeight);
@@ -109526,9 +111398,9 @@ var CanvasImagesTracker = class _CanvasImagesTracker {
           const cos2 = cos * cos;
           const cosSin = cos * sin;
           const denom = cos2 - sin2;
-          const a = (finalBBoxHeight * cos2 - finalBBoxWidth * cosSin) / denom;
+          const a4 = (finalBBoxHeight * cos2 - finalBBoxWidth * cosSin) / denom;
           const b = (finalBBoxHeight * cosSin - finalBBoxWidth * sin2) / denom;
-          coords = [minX + b, minY, minX, minY + a, maxX, maxY - a];
+          coords = [minX + b, minY, minX, minY + a4, maxX, maxY - a4];
         }
       }
     }
@@ -109595,8 +111467,8 @@ function convertBlackAndWhiteToRGBA({
       continue;
     }
     const elem = srcPos < srcLength ? src[srcPos++] : 255;
-    for (let j2 = 0; j2 < widthRemainder; ++j2, ++destPos) {
-      dest[destPos] = zeroMapping ^ -(elem >> 7 - j2 & 1) & xorMask;
+    for (let j3 = 0; j3 < widthRemainder; ++j3, ++destPos) {
+      dest[destPos] = zeroMapping ^ -(elem >> 7 - j3 & 1) & xorMask;
     }
   }
   return {
@@ -109626,8 +111498,8 @@ function convertRGBToRGBA({
       dest[destPos + 2] = s2 >>> 16 | s3 << 16 | alphaMask;
       dest[destPos + 3] = s3 >>> 8 | alphaMask;
     }
-    for (let j2 = srcPos + i * 4, jj = srcPos + len; j2 < jj; j2 += 3) {
-      dest[destPos++] = src[j2] | src[j2 + 1] << 8 | src[j2 + 2] << 16 | alphaMask;
+    for (let j3 = srcPos + i * 4, jj = srcPos + len; j3 < jj; j3 += 3) {
+      dest[destPos++] = src[j3] | src[j3 + 1] << 8 | src[j3 + 2] << 16 | alphaMask;
     }
   } else {
     for (; i < len32 - 2; i += 3, destPos += 4) {
@@ -109637,8 +111509,8 @@ function convertRGBToRGBA({
       dest[destPos + 2] = s2 << 16 | s3 >>> 16 | alphaMask;
       dest[destPos + 3] = s3 << 8 | alphaMask;
     }
-    for (let j2 = srcPos + i * 4, jj = srcPos + len; j2 < jj; j2 += 3) {
-      dest[destPos++] = src[j2] << 24 | src[j2 + 1] << 16 | src[j2 + 2] << 8 | alphaMask;
+    for (let j3 = srcPos + i * 4, jj = srcPos + len; j3 < jj; j3 += 3) {
+      dest[destPos++] = src[j3] << 24 | src[j3 + 1] << 16 | src[j3 + 2] << 8 | alphaMask;
     }
   }
   return {
@@ -109781,8 +111653,8 @@ var RadialAxialShadingPattern = class extends BaseShadingPattern {
         const precision = 1e-3;
         const n1 = Math.hypot(transf[0], transf[1]);
         const n2 = Math.hypot(transf[2], transf[3]);
-        const ps = (transf[0] * transf[2] + transf[1] * transf[3]) / (n1 * n2);
-        if (Math.abs(ps) < precision) {
+        const ps2 = (transf[0] * transf[2] + transf[1] * transf[3]) / (n1 * n2);
+        if (Math.abs(ps2) < precision) {
           if (this.isRadial()) {
             if (Math.abs(n1 - n2) < precision) {
               return this._createGradient(ctx, transf);
@@ -109888,7 +111760,7 @@ function drawTriangle(data, context, p1, p2, p3, c1, c2, c3) {
     cbb = c1b - (c1b - c3b) * k;
     const x1_ = Math.round(Math.min(xa, xb));
     const x2_ = Math.round(Math.max(xa, xb));
-    let j2 = rowSize * y4 + x1_ * 4;
+    let j3 = rowSize * y4 + x1_ * 4;
     for (let x4 = x1_; x4 <= x2_; x4++) {
       k = (xa - x4) / (xa - xb);
       if (k < 0) {
@@ -109896,10 +111768,10 @@ function drawTriangle(data, context, p1, p2, p3, c1, c2, c3) {
       } else if (k > 1) {
         k = 1;
       }
-      bytes[j2++] = car - (car - cbr) * k | 0;
-      bytes[j2++] = cag - (cag - cbg) * k | 0;
-      bytes[j2++] = cab - (cab - cbb) * k | 0;
-      bytes[j2++] = 255;
+      bytes[j3++] = car - (car - cbr) * k | 0;
+      bytes[j3++] = cag - (cag - cbg) * k | 0;
+      bytes[j3++] = cab - (cab - cbb) * k | 0;
+      bytes[j3++] = 255;
     }
   }
 }
@@ -110167,8 +112039,8 @@ var TilingPattern = class _TilingPattern {
       if (redrawVertically) {
         bandCanvas = owner.canvasFactory.create(image.width, ySize);
         const bandCtx = bandCanvas.context;
-        for (let j2 = jj; j2 >= 0; j2--) {
-          bandCtx.drawImage(image, 0, ySize * j2, image.width, ySize, 0, 0, image.width, ySize);
+        for (let j3 = jj; j3 >= 0; j3--) {
+          bandCtx.drawImage(image, 0, ySize * j3, image.width, ySize, 0, 0, image.width, ySize);
         }
         rowSource = bandCanvas.canvas;
       }
@@ -110282,22 +112154,22 @@ function mirrorContextOperations(ctx, destCtx) {
   };
 }
 function drawImageAtIntegerCoords(ctx, srcImg, srcX, srcY, srcW, srcH, destX, destY, destW, destH) {
-  const [a, b, c2, d, tx, ty] = getCurrentTransform(ctx);
+  const [a4, b, c2, d, tx, ty] = getCurrentTransform(ctx);
   if (b === 0 && c2 === 0) {
-    const tlX = destX * a + tx;
+    const tlX = destX * a4 + tx;
     const rTlX = Math.round(tlX);
     const tlY = destY * d + ty;
     const rTlY = Math.round(tlY);
-    const brX = (destX + destW) * a + tx;
+    const brX = (destX + destW) * a4 + tx;
     const rWidth = Math.abs(Math.round(brX) - rTlX) || 1;
     const brY = (destY + destH) * d + ty;
     const rHeight = Math.abs(Math.round(brY) - rTlY) || 1;
-    ctx.setTransform(Math.sign(a), 0, 0, Math.sign(d), rTlX, rTlY);
+    ctx.setTransform(Math.sign(a4), 0, 0, Math.sign(d), rTlX, rTlY);
     ctx.drawImage(srcImg, srcX, srcY, srcW, srcH, 0, 0, rWidth, rHeight);
-    ctx.setTransform(a, b, c2, d, tx, ty);
+    ctx.setTransform(a4, b, c2, d, tx, ty);
     return [rWidth, rHeight];
   }
-  if (a === 0 && d === 0) {
+  if (a4 === 0 && d === 0) {
     const tlX = destY * c2 + tx;
     const rTlX = Math.round(tlX);
     const tlY = destX * b + ty;
@@ -110308,11 +112180,11 @@ function drawImageAtIntegerCoords(ctx, srcImg, srcX, srcY, srcW, srcH, destX, de
     const rHeight = Math.abs(Math.round(brY) - rTlY) || 1;
     ctx.setTransform(0, Math.sign(b), Math.sign(c2), 0, rTlX, rTlY);
     ctx.drawImage(srcImg, srcX, srcY, srcW, srcH, 0, 0, rHeight, rWidth);
-    ctx.setTransform(a, b, c2, d, tx, ty);
+    ctx.setTransform(a4, b, c2, d, tx, ty);
     return [rHeight, rWidth];
   }
   ctx.drawImage(srcImg, srcX, srcY, srcW, srcH, destX, destY, destW, destH);
-  const scaleX = Math.hypot(a, b);
+  const scaleX = Math.hypot(a4, b);
   const scaleY = Math.hypot(c2, d);
   return [scaleX * destW, scaleY * destH];
 }
@@ -110414,18 +112286,18 @@ function putBinaryImageData(ctx, imgData) {
       ctx.putImageData(chunkImgData, 0, i * FULL_CHUNK_HEIGHT);
     }
   } else if (kind === ImageKind.RGBA_32BPP) {
-    let j2 = 0;
+    let j3 = 0;
     let elemsInThisChunk = width * FULL_CHUNK_HEIGHT * 4;
     for (i = 0; i < fullChunks; i++) {
       dest.set(src.subarray(srcPos, srcPos + elemsInThisChunk));
       srcPos += elemsInThisChunk;
-      ctx.putImageData(chunkImgData, 0, j2);
-      j2 += FULL_CHUNK_HEIGHT;
+      ctx.putImageData(chunkImgData, 0, j3);
+      j3 += FULL_CHUNK_HEIGHT;
     }
     if (i < totalChunks) {
       elemsInThisChunk = width * partialChunkHeight * 4;
       dest.set(src.subarray(srcPos, srcPos + elemsInThisChunk));
-      ctx.putImageData(chunkImgData, 0, j2);
+      ctx.putImageData(chunkImgData, 0, j3);
     }
   } else if (kind === ImageKind.RGB_24BPP) {
     for (i = 0; i < totalChunks; i++) {
@@ -110525,9 +112397,9 @@ var TransferMapsFallback = class {
     if (typeof color2 !== "string" || !color2.startsWith("#")) {
       return color2;
     }
-    const [r, g, b] = getRGBA(color2);
+    const [r, g2, b] = getRGBA(color2);
     const [mapR, mapG, mapB] = this.#maps;
-    return Util.makeHexColor(mapR[r], mapG[g], mapB[b]);
+    return Util.makeHexColor(mapR[r], mapG[g2], mapB[b]);
   }
   applyToImageData({
     data
@@ -110789,16 +112661,16 @@ var CanvasGraphics = class _CanvasGraphics {
     const widthScale = Math.max(Math.hypot(inverseTransform[0], inverseTransform[1]), 1);
     const heightScale = Math.max(Math.hypot(inverseTransform[2], inverseTransform[3]), 1);
     const scaleSteps = [];
-    let ws = widthScale, hs = heightScale, pw = width, ph = height;
-    while (ws > 2 && pw > 1 || hs > 2 && ph > 1) {
+    let ws = widthScale, hs2 = heightScale, pw = width, ph = height;
+    while (ws > 2 && pw > 1 || hs2 > 2 && ph > 1) {
       let nw = pw, nh = ph;
       if (ws > 2 && pw > 1) {
         nw = Math.ceil(pw / 2);
         ws /= pw / nw;
       }
-      if (hs > 2 && ph > 1) {
+      if (hs2 > 2 && ph > 1) {
         nh = Math.ceil(ph / 2);
-        hs /= ph / nh;
+        hs2 /= ph / nh;
       }
       scaleSteps.push({
         newWidth: nw,
@@ -111082,8 +112954,8 @@ var CanvasGraphics = class _CanvasGraphics {
     }
     let filteredOOBAlpha;
     if (subtype === "Luminosity" && backdrop) {
-      const [r, g, b] = getRGBA(backdrop);
-      const inputAlpha = Math.round(0.3 * r + 0.59 * g + 0.11 * b);
+      const [r, g2, b] = getRGBA(backdrop);
+      const inputAlpha = Math.round(0.3 * r + 0.59 * g2 + 0.11 * b);
       filteredOOBAlpha = transferMap?.[inputAlpha] ?? inputAlpha;
     } else {
       filteredOOBAlpha = transferMap?.[0] ?? 0;
@@ -111117,22 +112989,22 @@ var CanvasGraphics = class _CanvasGraphics {
     this.smaskPreparedOffsetY = offsetY;
     this.smaskPreparedOOBAlpha = !useLayerSize && filteredOOBAlpha !== 0 ? filteredOOBAlpha : null;
   }
-  _bakeSMaskCanvas(maskCanvas, drawX, drawY, w, h, backdrop, filterSpec) {
+  _bakeSMaskCanvas(maskCanvas, drawX, drawY, w2, h, backdrop, filterSpec) {
     if (!backdrop && !filterSpec) {
       unreachable("_bakeSMaskCanvas with neither backdrop nor filter");
     }
-    const srcEntry = this.canvasFactory.create(w, h);
+    const srcEntry = this.canvasFactory.create(w2, h);
     const sCtx = srcEntry.context;
     sCtx.drawImage(maskCanvas, drawX, drawY);
     if (backdrop) {
       sCtx.globalCompositeOperation = "destination-atop";
       sCtx.fillStyle = backdrop;
-      sCtx.fillRect(0, 0, w, h);
+      sCtx.fillRect(0, 0, w2, h);
     }
     if (!filterSpec) {
       return srcEntry;
     }
-    const preparedEntry = this.canvasFactory.create(w, h);
+    const preparedEntry = this.canvasFactory.create(w2, h);
     const pCtx = preparedEntry.context;
     pCtx.filter = filterSpec.url;
     const filterApplied = FeatureTest.isCanvasFilterSupported && pCtx.filter !== "none" && pCtx.filter !== "";
@@ -111141,7 +113013,7 @@ var CanvasGraphics = class _CanvasGraphics {
       pCtx.filter = "none";
     }
     if (!filterApplied) {
-      const img = pCtx.getImageData(0, 0, w, h);
+      const img = pCtx.getImageData(0, 0, w2, h);
       const {
         data
       } = img;
@@ -111150,9 +113022,9 @@ var CanvasGraphics = class _CanvasGraphics {
       } = filterSpec;
       if (filterSpec.subtype === "Luminosity") {
         for (let i = 0, ii = data.length; i < ii; i += 4) {
-          const a = 0.3 * data[i] + 0.59 * data[i + 1] + 0.11 * data[i + 2] + 0.5 | 0;
+          const a4 = 0.3 * data[i] + 0.59 * data[i + 1] + 0.11 * data[i + 2] + 0.5 | 0;
           data[i] = data[i + 1] = data[i + 2] = 0;
-          data[i + 3] = transferMap?.[a] ?? a;
+          data[i + 3] = transferMap?.[a4] ?? a4;
         }
       } else {
         for (let i = 3, ii = data.length; i < ii; i += 4) {
@@ -111528,9 +113400,9 @@ var CanvasGraphics = class _CanvasGraphics {
     }
     this._cachedScaleForStroking[0] = -1;
   }
-  transform(opIdx, a, b, c2, d, e, f) {
+  transform(opIdx, a4, b, c2, d, e, f) {
     this.dependencyTracker?.recordIncrementalData("transform", opIdx);
-    this.ctx.transform(a, b, c2, d, e, f);
+    this.ctx.transform(a4, b, c2, d, e, f);
     this._cachedScaleForStroking[0] = -1;
   }
   constructPath(opIdx, op, data, minMax) {
@@ -111855,13 +113727,13 @@ var CanvasGraphics = class _CanvasGraphics {
           currentTransform ||= ctx.getTransform();
           ctx.setTransform(...patternStrokeTransform);
           const {
-            a,
+            a: a4,
             b,
             c: c2,
             d
           } = currentTransform;
           const invPatternTransform = Util.inverseTransform(patternStrokeTransform);
-          const transf = Util.transform([a, b, c2, d, 0, 0], invPatternTransform);
+          const transf = Util.transform([a4, b, c2, d, 0, 0], invPatternTransform);
           Util.singularValueDecompose2dScale(transf, XY);
           ctx.lineWidth *= Math.max(XY[0], XY[1]) / fontSize;
           ctx.stroke(this.#getScaledPath(path7, currentTransform, patternStrokeTransform));
@@ -112834,9 +114706,9 @@ var CanvasGraphics = class _CanvasGraphics {
         canvasEntry: inlineImgCanvas
       } = this.applyTransferMapsToBitmap(imgData));
     } else {
-      const w = imgData.width;
+      const w2 = imgData.width;
       const h = imgData.height;
-      const tmpCanvas = this.canvasFactory.create(w, h);
+      const tmpCanvas = this.canvasFactory.create(w2, h);
       putBinaryImageData(tmpCanvas.context, imgData);
       imgToPaint = this.applyTransferMapsToCanvas(tmpCanvas.context);
       inlineImgCanvas = tmpCanvas;
@@ -112939,14 +114811,14 @@ var CanvasGraphics = class _CanvasGraphics {
         lineWidth
       } = this.current;
       const {
-        a,
+        a: a4,
         b,
         c: c2,
         d
       } = this.ctx.getTransform();
       let scaleX, scaleY;
       if (b === 0 && c2 === 0) {
-        const normX = Math.abs(a);
+        const normX = Math.abs(a4);
         const normY = Math.abs(d);
         if (normX === normY) {
           if (lineWidth === 0) {
@@ -112965,8 +114837,8 @@ var CanvasGraphics = class _CanvasGraphics {
           scaleY = scaledYLineWidth < 1 ? 1 / scaledYLineWidth : 1;
         }
       } else {
-        const absDet = Math.abs(a * d - b * c2);
-        const normX = Math.hypot(a, b);
+        const absDet = Math.abs(a4 * d - b * c2);
+        const normX = Math.hypot(a4, b);
         const normY = Math.hypot(c2, d);
         if (lineWidth === 0) {
           scaleX = normY / absDet;
@@ -113171,7 +115043,7 @@ var DOMFilterFactory = class extends BaseFilterFactory {
     }
     const map2 = Array.from({
       length: 256
-    }, (_, i) => computeLuminance(i / 255));
+    }, (_2, i) => computeLuminance(i / 255));
     const table3 = map2.join(",");
     const id = `g_${this.#docId}_hcm_filter`;
     const filter2 = info2.filter = this.#createFilter(id);
@@ -113313,8 +115185,8 @@ var DOMFilterFactory = class extends BaseFilterFactory {
       for (let i = 0; i <= n; i++) {
         const k = Math.round(fgGray + i * step);
         const value = newStart + i * newStep;
-        for (let j2 = prev; j2 <= k; j2++) {
-          arr[j2] = value;
+        for (let j3 = prev; j3 <= k; j3++) {
+          arr[j3] = value;
         }
         prev = k + 1;
       }
@@ -113397,12 +115269,12 @@ var DOMFilterFactory = class extends BaseFilterFactory {
     this.#defs.style.backgroundColor = "";
   }
   #getOpaqueTextColor(color2) {
-    const [r, g, b, alpha] = this.#getRGBA(color2);
+    const [r, g2, b, alpha] = this.#getRGBA(color2);
     if (alpha === 1) {
-      return [r, g, b];
+      return [r, g2, b];
     }
     const [canvasR, canvasG, canvasB] = this.#getRGB("Canvas");
-    return [blend2(r, canvasR, alpha), blend2(g, canvasG, alpha), blend2(b, canvasB, alpha)];
+    return [blend2(r, canvasR, alpha), blend2(g2, canvasG, alpha), blend2(b, canvasB, alpha)];
   }
 };
 function blend2(fg, bg, alpha) {
@@ -113993,7 +115865,7 @@ function getFilenameFromContentDispositionHeader(contentDisposition) {
     }
     return value.replaceAll(/=\?([\w-]*)\?([QB])\?((?:[^?]|\?(?!=))*)\?=/gi, function(matches, charset, encoding, text) {
       if (encoding === "q" || encoding === "Q") {
-        text = text.replaceAll("_", " ").replaceAll(/=([0-9a-f]{2})/gi, (_, hex4) => String.fromCharCode(parseInt(hex4, 16)));
+        text = text.replaceAll("_", " ").replaceAll(/=([0-9a-f]{2})/gi, (_2, hex4) => String.fromCharCode(parseInt(hex4, 16)));
         return textdecode(charset, text);
       }
       try {
@@ -115439,8 +117311,8 @@ var OptionalContentConfig = class _OptionalContentConfig {
           group._setVisible(INTERNAL, false);
         }
       }
-      for (const on of data.on) {
-        this.#groups.get(on)._setVisible(INTERNAL, true);
+      for (const on2 of data.on) {
+        this.#groups.get(on2)._setVisible(INTERNAL, true);
       }
       for (const off of data.off) {
         this.#groups.get(off)._setVisible(INTERNAL, false);
@@ -115800,14 +117672,14 @@ var PagesMapper = class {
       }
       const id = newPageNumberToId[i];
       const oldPositions = prevIdToPageNumber.get(id);
-      let j2 = idsIndices.get(id) || 0;
+      let j3 = idsIndices.get(id) || 0;
       if (deletedPageNumbers && oldPositions) {
-        while (j2 < oldPositions.length && deletedPageNumbers.has(oldPositions[j2])) {
-          j2++;
+        while (j3 < oldPositions.length && deletedPageNumbers.has(oldPositions[j3])) {
+          j3++;
         }
       }
-      prevPageNumbers[i] = oldPositions?.[j2];
-      idsIndices.set(id, j2 + 1);
+      prevPageNumbers[i] = oldPositions?.[j3];
+      idsIndices.set(id, j3 + 1);
     }
   }
   hasBeenAltered() {
@@ -115859,7 +117731,7 @@ var PagesMapper = class {
       includePages,
       pageIndices
     } of extractParams) {
-      includePages.sort((a, b) => a[0] - b[0]);
+      includePages.sort((a4, b) => a4[0] - b[0]);
       for (let i = 0, ii = includePages.length; i < ii; i++) {
         pageIndices.push(includePages[i][1]);
         includePages[i] = includePages[i][0];
@@ -115871,7 +117743,7 @@ var PagesMapper = class {
     };
   }
   extractPages(extractedPageNumbers) {
-    extractedPageNumbers = Array.from(extractedPageNumbers).sort((a, b) => a - b);
+    extractedPageNumbers = Array.from(extractedPageNumbers).sort((a4, b) => a4 - b);
     const usedIds = /* @__PURE__ */ new Map();
     for (let i = 0, ii = extractedPageNumbers.length; i < ii; i++) {
       const id = this.getPageId(extractedPageNumbers[i]);
@@ -116635,9 +118507,9 @@ var TextLayer = class _TextLayer {
       this.#container.append(textDiv);
     }
     if (textDivProperties.hasEOL) {
-      const br = document.createElement("br");
-      br.setAttribute("role", "presentation");
-      this.#container.append(br);
+      const br2 = document.createElement("br");
+      br2.setAttribute("role", "presentation");
+      this.#container.append(br2);
     }
   }
   #layout(params) {
@@ -118886,8 +120758,8 @@ var BasicColorPicker = class _BasicColorPicker {
         if (!rgba) {
           return;
         }
-        const [r, g, b, op] = rgba;
-        const hex4 = Util.makeHexColor(r, g, b);
+        const [r, g2, b, op] = rgba;
+        const hex4 = Util.makeHexColor(r, g2, b);
         if (colorAndOpacityType !== void 0) {
           this.#uiManager.updateParams(colorAndOpacityType, {
             color: hex4,
@@ -118941,22 +120813,22 @@ var ColorConverters = class {
   static CMYK_G([c2, y2, m, k]) {
     return ["G", 1 - Math.min(1, 0.3 * c2 + 0.59 * m + 0.11 * y2 + k)];
   }
-  static G_CMYK([g]) {
-    return ["CMYK", 0, 0, 0, 1 - g];
+  static G_CMYK([g2]) {
+    return ["CMYK", 0, 0, 0, 1 - g2];
   }
-  static G_RGB([g]) {
-    return ["RGB", g, g, g];
+  static G_RGB([g2]) {
+    return ["RGB", g2, g2, g2];
   }
-  static G_rgb([g]) {
-    g = scaleAndClamp(g);
-    return [g, g, g];
+  static G_rgb([g2]) {
+    g2 = scaleAndClamp(g2);
+    return [g2, g2, g2];
   }
-  static G_HTML([g]) {
-    const G2 = makeColorComp(g);
+  static G_HTML([g2]) {
+    const G2 = makeColorComp(g2);
     return `#${G2}${G2}${G2}`;
   }
-  static RGB_G([r, g, b]) {
-    return ["G", 0.3 * r + 0.59 * g + 0.11 * b];
+  static RGB_G([r, g2, b]) {
+    return ["G", 0.3 * r + 0.59 * g2 + 0.11 * b];
   }
   static RGB_rgb(color2) {
     return color2.map(scaleAndClamp);
@@ -118980,9 +120852,9 @@ var ColorConverters = class {
     const rgb2 = this.CMYK_RGB(components).slice(1);
     return this.RGB_HTML(rgb2);
   }
-  static RGB_CMYK([r, g, b]) {
+  static RGB_CMYK([r, g2, b]) {
     const c2 = 1 - r;
-    const m = 1 - g;
+    const m = 1 - g2;
     const y2 = 1 - b;
     const k = Math.min(c2, m, y2);
     return ["CMYK", c2, m, y2, k];
@@ -121862,20 +123734,20 @@ var InkAnnotationElement = class extends AnnotationElement {
     } = this.#getTransform(rotation, rect);
     const svgFactory = AnnotationElement._svgFactory;
     const svg = svgFactory.create(width, height, true);
-    const g = this.#polylinesGroupElement = svgFactory.createElement("svg:g");
-    svg.append(g);
-    g.setAttribute("stroke-width", borderStyle.width || 1);
-    g.setAttribute("stroke-linecap", "round");
-    g.setAttribute("stroke-linejoin", "round");
-    g.setAttribute("stroke-miterlimit", 10);
-    g.setAttribute("stroke", "transparent");
-    g.setAttribute("fill", "transparent");
-    g.setAttribute("transform", transform3);
+    const g2 = this.#polylinesGroupElement = svgFactory.createElement("svg:g");
+    svg.append(g2);
+    g2.setAttribute("stroke-width", borderStyle.width || 1);
+    g2.setAttribute("stroke-linecap", "round");
+    g2.setAttribute("stroke-linejoin", "round");
+    g2.setAttribute("stroke-miterlimit", 10);
+    g2.setAttribute("stroke", "transparent");
+    g2.setAttribute("fill", "transparent");
+    g2.setAttribute("transform", transform3);
     for (const inkList of inkLists) {
       const polyline = svgFactory.createElement(this.svgElementName);
       this.#polylines.push(polyline);
       polyline.setAttribute("points", inkList.join(","));
-      g.append(polyline);
+      g2.append(polyline);
     }
     if (!popupRef && this.hasPopupData) {
       this.hasOwnCommentButton = true;
@@ -121892,9 +123764,9 @@ var InkAnnotationElement = class extends AnnotationElement {
       points,
       rect
     } = params;
-    const g = this.#polylinesGroupElement;
+    const g2 = this.#polylinesGroupElement;
     if (thickness >= 0) {
-      g.setAttribute("stroke-width", thickness || 1);
+      g2.setAttribute("stroke-width", thickness || 1);
     }
     if (points) {
       for (let i = 0, ii = this.#polylines.length; i < ii; i++) {
@@ -121907,9 +123779,9 @@ var InkAnnotationElement = class extends AnnotationElement {
         width,
         height
       } = this.#getTransform(this.data.rotation, rect);
-      const root = g.parentElement;
+      const root = g2.parentElement;
       root.setAttribute("viewBox", `0 0 ${width} ${height}`);
-      g.setAttribute("transform", transform3);
+      g2.setAttribute("transform", transform3);
     }
   }
   getElementsToTriggerPopup() {
@@ -122397,22 +124269,22 @@ var AnnotationLayer = class _AnnotationLayer {
     }
     this.#elements.sort(({
       data: {
-        rect: [a0, a1, a2, a3]
+        rect: [a0, a1, a22, a32]
       }
     }, {
       data: {
         rect: [b0, b1, b2, b3]
       }
     }) => {
-      if (a0 === a2 && a1 === a3) {
+      if (a0 === a22 && a1 === a32) {
         return 1;
       }
       if (b0 === b2 && b1 === b3) {
         return -1;
       }
-      const top1 = a3;
+      const top1 = a32;
       const bot1 = a1;
-      const mid1 = (a1 + a3) / 2;
+      const mid1 = (a1 + a32) / 2;
       const top2 = b3;
       const bot2 = b1;
       const mid2 = (b1 + b3) / 2;
@@ -122422,7 +124294,7 @@ var AnnotationLayer = class _AnnotationLayer {
       if (mid2 >= top1 && mid1 <= bot2) {
         return 1;
       }
-      const centerX1 = (a0 + a2) / 2;
+      const centerX1 = (a0 + a22) / 2;
       const centerX2 = (b0 + b2) / 2;
       return centerX1 - centerX2;
     });
@@ -124269,9 +126141,9 @@ var FreeDrawOutliner = class _FreeDrawOutliner {
       return false;
     }
     const diffD = d - this.#min_dist;
-    const K = diffD / d;
-    const shiftX = K * diffX;
-    const shiftY = K * diffY;
+    const K2 = diffD / d;
+    const shiftX = K2 * diffX;
+    const shiftY = K2 * diffY;
     let x0 = x1;
     let y0 = y1;
     x1 = x22;
@@ -124387,14 +126259,14 @@ var FreeDrawOutliner = class _FreeDrawOutliner {
     }
     N = this.#getOutlineEnd(outline, N);
     for (let i = bottom2.length - 6; i >= 6; i -= 6) {
-      for (let j2 = 0; j2 < 6; j2 += 2) {
-        if (isNaN(bottom2[i + j2])) {
+      for (let j3 = 0; j3 < 6; j3 += 2) {
+        if (isNaN(bottom2[i + j3])) {
           outline[N] = outline[N + 1] = NaN;
           N += 2;
           continue;
         }
-        outline[N] = bottom2[i + j2];
-        outline[N + 1] = bottom2[i + j2 + 1];
+        outline[N] = bottom2[i + j3];
+        outline[N + 1] = bottom2[i + j3 + 1];
         N += 2;
       }
     }
@@ -124669,7 +126541,7 @@ var HighlightOutliner = class {
     this.#lastPoint = lastPoint;
   }
   getOutlines() {
-    this.#verticalEdges.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+    this.#verticalEdges.sort((a4, b) => a4[0] - b[0] || a4[1] - b[1] || a4[2] - b[2]);
     const outlineVerticalEdges = [];
     for (const edge of this.#verticalEdges) {
       if (edge[3]) {
@@ -124689,7 +126561,7 @@ var HighlightOutliner = class {
       const [x2, y1, y2] = edge;
       edges.push([x2, y1, edge], [x2, y2, edge]);
     }
-    edges.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+    edges.sort((a4, b) => a4[1] - b[1] || a4[0] - b[0]);
     for (let i = 0, ii = edges.length; i < ii; i += 2) {
       const edge1 = edges[i][2];
       const edge2 = edges[i + 1][2];
@@ -124779,25 +126651,25 @@ var HighlightOutliner = class {
     const index = this.#binarySearch(y2);
     for (let i = 0; i < index; i++) {
       const [start, end] = this.#intervals[i];
-      for (let j2 = 0, jj = results.length; j2 < jj; j2++) {
-        const [, y3, y4] = results[j2];
+      for (let j3 = 0, jj = results.length; j3 < jj; j3++) {
+        const [, y3, y4] = results[j3];
         if (end <= y3 || y4 <= start) {
           continue;
         }
         if (y3 >= start) {
           if (y4 > end) {
-            results[j2][1] = end;
+            results[j3][1] = end;
           } else {
             if (jj === 1) {
               return [];
             }
-            results.splice(j2, 1);
-            j2--;
+            results.splice(j3, 1);
+            j3--;
             jj--;
           }
           continue;
         }
-        results[j2][2] = start;
+        results[j3][2] = start;
         if (y4 > end) {
           results.push([x2, end, y4]);
         }
@@ -125508,10 +127380,10 @@ var InputSmoother = class _InputSmoother {
     const time3 = this.#lastTime;
     for (let i = this.#getSampleIndex(time3) + 3; i < samples2.length; i += 3) {
       const startTime = samples2[i - 1];
-      const dt = samples2[i + 2] - startTime;
-      const n = Math.min(Math.ceil(dt / _InputSmoother.#UPSAMPLING_PERIOD), _InputSmoother.#MAX_DIVISIONS);
+      const dt2 = samples2[i + 2] - startTime;
+      const n = Math.min(Math.ceil(dt2 / _InputSmoother.#UPSAMPLING_PERIOD), _InputSmoother.#MAX_DIVISIONS);
       for (let k = 1; k <= n; k++) {
-        const t = k === n ? samples2[i + 2] : startTime + dt * k / n;
+        const t = k === n ? samples2[i + 2] : startTime + dt2 * k / n;
         if (t <= time3) {
           continue;
         }
@@ -125552,11 +127424,11 @@ var InputSmoother = class _InputSmoother {
       if (end <= start) {
         continue;
       }
-      const dt = end - start;
+      const dt2 = end - start;
       const ratio = (start + end - 2 * t1) / (t2 - t1);
-      sumX += dt * (x1 + ratio * (samples2[i + 3] - x1) / 2);
-      sumY += dt * (y1 + ratio * (samples2[i + 4] - y1) / 2);
-      duration3 += dt;
+      sumX += dt2 * (x1 + ratio * (samples2[i + 3] - x1) / 2);
+      sumY += dt2 * (y1 + ratio * (samples2[i + 4] - y1) / 2);
+      duration3 += dt2;
     }
     if (duration3 === 0) {
       points.push(samples2[index], samples2[index + 1]);
@@ -125985,9 +127857,9 @@ var InkDrawOutline = class extends Outline {
         let [x1, y1, x2, y2] = point.subarray(0, 4);
         line.set([NaN, NaN, NaN, NaN, x1, y1], 0);
         for (let i = 4; i <= len; i += 2) {
-          const j2 = Math.min(i, len - 2);
-          const x3 = point[j2];
-          const y3 = point[j2 + 1];
+          const j3 = Math.min(i, len - 2);
+          const x3 = point[j3];
+          const y3 = point[j3 + 1];
           line.set(Outline.createBezierPoints(x1, y1, x2, y2, x3, y3), (i - 2) * 3);
           [x1, y1, x2, y2] = [x2, y2, x3, y3];
         }
@@ -126096,7 +127968,7 @@ var InkDrawOutline = class extends Outline {
   }
   get rotationTransform() {
     const [, , width, height] = this.#bbox;
-    let a = 0, b = 0, c2 = 0, d = 0, e = 0, f = 0;
+    let a4 = 0, b = 0, c2 = 0, d = 0, e = 0, f = 0;
     switch (this.#currentRotation) {
       case 90:
         b = height / width;
@@ -126104,7 +127976,7 @@ var InkDrawOutline = class extends Outline {
         e = width;
         break;
       case 180:
-        a = -1;
+        a4 = -1;
         d = -1;
         e = width;
         f = height;
@@ -126117,7 +127989,7 @@ var InkDrawOutline = class extends Outline {
       default:
         return "";
     }
-    return `matrix(${a} ${b} ${c2} ${d} ${Outline.svgRound(e)} ${Outline.svgRound(f)})`;
+    return `matrix(${a4} ${b} ${c2} ${d} ${Outline.svgRound(e)} ${Outline.svgRound(f)})`;
   }
   getPathResizingSVGProperties([newX, newY, newWidth, newHeight]) {
     const [marginX, marginY] = this.#getMarginComponents();
@@ -126526,17 +128398,17 @@ var SignatureExtractor = class {
     sigmaR: 25,
     kernelSize: 16
   };
-  static #neighborIndexToId(i0, j0, i, j2) {
+  static #neighborIndexToId(i0, j0, i, j3) {
     i -= i0;
-    j2 -= j0;
+    j3 -= j0;
     if (i === 0) {
-      return j2 > 0 ? 0 : 4;
+      return j3 > 0 ? 0 : 4;
     }
-    return i === 1 ? j2 + 6 : 2 - j2;
+    return i === 1 ? j3 + 6 : 2 - j3;
   }
   static #neighborIdToIndex = new Int32Array([0, 1, -1, 1, -1, 0, -1, -1, 0, -1, 1, -1, 1, 0, 1, 1]);
-  static #clockwiseNonZero(buf, width, i0, j0, i, j2, offset) {
-    const id = this.#neighborIndexToId(i0, j0, i, j2);
+  static #clockwiseNonZero(buf, width, i0, j0, i, j3, offset) {
+    const id = this.#neighborIndexToId(i0, j0, i, j3);
     for (let k = 0; k < 8; k++) {
       const kk = (-k + id - offset + 16) % 8;
       const shiftI = this.#neighborIdToIndex[2 * kk];
@@ -126547,8 +128419,8 @@ var SignatureExtractor = class {
     }
     return -1;
   }
-  static #counterClockwiseNonZero(buf, width, i0, j0, i, j2, offset) {
-    const id = this.#neighborIndexToId(i0, j0, i, j2);
+  static #counterClockwiseNonZero(buf, width, i0, j0, i, j3, offset) {
+    const id = this.#neighborIndexToId(i0, j0, i, j3);
     for (let k = 0; k < 8; k++) {
       const kk = (k + id + offset + 16) % 8;
       const shiftI = this.#neighborIdToIndex[2 * kk];
@@ -126576,14 +128448,14 @@ var SignatureExtractor = class {
     const contours = [];
     for (let i = 1; i < height - 1; i++) {
       lnbd = 1;
-      for (let j2 = 1; j2 < width - 1; j2++) {
-        const ij = i * width + j2;
+      for (let j3 = 1; j3 < width - 1; j3++) {
+        const ij = i * width + j3;
         const pix = types[ij];
         if (pix === 0) {
           continue;
         }
         let i2 = i;
-        let j22 = j2;
+        let j22 = j3;
         if (pix === 1 && types[ij - 1] === 0) {
           nbd += 1;
           j22 -= 1;
@@ -126599,8 +128471,8 @@ var SignatureExtractor = class {
           }
           continue;
         }
-        const points = [j2, i];
-        const isHole = j22 === j2 + 1;
+        const points = [j3, i];
+        const isHole = j22 === j3 + 1;
         const contour = {
           isHole,
           points,
@@ -126622,7 +128494,7 @@ var SignatureExtractor = class {
         } else {
           contour.parent = isHole ? lnbd : contour0.parent;
         }
-        const k = this.#clockwiseNonZero(types, width, i, j2, i2, j22, 0);
+        const k = this.#clockwiseNonZero(types, width, i, j3, i2, j22, 0);
         if (k === -1) {
           types[ij] = -nbd;
           if (types[ij] !== 1) {
@@ -126633,34 +128505,34 @@ var SignatureExtractor = class {
         let shiftI = this.#neighborIdToIndex[2 * k];
         let shiftJ = this.#neighborIdToIndex[2 * k + 1];
         const i1 = i + shiftI;
-        const j1 = j2 + shiftJ;
+        const j1 = j3 + shiftJ;
         i2 = i1;
         j22 = j1;
         let i3 = i;
-        let j3 = j2;
+        let j32 = j3;
         while (true) {
-          const kk = this.#counterClockwiseNonZero(types, width, i3, j3, i2, j22, 1);
+          const kk = this.#counterClockwiseNonZero(types, width, i3, j32, i2, j22, 1);
           shiftI = this.#neighborIdToIndex[2 * kk];
           shiftJ = this.#neighborIdToIndex[2 * kk + 1];
           const i4 = i3 + shiftI;
-          const j4 = j3 + shiftJ;
+          const j4 = j32 + shiftJ;
           points.push(j4, i4);
-          const ij3 = i3 * width + j3;
+          const ij3 = i3 * width + j32;
           if (types[ij3 + 1] === 0) {
             types[ij3] = -nbd;
           } else if (types[ij3] === 1) {
             types[ij3] = nbd;
           }
-          if (i4 === i && j4 === j2 && i3 === i1 && j3 === j1) {
+          if (i4 === i && j4 === j3 && i3 === i1 && j32 === j1) {
             if (types[ij] !== 1) {
               lnbd = Math.abs(types[ij]);
             }
             break;
           } else {
             i2 = i3;
-            j22 = j3;
+            j22 = j32;
             i3 = i4;
-            j3 = j4;
+            j32 = j4;
           }
         }
       }
@@ -126719,8 +128591,8 @@ var SignatureExtractor = class {
     const halfSize = kernelSize >> 1;
     for (let i = 0; i < kernelSize; i++) {
       const x2 = (i - halfSize) ** 2;
-      for (let j2 = 0; j2 < kernelSize; j2++) {
-        kernel[i * kernelSize + j2] = Math.exp((x2 + (j2 - halfSize) ** 2) / sigmaS2);
+      for (let j3 = 0; j3 < kernelSize; j3++) {
+        kernel[i * kernelSize + j3] = Math.exp((x2 + (j3 - halfSize) ** 2) / sigmaS2);
       }
     }
     const rangeValues = new Float32Array(256);
@@ -126732,8 +128604,8 @@ var SignatureExtractor = class {
     const out = new Uint8Array(N);
     const histogram2 = new Uint32Array(256);
     for (let i = 0; i < height; i++) {
-      for (let j2 = 0; j2 < width; j2++) {
-        const ij = i * width + j2;
+      for (let j3 = 0; j3 < width; j3++) {
+        const ij = i * width + j3;
         const center = buf[ij];
         let sum = 0;
         let norm = 0;
@@ -126743,14 +128615,14 @@ var SignatureExtractor = class {
             continue;
           }
           for (let l = 0; l < kernelSize; l++) {
-            const x2 = j2 + l - halfSize;
+            const x2 = j3 + l - halfSize;
             if (x2 < 0 || x2 >= width) {
               continue;
             }
             const neighbour = buf[y2 * width + x2];
-            const w = kernel[k * kernelSize + l] * rangeValues[Math.abs(neighbour - center)];
-            sum += neighbour * w;
-            norm += w;
+            const w2 = kernel[k * kernelSize + l] * rangeValues[Math.abs(neighbour - center)];
+            sum += neighbour * w2;
+            norm += w2;
           }
         }
         const pix = out[ij] = Math.round(sum / norm);
@@ -126761,8 +128633,8 @@ var SignatureExtractor = class {
   }
   static #getHistogram(buf) {
     const histogram2 = new Uint32Array(256);
-    for (const g of buf) {
-      histogram2[g]++;
+    for (const g2 of buf) {
+      histogram2[g2]++;
     }
     return histogram2;
   }
@@ -127039,8 +128911,8 @@ var SignatureExtractor = class {
       header[offset++] = points[0];
       header[offset++] = points[1];
     }
-    const cs = new CompressionStream("deflate-raw");
-    const writer = cs.writable.getWriter();
+    const cs2 = new CompressionStream("deflate-raw");
+    const writer = cs2.writable.getWriter();
     await writer.ready;
     writer.write(header);
     const BufferCtor = bufferType.prototype.constructor;
@@ -127052,7 +128924,7 @@ var SignatureExtractor = class {
       writer.write(diffs);
     }
     writer.close();
-    const bytes = await new Response(cs.readable).bytes();
+    const bytes = await new Response(cs2.readable).bytes();
     return bytes.toBase64();
   }
   static async decompressSignature(signatureData) {
@@ -127106,11 +128978,11 @@ var SignatureExtractor = class {
         const len = header[POINTS_PROPERTIES_NUMBER * i + BASE_HEADER_LENGTH];
         const points = new Float32Array(len + 2);
         outlines.push(points);
-        for (let j2 = 0; j2 < POINTS_PROPERTIES_NUMBER - 1; j2++) {
-          points[j2] = header[POINTS_PROPERTIES_NUMBER * i + BASE_HEADER_LENGTH + j2 + 1];
+        for (let j3 = 0; j3 < POINTS_PROPERTIES_NUMBER - 1; j3++) {
+          points[j3] = header[POINTS_PROPERTIES_NUMBER * i + BASE_HEADER_LENGTH + j3 + 1];
         }
-        for (let j2 = 0; j2 < len; j2++) {
-          points[j2 + 2] = points[j2] + diffs[offset++];
+        for (let j3 = 0; j3 < len; j3++) {
+          points[j3 + 2] = points[j3] + diffs[offset++];
         }
       }
       return {
@@ -128797,8 +130669,8 @@ var AnnotationEditorLayer = class _AnnotationEditorLayer {
     });
     this.#currentEditorType.startDrawing(this, this.#uiManager, false, event);
   }
-  pause(on) {
-    if (on) {
+  pause(on2) {
+    if (on2) {
       const {
         activeElement
       } = document;
@@ -128914,11 +130786,11 @@ var AnnotationEditorLayer = class _AnnotationEditorLayer {
   }
 };
 es_iterator_to_array_namespaceFn();
-function compareTextLayers(a, b) {
-  if (a === b) {
+function compareTextLayers(a4, b) {
+  if (a4 === b) {
     return 0;
   }
-  return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+  return a4.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 }
 function getTextLayer(node2) {
   if (!node2) {
@@ -129226,10 +131098,10 @@ var DrawLayer = class _DrawLayer {
       let rotator = rotators.get(textLayer);
       if (!rotator) {
         const clientRect = textLayer.getBoundingClientRect();
-        rotator = (x2, y2, w, h) => ({
+        rotator = (x2, y2, w2, h) => ({
           x: (x2 - clientRect.x) / clientRect.width,
           y: (y2 - clientRect.y) / clientRect.height,
-          width: w / clientRect.width,
+          width: w2 / clientRect.width,
           height: h / clientRect.height
         });
         rotators.set(textLayer, rotator);
@@ -129667,9 +131539,9 @@ async function cropQuestionImage(db, mirror, options) {
   const rawH = isNorm ? options.bbox.height / 1e3 * imgH : options.bbox.height;
   const x2 = Math.max(0, Math.min(imgW - 1, Math.floor(rawX)));
   const y2 = Math.max(0, Math.min(imgH - 1, Math.floor(rawY)));
-  const w = Math.max(1, Math.min(imgW - x2, Math.round(rawW)));
+  const w2 = Math.max(1, Math.min(imgW - x2, Math.round(rawW)));
   const h = Math.max(1, Math.min(imgH - y2, Math.round(rawH)));
-  image.crop({ x: x2, y: y2, w, h });
+  image.crop({ x: x2, y: y2, w: w2, h });
   const pngBuffer = await image.getBuffer(JimpMime.png);
   const assetId = makeId("ast");
   const safeLabel = options.label ? `-${sanitizeSegment(options.label, "crop")}` : "";
@@ -129681,7 +131553,7 @@ async function cropQuestionImage(db, mirror, options) {
     id: assetId,
     filename,
     mimeType: "image/png",
-    width: w,
+    width: w2,
     height: h,
     storagePath
   });
@@ -129868,6 +131740,11 @@ function errorResult(message) {
     content: [{ type: "text", text: `\u9519\u8BEF\uFF1A${message}` }]
   };
 }
+function stripPreviewText(md, maxLen = 140) {
+  if (!md) return "";
+  const plain = md.replace(/\r\n/g, "\n").replace(/```[\s\S]*?```/g, " [\u4EE3\u7801] ").replace(/`([^`]+)`/g, "$1").replace(/\$\$([\s\S]+?)\$\$/g, " $1 ").replace(/\\\[([\s\S]+?)\\\]/g, " $1 ").replace(/\\\(([\s\S]+?)\\\)/g, " $1 ").replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/^\s*#{1,6}\s+/gm, "").replace(/^\s*>\s*/gm, "").replace(/^\s*[-*+]\s+/gm, "").replace(/^\s*\|?[\s:-]+\|[\s|:-]*$/gm, " ").replace(/\|/g, " ").replace(/(\*\*|__|\*|_|~~)/g, "").replace(/\$/g, "").replace(/\\([a-zA-Z]+|[()[\]{}])/g, "$1").replace(/\s+/g, " ").trim();
+  return plain.length > maxLen ? `${plain.slice(0, maxLen).trim()}\u2026` : plain;
+}
 function summarizeMistake(m) {
   return {
     id: m.id,
@@ -129882,7 +131759,7 @@ function summarizeMistake(m) {
     assetCount: m.assetIds.length,
     practiceCount: m.practiceCount,
     correctStreak: m.correctStreak,
-    questionPreview: m.questionMd.slice(0, 140),
+    questionPreview: stripPreviewText(m.questionMd, 140),
     createdAt: m.createdAt,
     updatedAt: m.updatedAt
   };
@@ -129894,7 +131771,7 @@ function confirmBatchInternal(db, mirror, batchId, itemIds) {
   }
   const allowSet = itemIds && itemIds.length > 0 ? new Set(itemIds) : null;
   const chosen = batch.items.filter(
-    (it) => allowSet ? allowSet.has(it.id) : it.selected !== false
+    (it2) => allowSet ? allowSet.has(it2.id) : it2.selected !== false
   );
   if (chosen.length === 0) {
     throw new Error("\u5F53\u524D\u6279\u6B21\u6CA1\u6709\u9009\u4E2D\u4EFB\u4F55\u5F85\u5165\u5E93\u9898\u76EE");
@@ -130345,7 +132222,7 @@ ${pageSummaries.join("\n")}`, res);
     },
     async ({ days, subjectFilter }) => {
       const stats = db.getLearningStats(days, subjectFilter);
-      const topWeak = stats.weakPoints.slice(0, 5).map((w, i) => `${i + 1}. ${w.topic}\uFF08${w.subject}\uFF0C${w.mistakeCount}\u9898\uFF0C\u672A\u638C\u63E1${w.unmasteredCount}\uFF09`).join("\uFF1B");
+      const topWeak = stats.weakPoints.slice(0, 5).map((w2, i) => `${i + 1}. ${w2.topic}\uFF08${w2.subject}\uFF0C${w2.mistakeCount}\u9898\uFF0C\u672A\u638C\u63E1${w2.unmasteredCount}\uFF09`).join("\uFF1B");
       return textResult(
         `\u8FD1 ${stats.days} \u5929\u5B66\u60C5\uFF08${stats.subjectFilter ?? "\u5168\u90E8\u5B66\u79D1"}\uFF09\uFF1A\u5171 ${stats.kpi.totalMistakes} \u9898\uFF0C\u5DF2\u638C\u63E1 ${stats.kpi.masteredCount} \u9898\uFF08${stats.kpi.masteryRate}%\uFF09\uFF0C\u7D2F\u8BA1\u7EC3\u4E60 ${stats.kpi.totalPractices} \u6B21\u3002\u8584\u5F31\u70B9 Top\uFF1A${topWeak || "\u6682\u65E0"}\u3002`,
         stats
@@ -130469,37 +132346,37 @@ ${pageSummaries.join("\n")}`, res);
       try {
         const set2 = db.getPracticeSetById(practiceSetId);
         if (!set2) return errorResult(`\u672A\u627E\u5230\u7EC3\u4E60\u5377\uFF1A${practiceSetId}`);
-        const gradeMap = new Map(grades.map((g) => [g.questionId, g]));
+        const gradeMap = new Map(grades.map((g2) => [g2.questionId, g2]));
         const masteryChanges = [];
-        const updatedQuestions = set2.questions.map((q) => {
-          const g = gradeMap.get(q.id);
-          if (!g) return q;
-          const clampedScore = Math.max(0, Math.min(q.maxScore, g.score));
+        const updatedQuestions = set2.questions.map((q2) => {
+          const g2 = gradeMap.get(q2.id);
+          if (!g2) return q2;
+          const clampedScore = Math.max(0, Math.min(q2.maxScore, g2.score));
           const res = applyPracticeResultToMastery(db, mirror, {
-            mistakeId: q.sourceMistakeId ?? null,
+            mistakeId: q2.sourceMistakeId ?? null,
             practiceSetId: set2.id,
-            questionId: q.id,
-            isCorrect: g.isCorrect,
+            questionId: q2.id,
+            isCorrect: g2.isCorrect,
             score: clampedScore,
-            maxScore: q.maxScore,
-            newErrorCause: g.newErrorCause
+            maxScore: q2.maxScore,
+            newErrorCause: g2.newErrorCause
           });
-          if (q.sourceMistakeId && res.previousMastery !== res.newMastery) {
+          if (q2.sourceMistakeId && res.previousMastery !== res.newMastery) {
             masteryChanges.push({
-              mistakeId: q.sourceMistakeId,
+              mistakeId: q2.sourceMistakeId,
               from: res.previousMastery,
               to: res.newMastery
             });
           }
           return {
-            ...q,
+            ...q2,
             score: clampedScore,
-            isCorrect: g.isCorrect,
-            aiFeedbackMd: g.aiFeedbackMd,
+            isCorrect: g2.isCorrect,
+            aiFeedbackMd: g2.aiFeedbackMd,
             gradedBy: "agent"
           };
         });
-        const allGraded = updatedQuestions.every((q) => q.gradedBy !== null && q.gradedBy !== void 0);
+        const allGraded = updatedQuestions.every((q2) => q2.gradedBy !== null && q2.gradedBy !== void 0);
         const updatedSet = db.updatePracticeSet(
           set2.id,
           updatedQuestions,
@@ -130650,7 +132527,7 @@ ${pageSummaries.join("\n")}`, res);
     async ({ id }) => {
       const mistake = db.getMistakeById(id);
       if (!mistake) return errorResult(`\u672A\u627E\u5230\u9519\u9898\uFF1A${id}`);
-      const assets = mistake.assetIds.map((aid) => db.getAssetById(aid)).filter((a) => a !== null);
+      const assets = mistake.assetIds.map((aid) => db.getAssetById(aid)).filter((a4) => a4 !== null);
       return textResult("ok", { mistake, assets });
     }
   );
@@ -130799,7 +132676,7 @@ ${pageSummaries.join("\n")}`, res);
       const set2 = db.getPracticeSetById(practiceSetId);
       if (!set2) return errorResult(`\u672A\u627E\u5230\u7EC3\u4E60\u5377\uFF1A${practiceSetId}`);
       const nextQuestions = set2.questions.map(
-        (q) => q.id === questionId ? { ...q, userAnswer } : q
+        (q2) => q2.id === questionId ? { ...q2, userAnswer } : q2
       );
       const updated = db.updatePracticeSet(set2.id, nextQuestions, set2.status);
       return textResult("ok", { practiceSet: updated });
@@ -130822,28 +132699,28 @@ ${pageSummaries.join("\n")}`, res);
       const masteryChanges = [];
       const pendingSubjective = [];
       let gradedObjectiveCount = 0;
-      const updatedQuestions = set2.questions.map((q) => {
-        const userAnswer = answers[q.id] ?? q.userAnswer ?? "";
-        if (!isObjectiveType(q.type)) {
-          const nextQ = { ...q, userAnswer };
-          if (!q.gradedBy) pendingSubjective.push(nextQ);
+      const updatedQuestions = set2.questions.map((q2) => {
+        const userAnswer = answers[q2.id] ?? q2.userAnswer ?? "";
+        if (!isObjectiveType(q2.type)) {
+          const nextQ = { ...q2, userAnswer };
+          if (!q2.gradedBy) pendingSubjective.push(nextQ);
           return nextQ;
         }
-        const wasAutoGraded = q.gradedBy === "auto";
-        const result = gradeObjectiveQuestion(q, userAnswer);
+        const wasAutoGraded = q2.gradedBy === "auto";
+        const result = gradeObjectiveQuestion(q2, userAnswer);
         gradedObjectiveCount += 1;
         if (!wasAutoGraded) {
           const masteryRes = applyPracticeResultToMastery(db, mirror, {
-            mistakeId: q.sourceMistakeId ?? null,
+            mistakeId: q2.sourceMistakeId ?? null,
             practiceSetId: set2.id,
-            questionId: q.id,
+            questionId: q2.id,
             isCorrect: result.isCorrect,
             score: result.score,
-            maxScore: q.maxScore
+            maxScore: q2.maxScore
           });
-          if (q.sourceMistakeId && masteryRes.updatedMistake) {
+          if (q2.sourceMistakeId && masteryRes.updatedMistake) {
             masteryChanges.push({
-              mistakeId: q.sourceMistakeId,
+              mistakeId: q2.sourceMistakeId,
               title: masteryRes.updatedMistake.title,
               from: masteryRes.previousMastery,
               to: masteryRes.newMastery,
@@ -130852,14 +132729,14 @@ ${pageSummaries.join("\n")}`, res);
           }
         }
         return {
-          ...q,
+          ...q2,
           userAnswer,
           isCorrect: result.isCorrect,
           score: result.score,
           gradedBy: "auto"
         };
       });
-      const allGraded = updatedQuestions.every((q) => q.gradedBy !== null && q.gradedBy !== void 0);
+      const allGraded = updatedQuestions.every((q2) => q2.gradedBy !== null && q2.gradedBy !== void 0);
       const updatedSet = db.updatePracticeSet(
         set2.id,
         updatedQuestions,
@@ -130869,7 +132746,7 @@ ${pageSummaries.join("\n")}`, res);
         practiceSet: updatedSet,
         gradedObjectiveCount,
         pendingSubjectiveCount: pendingSubjective.length,
-        pendingSubjectiveIds: pendingSubjective.map((q) => q.id),
+        pendingSubjectiveIds: pendingSubjective.map((q2) => q2.id),
         masteryChanges
       });
     }

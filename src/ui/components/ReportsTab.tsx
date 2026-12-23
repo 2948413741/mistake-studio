@@ -77,9 +77,9 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           </div>
         )}
 
-        <div className="card">
-          <div className="tag-row" style={{ marginBottom: 6 }}>
-            <span className="chip chip-accent">
+        <div className="card detail-card">
+          <div className="tag-row" style={{ marginBottom: 8 }}>
+            <span className="chip chip-subject">
               {REPORT_TYPE_LABELS[activeReport.reportType]}
             </span>
             <span className="chip">{activeReport.dateRange}</span>
@@ -87,11 +87,11 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
               <span className="chip">{activeReport.subjectFilter}</span>
             )}
           </div>
-          <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 8 }}>
+          <div className="detail-title" style={{ marginBottom: 10 }}>
             {activeReport.title}
           </div>
 
-          <div className="kpi-grid" style={{ marginBottom: 10 }}>
+          <div className="kpi-grid" style={{ marginBottom: 12 }}>
             <div className="kpi-card">
               <div className="kpi-val">{activeReport.statsSnapshot.totalMistakes}</div>
               <div className="kpi-label">总错题</div>
@@ -104,12 +104,12 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
             </div>
           </div>
 
-          <div className="detail-section">
+          <div className="section-box">
             <div className="section-label">综合诊断</div>
             <RichContent text={activeReport.summaryMd} />
           </div>
 
-          <div className="detail-section">
+          <div className="detail-block">
             <div className="section-label">薄弱知识点（点击一键出专项变式卷）</div>
             {activeReport.weakPoints.length === 0 ? (
               <div className="muted" style={{ fontSize: 12 }}>
@@ -120,12 +120,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
                 {activeReport.weakPoints.map((wp) => (
                   <button
                     key={`${wp.subject}-${wp.topic}`}
-                    className="btn btn-sm"
-                    style={{
-                      borderColor: "var(--ms-accent)",
-                      color: "var(--ms-accent)",
-                      background: "var(--ms-accent-soft)",
-                    }}
+                    className="btn btn-sm btn-soft-accent"
                     title={wp.reason || "点击触发 Agent 生成该薄弱点的专项变式卷"}
                     onClick={() =>
                       onTriggerAgent(
@@ -141,7 +136,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           </div>
 
           {activeReport.recommendationsMd && (
-            <div className="detail-section">
+            <div className="section-box section-box-takeaway">
               <div className="section-label">复习与提分建议</div>
               <RichContent text={activeReport.recommendationsMd} />
             </div>
@@ -203,7 +198,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
 
       {reports.length === 0 ? (
         <div className="empty-state">
-          <FileText size={22} style={{ marginBottom: 6, opacity: 0.6 }} />
+          <FileText size={22} style={{ marginBottom: 6, opacity: 0.55 }} />
           <div style={{ fontWeight: 600, marginBottom: 4 }}>还没有诊断报告</div>
           <div style={{ fontSize: 12 }}>点击上方按钮即可让 Agent 基于错题库一键生成。</div>
         </div>
@@ -215,8 +210,8 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
             onClick={() => onFocusReport(r.id)}
           >
             <div className="row-between" style={{ marginBottom: 4 }}>
-              <span style={{ fontWeight: 700 }}>{r.title}</span>
-              <span className="chip chip-accent">{REPORT_TYPE_LABELS[r.reportType]}</span>
+              <span style={{ fontWeight: 600 }}>{r.title}</span>
+              <span className="chip chip-subject">{REPORT_TYPE_LABELS[r.reportType]}</span>
             </div>
             <div className="muted" style={{ fontSize: 11.5, marginBottom: 6 }}>
               {r.dateRange} · 错题 {r.statsSnapshot.totalMistakes} 道 · 掌握率{" "}

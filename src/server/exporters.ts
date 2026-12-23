@@ -1,4 +1,5 @@
 import path from "node:path";
+import { Marked } from "marked";
 import type { PracticeQuestion, PracticeSet, Report, ReportType } from "./types.js";
 import { atomicWriteFile, escapeHtml, sanitizeSegment } from "./utils.js";
 
@@ -19,91 +20,31 @@ const QUESTION_TYPE_LABELS: Record<PracticeQuestion["type"], string> = {
   code: "编程题",
 };
 
+const exporterMarked = new Marked({ gfm: true, breaks: true });
+exporterMarked.use({
+  renderer: {
+    html({ text }) {
+      return escapeHtml(text);
+    },
+    table(token) {
+      const head = token.header
+        .map((c) => `<th>${this.parser.parseInline(c.tokens)}</th>`)
+        .join("");
+      const body = token.rows
+        .map(
+          (row) =>
+            `<tr>${row.map((c) => `<td>${this.parser.parseInline(c.tokens)}</td>`).join("")}</tr>`
+        )
+        .join("");
+      return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>\n`;
+    },
+  },
+});
+
 function renderSimpleMarkdownToHtml(md: string): string {
-  const lines = md.replace(/\r\n/g, "\n").split("\n");
-  const out: string[] = [];
-  let inCode = false;
-  let codeLines: string[] = [];
-  let inList = false;
-
-  const inline = (text: string): string => {
-    let s = escapeHtml(text);
-    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
-    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-    return s;
-  };
-
-  for (const line of lines) {
-    if (line.trim().startsWith("```")) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      if (!inCode) {
-        inCode = true;
-        codeLines = [];
-      } else {
-        inCode = false;
-        out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
-      }
-      continue;
-    }
-    if (inCode) {
-      codeLines.push(line);
-      continue;
-    }
-
-    const trimmed = line.trim();
-    if (!trimmed) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      continue;
-    }
-
-    if (trimmed.startsWith("### ")) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      out.push(`<h4>${inline(trimmed.slice(4))}</h4>`);
-    } else if (trimmed.startsWith("## ")) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      out.push(`<h3>${inline(trimmed.slice(3))}</h3>`);
-    } else if (trimmed.startsWith("# ")) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      out.push(`<h2>${inline(trimmed.slice(2))}</h2>`);
-    } else if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
-      if (!inList) {
-        out.push("<ul>");
-        inList = true;
-      }
-      out.push(`<li>${inline(trimmed.slice(2))}</li>`);
-    } else if (trimmed.startsWith("> ")) {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      out.push(`<blockquote>${inline(trimmed.slice(2))}</blockquote>`);
-    } else {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-      out.push(`<p>${inline(trimmed)}</p>`);
-    }
-  }
-  if (inList) out.push("</ul>");
-  if (inCode) out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
-  return out.join("\n");
+  if (!md) return "";
+  const parsed = exporterMarked.parse(md.replace(/\r\n/g, "\n"), { async: false });
+  return typeof parsed === "string" ? parsed : escapeHtml(md);
 }
 
 function buildMasterySvgBar(stats: Report["statsSnapshot"]): string {

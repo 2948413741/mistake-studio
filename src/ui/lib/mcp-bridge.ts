@@ -1,6 +1,7 @@
 import {
   App,
   applyDocumentTheme,
+  applyHostFonts,
   applyHostStyleVariables,
 } from "@modelcontextprotocol/ext-apps";
 import type { BoardNavigationIntent, MistakeItem } from "../types";
@@ -30,6 +31,9 @@ function applyHostContext(ctx: ReturnType<App["getHostContext"]> | undefined) {
   }
   if (ctx.styles?.variables) {
     applyHostStyleVariables(ctx.styles.variables);
+  }
+  if (ctx.styles?.css?.fonts) {
+    applyHostFonts(ctx.styles.css.fonts);
   }
 }
 

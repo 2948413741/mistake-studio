@@ -58,6 +58,30 @@ function errorResult(message: string) {
   };
 }
 
+function stripPreviewText(md: string, maxLen = 140): string {
+  if (!md) return "";
+  const plain = md
+    .replace(/\r\n/g, "\n")
+    .replace(/```[\s\S]*?```/g, " [代码] ")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\$\$([\s\S]+?)\$\$/g, " $1 ")
+    .replace(/\\\[([\s\S]+?)\\\]/g, " $1 ")
+    .replace(/\\\(([\s\S]+?)\\\)/g, " $1 ")
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^\s*#{1,6}\s+/gm, "")
+    .replace(/^\s*>\s*/gm, "")
+    .replace(/^\s*[-*+]\s+/gm, "")
+    .replace(/^\s*\|?[\s:-]+\|[\s|:-]*$/gm, " ")
+    .replace(/\|/g, " ")
+    .replace(/(\*\*|__|\*|_|~~)/g, "")
+    .replace(/\$/g, "")
+    .replace(/\\([a-zA-Z]+|[()[\]{}])/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  return plain.length > maxLen ? `${plain.slice(0, maxLen).trim()}…` : plain;
+}
+
 function summarizeMistake(m: Mistake) {
   return {
     id: m.id,
@@ -72,7 +96,7 @@ function summarizeMistake(m: Mistake) {
     assetCount: m.assetIds.length,
     practiceCount: m.practiceCount,
     correctStreak: m.correctStreak,
-    questionPreview: m.questionMd.slice(0, 140),
+    questionPreview: stripPreviewText(m.questionMd, 140),
     createdAt: m.createdAt,
     updatedAt: m.updatedAt,
   };

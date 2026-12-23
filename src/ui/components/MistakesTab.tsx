@@ -65,6 +65,7 @@ export const MistakesTab: React.FC<MistakesTabProps> = ({
   const [assetUrls, setAssetUrls] = useState<Record<string, string>>({});
   const [zoomImg, setZoomImg] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
+  const [editPreview, setEditPreview] = useState(false);
   const [draft, setDraft] = useState<MistakeItem | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -132,6 +133,7 @@ export const MistakesTab: React.FC<MistakesTabProps> = ({
 
   useEffect(() => {
     setEditing(false);
+    setEditPreview(false);
     setConfirmDelete(false);
     setDraft(activeMistake);
   }, [activeMistake?.id]);
@@ -263,131 +265,194 @@ export const MistakesTab: React.FC<MistakesTabProps> = ({
           </div>
         </div>
 
-        <div className="card">
+        <div className="card detail-card">
           {editing && draft ? (
             <div className="form-grid">
-              <div>
-                <label className="field-label">标题</label>
-                <input
-                  className="input"
-                  value={draft.title}
-                  onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                />
-              </div>
-              <div className="row-wrap" style={{ flexWrap: "nowrap" }}>
-                <div style={{ flex: 1 }}>
-                  <label className="field-label">学科</label>
-                  <select
-                    className="select"
-                    value={draft.subject}
-                    onChange={(e) => setDraft({ ...draft, subject: e.target.value })}
+              <div className="row-between">
+                <span className="section-label">编辑错题内容</span>
+                <div className="mini-segment">
+                  <button
+                    type="button"
+                    className={`mini-seg-btn ${!editPreview ? "active" : ""}`}
+                    onClick={() => setEditPreview(false)}
                   >
-                    {allSubjects.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div style={{ flex: 1 }}>
-                  <label className="field-label">来源</label>
-                  <input
-                    className="input"
-                    value={draft.source}
-                    onChange={(e) => setDraft({ ...draft, source: e.target.value })}
-                  />
+                    编辑源码
+                  </button>
+                  <button
+                    type="button"
+                    className={`mini-seg-btn ${editPreview ? "active" : ""}`}
+                    onClick={() => setEditPreview(true)}
+                  >
+                    效果预览
+                  </button>
                 </div>
               </div>
-              <div>
-                <label className="field-label">知识点标签（逗号分隔）</label>
-                <input
-                  className="input"
-                  value={draft.tags.join(", ")}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      tags: e.target.value
-                        .split(/[,，]/)
-                        .map((v) => v.trim())
-                        .filter(Boolean),
-                    })
-                  }
-                />
-              </div>
-              <div>
-                <label className="field-label">错因（逗号分隔）</label>
-                <input
-                  className="input"
-                  value={draft.errorCauses.join(", ")}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      errorCauses: e.target.value
-                        .split(/[,，]/)
-                        .map((v) => v.trim())
-                        .filter(Boolean),
-                    })
-                  }
-                />
-              </div>
-              <div>
-                <label className="field-label">题干（Markdown / LaTeX / 代码块）</label>
-                <textarea
-                  className="textarea"
-                  value={draft.questionMd}
-                  onChange={(e) => setDraft({ ...draft, questionMd: e.target.value })}
-                />
-              </div>
-              <div>
-                <label className="field-label">我的原错误作答</label>
-                <textarea
-                  className="textarea"
-                  value={draft.studentAnswerMd}
-                  onChange={(e) => setDraft({ ...draft, studentAnswerMd: e.target.value })}
-                />
-              </div>
-              <div>
-                <label className="field-label">正确答案</label>
-                <textarea
-                  className="textarea"
-                  value={draft.correctAnswerMd}
-                  onChange={(e) => setDraft({ ...draft, correctAnswerMd: e.target.value })}
-                />
-              </div>
-              <div>
-                <label className="field-label">深度解析</label>
-                <textarea
-                  className="textarea"
-                  value={draft.analysisMd}
-                  onChange={(e) => setDraft({ ...draft, analysisMd: e.target.value })}
-                />
-              </div>
-              <div>
-                <label className="field-label">避坑要点</label>
-                <input
-                  className="input"
-                  value={draft.keyTakeaway}
-                  onChange={(e) => setDraft({ ...draft, keyTakeaway: e.target.value })}
-                />
-              </div>
+
+              {editPreview ? (
+                <div className="form-grid">
+                  <div className="section-box">
+                    <div className="section-label">标题预览</div>
+                    <div style={{ fontSize: 15, fontWeight: 700 }}>
+                      <RichContent text={draft.title || "（未填标题）"} inline />
+                    </div>
+                  </div>
+                  <div className="section-box">
+                    <div className="section-label">题目内容</div>
+                    <RichContent text={draft.questionMd || "（空）"} />
+                  </div>
+                  {draft.studentAnswerMd && (
+                    <div className="section-box section-box-wrong">
+                      <div className="section-label">我的原错误作答</div>
+                      <RichContent text={draft.studentAnswerMd} />
+                    </div>
+                  )}
+                  {draft.correctAnswerMd && (
+                    <div className="section-box section-box-correct">
+                      <div className="section-label">正确答案</div>
+                      <RichContent text={draft.correctAnswerMd} />
+                    </div>
+                  )}
+                  {draft.analysisMd && (
+                    <div className="section-box">
+                      <div className="section-label">结构化深度解析</div>
+                      <RichContent text={draft.analysisMd} />
+                    </div>
+                  )}
+                  {draft.keyTakeaway && (
+                    <div className="section-box section-box-takeaway">
+                      <div className="section-label">避坑要点 / 举一反三</div>
+                      <RichContent text={draft.keyTakeaway} />
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <>
+                  <div>
+                    <label className="field-label">标题</label>
+                    <input
+                      className="input"
+                      value={draft.title}
+                      onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+                    />
+                  </div>
+                  <div className="row-wrap" style={{ flexWrap: "nowrap" }}>
+                    <div style={{ flex: 1 }}>
+                      <label className="field-label">学科</label>
+                      <select
+                        className="select"
+                        value={draft.subject}
+                        onChange={(e) => setDraft({ ...draft, subject: e.target.value })}
+                      >
+                        {allSubjects.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <label className="field-label">来源</label>
+                      <input
+                        className="input"
+                        value={draft.source}
+                        onChange={(e) => setDraft({ ...draft, source: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="field-label">知识点标签（逗号分隔）</label>
+                    <input
+                      className="input"
+                      value={draft.tags.join(", ")}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          tags: e.target.value
+                            .split(/[,，]/)
+                            .map((v) => v.trim())
+                            .filter(Boolean),
+                        })
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className="field-label">错因（逗号分隔）</label>
+                    <input
+                      className="input"
+                      value={draft.errorCauses.join(", ")}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          errorCauses: e.target.value
+                            .split(/[,，]/)
+                            .map((v) => v.trim())
+                            .filter(Boolean),
+                        })
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className="field-label">题干（Markdown / LaTeX / 代码块）</label>
+                    <textarea
+                      className="textarea"
+                      value={draft.questionMd}
+                      onChange={(e) => setDraft({ ...draft, questionMd: e.target.value })}
+                    />
+                  </div>
+                  <div>
+                    <label className="field-label">我的原错误作答</label>
+                    <textarea
+                      className="textarea"
+                      value={draft.studentAnswerMd}
+                      onChange={(e) => setDraft({ ...draft, studentAnswerMd: e.target.value })}
+                    />
+                  </div>
+                  <div>
+                    <label className="field-label">正确答案</label>
+                    <textarea
+                      className="textarea"
+                      value={draft.correctAnswerMd}
+                      onChange={(e) => setDraft({ ...draft, correctAnswerMd: e.target.value })}
+                    />
+                  </div>
+                  <div>
+                    <label className="field-label">深度解析</label>
+                    <textarea
+                      className="textarea"
+                      value={draft.analysisMd}
+                      onChange={(e) => setDraft({ ...draft, analysisMd: e.target.value })}
+                    />
+                  </div>
+                  <div>
+                    <label className="field-label">避坑要点</label>
+                    <input
+                      className="input"
+                      value={draft.keyTakeaway}
+                      onChange={(e) => setDraft({ ...draft, keyTakeaway: e.target.value })}
+                    />
+                  </div>
+                </>
+              )}
             </div>
           ) : (
             <>
               <div className="mistake-head">
-                <div>
-                  <div className="tag-row" style={{ marginBottom: 4 }}>
-                    <span className="chip chip-accent">{activeMistake.subject}</span>
+                <div style={{ minWidth: 0 }}>
+                  <div className="tag-row" style={{ marginBottom: 6 }}>
+                    <span className="chip chip-subject">{activeMistake.subject}</span>
                     {activeMistake.tags.map((t) => (
                       <span key={t} className="chip">
                         #{t}
                       </span>
                     ))}
                   </div>
-                  <div style={{ fontSize: 15, fontWeight: 700 }}>{activeMistake.title}</div>
+                  <div className="detail-title">
+                    <RichContent text={activeMistake.title} inline />
+                  </div>
                 </div>
               </div>
 
-              <div className="detail-section">
+              <div className="detail-block">
                 <div className="section-label">掌握度快捷切换</div>
                 <div className="mastery-pills">
                   {MASTERY_ORDER.map((lvl) => {
@@ -402,12 +467,16 @@ export const MistakesTab: React.FC<MistakesTabProps> = ({
                             ? {
                                 background: meta.bg,
                                 color: meta.color,
-                                borderColor: meta.color,
+                                borderColor: `color-mix(in srgb, ${meta.dot} 40%, transparent)`,
                               }
                             : undefined
                         }
                         onClick={() => void handleQuickMastery(activeMistake, lvl)}
                       >
+                        <span
+                          className="status-dot"
+                          style={{ background: meta.dot }}
+                        />
                         {meta.label}
                       </button>
                     );
@@ -415,13 +484,13 @@ export const MistakesTab: React.FC<MistakesTabProps> = ({
                 </div>
               </div>
 
-              <div className="detail-section">
+              <div className="section-box">
                 <div className="section-label">题目内容</div>
                 <RichContent text={activeMistake.questionMd} />
               </div>
 
               {activeMistake.assetIds.length > 0 && (
-                <div className="detail-section">
+                <div className="section-box">
                   <div className="section-label">原图附件（点击放大）</div>
                   <div className="asset-grid">
                     {activeMistake.assetIds.map((aid) =>
@@ -444,18 +513,11 @@ export const MistakesTab: React.FC<MistakesTabProps> = ({
               )}
 
               {activeMistake.errorCauses.length > 0 && (
-                <div className="detail-section">
+                <div className="detail-block">
                   <div className="section-label">错因诊断</div>
                   <div className="tag-row">
                     {activeMistake.errorCauses.map((c) => (
-                      <span
-                        key={c}
-                        className="chip"
-                        style={{
-                          color: "var(--ms-danger)",
-                          background: "var(--ms-danger-soft)",
-                        }}
-                      >
+                      <span key={c} className="chip chip-danger">
                         {c}
                       </span>
                     ))}
@@ -464,36 +526,34 @@ export const MistakesTab: React.FC<MistakesTabProps> = ({
               )}
 
               {activeMistake.studentAnswerMd && (
-                <div className="detail-section">
+                <div className="section-box section-box-wrong">
                   <div className="section-label">我的原错误作答</div>
                   <RichContent text={activeMistake.studentAnswerMd} />
                 </div>
               )}
 
               {activeMistake.correctAnswerMd && (
-                <div className="detail-section">
+                <div className="section-box section-box-correct">
                   <div className="section-label">正确答案</div>
                   <RichContent text={activeMistake.correctAnswerMd} />
                 </div>
               )}
 
               {activeMistake.analysisMd && (
-                <div className="detail-section">
+                <div className="section-box">
                   <div className="section-label">结构化深度解析</div>
                   <RichContent text={activeMistake.analysisMd} />
                 </div>
               )}
 
               {activeMistake.keyTakeaway && (
-                <div className="detail-section">
+                <div className="section-box section-box-takeaway">
                   <div className="section-label">避坑要点 / 举一反三</div>
-                  <blockquote style={{ margin: 0 }}>
-                    <RichContent text={activeMistake.keyTakeaway} />
-                  </blockquote>
+                  <RichContent text={activeMistake.keyTakeaway} />
                 </div>
               )}
 
-              <div className="detail-section">
+              <div className="detail-block">
                 <div className="section-label">与 Agent 联动</div>
                 <div className="row-wrap">
                   <button
@@ -682,26 +742,22 @@ export const MistakesTab: React.FC<MistakesTabProps> = ({
               />
               <div className="mistake-content" onClick={() => onFocusChange(m.id)}>
                 <div className="mistake-head">
-                  <div className="mistake-title">{m.title}</div>
+                  <div className="mistake-title">
+                    <RichContent text={m.title} inline />
+                  </div>
                   <span
-                    className="chip"
+                    className="chip mastery-badge"
                     style={{ background: meta.bg, color: meta.color }}
                   >
+                    <span className="status-dot" style={{ background: meta.dot }} />
                     {meta.label}
                   </span>
                 </div>
-                <div className="mistake-preview">{m.questionPreview}</div>
+                <RichContent text={m.questionMd} compact className="mistake-preview" />
                 <div className="tag-row">
-                  <span className="chip chip-accent">{m.subject}</span>
+                  <span className="chip chip-subject">{m.subject}</span>
                   {m.errorCauses.slice(0, 2).map((c) => (
-                    <span
-                      key={c}
-                      className="chip"
-                      style={{
-                        color: "var(--ms-danger)",
-                        background: "var(--ms-danger-soft)",
-                      }}
-                    >
+                    <span key={c} className="chip chip-danger">
                       {c}
                     </span>
                   ))}
