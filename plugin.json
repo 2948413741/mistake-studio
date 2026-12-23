@@ -1,0 +1,9 @@
+{
+  "name": "mistake-studio",
+  "version": "1.0.0",
+  "description": "多学科错题分析、学情诊断报告与变式刷题插件，提供 Antigravity 侧边栏交互看板与 Agent 双向联动。",
+  "author": {
+    "name": "2948413741"
+  },
+  "repository": "https://github.com/2948413741/mistake-studio"
+}

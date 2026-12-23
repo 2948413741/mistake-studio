@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/dist/server/index.mjs"],
+      "env": {
+        "MISTAKE_STUDIO_DATA_DIR": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}
